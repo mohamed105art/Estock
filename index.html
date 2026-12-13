@@ -10034,7 +10034,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div class="val tabular-nums" id="bulk-metric-items-count" style="color: #FEA24F;">0</div>
 </div>
 <div class="bulk-metric-box">
-<div class="lbl">الكمية الإجمالية</div>
+<div class="lbl">المتاح للتوزيع (المخزن / الحصة)</div>
 <div class="val tabular-nums" id="bulk-metric-total-pool" style="color: var(--text-main);">0</div>
 </div>
 <div class="bulk-metric-box">
@@ -10042,8 +10042,8 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div class="val tabular-nums" id="bulk-metric-total-allocated" style="color: #108AB1;">0</div>
 </div>
 <div class="bulk-metric-box" id="bulk-metric-remainder-box">
-<div class="lbl">الباقي للتوزيع</div>
-<div class="val tabular-nums" id="bulk-metric-total-remainder" style="color: #6A1B9A;">0</div>
+<div class="lbl">المتبقي بالمخزن</div>
+<div class="val tabular-nums" id="bulk-metric-total-remainder" style="color: #059669;">0</div>
 </div>
 </div>
 <div id="bulk-per-item-counters-strip" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"></div>
@@ -10059,15 +10059,15 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div class="step-tab tab-2" id="bulk-tab-btn-2" onclick="setBulkStep(2)">
 <div class="step-circle">2</div>
 <div>
-<div class="step-title">تحديد الكميات</div>
-<div class="step-desc">تحديد الكميات المخصصة ونسب السحب</div>
+<div class="step-title">تحديد الحصة (اختياري)</div>
+<div class="step-desc">تخصيص حصة محددة أو الاكتفاء برصيد المخزن</div>
 </div>
 </div>
 <div class="step-tab tab-3" id="bulk-tab-btn-3" onclick="setBulkStep(3)">
 <div class="step-circle">3</div>
 <div>
 <div class="step-title">توزيع الحصص</div>
-<div class="step-desc">مصفوفة التوزيع على الجهات وقاعدة الباقي صفر</div>
+<div class="step-desc">اختيار المستفيدين وتوزيع الكميات (الباقي يبقى بالمخزن)</div>
 </div>
 </div>
 <div class="step-tab tab-4" id="bulk-tab-btn-4" onclick="setBulkStep(4)">
@@ -10116,9 +10116,12 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </select>
 </div>
 </div>
-<div style="display: flex; justify-content: flex-end; margin-top: 14px;">
-<button type="button" id="btn-bulk-step1-next" class="btn btn-primary" onclick="proceedToBulkStep2()" style="background-color: var(--color-phase-1); border: none; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px;">
-<span>المتابعة لتحديد الكميات</span>
+<div style="display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+<button type="button" id="btn-bulk-step1-next" class="btn btn-outline" onclick="proceedToBulkStep2()" style="font-weight: 800; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;">
+<span>تحديد حصة مخصصة (اختياري)</span>
+</button>
+<button type="button" id="btn-bulk-step1-direct-step3" class="btn btn-primary" onclick="proceedToBulkStep3()" style="background-color: var(--color-phase-1); border: none; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px;">
+<span>المتابعة لاختيار المستفيدين (من المخزون)</span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 </button>
 </div>
@@ -10129,8 +10132,8 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div class="section-header">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-phase-2);"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
 <div style="flex:1;">
-<h3>المحطة 2: تحديد الكميات المخصصة ومقارنتها بالمخزن</h3>
-<span class="section-desc">حدد الكمية الكلية المسحوبة لكل مادة مختارة مع مقارنة فورية بالرصيد المتوفر بالمخزن وحاسبة النسب</span>
+<h3>المحطة 2: تحديد حصة التوزيع (اختياري)</h3>
+<span class="section-desc">افتراضياً يُتاح كامل رصيد المخزن؛ يمكنك تحديد حصة جزئية أو المتابعة مباشرة، وما لم يُوزّع يبقى تلقائياً في المخزن</span>
 </div>
 <button type="button" class="btn btn-outline btn-sm" onclick="clearBulkStep1BasketOnly()" title="تفريغ سلة المواد" style="color:#ef4444;border-color:rgba(239,68,68,0.35);display:inline-flex;align-items:center;gap:5px;font-weight:800;">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
@@ -10209,7 +10212,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-phase-2);"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
 <div>
 <h3>المحطة 3: مصفوفة التوزيع على الجهات والمستفيدين</h3>
-<span class="section-desc">اختر الجهات والمستفيدين وحدد حصة كل مستفيد بدقة وفق قاعدة الباقي صفر</span>
+<span class="section-desc">اختر الجهات والمستفيدين وحدد الكمية المسلمة لكل مستفيد بحرية — سيُخصم الموزع الفعلي فقط من المخزن ويبقى الباقي في الرصيد</span>
 </div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -19152,6 +19155,9 @@ notesEl._hasDraftListener = true;
 }
 }
 function setBulkStep(stepNum) {
+if (stepNum >= 2 && typeof syncStagedItemsToBulkPool === "function") {
+syncStagedItemsToBulkPool();
+}
 bulkDistState.step = stepNum;
 [1, 2, 3, 4].forEach(n => {
 const panel = document.getElementById(`bulk-step-${n}-panel`);
@@ -19211,38 +19217,30 @@ window.proceedToBulkStep2 = proceedToBulkStep2;
 function proceedToBulkStep3() {
 syncStagedItemsToBulkPool();
 if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
-showToast("يرجى اختيار المواد في المحطة 1 أولاً", "warning");
+showToast("يرجى اختيار مادة واحدة على الأقل في المحطة 1 أولاً", "warning");
 setBulkStep(1);
 return;
 }
-const zeroItem = bulkDistState.pool.find(p => (parseInt(p.qty, 10) || 0) <= 0);
-if (zeroItem) {
-const it = (state.data.items || []).find(i => i.id === zeroItem.itemId);
-showToast(`يرجى تحديد كمية أكبر من صفر للمادة "${it ? it.name : zeroItem.itemId}" في المحطة 2`, "warning");
-setBulkStep(2);
-return;
+bulkDistState.pool.forEach(p => {
+if ((parseInt(p.qty, 10) || 0) <= 0) {
+const it = (state.data.items || []).find(i => i.id === p.itemId);
+const st = it ? sanitize(it.stock) : 0;
+p.qty = st > 0 ? st : 1;
 }
+});
 setBulkStep(3);
 }
 window.proceedToBulkStep3 = proceedToBulkStep3;
 
 function proceedToBulkStep4() {
+syncStagedItemsToBulkPool();
 if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
-showToast("سلة المواد فارغة — يرجى اختيار المواد وتحديد كمياتها أولاً", "warning");
+showToast("سلة المواد فارغة — يرجى اختيار مادة واحدة على الأقل أولاً", "warning");
 return;
-}
-for (const p of bulkDistState.pool) {
-const alloc = getBulkItemAllocatedSum(p.itemId);
-const rem = (parseInt(p.qty, 10) || 0) - alloc;
-if (rem !== 0) {
-const it = (state.data.items || []).find(i => i.id === p.itemId);
-showToast(`قاعدة الباقي صفر: المادة "${it ? it.name : p.itemId}" متبقي منها ${rem} قطعة`, "warning");
-return;
-}
 }
 const activeRows = (bulkDistState.rows || []).filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0));
 if (activeRows.length === 0) {
-showToast("يرجى اختيار مستفيد واحد على الأقل وتخصيص الحصص قبل المتابعة للاعتماد", "warning");
+showToast("يرجى اختيار مستفيد واحد على الأقل وتخصيص كمية أكبر من صفر قبل المتابعة للاعتماد", "warning");
 return;
 }
 setBulkStep(4);
@@ -19775,8 +19773,8 @@ if (!item) return '';
 const maxStock = sanitize(item.stock);
 const allocated = getBulkItemAllocatedSum(p.itemId);
 const rem = p.qty - allocated;
-const remClass = rem === 0 ? 'rem-zero' : (rem > 0 ? 'rem-pos' : 'rem-neg');
-const remText = rem === 0 ? '✅ الباقي: 0' : (rem > 0 ? `${rem} متبقي` : `${Math.abs(rem)} تجاوز!`);
+const remClass = rem >= 0 ? 'rem-zero' : 'rem-neg';
+const remText = rem === 0 ? 'موزع بالكامل' : (rem > 0 ? `يبقى ${rem} بالمخزن` : `زيادة بـ ${Math.abs(rem)}`);
 return `
 <tr>
 <td style="text-align:center;font-weight:800;" class="tabular-nums">${idx + 1}</td>
@@ -19902,7 +19900,6 @@ return `
 id="bulk-cell-${row.rowId}-${p.itemId}"
 class="bulk-matrix-input tabular-nums ${val > 0 ? 'has-val' : ''}"
 min="0"
-max="${p.qty}"
 value="${val}"
 ${!row.enabled ? 'disabled' : ''}
 oninput="onBulkMatrixCellInput('${row.rowId}', '${p.itemId}', this.value)">
@@ -19926,13 +19923,13 @@ ${rowTotal}
 tfoot.innerHTML = `
 <tr style="background:var(--bg-muted,#f8fafc);font-weight:900;border-top:2px solid #0f172a;">
 <td colspan="3" style="text-align:right;padding:10px 14px;font-size:0.86rem;">
-إجمالي الموزع / الباقي لكل مادة (القاعدة الإلزامية: الباقي = 0)
+إجمالي الموزع والمتبقي بالمخزن لكل مادة (التوزيع الجزئي متاح دائماً)
 </td>
 ${poolItems.map(p => {
 const alloc = getBulkItemAllocatedSum(p.itemId);
 const rem = p.qty - alloc;
-const cls = rem === 0 ? 'rem-zero' : (rem > 0 ? 'rem-pos' : 'rem-neg');
-const label = rem === 0 ? '✅ الباقي: 0' : (rem > 0 ? `الباقي: ${rem}` : `تجاوز بـ ${Math.abs(rem)}!`);
+const cls = rem >= 0 ? 'rem-zero' : 'rem-neg';
+const label = rem === 0 ? 'موزع بالكامل' : (rem > 0 ? `يبقى بالمخزن: ${rem}` : `تجاوز المتاح بـ ${Math.abs(rem)}`);
 return `
 <td id="bulk-col-foot-${p.itemId}">
 <div style="font-size:0.8rem;" class="tabular-nums">الموزع: <strong>${alloc}</strong> / ${p.qty}</div>
@@ -20033,8 +20030,8 @@ const poolEntry = bulkDistState.pool.find(p => p.itemId === itemId);
 if (poolEntry) {
 const alloc = getBulkItemAllocatedSum(itemId);
 const rem = poolEntry.qty - alloc;
-const cls = rem === 0 ? 'rem-zero' : (rem > 0 ? 'rem-pos' : 'rem-neg');
-const label = rem === 0 ? '✅ الباقي: 0' : (rem > 0 ? `الباقي: ${rem}` : `تجاوز بـ ${Math.abs(rem)}!`);
+const cls = rem >= 0 ? 'rem-zero' : 'rem-neg';
+const label = rem === 0 ? 'موزع بالكامل' : (rem > 0 ? `يبقى بالمخزن: ${rem}` : `تجاوز المتاح بـ ${Math.abs(rem)}`);
 const footCell = document.getElementById(`bulk-col-foot-${itemId}`);
 if (footCell) {
 footCell.innerHTML = `
@@ -20175,55 +20172,56 @@ const helperText = document.getElementById('bulk-commit-helper-text');
 const itemsCount = bulkDistState.pool.length;
 let totalPool = 0;
 let totalAlloc = 0;
-let allZero = itemsCount > 0;
-let anyNegative = false;
+let anyExceedsStock = false;
 const stripHtml = [];
 bulkDistState.pool.forEach(p => {
 const it = (state.data.items || []).find(i => i.id === p.itemId);
 const alloc = getBulkItemAllocatedSum(p.itemId);
-const rem = p.qty - alloc;
+const curStock = it ? Math.max(0, sanitize(it.stock)) : 0;
+const remFromPool = p.qty - alloc;
+const remInStock = curStock - alloc;
 totalPool += p.qty;
 totalAlloc += alloc;
-if (rem !== 0) allZero = false;
-if (rem < 0) anyNegative = true;
-const cls = rem === 0 ? 'rem-zero' : (rem > 0 ? 'rem-pos' : 'rem-neg');
-const statusTxt = rem === 0 ? '✅ الباقي: 0' : (rem > 0 ? `الباقي: ${rem}` : `تجاوز: ${Math.abs(rem)}!`);
+if (alloc > curStock) anyExceedsStock = true;
+const cls = remInStock < 0 ? 'rem-neg' : 'rem-zero';
+const statusTxt = remInStock < 0
+? `تجاوز المخزن بـ ${Math.abs(remInStock)}`
+: `يبقى بالمخزن: ${remInStock}`;
 if (it) {
 stripHtml.push(`
 <span class="bulk-item-rem-pill ${cls} tabular-nums">
-<strong>${escapeHtml(it.name)}:</strong> المسحوب ${p.qty} | الموزع ${alloc} | ${statusTxt}
+<strong>${escapeHtml(it.name)}:</strong> المخزن ${curStock} | الموزع ${alloc} | ${statusTxt}
 </span>
 `);
 }
 });
-const totalRem = totalPool - totalAlloc;
+const totalStockAvailable = bulkDistState.pool.reduce((s, p) => {
+const it = (state.data.items || []).find(i => i.id === p.itemId);
+return s + (it ? Math.max(0, sanitize(it.stock)) : 0);
+}, 0);
+const totalRemInStock = Math.max(0, totalStockAvailable - totalAlloc);
+const activeDestsCount = (bulkDistState.rows || []).filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0)).length;
+const canCommit = itemsCount > 0 && totalAlloc > 0 && activeDestsCount > 0;
 if (countEl) countEl.textContent = itemsCount;
 if (poolEl) poolEl.textContent = totalPool;
 if (allocEl) allocEl.textContent = totalAlloc;
 if (remEl) {
-if (itemsCount > 0 && allZero) {
-remEl.textContent = '✅ الباقي: 0';
-remEl.style.color = '#10b981';
+remEl.textContent = totalRemInStock;
+remEl.style.color = anyExceedsStock ? '#d97706' : '#059669';
 remEl.style.fontWeight = '900';
-remEl.style.textShadow = '0 0 10px rgba(16, 185, 129, 0.4)';
-} else {
-remEl.textContent = totalRem;
-remEl.style.color = anyNegative ? '#dc2626' : '#d97706';
-remEl.style.fontWeight = '800';
 remEl.style.textShadow = 'none';
-}
 }
 if (stripEl) stripEl.innerHTML = stripHtml.join('');
 const pct = totalPool > 0 ? Math.min(100, Math.round((totalAlloc / totalPool) * 100)) : 0;
 if (fillEl) {
 fillEl.style.width = `${pct}%`;
-fillEl.classList.toggle('zero-reached', allZero);
+fillEl.classList.toggle('zero-reached', canCommit);
 }
 if (bar) {
 bar.classList.remove('status-ready', 'status-pending', 'status-over');
 if (itemsCount > 0) {
-if (allZero) bar.classList.add('status-ready');
-else if (anyNegative) bar.classList.add('status-over');
+if (canCommit && !anyExceedsStock) bar.classList.add('status-ready');
+else if (anyExceedsStock) bar.classList.add('status-over');
 else bar.classList.add('status-pending');
 }
 }
@@ -20231,30 +20229,28 @@ if (badgeEl) {
 if (itemsCount === 0) {
 badgeEl.style.background = '#f1f5f9';
 badgeEl.style.color = '#475569';
-badgeEl.textContent = 'السلة فارغة — أضف مواد للبدء';
-} else if (allZero) {
-badgeEl.style.background = '#d1fae5';
-badgeEl.style.color = '#065f46';
-badgeEl.textContent = '✓ الباقي = 0 في جميع المواد — جاهز للاعتماد وتوليد الإشهادات!';
-} else if (anyNegative) {
-badgeEl.style.background = '#fee2e2';
-badgeEl.style.color = '#991b1b';
-badgeEl.textContent = '⚠️ تنبيه: مجموع التوزيع يتجاوز الكمية المسحوبة في إحدى المواد!';
-} else {
+badgeEl.textContent = 'السلة فارغة — اختر المواد للبدء';
+} else if (!canCommit) {
+badgeEl.style.background = '#e0f2fe';
+badgeEl.style.color = '#075985';
+badgeEl.textContent = 'اختر مستفيداً واحداً على الأقل وحدد الكمية المراد توزيعها';
+} else if (anyExceedsStock) {
 badgeEl.style.background = '#fef3c7';
 badgeEl.style.color = '#92400e';
-badgeEl.textContent = `⏳ متبقي ${totalRem} قطعة للتوزيع للوصول إلى الباقي = 0`;
+badgeEl.textContent = `✓ جاهز للاعتماد (${totalAlloc} قطعة لـ ${activeDestsCount} مستفيد) — تنبيه: الموزع يتجاوز الرصيد في بعض المواد`;
+} else {
+badgeEl.style.background = '#d1fae5';
+badgeEl.style.color = '#065f46';
+badgeEl.textContent = `✓ جاهز للاعتماد: توزيع ${totalAlloc} قطعة لـ ${activeDestsCount} مستفيد (ويبقى ${totalRemInStock} بالمخزن)`;
 }
 }
-const canCommit = itemsCount > 0 && allZero && !anyNegative;
 if (btnCommit) btnCommit.disabled = !canCommit;
 if (btnCommitPrint) btnCommitPrint.disabled = !canCommit;
 if (helperText) {
 if (canCommit) {
-const activeDestsCount = bulkDistState.rows.filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0)).length;
-helperText.innerHTML = `<span style="color:#059669;font-weight:800;">✓ اكتمل التوزيع بنجاح (الباقي = 0)! سيتم خصم الكميات وتوليد (${activeDestsCount}) إشهادات رسمية مستقلة برقم الدفعة ${escapeHtml(bulkDistState.batchId)}.</span>`;
+helperText.innerHTML = `<span style="color:#059669;font-weight:800;">✓ جاهز للاعتماد! سيتم خصم (${totalAlloc}) قطعة فقط من رصيد المخزن وتوليد وحفظ (${activeDestsCount}) إشهادات رسمية في الأرشيف برقم الدفعة ${escapeHtml(bulkDistState.batchId)}.</span>`;
 } else {
-helperText.textContent = 'يجب أن يكون "الباقي للتوزيع = 0" في جميع المواد المختارة لتفعيل أزرار الاعتماد النهائي.';
+helperText.textContent = 'اختر مادة واحدة على الأقل ووزّع كمية أكبر من صفر لمستفيد واحد على الأقل لتفعيل الاعتماد والحفظ في الأرشيف.';
 }
 }
 }
@@ -20265,21 +20261,10 @@ if (!bulkDistState.pool.length) {
 showToast('سلة التوزيع فارغة!', 'warning');
 return;
 }
-for (const p of bulkDistState.pool) {
-const item = (state.data.items || []).find(i => i.id === p.itemId);
-if (!item) {
-showToast('إحدى المواد غير موجودة في المخزون', 'error');
+const activeRowsCheck = (bulkDistState.rows || []).filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0));
+if (!activeRowsCheck.length) {
+showToast('يرجى تخصيص كميات لمستفيد واحد على الأقل قبل الاعتماد', 'warning');
 return;
-}
-const maxStock = sanitize(item.stock);
-if (p.qty > maxStock) {
-showToast(`تنبيه: الكمية المسحوبة (${p.qty}) تتجاوز رصيد المخزن (${maxStock}) للمادة "${item.name}"، وسيتم الخصم حتى استنفاذ الرصيد`, 'warning');
-}
-const alloc = getBulkItemAllocatedSum(p.itemId);
-if (alloc !== p.qty) {
-showToast(`قاعدة الباقي صفر: المادة "${item.name}" لم يتم توزيع رصيدها بالكامل (المسحوب ${p.qty} والموزع ${alloc})`, 'error');
-return;
-}
 }
 _isCommittingBulkRun = true;
 try {
@@ -20292,14 +20277,16 @@ const itemNoteText = userNotes ? `${userNotes} (${batchId})` : `دفعة الت�
 const ownerName = state.profile?.userProfile?.fullName || state.profile?.projectMeta?.ownerName || 'محمد أيت حمادي';
 const pooledSummary = [];
 bulkDistState.pool.forEach(p => {
+const allocQty = getBulkItemAllocatedSum(p.itemId);
+if (allocQty <= 0) return;
 const stockItem = state.data.items.find(i => i.id === p.itemId);
 if (stockItem) {
-stockItem.stock = Math.max(0, sanitize(stockItem.stock) - Math.max(1, sanitize(p.qty)));
+stockItem.stock = Math.max(0, sanitize(stockItem.stock) - allocQty);
 pooledSummary.push({
 id: stockItem.id,
 name: stockItem.name,
 category: stockItem.category,
-qty: p.qty
+qty: allocQty
 });
 }
 });
@@ -23402,8 +23389,8 @@ const poolEntry = bulkDistState.pool.find(p => p.itemId === itemId);
 if (poolEntry) {
 const alloc = getBulkItemAllocatedSum(itemId);
 const rem = poolEntry.qty - alloc;
-const cls = rem === 0 ? 'rem-zero' : (rem > 0 ? 'rem-pos' : 'rem-neg');
-const label = rem === 0 ? '✅ الباقي: 0' : (rem > 0 ? `الباقي: ${rem}` : `تجاوز بـ ${Math.abs(rem)}!`);
+const cls = rem >= 0 ? 'rem-zero' : 'rem-neg';
+const label = rem === 0 ? 'موزع بالكامل' : (rem > 0 ? `يبقى بالمخزن: ${rem}` : `تجاوز المتاح بـ ${Math.abs(rem)}`);
 const headAlloc = document.getElementById(`col-alloc-head-${itemId}`);
 const headRem = document.getElementById(`col-rem-head-${itemId}`);
 if (headAlloc) headAlloc.textContent = alloc;
@@ -23440,25 +23427,12 @@ renderBulkAllocationMatrix();
 updateBulkLiveMonitor();
 renderBulkPrecommitReviewTable();
 saveBulkDistributionDraft();
-showToast(updated > 0 ? 'تمت موازنة الكمية المسحوبة في السلة مع الموزع الفعلي وأصبح الباقي = 0 ✓' : 'الكميات متوازنة بالفعل', 'success');
+showToast(updated > 0 ? 'تمت موازنة الكمية المخصصة مع الموزع الفعلي ✓' : 'الكميات متوازنة بالفعل', 'success');
 }
 window.autoBalanceBulkPoolToAllocated = autoBalanceBulkPoolToAllocated;
 const _origUpdateBulkLiveMonitor = updateBulkLiveMonitor;
 updateBulkLiveMonitor = function() {
 _origUpdateBulkLiveMonitor();
-const stripEl = document.getElementById('bulk-per-item-counters-strip');
-if (!stripEl || !bulkDistState.pool.length) return;
-const hasImbalance = bulkDistState.pool.some(p => (p.qty - getBulkItemAllocatedSum(p.itemId)) !== 0);
-const totalAlloc = bulkDistState.pool.reduce((s, p) => s + getBulkItemAllocatedSum(p.itemId), 0);
-if (hasImbalance && totalAlloc > 0) {
-const btnHtml = `
-<button type="button" class="btn btn-sm btn-primary" onclick="autoBalanceBulkPoolToAllocated()" style="margin-right:auto;padding:3px 10px;font-size:0.74rem;font-weight:800;background:#0284c7;border:none;border-radius:6px;display:inline-flex;align-items:center;gap:5px;">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-<span>موازنة تلقائية</span>
-</button>
-`;
-stripEl.insertAdjacentHTML('beforeend', btnHtml);
-}
 };
 const _origRenderBulkAllocationMatrix = renderBulkAllocationMatrix;
 renderBulkAllocationMatrix = function() {
@@ -25323,20 +25297,12 @@ if (!bulkDistState.pool.length) {
 showToast('سلة التوزيع فارغة!', 'warning');
 return;
 }
-for (const p of bulkDistState.pool) {
-const item = (state.data.items || []).find(i => i.id === p.itemId);
-if (!item) {
-showToast('إحدى المواد غير موجودة في المخزون', 'error');
-return;
-}
-const alloc = getBulkItemAllocatedSum(p.itemId);
-if (alloc !== p.qty) {
-showToast(`قاعدة الباقي صفر: المادة "${item.name}" لم يتم توزيع رصيدها بالكامل (المسحوب ${p.qty} والموزع ${alloc})`, 'error');
-return;
-}
-}
 const activeRows = bulkDistState.rows.filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0));
-const totalUnitsToDistribute = bulkDistState.pool.reduce((s, p) => s + (parseInt(p.qty, 10) || 0), 0);
+if (!activeRows.length) {
+showToast('يرجى تخصيص كميات لمستفيد واحد على الأقل قبل الاعتماد', 'warning');
+return;
+}
+const totalUnitsToDistribute = bulkDistState.pool.reduce((s, p) => s + getBulkItemAllocatedSum(p.itemId), 0);
 openAppConfirmModal(
 'تأكيد تفعيل عملية التوزيع وحفظها في الأرشيف',
 `سيتم الآن اعتماد عملية التوزيع (${bulkDistState.batchId || 'DIST'}) لـ (${activeRows.length}) جهات مستفيدة بإجمالي (${totalUnitsToDistribute} قطعة):\n• سيتم سحب الكميات المتوفرة من رصيد الجرد الحالي.\n• سيتم ترحيل وحفظ الإشهادات رسمياً في أرشيف العمليات.\n• سيتم تفريغ سلة التوزيع للبدء بعملية جديدة مع إبقاء الوثائق في «سلة الطباعة» لطباعتها.`,
@@ -43714,8 +43680,8 @@ if (!item) return "";
 const maxStock = sanitize(item.stock);
 const allocated = getBulkItemAllocatedSum(p.itemId);
 const rem = p.qty - allocated;
-const remClass = rem === 0 ? "rem-zero" : (rem > 0 ? "rem-pos" : "rem-neg");
-const remLabel = rem === 0 ? "0 (مكتمل)" : (rem > 0 ? `${rem} متبقي` : `تجاوز بـ ${Math.abs(rem)}`);
+const remClass = rem >= 0 ? "rem-zero" : "rem-neg";
+const remLabel = rem === 0 ? "موزع بالكامل" : (rem > 0 ? `يبقى ${rem} بالمخزن` : `زيادة بـ ${Math.abs(rem)}`);
 const cleanNote = sanitizeAutoForcedNoteString(p.notes);
 p.notes = cleanNote;
 const safeId = escapeHtml(p.itemId);
@@ -43904,7 +43870,7 @@ if (!previewVouchers.length) {
 showToast("وزّع الكميات على جهة واحدة على الأقل في المصفوفة قبل معاينة الإشهادات", "warning");
 return;
 }
-setBulkStep(3);
+setBulkStep(4);
 renderLastCommittedBatchCertificates({
 batchId: batchId + " (معاينة قبل الاعتماد)",
 itemsCount: bulkDistState.pool.length,
@@ -44051,19 +44017,7 @@ if (!bulkDistState.pool.length) {
 showToast("سلة التوزيع فارغة!", "warning");
 return;
 }
-for (const p of bulkDistState.pool) {
-const item = (state.data.items || []).find(i => i.id === p.itemId);
-if (!item) {
-showToast("إحدى المواد غير موجودة في المخزون", "error");
-return;
-}
-const alloc = getBulkItemAllocatedSum(p.itemId);
-if (alloc !== p.qty) {
-showToast(`قاعدة الباقي صفر: المادة "${item.name}" لم يتم توزيع رصيدها بالكامل (المسحوب ${p.qty} والموزع ${alloc})`, "error");
-return;
-}
-}
-const activeRows = bulkDistState.rows.filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0));
+const activeRows = (bulkDistState.rows || []).filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0));
 if (activeRows.length === 0) {
 showToast("يرجى تخصيص كميات لمستفيد واحد على الأقل قبل الاعتماد", "warning");
 return;
@@ -44079,18 +44033,21 @@ const baseNowMs = window._txMonotonicClock;
 window._txMonotonicClock = baseNowMs + activeRows.length + 5;
 const zeroStockAlerts = [];
 const itemDeductRatio = {};
+let totalDistributedPieces = 0;
 bulkDistState.pool.forEach(p => {
-const stockItem = state.data.items.find(i => i.id === p.itemId);
+const actualDistributedQty = getBulkItemAllocatedSum(p.itemId);
+if (actualDistributedQty <= 0) return;
+totalDistributedPieces += actualDistributedQty;
+const stockItem = (state.data.items || []).find(i => i.id === p.itemId);
 if (stockItem) {
 const curStock = Math.max(0, sanitize(stockItem.stock));
-const reqQty = Math.max(1, sanitize(p.qty));
-const actualDeductedTotal = Math.min(curStock, reqQty);
+const actualDeductedTotal = Math.min(curStock, actualDistributedQty);
 if (curStock <= 0) {
 zeroStockAlerts.push(`${stockItem.name} (الرصيد: 0)`);
-} else if (curStock < reqQty) {
-zeroStockAlerts.push(`${stockItem.name} (المتوفر: ${curStock} من أصل ${reqQty})`);
+} else if (curStock < actualDistributedQty) {
+zeroStockAlerts.push(`${stockItem.name} (المتوفر: ${curStock} من أصل ${actualDistributedQty})`);
 }
-stockItem.stock = Math.max(0, curStock - reqQty);
+stockItem.stock = Math.max(0, curStock - actualDistributedQty);
 stockItem._stockUpdatedAt = baseNowMs;
 itemDeductRatio[p.itemId] = { remainingDeductible: actualDeductedTotal };
 }
@@ -44104,7 +44061,7 @@ const voucherItems = [];
 bulkDistState.pool.forEach(p => {
 const q = parseInt(row.allocations[p.itemId], 10) || 0;
 if (q > 0) {
-const stItem = state.data.items.find(i => i.id === p.itemId);
+const stItem = (state.data.items || []).find(i => i.id === p.itemId);
 if (stItem) {
 const track = itemDeductRatio[p.itemId] || { remainingDeductible: 0 };
 const rowDeducted = Math.min(track.remainingDeductible, q);
@@ -44161,8 +44118,9 @@ refreshBulkBadgesCount();
 renderHistoryTable();
 renderInventoryTable();
 if (typeof renderRecentTransactions === "function") renderRecentTransactions();
+if (typeof renderDashboard === "function") renderDashboard();
 switchTab("history-view");
-showCenterToast(`✓ تم اعتماد التوزيع وترحيل (${generatedVouchers.length}) إشهادات رسمية مباشرة إلى أرشيف العمليات وتصفير منطقة التوزيع بالكامل!`);
+showCenterToast(`✓ تم اعتماد التوزيع وخصم (${totalDistributedPieces}) قطعة من المخزن وحفظ (${generatedVouchers.length}) إشهادات رسمية في الأرشيف!`);
 if (andPreviewPrint && generatedVouchers.length > 0) {
 const htmls = generatedVouchers.map(v => generateVoucherA4Html(v)).join('<div style="page-break-after: always;"></div>');
 const sandbox = document.getElementById("print-sandbox-area");
