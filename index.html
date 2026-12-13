@@ -5817,17 +5817,10 @@ font-size: 0.86rem !important;
 .table-responsive {
 overflow-x: auto !important;
 -webkit-overflow-scrolling: touch !important;
-scrollbar-width: none !important;
--ms-overflow-style: none !important;
+scrollbar-width: thin !important;
+scrollbar-color: rgba(148, 163, 184, 0.55) transparent !important;
 }
-.table-scroll-wrapper::-webkit-scrollbar,
-.table-responsive::-webkit-scrollbar {
-display: none !important;
-width: 0 !important;
-height: 0 !important;
-}
-.data-table th,
-.data-table td {
+.data-table th {
 white-space: nowrap !important;
 }
 .square-action-btn,
@@ -6177,20 +6170,38 @@ overflow-x: hidden !important;
 #item-consumption-chart-detail-bar::-webkit-scrollbar {
 display: none !important;
 }
-/* 10. ضبط الجداول على الهاتف وإخفاء أشرطة التمرير مع تمرير سلس */
+/* 10. ضبط الجداول وإظهار أشرطة تمرير أفقية أنيقة وواضحة لكل الأجهزة */
 .table-scroll-wrapper,
 .table-responsive,
 .bulk-matrix-wrap {
 overflow-x: auto !important;
 width: 100% !important;
 -webkit-overflow-scrolling: touch !important;
-scrollbar-width: none !important;
--ms-overflow-style: none !important;
+scrollbar-width: thin !important;
+scrollbar-color: rgba(148, 163, 184, 0.55) transparent !important;
 }
 .table-scroll-wrapper::-webkit-scrollbar,
 .table-responsive::-webkit-scrollbar,
 .bulk-matrix-wrap::-webkit-scrollbar {
-display: none !important;
+height: 8px !important;
+width: 8px !important;
+}
+.table-scroll-wrapper::-webkit-scrollbar-track,
+.table-responsive::-webkit-scrollbar-track,
+.bulk-matrix-wrap::-webkit-scrollbar-track {
+background: rgba(148, 163, 184, 0.08) !important;
+border-radius: 99px !important;
+}
+.table-scroll-wrapper::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb,
+.bulk-matrix-wrap::-webkit-scrollbar-thumb {
+background: rgba(148, 163, 184, 0.45) !important;
+border-radius: 99px !important;
+}
+.table-scroll-wrapper::-webkit-scrollbar-thumb:hover,
+.table-responsive::-webkit-scrollbar-thumb:hover,
+.bulk-matrix-wrap::-webkit-scrollbar-thumb:hover {
+background: rgba(56, 189, 248, 0.72) !important;
 }
 @media (max-width: 768px) {
 .data-table th,
@@ -7375,6 +7386,292 @@ input.form-control {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==========================================================================
+   Global Table Gridlines (Horizontal + Vertical), Wrapping & Visible Scroll
+   ========================================================================== */
+.table-scroll-wrapper,
+.table-responsive,
+.bulk-matrix-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card);
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding-bottom: 2px;
+}
+table.data-table,
+table.bulk-matrix-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100%;
+}
+table.data-table thead th,
+table.bulk-matrix-table thead th {
+  border-bottom: 1.5px solid var(--border-subtle) !important;
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.22) !important;
+  vertical-align: middle !important;
+  padding: 10px 11px !important;
+  line-height: 1.45 !important;
+}
+table.data-table thead th:last-child,
+table.bulk-matrix-table thead th:last-child {
+  border-inline-end: none !important;
+}
+table.data-table tbody td,
+table.bulk-matrix-table tbody td {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.16) !important;
+  vertical-align: middle !important;
+  padding: 9px 11px !important;
+  line-height: 1.5 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+table.data-table tbody td:last-child,
+table.bulk-matrix-table tbody td:last-child {
+  border-inline-end: none !important;
+}
+table.data-table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.035);
+}
+[data-theme="dark"] table.data-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+table.data-table tbody td.tabular-nums,
+table.data-table tbody td:first-child {
+  white-space: nowrap !important;
+}
+table.data-table td .inventory-item-name,
+table.data-table td strong.inventory-item-name {
+  white-space: normal !important;
+  min-width: 220px !important;
+  max-width: none !important;
+  line-height: 1.48 !important;
+  display: inline-block !important;
+}
+#settings-pane-cats table.data-table td,
+#settings-pane-items table.data-table td,
+#inventory-view table.data-table td {
+  white-space: normal !important;
+}
+@media (max-width: 768px) {
+  table.data-table th,
+  table.data-table td {
+    padding: 8px 9px !important;
+    font-size: 0.78rem !important;
+  }
+  table.data-table tbody td {
+    white-space: normal !important;
+  }
+}
+
+/* ==========================================================================
+   Smart Analytics Global Situation: Full-Width Grouped Header + Items Grid
+   ========================================================================== */
+.gs-entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gs-entity-block {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.gs-entity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 15px;
+  background: rgba(15, 23, 42, 0.04);
+  border-bottom: 1.5px solid var(--border-subtle);
+}
+[data-theme="dark"] .gs-entity-header {
+  background: rgba(56, 189, 248, 0.08);
+  border-bottom-color: rgba(56, 189, 248, 0.22);
+}
+.gs-entity-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.gs-entity-index {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #0284c7;
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+[data-theme="dark"] .gs-entity-index {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.18);
+}
+.gs-entity-name {
+  font-weight: 900;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  line-height: 1.48;
+  word-break: break-word;
+  white-space: normal;
+}
+.gs-entity-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gs-entity-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.gs-entity-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #059669;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+[data-theme="dark"] .gs-entity-summary-pill {
+  color: #34d399;
+}
+.gs-entity-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 0;
+  background: var(--bg-card);
+}
+.gs-item-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.16);
+  min-width: 0;
+}
+.gs-item-cell-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.42;
+  word-break: break-word;
+  direction: ltr;
+  text-align: left;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gs-item-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 2px 4px;
+  flex-shrink: 0;
+  direction: ltr;
+}
+.gs-item-stepper button {
+  border: none;
+  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 0.86rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gs-entity-bens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 0;
+}
+.gs-ben-grid-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.16);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.gs-ben-grid-cell:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+@media (max-width: 640px) {
+  .gs-entity-items-grid,
+  .gs-entity-bens-grid {
+    grid-template-columns: 1fr;
+  }
+  .gs-entity-header {
+    padding: 11px 12px;
+  }
+  .gs-entity-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* Devices Category Filter Pills */
+.devices-cat-filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.devices-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.devices-cat-chip.active {
+  background: var(--primary, #2563eb);
+  border-color: var(--primary, #2563eb);
+  color: #ffffff;
+}
 </style>
 </head>
 <body>
@@ -8201,8 +8498,8 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 <span>إضافة للطلبية</span>
 </button>
 </div>
-<div style="margin-top: 12px; margin-bottom: 14px;" id="order-items-preview-wrap">
-<table class="data-table" style="font-size: 0.8rem;">
+<div style="margin-top: 12px; margin-bottom: 14px;" id="order-items-preview-wrap" class="table-scroll-wrapper">
+<table class="data-table" style="font-size: 0.8rem; min-width: 520px;">
 <thead>
 <tr>
 <th>المادة المطلوبة</th>
@@ -9840,56 +10137,53 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <span>تفريغ السلة</span>
 </button>
 </div>
-<div class="form-group" style="margin: 0 0 16px 0; background: var(--bg-muted); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px;">
-<label class="form-label" style="font-weight:800;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-<span style="display:flex;align-items:center;gap:6px;">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-phase-2);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-<span>حاسبة نسب السحب السريعة من رصيد المخزن:</span>
-</span>
-<span id="bulk-selected-item-stock-hint" style="font-size:0.78rem;color:#10b981;font-weight:800;"></span>
-</label>
-<div id="bulk-staged-items-container" style="display:none;margin-bottom:10px;"></div>
-<div id="bulk-single-qty-wrap">
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
-<input type="number" id="bulk-pool-qty-input" class="form-control tabular-nums" min="0" value="" placeholder="0 — أدخل الكمية الإجمالية..." oninput="onBulkBaseQtyManualInput(this)" style="flex:1;min-width:180px;font-weight:900;font-size:0.95rem;">
-<span id="bulk-base-qty-reference-badge" class="badge badge-subtle tabular-nums" style="font-size:0.75rem;">الكمية الأساسية: 0</span>
-<button type="button" id="btn-bulk-add-to-pool" class="btn btn-primary btn-sm" onclick="addBulkItemToPool()" style="background-color: var(--color-phase-2); border: none; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
-<span>تثبيت الكمية بالسلة</span>
-</button>
+<div class="form-group" style="margin: 0 0 14px 0; background: var(--bg-muted); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-phase-2);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+<span style="font-weight:800;font-size:0.84rem;color:var(--text-main);">تطبيق نسبة سحب سريعة على كافة المواد المختارة (من رصيد المخزن):</span>
 </div>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-<span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">احتساب نسبة مئوية سريعة:</span>
-<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyBulkQtyPercentage(25)" style="padding:3px 10px;font-size:0.78rem;font-weight:800;">25%</button>
-<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyBulkQtyPercentage(50)" style="padding:3px 10px;font-size:0.78rem;font-weight:800;">50%</button>
-<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyBulkQtyPercentage(70)" style="padding:3px 10px;font-size:0.78rem;font-weight:800;">70%</button>
-<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyBulkQtyPercentage(80)" style="padding:3px 10px;font-size:0.78rem;font-weight:800;">80%</button>
-<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyBulkQtyPercentage(100)" style="padding:3px 10px;font-size:0.78rem;font-weight:800;">100%</button>
+<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyGlobalBulkPoolPercentage(25)" style="padding:4px 11px;font-size:0.78rem;font-weight:800;">25%</button>
+<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyGlobalBulkPoolPercentage(50)" style="padding:4px 11px;font-size:0.78rem;font-weight:800;">50%</button>
+<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyGlobalBulkPoolPercentage(75)" style="padding:4px 11px;font-size:0.78rem;font-weight:800;">75%</button>
+<button type="button" class="btn btn-outline btn-sm bulk-pct-btn" onclick="applyGlobalBulkPoolPercentage(100)" style="padding:4px 11px;font-size:0.78rem;font-weight:800;">100%</button>
 <div style="display:inline-flex;align-items:center;gap:4px;">
-<input type="number" id="bulk-custom-pct-input" class="form-control tabular-nums" min="1" max="100" placeholder="نسبة %" style="width:72px;height:28px;padding:2px 6px;font-size:0.76rem;text-align:center;">
-<button type="button" class="btn btn-secondary btn-sm" onclick="applyCustomBulkQtyPercentage()" style="padding:3px 8px;font-size:0.74rem;font-weight:800;">تطبيق %</button>
-</div>
-<span id="bulk-reserve-left-tag" class="badge badge-subtle" style="font-size:0.76rem;margin-right:auto;font-weight:800;display:none;"></span>
+<input type="number" id="bulk-custom-pct-input" class="form-control tabular-nums" min="1" max="100" placeholder="نسبة %" style="width:74px;min-height:32px;padding:3px 6px;font-size:0.78rem;text-align:center;">
+<button type="button" class="btn btn-secondary btn-sm" onclick="applyCustomBulkQtyPercentage()" style="padding:4px 10px;font-size:0.76rem;font-weight:800;">تطبيق %</button>
 </div>
 </div>
+</div>
+<div id="bulk-staged-items-container" style="display:none;"></div>
+<div id="bulk-single-qty-wrap" style="display:none;">
+<input type="number" id="bulk-pool-qty-input" class="form-control tabular-nums" min="0" value="" />
+<span id="bulk-base-qty-reference-badge" style="display:none;"></span>
+<span id="bulk-selected-item-stock-hint" style="display:none;"></span>
+<span id="bulk-reserve-left-tag" style="display:none;"></span>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+<span id="bulk-basket-summary-label" class="badge badge-primary tabular-nums" style="font-size:0.8rem;font-weight:800;">0 مادة في السلة</span>
+<span style="font-size:0.77rem;color:var(--text-muted);font-weight:600;">عدّل الكمية المسحوبة لكل مادة مباشرة أدناه ثم انتقل لتوزيعها على الجهات والمستفيدين</span>
 </div>
 <div class="table-scroll-wrapper bulk-horiz-scroll-box" style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
-<table class="data-table" style="min-width: 780px; width: 100%;">
+<table class="data-table" style="min-width: 820px; width: 100%;">
 <thead>
 <tr>
-<th style="width: 45px; text-align: center; white-space: nowrap;">#</th>
-<th style="min-width: 310px; text-align: right; white-space: nowrap;">بيان المادة الكامل</th>
-<th style="min-width: 120px; text-align: center; white-space: nowrap;">الصنف</th>
-<th style="width: 110px; text-align: center; white-space: nowrap;">المتوفر بالمخزن</th>
-<th style="width: 140px; text-align: center; white-space: nowrap;">الكمية المسحوبة</th>
-<th style="width: 95px; text-align: center; white-space: nowrap;">الموزع</th>
-<th style="width: 115px; text-align: center; white-space: nowrap;">الباقي للتوزيع</th>
-<th style="text-align: center; width: 70px; white-space: nowrap;">إجراءات</th>
+<th style="width: 45px; text-align: center;">#</th>
+<th style="min-width: 260px; text-align: right;">بيان المادة والمواصفات</th>
+<th style="min-width: 115px; text-align: center;">الصنف</th>
+<th style="width: 95px; text-align: center;">رصيد المخزن</th>
+<th style="min-width: 220px; text-align: center;">الكمية المسحوبة للتوزيع</th>
+<th style="min-width: 175px; text-align: right;">ملاحظة المادة (اختياري)</th>
+<th style="width: 85px; text-align: center;">الموزع</th>
+<th style="width: 110px; text-align: center;">الباقي</th>
+<th style="text-align: center; width: 60px;">حذف</th>
 </tr>
 </thead>
 <tbody id="bulk-pool-basket-tbody">
 <tr>
-<td colspan="8" class="empty-state" style="text-align: center; padding: 24px; color: var(--text-muted);">
+<td colspan="9" class="empty-state" style="text-align: center; padding: 24px; color: var(--text-muted);">
 السلة فارغة حالياً — اختر المواد في المحطة 1 ثم تابع لتحديد كمياتها
 </td>
 </tr>
@@ -9902,7 +10196,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <span>تعديل اختيار المواد</span>
 </button>
 <button type="button" id="btn-bulk-step2-next" class="btn btn-primary" onclick="proceedToBulkStep3()" style="background-color: var(--color-phase-2); border: none; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px;">
-<span>المتابعة لمصفوفة التوزيع</span>
+<span>المتابعة لتوزيع الحصص على المستفيدين</span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 </button>
 </div>
@@ -9914,14 +10208,14 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div style="display: flex; align-items: center; gap: 12px;">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-phase-2);"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
 <div>
-<h3>مصفوفة التوزيع على الوجهات والمستفيدين</h3>
-<span class="section-desc">تحديد حصة كل جهة ومستفيد بدقة وفق قاعدة الباقي صفر</span>
+<h3>المحطة 3: مصفوفة التوزيع على الجهات والمستفيدين</h3>
+<span class="section-desc">اختر الجهات والمستفيدين وحدد حصة كل مستفيد بدقة وفق قاعدة الباقي صفر</span>
 </div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" class="btn btn-outline btn-sm" onclick="setBulkStep(1)" style="display:inline-flex;align-items:center;gap:6px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="setBulkStep(2)" style="display:inline-flex;align-items:center;gap:6px;">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-<span>تعديل السلة</span>
+<span>تعديل الكميات</span>
 </button>
 <button type="button" class="btn btn-outline btn-sm" onclick="autoDistributeBulkEqually()" title="توزيع الكميات بالتساوي" style="display:inline-flex;align-items:center;gap:6px;">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"></line><polyline points="8 8 4 14 12 14"></polyline><polyline points="16 8 12 14 20 14"></polyline></svg>
@@ -10197,6 +10491,27 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <span>دليل الأجهزة والموديلات</span>
 </button>
 </div>
+<div id="devices-cat-filter-strip" class="devices-cat-filter-strip">
+<button type="button" class="devices-cat-chip active" data-cat-group="all" onclick="setDevicesCategoryGroupFilter('all')">
+<span>الكل</span>
+<span class="badge badge-subtle tabular-nums" id="devices-cat-count-all" style="min-height:20px;padding:1px 7px;font-size:0.72rem;">0</span>
+</button>
+<button type="button" class="devices-cat-chip" data-cat-group="printers" onclick="setDevicesCategoryGroupFilter('printers')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>الطابعات</span>
+<span class="badge badge-subtle tabular-nums" id="devices-cat-count-printers" style="min-height:20px;padding:1px 7px;font-size:0.72rem;">0</span>
+</button>
+<button type="button" class="devices-cat-chip" data-cat-group="copiers_fax" onclick="setDevicesCategoryGroupFilter('copiers_fax')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg>
+<span>آلات النسخ والفاكس</span>
+<span class="badge badge-subtle tabular-nums" id="devices-cat-count-copiers_fax" style="min-height:20px;padding:1px 7px;font-size:0.72rem;">0</span>
+</button>
+<button type="button" class="devices-cat-chip" data-cat-group="it_hardware" onclick="setDevicesCategoryGroupFilter('it_hardware')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+<span>العتاد المعلوماتي (حواسيب وماسحات)</span>
+<span class="badge badge-subtle tabular-nums" id="devices-cat-count-it_hardware" style="min-height:20px;padding:1px 7px;font-size:0.72rem;">0</span>
+</button>
+</div>
 <div id="devices-subtab-census" class="card">
 <div class="global-situation-toolbar">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1;">
@@ -10212,7 +10527,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <option value="faulty">معطل</option>
 <option value="backup">احتياطي</option>
 </select>
-<input type="text" id="devices-filter-search" class="form-control" placeholder="بحث بالمستفيد أو الموديل..." style="min-width: 170px; font-size: 0.82rem;" oninput="renderDevicesParkView()" />
+<input type="text" id="devices-filter-search" class="form-control" placeholder="بحث بالمستفيد، الموديل، الرقم التسلسلي أو الجرد..." style="min-width: 200px; font-size: 0.82rem;" oninput="renderDevicesParkView()" />
 </div>
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="btn btn-outline btn-sm" onclick="markFilteredDevicesCensusToday()" title="تحديث تاريخ آخر إحصاء للسجلات الظاهرة بتاريخ اليوم" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700;">
@@ -10222,16 +10537,17 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table class="data-table" style="min-width: 860px;">
 <thead>
 <tr>
 <th style="width: 42px; text-align: center;">#</th>
-<th style="min-width: 190px;">الجهة والمستفيد</th>
-<th style="min-width: 190px;">الجهاز / الموديل</th>
-<th style="width: 130px; text-align: center;">العدد</th>
-<th style="width: 105px; text-align: center;">الحالة</th>
-<th style="width: 145px; text-align: center;">تاريخ آخر إحصاء</th>
-<th style="width: 120px; text-align: center;">إجراءات</th>
+<th style="min-width: 195px;">الجهة والمستفيد</th>
+<th style="min-width: 195px;">الجهاز / الموديل والصنف</th>
+<th style="min-width: 145px;">الرقم التسلسلي / الجرد</th>
+<th style="width: 125px; text-align: center;">العدد</th>
+<th style="width: 95px; text-align: center;">الحالة</th>
+<th style="width: 135px; text-align: center;">تاريخ آخر إحصاء</th>
+<th style="width: 115px; text-align: center;">إجراءات</th>
 </tr>
 </thead>
 <tbody id="devices-allocations-tbody"></tbody>
@@ -10241,14 +10557,24 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div id="devices-subtab-catalog" class="card" style="display: none;">
 <div class="global-situation-toolbar">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1;">
-<input type="text" id="devices-catalog-search" class="form-control" placeholder="ابحث عن طابعة أو آلة نسخ أو حبر مرتبط..." style="min-width: 240px; font-size: 0.82rem;" oninput="renderDevicesCatalogTable()" />
-<select id="devices-catalog-type-filter" class="form-control" style="min-width: 155px; font-size: 0.82rem;" onchange="renderDevicesCatalogTable()">
-<option value="all">جميع أنواع الأجهزة</option>
-<option value="طابعة">طابعة</option>
-<option value="آلة نسخ">آلة نسخ</option>
-<option value="فاكس">فاكس</option>
-<option value="ماسح ضوئي">ماسح ضوئي</option>
-<option value="جهاز آخر">جهاز آخر</option>
+<input type="text" id="devices-catalog-search" class="form-control" placeholder="ابحث عن طابعة، آلة نسخ، حاسوب أو حبر مرتبط..." style="min-width: 240px; font-size: 0.82rem;" oninput="renderDevicesCatalogTable()" />
+<select id="devices-catalog-type-filter" class="form-control" style="min-width: 190px; font-size: 0.82rem;" onchange="renderDevicesCatalogTable()">
+<option value="all">جميع أصناف الأجهزة</option>
+<optgroup label="الطابعات">
+<option value="طابعة أحادية اللون (Noir)">طابعة أحادية اللون (Noir)</option>
+<option value="طابعة بالألوان (Couleur)">طابعة بالألوان (Couleur)</option>
+<option value="طابعة متعددة الوظائف">طابعة متعددة الوظائف</option>
+</optgroup>
+<optgroup label="آلات النسخ والفاكس">
+<option value="آلة نسخ (Photocopieur)">آلة نسخ (Photocopieur)</option>
+<option value="جهاز فاكس (Fax)">جهاز فاكس (Fax)</option>
+</optgroup>
+<optgroup label="العتاد المعلوماتي">
+<option value="ماسح ضوئي (Scanner)">ماسح ضوئي (Scanner)</option>
+<option value="حاسوب مكتبي (PC)">حاسوب مكتبي (PC)</option>
+<option value="حاسوب محمول (Laptop)">حاسوب محمول (Laptop)</option>
+<option value="شاشة / عتاد معلوماتي آخر">شاشة / عتاد معلوماتي آخر</option>
+</optgroup>
 </select>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -10263,15 +10589,15 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table class="data-table" style="min-width: 760px;">
 <thead>
 <tr>
 <th style="width: 42px; text-align: center;">#</th>
 <th style="min-width: 190px;">الموديل / اسم الجهاز</th>
-<th style="width: 115px; text-align: center;">النوع</th>
+<th style="min-width: 155px; text-align: center;">صنف الجهاز</th>
 <th style="min-width: 200px;">المواد والأحبار المرتبطة</th>
-<th style="width: 115px; text-align: center;">العدد الموزع</th>
-<th style="width: 135px; text-align: center;">إجراءات</th>
+<th style="width: 110px; text-align: center;">العدد الموزع</th>
+<th style="width: 145px; text-align: center;">إجراءات</th>
 </tr>
 </thead>
 <tbody id="devices-catalog-tbody"></tbody>
@@ -18849,21 +19175,33 @@ saveBulkDistributionDraft();
 }
 window.setBulkStep = setBulkStep;
 
-function proceedToBulkStep2() {
+function syncStagedItemsToBulkPool() {
 if (!bulkDistState.stagedItems) bulkDistState.stagedItems = {};
 if (!Array.isArray(bulkDistState.pool)) bulkDistState.pool = [];
 const stagedIds = Object.keys(bulkDistState.stagedItems);
 stagedIds.forEach(id => {
-let existing = bulkDistState.pool.find(p => p.itemId === id);
-const st = bulkDistState.stagedItems[id];
+const existing = bulkDistState.pool.find(p => p.itemId === id);
 if (!existing) {
 const it = (state.data.items || []).find(i => i.id === id);
-const q = (st && st.finalQty > 0) ? st.finalQty : (it && sanitize(it.stock) > 0 ? sanitize(it.stock) : 1);
-bulkDistState.pool.push({ itemId: id, qty: q, reserveLeft: 0, notes: "" });
+const st = bulkDistState.stagedItems[id];
+const stock = it ? sanitize(it.stock) : 0;
+const defaultQty = (st && st.finalQty > 0) ? st.finalQty : (stock > 0 ? stock : 1);
+bulkDistState.pool.push({ itemId: id, qty: defaultQty, reserveLeft: 0, notes: "" });
 }
 });
+// Keep stagedItems checked for everything currently in pool so Stage 1 stays synchronized
+bulkDistState.pool.forEach(p => {
+if (!bulkDistState.stagedItems[p.itemId]) {
+bulkDistState.stagedItems[p.itemId] = { baseQty: p.qty, finalQty: p.qty, pct: 100 };
+}
+});
+}
+window.syncStagedItemsToBulkPool = syncStagedItemsToBulkPool;
+
+function proceedToBulkStep2() {
+syncStagedItemsToBulkPool();
 if (bulkDistState.pool.length === 0) {
-showToast("يرجى اختيار مادة واحدة على الأقل من القائمة لمتابعة التوزيع", "warning");
+showToast("يرجى اختيار مادة واحدة على الأقل في المحطة 1 أولاً", "warning");
 return;
 }
 setBulkStep(2);
@@ -18871,14 +19209,17 @@ setBulkStep(2);
 window.proceedToBulkStep2 = proceedToBulkStep2;
 
 function proceedToBulkStep3() {
+syncStagedItemsToBulkPool();
 if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
-showToast("سلة المواد فارغة — اختر المواد أولاً", "warning");
+showToast("يرجى اختيار المواد في المحطة 1 أولاً", "warning");
+setBulkStep(1);
 return;
 }
 const zeroItem = bulkDistState.pool.find(p => (parseInt(p.qty, 10) || 0) <= 0);
 if (zeroItem) {
 const it = (state.data.items || []).find(i => i.id === zeroItem.itemId);
-showToast(`يرجى تحديد كمية أكبر من صفر للمادة "${it ? it.name : zeroItem.itemId}"`, "warning");
+showToast(`يرجى تحديد كمية أكبر من صفر للمادة "${it ? it.name : zeroItem.itemId}" في المحطة 2`, "warning");
+setBulkStep(2);
 return;
 }
 setBulkStep(3);
@@ -18887,7 +19228,7 @@ window.proceedToBulkStep3 = proceedToBulkStep3;
 
 function proceedToBulkStep4() {
 if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
-showToast("سلة المواد فارغة!", "warning");
+showToast("سلة المواد فارغة — يرجى اختيار المواد وتحديد كمياتها أولاً", "warning");
 return;
 }
 for (const p of bulkDistState.pool) {
@@ -18901,7 +19242,7 @@ return;
 }
 const activeRows = (bulkDistState.rows || []).filter(r => r.enabled && bulkDistState.pool.some(p => (parseInt(r.allocations[p.itemId], 10) || 0) > 0));
 if (activeRows.length === 0) {
-showToast("يرجى تخصيص كميات لمستفيد واحد على الأقل قبل المتابعة للاعتماد", "warning");
+showToast("يرجى اختيار مستفيد واحد على الأقل وتخصيص الحصص قبل المتابعة للاعتماد", "warning");
 return;
 }
 setBulkStep(4);
@@ -19075,12 +19416,16 @@ saveBulkDistributionDraft();
 }
 function removeItemFromBulkPool(itemId) {
 bulkDistState.pool = bulkDistState.pool.filter(p => p.itemId !== itemId);
+if (bulkDistState.stagedItems && bulkDistState.stagedItems[itemId]) {
+delete bulkDistState.stagedItems[itemId];
+}
 bulkDistState.rows.forEach(r => {
 if (r.allocations && r.allocations[itemId] !== undefined) {
 delete r.allocations[itemId];
 }
 });
 renderBulkPoolBasket();
+if (typeof renderBulkMultiSelectList === "function") renderBulkMultiSelectList();
 renderBulkAllocationMatrix();
 updateBulkLiveMonitor();
 refreshBulkQuickPickerTable();
@@ -22757,6 +23102,7 @@ renderBulkStagedItemsArea();
 }
 function toggleStageBulkItem(itemId, checked) {
 if (!bulkDistState.stagedItems) bulkDistState.stagedItems = {};
+if (!Array.isArray(bulkDistState.pool)) bulkDistState.pool = [];
 if (checked) {
 if (!bulkDistState.stagedItems[itemId]) {
 bulkDistState.stagedItems[itemId] = { baseQty: 0, finalQty: 0, pct: 100 };
@@ -22767,9 +23113,15 @@ itemSel.value = itemId;
 }
 } else {
 delete bulkDistState.stagedItems[itemId];
+// If user unchecks an item in Stage 1, also keep pool in sync cleanly
+bulkDistState.pool = bulkDistState.pool.filter(p => p.itemId !== itemId);
+(bulkDistState.rows || []).forEach(r => {
+if (r.allocations && r.allocations[itemId] !== undefined) delete r.allocations[itemId];
+});
 }
 renderBulkMultiSelectList();
-renderBulkStagedItemsArea();
+if (typeof updateBulkLiveMonitor === "function") updateBulkLiveMonitor();
+if (typeof saveBulkDistributionDraft === "function") saveBulkDistributionDraft();
 }
 function renderBulkStagedItemsArea() {
 const stagedContainer = document.getElementById('bulk-staged-items-container');
@@ -26584,26 +26936,45 @@ return `
 window.renderBulkPoolBasket = renderBulkPoolBasket;
 const _v4SetBulkStep = setBulkStep;
 setBulkStep = function(stepNum) {
-if (stepNum === 2) {
-const stagedIds = Object.keys(bulkDistState.stagedItems || {});
-if (stagedIds.length > 0) {
-let allHaveQty = true;
-for (const id of stagedIds) {
-const st = bulkDistState.stagedItems[id];
-const inputEl = document.getElementById(`staged-qty-input-${id}`);
-const q = Math.max(0, parseInt(st?.finalQty || inputEl?.value, 10) || 0);
-if (q <= 0) {
-allHaveQty = false;
-const it = (state.data.items || []).find(i => i.id === id);
-showToast(`يرجى تحديد الكمية المراد توزيعها للمادة "${it ? it.name : id}" أولاً قبل الانتقال للمرحلة الثانية`, 'warning');
-if (inputEl) inputEl.focus();
+// Strict logical 4-stage flow:
+// Stage 1 (Items) -> Stage 2 (Quantities) -> Stage 3 (Beneficiaries) -> Stage 4 (Certificates)
+if (stepNum === 1) {
+if (!bulkDistState.stagedItems) bulkDistState.stagedItems = {};
+(bulkDistState.pool || []).forEach(p => {
+if (!bulkDistState.stagedItems[p.itemId]) {
+bulkDistState.stagedItems[p.itemId] = { baseQty: p.qty, finalQty: p.qty, pct: 100 };
+}
+});
+_v4SetBulkStep(1);
+if (typeof renderBulkMultiSelectList === "function") renderBulkMultiSelectList();
 return;
 }
+if (stepNum === 2) {
+if (typeof syncStagedItemsToBulkPool === "function") syncStagedItemsToBulkPool();
+if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
+showToast("يرجى اختيار مادة واحدة على الأقل في المحطة 1 أولاً قبل تحديد الكميات", "warning");
+_v4SetBulkStep(1);
+return;
 }
-if (allHaveQty) {
-addBulkItemToPool();
+_v4SetBulkStep(2);
+return;
 }
+if (stepNum === 3) {
+if (typeof syncStagedItemsToBulkPool === "function") syncStagedItemsToBulkPool();
+if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
+showToast("يرجى اختيار المواد في المحطة 1 وتحديد كمياتها في المحطة 2 أولاً", "warning");
+_v4SetBulkStep(1);
+return;
 }
+const zeroItem = bulkDistState.pool.find(p => (parseInt(p.qty, 10) || 0) <= 0);
+if (zeroItem) {
+const it = (state.data.items || []).find(i => i.id === zeroItem.itemId);
+showToast(`يرجى تحديد كمية أكبر من صفر للمادة "${it ? it.name : zeroItem.itemId}" في المحطة 2`, "warning");
+_v4SetBulkStep(2);
+return;
+}
+_v4SetBulkStep(3);
+return;
 }
 _v4SetBulkStep(stepNum);
 };
@@ -43250,23 +43621,78 @@ const globalUserNotes = sanitizeAutoForcedNoteString(document.getElementById("bu
 return globalUserNotes;
 }
 window.getEffectiveBulkAllocationNote = getEffectiveBulkAllocationNote;
+function applyPoolItemPercentageFromStock(itemId, pct) {
+const item = (state.data.items || []).find(i => i.id === itemId);
+const entry = (bulkDistState.pool || []).find(p => p.itemId === itemId);
+if (!item || !entry) return;
+const stock = sanitize(item.stock);
+if (stock <= 0) {
+showToast(`رصيد المخزن للمادة "${item.name}" هو 0 — يمكنك إدخال الكمية يدوياً`, "warning");
+return;
+}
+entry.qty = Math.max(1, Math.round(stock * (pct / 100)));
+if (bulkDistState.stagedItems && bulkDistState.stagedItems[itemId]) {
+bulkDistState.stagedItems[itemId].finalQty = entry.qty;
+bulkDistState.stagedItems[itemId].pct = pct;
+}
+renderBulkPoolBasket();
+renderBulkAllocationMatrix();
+updateBulkLiveMonitor();
+saveBulkDistributionDraft();
+}
+window.applyPoolItemPercentageFromStock = applyPoolItemPercentageFromStock;
+
+function applyGlobalBulkPoolPercentage(pct) {
+if (!Array.isArray(bulkDistState.pool) || bulkDistState.pool.length === 0) {
+showToast("يرجى اختيار المواد في المحطة 1 أولاً", "warning");
+return;
+}
+let updatedCount = 0;
+bulkDistState.pool.forEach(p => {
+const item = (state.data.items || []).find(i => i.id === p.itemId);
+if (!item) return;
+const stock = sanitize(item.stock);
+if (stock > 0) {
+p.qty = Math.max(1, Math.round(stock * (pct / 100)));
+updatedCount++;
+}
+});
+renderBulkPoolBasket();
+renderBulkAllocationMatrix();
+updateBulkLiveMonitor();
+saveBulkDistributionDraft();
+showToast(`تم تطبيق نسبة ${pct}% من رصيد المخزن على ${updatedCount} مادة`, "success");
+}
+window.applyGlobalBulkPoolPercentage = applyGlobalBulkPoolPercentage;
+
+applyCustomBulkQtyPercentage = function() {
+const customIn = document.getElementById("bulk-custom-pct-input");
+const pct = parseFloat(customIn ? customIn.value : "");
+if (isNaN(pct) || pct <= 0 || pct > 100) {
+showToast("يرجى إدخال نسبة مئوية صحيحة بين 1% و 100%", "warning");
+return;
+}
+applyGlobalBulkPoolPercentage(pct);
+};
+window.applyCustomBulkQtyPercentage = applyCustomBulkQtyPercentage;
+
 renderBulkPoolBasket = function() {
 ensureGlobalQuickNotesDatalist();
 const tbody = document.getElementById("bulk-pool-basket-tbody");
 const summaryLbl = document.getElementById("bulk-basket-summary-label");
 if (!tbody) return;
 const theadTr = tbody.closest("table")?.querySelector("thead tr");
-if (theadTr && !theadTr.dataset.v91PoolNotesHeader) {
-theadTr.dataset.v91PoolNotesHeader = "1";
+if (theadTr && !theadTr.dataset.v94PoolNotesHeader) {
+theadTr.dataset.v94PoolNotesHeader = "1";
 theadTr.innerHTML = `
 <th style="width:42px;text-align:center;">#</th>
-<th>بيان المادة والمواصفات</th>
-<th>الصنف</th>
-<th style="text-align:center;">رصيد المخزن</th>
-<th style="text-align:center;">الكمية المسحوبة للتوزيع</th>
-<th style="min-width:195px;">ملاحظة المادة (اختياري — قابلة للتعديل أو الحذف)</th>
-<th style="text-align:center;">الموزع حالياً</th>
-<th style="text-align:center;">الباقي للتوزيع</th>
+<th style="min-width:250px;text-align:right;">بيان المادة والمواصفات</th>
+<th style="min-width:110px;text-align:center;">الصنف</th>
+<th style="width:92px;text-align:center;">رصيد المخزن</th>
+<th style="min-width:225px;text-align:center;">الكمية المسحوبة للتوزيع</th>
+<th style="min-width:175px;text-align:right;">ملاحظة المادة (اختياري)</th>
+<th style="width:82px;text-align:center;">الموزع</th>
+<th style="width:108px;text-align:center;">الباقي</th>
 <th style="width:52px;text-align:center;">حذف</th>
 `;
 }
@@ -43274,14 +43700,14 @@ if (!bulkDistState.pool.length) {
 if (summaryLbl) summaryLbl.textContent = "0 مادة في السلة";
 tbody.innerHTML = `
 <tr>
-<td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted);">
-السلة فارغة حالياً — اختر الصنف والمادة أعلاه وحدد الكميات المراد سحبها للتوزيع
+<td colspan="9" style="text-align:center;padding:26px;color:var(--text-muted);">
+السلة فارغة حالياً — عد للمحطة 1 لاختيار المواد المراد توزيعها
 </td>
 </tr>`;
 return;
 }
 const totalUnits = bulkDistState.pool.reduce((s, p) => s + (Number(p.qty) || 0), 0);
-if (summaryLbl) summaryLbl.textContent = `${bulkDistState.pool.length} مواد في السلة | إجمالي الرصيد المسحوب: ${totalUnits} قطعة`;
+if (summaryLbl) summaryLbl.textContent = `${bulkDistState.pool.length} مواد مختارة | إجمالي الكمية للتوزيع: ${totalUnits} قطعة`;
 tbody.innerHTML = bulkDistState.pool.map((p, idx) => {
 const item = (state.data.items || []).find(i => i.id === p.itemId);
 if (!item) return "";
@@ -43289,38 +43715,48 @@ const maxStock = sanitize(item.stock);
 const allocated = getBulkItemAllocatedSum(p.itemId);
 const rem = p.qty - allocated;
 const remClass = rem === 0 ? "rem-zero" : (rem > 0 ? "rem-pos" : "rem-neg");
-const remLabel = rem === 0 ? "0 (مكتمل ✓)" : (rem > 0 ? `${rem} متبقي` : `تجاوز بـ ${Math.abs(rem)}`);
+const remLabel = rem === 0 ? "0 (مكتمل)" : (rem > 0 ? `${rem} متبقي` : `تجاوز بـ ${Math.abs(rem)}`);
 const cleanNote = sanitizeAutoForcedNoteString(p.notes);
 p.notes = cleanNote;
+const safeId = escapeHtml(p.itemId);
+const exceedsStock = maxStock > 0 && p.qty > maxStock;
 return `
 <tr>
 <td style="text-align:center;font-weight:800;" class="tabular-nums">${idx + 1}</td>
-<td><strong>${formatItemDisplayHtml(item)}</strong></td>
-<td><span class="badge badge-subtle">${escapeHtml(item.category)}</span></td>
-<td style="text-align:center;" class="tabular-nums">${maxStock}</td>
+<td class="cell-wrap" style="text-align:right;"><strong>${formatItemDisplayHtml(item)}</strong></td>
+<td style="text-align:center;"><span class="badge badge-subtle">${escapeHtml(item.category || "عام")}</span></td>
+<td style="text-align:center;" class="tabular-nums"><span class="badge ${maxStock > 0 ? 'badge-success' : 'badge-warning'} tabular-nums">${maxStock}</span></td>
 <td style="text-align:center;">
+<div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
 <div style="display:inline-flex;align-items:center;gap:4px;justify-content:center;">
-<button type="button" class="btn-icon square-action-btn" onclick="changeBulkPoolItemQtyStepper('${escapeHtml(p.itemId)}', -1)" title="إنقاص 1">-</button>
-<input type="number" class="form-control tabular-nums text-center" style="width:74px;height:30px;padding:2px 6px;font-weight:900;"
-min="1" value="${p.qty}" onchange="updateBulkPoolItemQty('${escapeHtml(p.itemId)}', this.value)" />
-<button type="button" class="btn-icon square-action-btn" onclick="changeBulkPoolItemQtyStepper('${escapeHtml(p.itemId)}', 1)" title="زيادة 1">+</button>
+<button type="button" class="btn-icon square-action-btn" onclick="changeBulkPoolItemQtyStepper('${safeId}', -1)" title="إنقاص 1">−</button>
+<input type="number" class="form-control tabular-nums text-center" style="width:82px;min-height:34px;padding:3px 6px;font-weight:900;${exceedsStock ? 'border-color:#f59e0b;' : ''}"
+min="1" value="${p.qty}" onchange="updateBulkPoolItemQty('${safeId}', this.value)" />
+<button type="button" class="btn-icon square-action-btn" onclick="changeBulkPoolItemQtyStepper('${safeId}', 1)" title="زيادة 1">+</button>
+</div>
+${maxStock > 0 ? `
+<div style="display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:center;">
+<button type="button" class="btn btn-outline btn-sm" onclick="applyPoolItemPercentageFromStock('${safeId}', 25)" style="padding:1px 6px;font-size:0.68rem;font-weight:700;min-height:22px;">25%</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="applyPoolItemPercentageFromStock('${safeId}', 50)" style="padding:1px 6px;font-size:0.68rem;font-weight:700;min-height:22px;">50%</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="applyPoolItemPercentageFromStock('${safeId}', 100)" style="padding:1px 6px;font-size:0.68rem;font-weight:700;min-height:22px;">100%</button>
+</div>` : `<span style="font-size:0.68rem;color:#f59e0b;font-weight:700;">رصيد المخزن 0</span>`}
 </div>
 </td>
 <td>
 <div style="display:flex;align-items:center;gap:4px;">
 <input type="text" class="form-control" list="global-quick-notes-datalist"
 value="${escapeHtml(cleanNote)}"
-placeholder="بدون ملاحظة (اختياري)..."
-style="height:30px;font-size:0.76rem;padding:2px 8px;flex:1;"
-oninput="updateBulkPoolItemNoteLive('${escapeHtml(p.itemId)}', this.value)" />
+placeholder="بدون ملاحظة..."
+style="min-height:34px;font-size:0.78rem;padding:4px 8px;flex:1;"
+oninput="updateBulkPoolItemNoteLive('${safeId}', this.value)" />
 <button type="button" class="btn-icon danger" style="width:26px;height:26px;flex-shrink:0;"
-onclick="clearBulkPoolItemNote('${escapeHtml(p.itemId)}')" title="مسح الملاحظة">&times;</button>
+onclick="clearBulkPoolItemNote('${safeId}')" title="مسح الملاحظة">&times;</button>
 </div>
 </td>
 <td style="text-align:center;font-weight:800;color:#2563eb;" class="tabular-nums">${allocated}</td>
 <td style="text-align:center;"><span class="bulk-rem-pill ${remClass} tabular-nums">${remLabel}</span></td>
 <td style="text-align:center;">
-<button type="button" class="btn-icon danger square-action-btn" onclick="removeItemFromBulkPool('${escapeHtml(p.itemId)}')" title="إزالة من السلة">
+<button type="button" class="btn-icon danger square-action-btn" onclick="removeItemFromBulkPool('${safeId}')" title="إزالة من السلة">
 ${getLinearIcon("trash")}
 </button>
 </td>
@@ -43537,19 +43973,9 @@ setBulkStep(1);
 refreshBulkBadgesCount();
 }
 window.wipeAndResetBulkDistributionWorkspaceToZero = wipeAndResetBulkDistributionWorkspaceToZero;
+// Preserve full interactive Stage 2 Quantities table (do not wipe pool table in Stage 2!)
 const _v92RenderBulkPoolBasket = renderBulkPoolBasket;
 renderBulkPoolBasket = function() {
-if (bulkDistState.step >= 2 && Array.isArray(bulkDistState.pool) && bulkDistState.pool.length > 0) {
-const tbody = document.getElementById("bulk-pool-basket-tbody");
-const countBadge = document.getElementById("bulk-pool-count-badge");
-if (countBadge) countBadge.textContent = "0 مواد في السلة (رُحّلت للمصفوفة)";
-if (tbody) {
-tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:22px;color:#10b981;font-weight:800;">
-✓ تم نقل المواد المختارة (${bulkDistState.pool.length} مواد) إلى المرحلة الحالية (${bulkDistState.step === 2 ? 'مصفوفة التوزيع' : 'اعتماد الإشهادات'}) — أكمل التوزيع والاعتماد أو عد لتعديل السلة عند الحاجة.
-</td></tr>`;
-}
-return;
-}
 return _v92RenderBulkPoolBasket();
 };
 window.renderBulkPoolBasket = renderBulkPoolBasket;
@@ -44903,52 +45329,56 @@ const filteredItems = plan.aggregatedItems.filter(it => {
 if (!qFilter) return true;
 return `${it.shortRef} ${it.name} ${it.category} ${it.deviceModel}`.toLowerCase().includes(qFilter);
 });
-const itemsRowsHtml = filteredItems.map((it, idx) => {
-const bensChips = it.beneficiariesBreakdown.map(b => {
+const itemsBlocksHtml = filteredItems.map((it, idx) => {
+const statusBadge = it.isSufficient
+? `<span class="badge badge-success tabular-nums" style="font-size:0.76rem;font-weight:800;">متوفر (+${it.stockDiff})</span>`
+: `<span class="badge badge-warning tabular-nums" style="background:rgba(239,68,68,0.15);color:#ef4444;border-color:rgba(239,68,68,0.4);font-size:0.76rem;font-weight:800;">خصاص (-${it.deficitQty})</span>`;
+const bensCells = it.beneficiariesBreakdown.map(b => {
 const devInfo = typeof getBeneficiaryDeviceStats === "function"
 ? getBeneficiaryDeviceStats(b.destination, b.recipient, it.item)
 : null;
 const devPill = devInfo && devInfo.matchedDevicesCount > 0
-? `<span style="font-size:0.68rem;color:#10b981;font-weight:700;">(${devInfo.matchedDevicesCount} جهاز • ${(b.qty / devInfo.matchedDevicesCount).toFixed(1)}/ج)</span>`
+? `<div style="font-size:0.7rem;color:#10b981;font-weight:700;margin-top:2px;">${devInfo.matchedDevicesCount} جهاز • ${(b.qty / devInfo.matchedDevicesCount).toFixed(1)} ق/جهاز</div>`
 : "";
-return `<span class="gs-ben-chip" onclick="openSingleBeneficiaryFromGlobalModal('${escapeHtml(b.benKey)}')" title="تعديل حصة هذا المستفيد"><span>${escapeHtml(b.recipient)}:</span> <strong style="color:#38bdf8;" class="tabular-nums">${b.qty}</strong> ${devPill}</span>`;
-}).join(" ");
 return `
-<tr>
-<td style="text-align:center;width:38px;font-weight:800;" class="tabular-nums">${idx + 1}</td>
-<td style="min-width:240px;max-width:520px;">
-<div style="margin-bottom:5px;">${formatItemDisplayHtml(it.item)}</div>
-<div style="display:flex;flex-wrap:wrap;gap:5px;max-width:100%;">${bensChips}</div>
-</td>
-<td style="text-align:center;width:120px;"><span class="badge badge-subtle">${escapeHtml(it.category)}</span></td>
-<td style="text-align:center;width:105px;font-weight:900;color:#10b981;font-size:0.98rem;" class="tabular-nums">${it.totalRequiredQty}</td>
-<td style="text-align:center;width:100px;font-weight:800;" class="tabular-nums">${it.currentStock}</td>
-<td style="text-align:center;width:130px;" class="tabular-nums">
-${it.isSufficient
-? `<span class="badge badge-success" style="font-size:0.74rem;">متوفر (+${it.stockDiff})</span>`
-: `<span class="badge badge-warning" style="background:rgba(239,68,68,0.15);color:#ef4444;border-color:rgba(239,68,68,0.4);font-size:0.74rem;font-weight:800;">خصاص (-${it.deficitQty})</span>`
-}
-</td>
-</tr>
+<div class="gs-ben-grid-cell" onclick="openSingleBeneficiaryFromGlobalModal('${escapeHtml(b.benKey)}')" title="انقر لتعديل حصة هذا المستفيد">
+<div style="min-width:0;flex:1;">
+<div style="font-weight:800;font-size:0.81rem;color:var(--text-main);line-height:1.42;word-break:break-word;">${escapeHtml(b.recipient)}</div>
+<div style="font-size:0.71rem;color:var(--text-muted);line-height:1.35;">${escapeHtml(b.destination || "")}</div>
+${devPill}
+</div>
+<span class="badge badge-primary tabular-nums" style="font-size:0.82rem;font-weight:900;flex-shrink:0;">${b.qty}</span>
+</div>
+`;
+}).join("");
+return `
+<div class="gs-entity-block">
+<div class="gs-entity-header">
+<div class="gs-entity-title-wrap">
+<span class="gs-entity-index tabular-nums">${idx + 1}</span>
+<div style="min-width:0;flex:1;">
+<div class="gs-entity-name">${formatItemDisplayHtml(it.item)}</div>
+<div class="gs-entity-sub">
+<span class="badge badge-subtle" style="font-size:0.72rem;">${escapeHtml(it.category)}</span>
+<span class="tabular-nums">المستفيدون الطالبون: <strong>${it.beneficiariesBreakdown.length}</strong></span>
+</div>
+</div>
+</div>
+<div class="gs-entity-actions">
+<span class="badge badge-subtle tabular-nums" style="font-size:0.78rem;font-weight:800;">بالمخزن: ${it.currentStock}</span>
+<span class="gs-entity-summary-pill tabular-nums">المطلوب: ${it.totalRequiredQty} ق</span>
+${statusBadge}
+</div>
+</div>
+<div class="gs-entity-bens-grid">
+${bensCells}
+</div>
+</div>
 `;
 }).join("");
 activeTableHtml = `
-<div class="table-scroll-wrapper">
-<table class="data-table">
-<thead>
-<tr>
-<th style="width:38px;text-align:center;">#</th>
-<th>المادة النشطة المهمة والمستفيدون الطالبون لها</th>
-<th style="width:120px;text-align:center;">الصنف</th>
-<th style="width:105px;text-align:center;">المطلوب</th>
-<th style="width:100px;text-align:center;">بالمخزن</th>
-<th style="width:130px;text-align:center;">التغطية</th>
-</tr>
-</thead>
-<tbody>
-${itemsRowsHtml || `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted);">لا توجد مواد مطابقة</td></tr>`}
-</tbody>
-</table>
+<div class="gs-entity-list">
+${itemsBlocksHtml || `<div style="text-align:center;padding:28px;color:var(--text-muted);border:1px dashed var(--border-subtle);border-radius:10px;">لا توجد مواد مطابقة</div>`}
 </div>
 `;
 } else {
@@ -44956,65 +45386,56 @@ const filteredBens = plan.selectedBeneficiaries.filter(b => {
 if (!qFilter) return true;
 return `${b.recipient} ${b.destination} ${b.selectedRows.map(r => r.shortRef).join(" ")}`.toLowerCase().includes(qFilter);
 });
-const bensRowsHtml = filteredBens.map((b, idx) => {
+const bensBlocksHtml = filteredBens.map((b, idx) => {
 const devSummary = typeof getBeneficiaryDeviceStats === "function"
 ? getBeneficiaryDeviceStats(b.destination, b.recipient, null)
 : null;
 const devBadgeHtml = devSummary && devSummary.totalDevicesCount > 0
-? `<div style="margin-top:4px;"><span class="device-park-helper-badge" title="عدد الأجهزة المسجلة بحظيرة الأجهزة ومتوسط الوحدات لكل جهاز"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> ${devSummary.totalDevicesCount} جهاز • ${(b.totalUnits / devSummary.totalDevicesCount).toFixed(1)} ق/جهاز</span></div>`
+? `<span class="device-park-helper-badge" title="عدد الأجهزة المسجلة بحظيرة الأجهزة ومتوسط الوحدات لكل جهاز"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> ${devSummary.totalDevicesCount} جهاز • ${(b.totalUnits / devSummary.totalDevicesCount).toFixed(1)} ق/جهاز</span>`
 : "";
-const itemsPills = b.selectedRows.map(r => `
-<span style="display:inline-flex;align-items:center;gap:4px;background:var(--bg-muted);border:1px solid var(--border-subtle);border-radius:6px;padding:3px 7px;font-size:0.74rem;direction:ltr;line-height:1.4;">
-<strong style="font-size:0.73rem;">${escapeHtml(r.shortRef)}${r.item?.colorTag ? ' (' + escapeHtml(r.item.colorTag) + ')' : ''}</strong>
-<button type="button" onclick="adjustGlobalBenItemQty('${escapeHtml(b.key)}', '${escapeHtml(r.itemId)}', -1)" style="border:none;background:rgba(148,163,184,0.18);color:var(--text-main);border-radius:4px;width:20px;height:20px;cursor:pointer;font-weight:900;line-height:1;font-size:0.78rem;display:inline-flex;align-items:center;justify-content:center;">−</button>
-<strong style="color:#10b981;font-size:0.78rem;min-width:16px;text-align:center;" class="tabular-nums">${r.qty}</strong>
-<button type="button" onclick="adjustGlobalBenItemQty('${escapeHtml(b.key)}', '${escapeHtml(r.itemId)}', 1)" style="border:none;background:rgba(16,185,129,0.2);color:#10b981;border-radius:4px;width:20px;height:20px;cursor:pointer;font-weight:900;line-height:1;font-size:0.78rem;display:inline-flex;align-items:center;justify-content:center;">+</button>
-</span>
-`).join(" ");
+const itemsGridCells = b.selectedRows.map(r => `
+<div class="gs-item-cell">
+<div class="gs-item-cell-name">${escapeHtml(r.shortRef)}${r.item?.colorTag ? ' <span style="opacity:0.78;">(' + escapeHtml(r.item.colorTag) + ')</span>' : ''}</div>
+<div class="gs-item-stepper">
+<button type="button" onclick="adjustGlobalBenItemQty('${escapeHtml(b.key)}', '${escapeHtml(r.itemId)}', -1)" style="background:rgba(148,163,184,0.18);color:var(--text-main);" title="إنقاص 1">−</button>
+<strong style="color:#10b981;font-size:0.84rem;min-width:22px;text-align:center;" class="tabular-nums">${r.qty}</strong>
+<button type="button" onclick="adjustGlobalBenItemQty('${escapeHtml(b.key)}', '${escapeHtml(r.itemId)}', 1)" style="background:rgba(16,185,129,0.2);color:#10b981;" title="زيادة 1">+</button>
+</div>
+</div>
+`).join("");
 return `
-<tr>
-<td style="text-align:center;width:36px;font-weight:800;" class="tabular-nums">${idx + 1}</td>
-<td style="min-width:155px;max-width:210px;">
-<div style="font-weight:800;color:var(--text-main);font-size:0.84rem;line-height:1.42;word-break:break-word;" title="${escapeHtml(b.recipient)}">${escapeHtml(b.recipient)}</div>
-<div style="font-size:0.72rem;color:var(--text-muted);line-height:1.4;word-break:break-word;" title="${escapeHtml(b.destination)}">${escapeHtml(b.destination)}</div>
+<div class="gs-entity-block">
+<div class="gs-entity-header">
+<div class="gs-entity-title-wrap">
+<span class="gs-entity-index tabular-nums">${idx + 1}</span>
+<div style="min-width:0;flex:1;">
+<div class="gs-entity-name">${escapeHtml(b.recipient)}</div>
+<div class="gs-entity-sub">
+<span>${escapeHtml(b.destination)}</span>
 ${devBadgeHtml}
-</td>
-<td style="min-width:190px;">
-<div style="display:flex;flex-wrap:wrap;gap:5px;">${itemsPills}</div>
-</td>
-<td style="text-align:center;width:90px;font-weight:900;color:#10b981;font-size:0.88rem;" class="tabular-nums">
-${b.totalUnits} <span style="font-size:0.7rem;font-weight:600;">ق</span>
-<div style="font-size:0.7rem;color:var(--text-muted);font-weight:600;">${b.activeItemsCount} مواد</div>
-</td>
-<td style="text-align:center;width:125px;">
-<div style="display:inline-flex;gap:5px;align-items:center;">
-<button type="button" class="btn btn-outline btn-sm" onclick="openSingleBeneficiaryFromGlobalModal('${escapeHtml(b.key)}')" style="font-size:0.76rem;font-weight:800;padding:4px 9px;">
+</div>
+</div>
+</div>
+<div class="gs-entity-actions">
+<span class="gs-entity-summary-pill tabular-nums">${b.totalUnits} قطعة • ${b.activeItemsCount} مواد</span>
+<button type="button" class="btn btn-outline btn-sm" onclick="openSingleBeneficiaryFromGlobalModal('${escapeHtml(b.key)}')" style="font-size:0.78rem;font-weight:800;padding:5px 11px;">
 تخصيص
 </button>
-<button type="button" class="btn btn-outline btn-sm" onclick="printSingleActiveBeneficiaryFromGlobal('${escapeHtml(b.key)}')" style="border-radius:7px;font-size:0.76rem;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center;" title="طباعة إشهاد هذا المستفيد">
+<button type="button" class="btn btn-outline btn-sm" onclick="printSingleActiveBeneficiaryFromGlobal('${escapeHtml(b.key)}')" style="border-radius:7px;font-size:0.78rem;padding:5px 10px;display:inline-flex;align-items:center;gap:5px;" title="طباعة إشهاد هذا المستفيد">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>طباعة</span>
 </button>
 </div>
-</td>
-</tr>
+</div>
+<div class="gs-entity-items-grid">
+${itemsGridCells}
+</div>
+</div>
 `;
 }).join("");
 activeTableHtml = `
-<div class="table-scroll-wrapper" data-wheel-scroll="true">
-<table class="data-table">
-<thead>
-<tr>
-<th style="width:36px;text-align:center;">#</th>
-<th style="min-width:155px;">المستفيد والجهة</th>
-<th style="min-width:190px;">المواد والكميات</th>
-<th style="width:90px;text-align:center;">المجموع</th>
-<th style="width:125px;text-align:center;">إجراء</th>
-</tr>
-</thead>
-<tbody>
-${bensRowsHtml || `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text-muted);">لا يوجد مستفيدون مطابقون</td></tr>`}
-</tbody>
-</table>
+<div class="gs-entity-list">
+${bensBlocksHtml || `<div style="text-align:center;padding:28px;color:var(--text-muted);border:1px dashed var(--border-subtle);border-radius:10px;">لا يوجد مستفيدون مطابقون</div>`}
 </div>
 `;
 }
@@ -46723,21 +47144,21 @@ window.addEventListener('DOMContentLoaded', () => setTimeout(executeQAChecks, 50
 <label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-subtle); cursor: pointer; font-size: 0.84rem;">
 <input type="checkbox" id="chk-bulk-reset-step1" checked style="width: 17px; height: 17px; accent-color: #ef4444;">
 <div style="flex: 1;">
-<strong style="color: var(--text-main);">1. تفريغ سلة المواد والتحضير (المرحلة 1)</strong>
-<div id="lbl-bulk-reset-step1-meta" style="font-size: 0.74rem; color: var(--text-muted);">مسح المواد المضافة في السلة وتصفير حقول التحضير</div>
+<strong style="color: var(--text-main);">1. تفريغ سلة المواد والكميات (المرحلة 1 و 2)</strong>
+<div id="lbl-bulk-reset-step1-meta" style="font-size: 0.74rem; color: var(--text-muted);">مسح المواد المختارة والكميات المحددة في السلة</div>
 </div>
 </label>
 <label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-subtle); cursor: pointer; font-size: 0.84rem;">
 <input type="checkbox" id="chk-bulk-reset-step2" checked style="width: 17px; height: 17px; accent-color: #ef4444;">
 <div style="flex: 1;">
-<strong style="color: var(--text-main);">2. تفريغ مصفوفة التوزيع وجدول المراجعة (المرحلة 2)</strong>
+<strong style="color: var(--text-main);">2. تفريغ مصفوفة التوزيع وجدول المراجعة (المرحلة 3)</strong>
 <div id="lbl-bulk-reset-step2-meta" style="font-size: 0.74rem; color: var(--text-muted);">تصفير الحصص الموزعة وإلغاء تحديد الجهات المستفيدة</div>
 </div>
 </label>
 <label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-subtle); cursor: pointer; font-size: 0.84rem;">
 <input type="checkbox" id="chk-bulk-reset-step3-view" checked style="width: 17px; height: 17px; accent-color: #ef4444;">
 <div style="flex: 1;">
-<strong style="color: var(--text-main);">3. تفريغ لوحة الإشهادات المولدة المعروضة حالياً (المرحلة 3)</strong>
+<strong style="color: var(--text-main);">3. تفريغ لوحة الإشهادات المولدة المعروضة حالياً (المرحلة 4)</strong>
 <div id="lbl-bulk-reset-step3-view-meta" style="font-size: 0.74rem; color: var(--text-muted);">إزالة قائمة الإشهادات المعروضة في هذه الجلسة</div>
 </div>
 </label>
@@ -46892,18 +47313,28 @@ window.addEventListener('DOMContentLoaded', () => setTimeout(executeQAChecks, 50
 <input type="text" id="dev-cat-model-input" class="form-control" placeholder="أدخل اسم وموديل الجهاز..." />
 </div>
 <div class="form-group" style="margin: 0;">
-<label class="form-label">نوع الجهاز</label>
+<label class="form-label">صنف الجهاز</label>
 <select id="dev-cat-type-select" class="form-control">
-<option value="طابعة">طابعة</option>
-<option value="آلة نسخ">آلة نسخ</option>
-<option value="فاكس">فاكس</option>
-<option value="ماسح ضوئي">ماسح ضوئي</option>
-<option value="جهاز آخر">جهاز آخر</option>
+<optgroup label="الطابعات">
+<option value="طابعة أحادية اللون (Noir)">طابعة أحادية اللون (Noir)</option>
+<option value="طابعة بالألوان (Couleur)">طابعة بالألوان (Couleur)</option>
+<option value="طابعة متعددة الوظائف">طابعة متعددة الوظائف</option>
+</optgroup>
+<optgroup label="آلات النسخ والفاكس">
+<option value="آلة نسخ (Photocopieur)">آلة نسخ (Photocopieur)</option>
+<option value="جهاز فاكس (Fax)">جهاز فاكس (Fax)</option>
+</optgroup>
+<optgroup label="العتاد المعلوماتي (حواسيب وماسحات)">
+<option value="ماسح ضوئي (Scanner)">ماسح ضوئي (Scanner)</option>
+<option value="حاسوب مكتبي (PC)">حاسوب مكتبي (PC)</option>
+<option value="حاسوب محمول (Laptop)">حاسوب محمول (Laptop)</option>
+<option value="شاشة / عتاد معلوماتي آخر">شاشة / عتاد معلوماتي آخر</option>
+</optgroup>
 </select>
 </div>
 <div class="form-group" style="margin: 0;">
 <label class="form-label">ملاحظات أو مواصفات إضافية (اختياري)</label>
-<input type="text" id="dev-cat-notes-input" class="form-control" placeholder="مثال: طابعة ألوان، شبكة، حبر CF259A..." />
+<input type="text" id="dev-cat-notes-input" class="form-control" placeholder="مثال: طابعة ألوان، شبكة، حبر CF259A أو مواصفات الحاسوب..." />
 </div>
 </div>
 <div class="modal-footer" style="display: flex; justify-content: space-between; gap: 10px;">
@@ -46917,7 +47348,7 @@ window.addEventListener('DOMContentLoaded', () => setTimeout(executeQAChecks, 50
      نافذة تسجيل / إحصاء جهاز لمستفيد أو محكمة (Device Allocation Modal)
      ==================================================================== -->
 <div id="device-allocation-modal" class="modal-overlay" onclick="if(event.target===this) closeDeviceAllocationModal();">
-<div class="modal-card" style="max-width: 560px; width: 95%;">
+<div class="modal-card" style="max-width: 580px; width: 95%;">
 <div class="modal-header">
 <h3 class="modal-title" id="device-alloc-modal-title">تسجيل وإحصاء جهاز لمستفيد / جهة</h3>
 <button type="button" class="sidebar-close-btn" onclick="closeDeviceAllocationModal()">&times;</button>
@@ -46954,6 +47385,16 @@ window.addEventListener('DOMContentLoaded', () => setTimeout(executeQAChecks, 50
 <div class="form-group" style="margin: 0;">
 <label class="form-label">تاريخ آخر إحصاء</label>
 <input type="date" id="dev-alloc-date-input" class="form-control" />
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
+<div class="form-group" style="margin: 0;">
+<label class="form-label">الرقم التسلسلي — N° Série (اختياري)</label>
+<input type="text" id="dev-alloc-serial-input" class="form-control" dir="ltr" placeholder="مثال: CNB9K12345" />
+</div>
+<div class="form-group" style="margin: 0;">
+<label class="form-label">رقم الجرد — N° Inventaire (اختياري)</label>
+<input type="text" id="dev-alloc-inv-input" class="form-control" dir="ltr" placeholder="مثال: INV-2026-0412" />
 </div>
 </div>
 <div class="form-group" style="margin: 0;">
@@ -47711,15 +48152,62 @@ function exportChronologicalMultiSheetExcel() {
    MODULE C: DEVICES PARK & FIELD CENSUS (حظيرة الأجهزة والإحصاء الميداني)
    ============================================================================ */
 window._devicesActiveSubTab = "census";
+window._devicesActiveCatGroup = "all";
 
-function inferDeviceArabicType(rawTypeOrModel) {
-  const s = String(rawTypeOrModel || "").toLowerCase();
-  if (/photocopieur|copier|آلة نسخ|ناسخة/.test(s)) return "آلة نسخ";
-  if (/fax|فاكس/.test(s)) return "فاكس";
-  if (/scanner|ماسح/.test(s)) return "ماسح ضوئي";
-  if (/imprimante|printer|laserjet|kyocera|samsung|brother|canon|hp|epson|ricoh|lexmark|xerox|طابعة/.test(s)) return "طابعة";
-  return "جهاز آخر";
+function normalizeDeviceArabicType(rawType) {
+  const s = String(rawType || "").trim();
+  if (!s) return "طابعة أحادية اللون (Noir)";
+  if (s === "طابعة") return "طابعة أحادية اللون (Noir)";
+  if (s === "آلة نسخ") return "آلة نسخ (Photocopieur)";
+  if (s === "فاكس") return "جهاز فاكس (Fax)";
+  if (s === "ماسح ضوئي") return "ماسح ضوئي (Scanner)";
+  if (s === "جهاز آخر") return "شاشة / عتاد معلوماتي آخر";
+  return s;
 }
+
+function getDeviceCategoryGroup(rawType) {
+  const s = String(rawType || "").toLowerCase();
+  if (/نسخ|photocopieur|copier|فاكس|fax/.test(s)) return "copiers_fax";
+  if (/ماسح|scanner|حاسوب|pc|laptop|شاشة|معلوماتي|جهاز آخر/.test(s)) return "it_hardware";
+  return "printers";
+}
+
+function inferDeviceArabicType(rawTypeOrModel, isColorModel = false) {
+  const s = String(rawTypeOrModel || "").toLowerCase();
+  if (/photocopieur|copier|آلة نسخ|ناسخة/.test(s)) return "آلة نسخ (Photocopieur)";
+  if (/fax|فاكس/.test(s)) return "جهاز فاكس (Fax)";
+  if (/scanner|ماسح/.test(s)) return "ماسح ضوئي (Scanner)";
+  if (/laptop|portable|محمول/.test(s)) return "حاسوب محمول (Laptop)";
+  if (/\bpc\b|desktop|ordinateur|حاسوب/.test(s)) return "حاسوب مكتبي (PC)";
+  if (/mfp|multifonction|متعددة الوظائف/.test(s)) return "طابعة متعددة الوظائف";
+  if (isColorModel || /color|couleur|ألوان|ملونة/.test(s)) return "طابعة بالألوان (Couleur)";
+  if (/imprimante|printer|laserjet|kyocera|samsung|brother|canon|hp|epson|ricoh|lexmark|xerox|طابعة/.test(s)) return "طابعة أحادية اللون (Noir)";
+  return "شاشة / عتاد معلوماتي آخر";
+}
+
+function isInventoryDeviceColorPrinter(modelName) {
+  const normM = String(modelName || "").trim().toLowerCase();
+  if (!normM) return false;
+  const items = (state?.data?.items || []).filter(i => i && !i.isDeleted);
+  for (const raw of items) {
+    const it = typeof parseAndEnrichStructuredItem === "function" ? parseAndEnrichStructuredItem(raw) : raw;
+    const m = String(it.deviceModel || it.deviceFull || "").trim().toLowerCase();
+    if (m && (m === normM || m.includes(normM) || normM.includes(m))) {
+      const color = String(it.colorTag || raw.name || "").toLowerCase();
+      if (/cyan|magenta|jaune|yellow|couleur|color|tri-color/.test(color)) return true;
+    }
+  }
+  return false;
+}
+
+function setDevicesCategoryGroupFilter(groupKey) {
+  window._devicesActiveCatGroup = groupKey || "all";
+  document.querySelectorAll("#devices-cat-filter-strip .devices-cat-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.catGroup === window._devicesActiveCatGroup);
+  });
+  renderDevicesParkView();
+}
+window.setDevicesCategoryGroupFilter = setDevicesCategoryGroupFilter;
 
 function ensureDeviceParkInitialized() {
   if (!state || !state.data) return;
@@ -47728,6 +48216,16 @@ function ensureDeviceParkInitialized() {
   }
   if (!Array.isArray(state.data.devicePark.devices)) state.data.devicePark.devices = [];
   if (!Array.isArray(state.data.devicePark.allocations)) state.data.devicePark.allocations = [];
+
+  // Upgrade legacy simple types gently without losing any user edits
+  state.data.devicePark.devices.forEach(d => {
+    if (!d) return;
+    if (d.type === "طابعة") {
+      d.type = isInventoryDeviceColorPrinter(d.model) ? "طابعة بالألوان (Couleur)" : "طابعة أحادية اللون (Noir)";
+    } else if (d.type) {
+      d.type = normalizeDeviceArabicType(d.type);
+    }
+  });
 
   // Auto-seed from linked inventory devices once or whenever new devices exist in inventory
   if (typeof getUniqueLinkedDevicesList === "function") {
@@ -47739,11 +48237,12 @@ function ensureDeviceParkInitialized() {
       const norm = modelName.toLowerCase();
       const exists = state.data.devicePark.devices.some(d => String(d.model || "").trim().toLowerCase() === norm);
       if (!exists) {
+        const isColor = isInventoryDeviceColorPrinter(modelName);
         state.data.devicePark.devices.push({
           id: "dev-" + Math.random().toString(36).slice(2, 9),
           model: modelName,
           deviceFull: ld.deviceFull || modelName,
-          type: inferDeviceArabicType(ld.deviceType || modelName),
+          type: inferDeviceArabicType(ld.deviceType || modelName, isColor),
           notes: "",
           autoImported: true,
           createdAt: new Date().toISOString()
@@ -47769,11 +48268,12 @@ function syncDevicesFromInventoryItems(notify = true) {
     if (!modelName) return;
     const norm = modelName.toLowerCase();
     if (!state.data.devicePark.devices.some(d => String(d.model || "").trim().toLowerCase() === norm)) {
+      const isColor = isInventoryDeviceColorPrinter(modelName);
       state.data.devicePark.devices.push({
         id: "dev-" + Math.random().toString(36).slice(2, 9),
         model: modelName,
         deviceFull: ld.deviceFull || modelName,
-        type: inferDeviceArabicType(ld.deviceType || modelName),
+        type: inferDeviceArabicType(ld.deviceType || modelName, isColor),
         notes: "",
         autoImported: true,
         createdAt: new Date().toISOString()
@@ -47873,6 +48373,29 @@ function renderDevicesParkView() {
   const park = state.data.devicePark;
   const devices = park.devices || [];
   const allocs = park.allocations || [];
+  const devMap = new Map(devices.map(d => [d.id, d]));
+
+  // Category chip counters (units if allocated, else models)
+  const catCounts = { all: 0, printers: 0, copiers_fax: 0, it_hardware: 0 };
+  if (window._devicesActiveSubTab === "catalog" || allocs.length === 0) {
+    devices.forEach(d => {
+      const grp = getDeviceCategoryGroup(d.type);
+      catCounts.all++;
+      catCounts[grp] = (catCounts[grp] || 0) + 1;
+    });
+  } else {
+    allocs.forEach(a => {
+      const q = Math.max(0, sanitize(a.qty));
+      const dev = devMap.get(a.deviceId);
+      const grp = getDeviceCategoryGroup(dev?.type);
+      catCounts.all += q;
+      catCounts[grp] = (catCounts[grp] || 0) + q;
+    });
+  }
+  ["all", "printers", "copiers_fax", "it_hardware"].forEach(k => {
+    const el = document.getElementById(`devices-cat-count-${k}`);
+    if (el) el.textContent = String(catCounts[k] || 0);
+  });
 
   // KPIs
   let totalUnits = 0, workingUnits = 0, faultyUnits = 0, backupUnits = 0;
@@ -47925,7 +48448,7 @@ function renderDevicesParkView() {
   if (modSel) {
     const prevM = modSel.value || "all";
     modSel.innerHTML = `<option value="all">جميع الموديلات (${devices.length})</option>` +
-      devices.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.model)} (${escapeHtml(d.type || "طابعة")})</option>`).join("");
+      devices.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.model)} (${escapeHtml(normalizeDeviceArabicType(d.type))})</option>`).join("");
     modSel.value = [...modSel.options].some(o => o.value === prevM) ? prevM : "all";
   }
 
@@ -47940,16 +48463,18 @@ function getFilteredDeviceAllocations() {
   const destF = document.getElementById("devices-filter-dest")?.value || "all";
   const modF = document.getElementById("devices-filter-model")?.value || "all";
   const statusF = document.getElementById("devices-filter-status")?.value || "all";
+  const catGrp = window._devicesActiveCatGroup || "all";
   const q = String(document.getElementById("devices-filter-search")?.value || "").trim().toLowerCase();
   const devMap = new Map((park.devices || []).map(d => [d.id, d]));
 
   return (park.allocations || []).filter(a => {
+    const dev = devMap.get(a.deviceId);
+    if (catGrp !== "all" && getDeviceCategoryGroup(dev?.type) !== catGrp) return false;
     if (destF !== "all" && a.destination !== destF) return false;
     if (modF !== "all" && a.deviceId !== modF) return false;
     if (statusF !== "all" && (a.status || "working") !== statusF) return false;
     if (q) {
-      const dev = devMap.get(a.deviceId);
-      const hay = `${a.destination || ""} ${a.recipient || ""} ${dev?.model || ""} ${dev?.type || ""} ${a.notes || ""}`.toLowerCase();
+      const hay = `${a.destination || ""} ${a.recipient || ""} ${dev?.model || ""} ${dev?.type || ""} ${a.serialNumber || ""} ${a.inventoryTag || ""} ${a.notes || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -47966,9 +48491,9 @@ function renderDevicesAllocationsTable() {
   if (rows.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="7" style="text-align: center; padding: 34px 16px; color: var(--text-muted);">
+        <td colspan="8" style="text-align: center; padding: 34px 16px; color: var(--text-muted);">
           <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; color: var(--text-main);">لا توجد سجلات إحصاء أجهزة مطابقة بعد</div>
-          <div style="font-size: 0.82rem; margin-bottom: 14px;">اضغط على "تسجيل / إحصاء جهاز لمستفيد" لإدخال عدد الطابعات وآلات النسخ لدى كل محكمة ومستفيد وتاريخ آخر جرد.</div>
+          <div style="font-size: 0.82rem; margin-bottom: 14px;">اضغط على "تسجيل / إحصاء جهاز لمستفيد" لإدخال الطابعات وآلات النسخ والعتاد المعلوماتي لدى كل محكمة ومستفيد وتاريخ آخر جرد.</div>
           <button type="button" class="btn btn-primary btn-sm" onclick="openDeviceAllocationModal()">+ تسجيل أول جهاز في الحظيرة</button>
         </td>
       </tr>`;
@@ -47982,24 +48507,31 @@ function renderDevicesAllocationsTable() {
   };
 
   tbody.innerHTML = rows.map((a, idx) => {
-    const dev = devMap.get(a.deviceId) || { model: a.deviceModelFallback || "جهاز غير محدد", type: "طابعة" };
+    const dev = devMap.get(a.deviceId) || { model: a.deviceModelFallback || "جهاز غير محدد", type: "طابعة أحادية اللون (Noir)" };
     const st = statusMeta[a.status || "working"] || statusMeta.working;
     const daysSince = a.lastCensusDate ? Math.floor((Date.now() - new Date(a.lastCensusDate).getTime()) / 86400000) : 9999;
     const isOverdue = !a.lastCensusDate || daysSince > 180;
     const safeId = escapeHtml(a.id);
+    const trackingHtml = (a.serialNumber || a.inventoryTag)
+      ? `<div style="display:flex;flex-direction:column;gap:3px;font-size:0.74rem;" dir="ltr">
+          ${a.serialNumber ? `<div><span style="color:var(--text-muted);">S/N:</span> <strong class="tabular-nums">${escapeHtml(a.serialNumber)}</strong></div>` : ""}
+          ${a.inventoryTag ? `<div><span style="color:var(--text-muted);">Inv:</span> <strong class="tabular-nums" style="color:#38bdf8;">${escapeHtml(a.inventoryTag)}</strong></div>` : ""}
+        </div>`
+      : `<span style="font-size:0.74rem;color:var(--text-muted);">—</span>`;
 
     return `
       <tr>
         <td style="text-align: center; font-weight: 800;" class="tabular-nums">${idx + 1}</td>
         <td>
-          <div style="font-weight: 800; color: var(--text-main); font-size: 0.86rem; line-height: 1.4;">${escapeHtml(a.recipient || "كامل الجهة")}</div>
+          <div style="font-weight: 800; color: var(--text-main); font-size: 0.86rem; line-height: 1.45;">${escapeHtml(a.recipient || "كامل الجهة")}</div>
           <div style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.4;">${escapeHtml(a.destination || "")}</div>
           ${a.notes ? `<div style="font-size: 0.72rem; color: #38bdf8; margin-top: 2px;">${escapeHtml(a.notes)}</div>` : ""}
         </td>
         <td>
           <div style="font-weight: 800; color: var(--text-main); font-size: 0.85rem;" dir="ltr">${escapeHtml(dev.model)}</div>
-          <span class="badge badge-subtle" style="font-size: 0.7rem; margin-top: 3px;">${escapeHtml(dev.type || "طابعة")}</span>
+          <span class="badge badge-subtle" style="font-size: 0.7rem; margin-top: 3px;">${escapeHtml(normalizeDeviceArabicType(dev.type))}</span>
         </td>
+        <td>${trackingHtml}</td>
         <td style="text-align: center;">
           <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--bg-muted); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 3px 6px;">
             <button type="button" onclick="adjustDeviceAllocationQty('${safeId}', -1)" style="width: 26px; height: 26px; border: none; border-radius: 6px; background: var(--bg-card); color: var(--text-main); font-weight: 900; cursor: pointer;">−</button>
@@ -48039,19 +48571,22 @@ function renderDevicesCatalogTable() {
   const park = state.data.devicePark;
   const q = String(document.getElementById("devices-catalog-search")?.value || "").trim().toLowerCase();
   const typeF = document.getElementById("devices-catalog-type-filter")?.value || "all";
+  const catGrp = window._devicesActiveCatGroup || "all";
   const allItems = (state?.data?.items || []).filter(i => i && !i.isDeleted).map(i => parseAndEnrichStructuredItem(i));
 
   const filtered = (park.devices || []).filter(d => {
-    if (typeF !== "all" && (d.type || "طابعة") !== typeF) return false;
+    const normType = normalizeDeviceArabicType(d.type);
+    if (catGrp !== "all" && getDeviceCategoryGroup(normType) !== catGrp) return false;
+    if (typeF !== "all" && normType !== typeF) return false;
     if (q) {
-      const hay = `${d.model || ""} ${d.type || ""} ${d.notes || ""}`.toLowerCase();
+      const hay = `${d.model || ""} ${normType} ${d.notes || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-muted);">لا توجد موديلات أجهزة مطابقة للبحث</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-muted);">لا توجد موديلات أجهزة مطابقة للبحث أو الصنف المختار</td></tr>`;
     return;
   }
 
@@ -48068,6 +48603,7 @@ function renderDevicesCatalogTable() {
       ? linkedConsumables.slice(0, 6).map(it => `<span class="badge badge-subtle" style="font-size:0.71rem;margin:2px;" dir="ltr">${escapeHtml(it.shortRef || it.name)}${it.colorTag ? " (" + escapeHtml(it.colorTag) + ")" : ""}</span>`).join("")
       : `<span style="font-size:0.76rem;color:var(--text-muted);">جهاز مستقل (غير مرتبط بحبر حالياً)</span>`;
     const safeId = escapeHtml(d.id);
+    const normType = normalizeDeviceArabicType(d.type);
 
     return `
       <tr>
@@ -48076,7 +48612,7 @@ function renderDevicesCatalogTable() {
           <div style="font-weight: 800; color: var(--text-main); font-size: 0.88rem;" dir="ltr">${escapeHtml(d.model)}</div>
           ${d.notes ? `<div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(d.notes)}</div>` : ""}
         </td>
-        <td style="text-align: center;"><span class="badge badge-subtle">${escapeHtml(d.type || "طابعة")}</span></td>
+        <td style="text-align: center;"><span class="badge badge-subtle">${escapeHtml(normType)}</span></td>
         <td><div style="display:flex;flex-wrap:wrap;gap:3px;">${chipsHtml}</div></td>
         <td style="text-align: center; font-weight: 900; font-size: 0.95rem; color: ${deployedCount > 0 ? "#10b981" : "var(--text-muted)"};" class="tabular-nums">${deployedCount}</td>
         <td style="text-align: center;">
@@ -48104,7 +48640,11 @@ function openDeviceCatalogModal(editId = "") {
   document.getElementById("dev-cat-edit-id").value = dev ? dev.id : "";
   document.getElementById("device-catalog-modal-title").textContent = dev ? "تعديل بيانات موديل الجهاز" : "إضافة موديل جهاز جديد";
   document.getElementById("dev-cat-model-input").value = dev ? dev.model : "";
-  document.getElementById("dev-cat-type-select").value = dev ? (dev.type || "طابعة") : "طابعة";
+  const typeSel = document.getElementById("dev-cat-type-select");
+  const normType = dev ? normalizeDeviceArabicType(dev.type) : "طابعة أحادية اللون (Noir)";
+  if (typeSel) {
+    typeSel.value = [...typeSel.options].some(o => o.value === normType) ? normType : "طابعة أحادية اللون (Noir)";
+  }
   document.getElementById("dev-cat-notes-input").value = dev ? (dev.notes || "") : "";
   modal.classList.add("open");
 }
@@ -48195,7 +48735,7 @@ function openDeviceAllocationModal(editAllocId = "", preselectedDeviceId = "") {
   populateDeviceAllocRecipientSelect(alloc ? alloc.recipient : "كامل الجهة");
 
   const devSel = document.getElementById("dev-alloc-device-select");
-  devSel.innerHTML = (park.devices || []).map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.model)} (${escapeHtml(d.type || "طابعة")})</option>`).join("");
+  devSel.innerHTML = (park.devices || []).map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.model)} (${escapeHtml(normalizeDeviceArabicType(d.type))})</option>`).join("");
   if (alloc && alloc.deviceId) devSel.value = alloc.deviceId;
   else if (preselectedDeviceId) devSel.value = preselectedDeviceId;
 
@@ -48204,6 +48744,10 @@ function openDeviceAllocationModal(editAllocId = "", preselectedDeviceId = "") {
   document.getElementById("dev-alloc-qty-input").value = alloc ? sanitize(alloc.qty) : 1;
   document.getElementById("dev-alloc-status-select").value = alloc ? (alloc.status || "working") : "working";
   document.getElementById("dev-alloc-date-input").value = alloc?.lastCensusDate || new Date().toISOString().slice(0, 10);
+  const serialEl = document.getElementById("dev-alloc-serial-input");
+  const invEl = document.getElementById("dev-alloc-inv-input");
+  if (serialEl) serialEl.value = alloc?.serialNumber || "";
+  if (invEl) invEl.value = alloc?.inventoryTag || "";
   document.getElementById("dev-alloc-notes-input").value = alloc?.notes || "";
   modal.classList.add("open");
 }
@@ -48224,6 +48768,8 @@ function saveDeviceAllocationEntry() {
   const qty = Math.max(0, parseInt(document.getElementById("dev-alloc-qty-input").value, 10) || 0);
   const status = document.getElementById("dev-alloc-status-select").value || "working";
   const lastCensusDate = document.getElementById("dev-alloc-date-input").value || new Date().toISOString().slice(0, 10);
+  const serialNumber = (document.getElementById("dev-alloc-serial-input")?.value || "").trim();
+  const inventoryTag = (document.getElementById("dev-alloc-inv-input")?.value || "").trim();
   const notes = document.getElementById("dev-alloc-notes-input").value.trim();
 
   if (!destination || !deviceId) {
@@ -48243,11 +48789,16 @@ function saveDeviceAllocationEntry() {
       target.qty = qty;
       target.status = status;
       target.lastCensusDate = lastCensusDate;
+      target.serialNumber = serialNumber;
+      target.inventoryTag = inventoryTag;
       target.notes = notes;
       target.updatedAt = new Date().toISOString();
     }
   } else {
-    const existing = allocs.find(a => a.destination === destination && a.recipient === recipient && a.deviceId === deviceId && (a.status || "working") === status);
+    // Only merge identical entries when no specific serialNumber or inventoryTag is assigned
+    const existing = (!serialNumber && !inventoryTag)
+      ? allocs.find(a => a.destination === destination && a.recipient === recipient && a.deviceId === deviceId && (a.status || "working") === status && !a.serialNumber && !a.inventoryTag)
+      : null;
     if (existing) {
       existing.qty = sanitize(existing.qty) + qty;
       existing.lastCensusDate = lastCensusDate;
@@ -48263,6 +48814,8 @@ function saveDeviceAllocationEntry() {
         qty,
         status,
         lastCensusDate,
+        serialNumber,
+        inventoryTag,
         notes,
         updatedAt: new Date().toISOString()
       });
@@ -48322,15 +48875,27 @@ function exportDevicesParkExcel() {
   const todayStr = new Date().toLocaleDateString("fr-FR");
 
   const allocRows = (park.allocations || []).map((a, i) => {
-    const dev = devMap.get(a.deviceId) || { model: a.deviceModelFallback || "—", type: "طابعة" };
-    return [i + 1, a.destination, a.recipient || "كامل الجهة", dev.model, dev.type || "طابعة", sanitize(a.qty), statusAr[a.status || "working"] || "شغال", a.lastCensusDate || "—", a.notes || ""];
+    const dev = devMap.get(a.deviceId) || { model: a.deviceModelFallback || "—", type: "طابعة أحادية اللون (Noir)" };
+    return [
+      i + 1,
+      a.destination,
+      a.recipient || "كامل الجهة",
+      dev.model,
+      normalizeDeviceArabicType(dev.type),
+      a.serialNumber || "—",
+      a.inventoryTag || "—",
+      sanitize(a.qty),
+      statusAr[a.status || "working"] || "شغال",
+      a.lastCensusDate || "—",
+      a.notes || ""
+    ];
   });
   const totalU = (park.allocations || []).reduce((s, a) => s + sanitize(a.qty), 0);
-  allocRows.push({ __isTotal: true, cells: ["", "الإجمالي العام", `${allocRows.length} سجل`, "", "", totalU, "", "", ""] });
+  allocRows.push({ __isTotal: true, cells: ["", "الإجمالي العام", `${allocRows.length} سجل`, "", "", "", "", totalU, "", "", ""] });
 
   const catalogRows = (park.devices || []).map((d, i) => {
     const cnt = (park.allocations || []).filter(a => a.deviceId === d.id).reduce((s, a) => s + sanitize(a.qty), 0);
-    return [i + 1, d.model, d.type || "طابعة", cnt, d.notes || ""];
+    return [i + 1, d.model, normalizeDeviceArabicType(d.type), cnt, d.notes || ""];
   });
 
   buildAndDownloadMultiSheetExcel(`حظيرة_الأجهزة_والإحصاء_${new Date().toISOString().slice(0, 10)}.xls`, [
@@ -48338,16 +48903,16 @@ function exportDevicesParkExcel() {
       name: "توزيع وإحصاء الأجهزة",
       title: "سجل حظيرة الأجهزة وتوزيعها على المحاكم والمصالح",
       subtitle: `تاريخ الاستخراج: ${todayStr} | آخر إحصاء ميداني: ${park.lastGlobalCensusDate || "—"}`,
-      headers: ["#", "الجهة / المحكمة", "المستفيد / المصلحة", "موديل الجهاز", "النوع", "العدد", "الحالة", "تاريخ آخر إحصاء", "ملاحظات"],
-      colWidths: [40, 175, 185, 195, 95, 70, 85, 110, 150],
+      headers: ["#", "الجهة / المحكمة", "المستفيد / المصلحة", "موديل الجهاز", "صنف الجهاز", "الرقم التسلسلي", "رقم الجرد", "العدد", "الحالة", "تاريخ آخر إحصاء", "ملاحظات"],
+      colWidths: [40, 175, 185, 190, 145, 120, 115, 65, 80, 105, 150],
       rows: allocRows
     },
     {
       name: "دليل الموديلات",
       title: "دليل موديلات الأجهزة المسجلة بالحظيرة",
       subtitle: `إجمالي الموديلات: ${(park.devices || []).length}`,
-      headers: ["#", "اسم / موديل الجهاز", "النوع", "إجمالي الوحدات الموزعة", "ملاحظات"],
-      colWidths: [40, 220, 110, 120, 200],
+      headers: ["#", "اسم / موديل الجهاز", "صنف الجهاز", "إجمالي الوحدات الموزعة", "ملاحظات"],
+      colWidths: [40, 220, 155, 120, 200],
       rows: catalogRows
     }
   ]);
