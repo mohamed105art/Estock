@@ -9608,49 +9608,6 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div id="cloud-doc-size-monitor-bar" style="width: 0%; height: 100%; border-radius: 999px; background: #10b981; transition: width 0.35s ease, background-color 0.35s ease;"></div>
 </div>
 </div>
-<div id="admin-auth-diagnostic-box" style="margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
-<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-<div>
-<div style="font-weight: 800; font-size: 0.84rem; color: var(--text-main);">تشخيص المصادقة الفعلية (Firebase Auth — مباشر من currentUser)</div>
-<div style="font-size: 0.72rem; color: var(--text-muted);">يعرض الهوية الحقيقية لدى Firebase Auth بشكل مستقل عن واجهة التطبيق وعن صلاحيات Firestore</div>
-</div>
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-<button type="button" class="btn btn-outline btn-sm" onclick="refreshAdminAuthDiagnosticUI(true)" style="font-size: 0.74rem; padding: 4px 10px;">تحديث الفحص</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="runAdminFirestoreReadProbe()" style="font-size: 0.74rem; padding: 4px 10px;">اختبار قراءة Firestore</button>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; font-size: 0.77rem;">
-<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
-<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">1) البريد المصادق عليه في Firebase Auth</div>
-<div id="auth-diag-fb-email" dir="ltr" style="font-weight: 800; color: var(--text-main); text-align: right; word-break: break-all;">جاري القراءة من currentUser...</div>
-</div>
-<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
-<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">2) مزوّد المصادقة الفعلي ونوع الجلسة</div>
-<div id="auth-diag-fb-provider" style="font-weight: 800; color: var(--text-main);">—</div>
-<div id="auth-diag-session-kind" style="font-size: 0.72rem; font-weight: 700; margin-top: 2px;">—</div>
-</div>
-<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
-<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">3) حالة الاتصال والمزامنة وصلاحية Firestore</div>
-<div id="auth-diag-sync-status" style="font-weight: 700; color: var(--text-main);">—</div>
-</div>
-</div>
-<div id="auth-diag-ui-match" style="font-size: 0.74rem; padding: 7px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px dashed var(--border-subtle); color: var(--text-muted);">—</div>
-<div id="admin-no-bridge-test-box" style="padding: 9px 12px; border-radius: 8px; background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.28); display: flex; flex-direction: column; gap: 8px;">
-<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-<label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 800; color: var(--text-main); margin: 0;">
-<input type="checkbox" id="chk-no-bridge-test-mode" onchange="toggleNoBridgeTestMode(this.checked)" style="width: 16px; height: 16px; cursor: pointer;" />
-<span>وضع الاختبار المعزول (منع استخدام حساب الجسر في هذا التبويب فقط)</span>
-</label>
-<span id="auth-diag-test-mode-badge" style="font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(148,163,184,0.16); color: var(--text-muted);">معطّل افتراضياً</span>
-</div>
-<button type="button" id="btn-isolated-logout-test" class="btn btn-outline btn-sm" onclick="runIsolatedNoBridgeLogoutTest()" style="font-size: 0.73rem; padding: 4px 10px; border-color: #f59e0b; color: #f59e0b;">تسجيل خروج نظيف لاختبار الدخول بدون جسر</button>
-</div>
-<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5;">
-محصور في ذاكرة هذا التبويب فقط (sessionStorage) ويُعاد تعطيله تلقائياً عند إغلاق المتصفح. لا يؤثر على الأجهزة الأخرى ولا يغيّر قواعد Firestore ولا يحذف حساب الجسر.
-</div>
-</div>
-</div>
 <div class="table-scroll-wrapper" style="max-height: 300px;">
 <table class="data-table">
 <thead>
@@ -9742,6 +9699,49 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 </div>
 <div id="admin-security-and-whitelist-box" style="margin-top: 14px; margin-bottom: 14px; padding: 14px; border-radius: 12px; background: var(--bg-muted); border: 1.5px solid rgba(56, 189, 248, 0.35);">
+<div id="admin-auth-diagnostic-box" style="margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1.5px solid rgba(16, 185, 129, 0.35); display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div>
+<div style="font-weight: 800; font-size: 0.86rem; color: var(--text-main);">تشخيص المصادقة الفعلية (Firebase Auth — مباشر من currentUser)</div>
+<div style="font-size: 0.73rem; color: var(--text-muted);">يعرض الهوية الحقيقية لدى Firebase Auth بشكل مستقل عن واجهة التطبيق وعن صلاحيات Firestore</div>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+<button type="button" class="btn btn-outline btn-sm" onclick="refreshAdminAuthDiagnosticUI(true)" style="font-size: 0.74rem; padding: 4px 10px;">تحديث الفحص</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="runAdminFirestoreReadProbe()" style="font-size: 0.74rem; padding: 4px 10px;">اختبار قراءة Firestore</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; font-size: 0.77rem;">
+<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">1) البريد المصادق عليه في Firebase Auth</div>
+<div id="auth-diag-fb-email" dir="ltr" style="font-weight: 800; color: var(--text-main); text-align: right; word-break: break-all;">جاري القراءة من currentUser...</div>
+</div>
+<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">2) مزوّد المصادقة الفعلي ونوع الجلسة</div>
+<div id="auth-diag-fb-provider" style="font-weight: 800; color: var(--text-main);">—</div>
+<div id="auth-diag-session-kind" style="font-size: 0.72rem; font-weight: 700; margin-top: 2px;">—</div>
+</div>
+<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">3) حالة الاتصال والمزامنة وصلاحية Firestore</div>
+<div id="auth-diag-sync-status" style="font-weight: 700; color: var(--text-main);">—</div>
+</div>
+</div>
+<div id="auth-diag-ui-match" style="font-size: 0.74rem; padding: 7px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px dashed var(--border-subtle); color: var(--text-muted);">—</div>
+<div id="admin-no-bridge-test-box" style="padding: 9px 12px; border-radius: 8px; background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.28); display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+<label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 800; color: var(--text-main); margin: 0;">
+<input type="checkbox" id="chk-no-bridge-test-mode" onchange="toggleNoBridgeTestMode(this.checked)" style="width: 16px; height: 16px; cursor: pointer;" />
+<span>وضع الاختبار المعزول (منع استخدام حساب الجسر في هذا التبويب فقط)</span>
+</label>
+<span id="auth-diag-test-mode-badge" style="font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(148,163,184,0.16); color: var(--text-muted);">معطّل افتراضياً</span>
+</div>
+<button type="button" id="btn-isolated-logout-test" class="btn btn-outline btn-sm" onclick="runIsolatedNoBridgeLogoutTest()" style="font-size: 0.73rem; padding: 4px 10px; border-color: #f59e0b; color: #f59e0b;">تسجيل خروج نظيف لاختبار الدخول بدون جسر</button>
+</div>
+<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5;">
+محصور في ذاكرة هذا التبويب فقط (sessionStorage) ويُعاد تعطيله تلقائياً عند إغلاق المتصفح. لا يؤثر على الأجهزة الأخرى ولا يغيّر قواعد Firestore ولا يحذف حساب الجسر.
+</div>
+</div>
+</div>
 <div style="font-weight: 900; font-size: 0.92rem; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
 <span>الرقم السري للدخول السريع للأدمن وإدارة الحسابات المسموح لها بالدخول</span>
@@ -26479,6 +26479,7 @@ const box = document.getElementById('admin-security-and-whitelist-box');
 const activeEmail = getActiveUserEmail();
 const isAdmin = isPrincipalAdminEmail(activeEmail);
 if (box) box.style.display = isAdmin ? 'block' : 'none';
+if (isAdmin && typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
 if (pinInput && !pinInput.value) pinInput.value = getAdminQuickSecretPin();
 if (!tbody) return;
 const list = getAllowedAccountsRegistry();
