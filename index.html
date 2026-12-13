@@ -9599,6 +9599,15 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </button>
 </div>
 </div>
+<div id="cloud-doc-size-monitor-box" style="margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.8rem;">
+<span style="font-weight: 800; color: var(--text-main);">مراقب سعة وثيقة السحابة (Firestore — الحد الأقصى 1 MB)</span>
+<span id="cloud-doc-size-monitor-text" class="tabular-nums" style="font-weight: 800; color: #10b981;">جاري القياس عند أول مزامنة...</span>
+</div>
+<div style="width: 100%; height: 7px; border-radius: 999px; background: rgba(148,163,184,0.22); overflow: hidden;">
+<div id="cloud-doc-size-monitor-bar" style="width: 0%; height: 100%; border-radius: 999px; background: #10b981; transition: width 0.35s ease, background-color 0.35s ease;"></div>
+</div>
+</div>
 <div class="table-scroll-wrapper" style="max-height: 300px;">
 <table class="data-table">
 <thead>
@@ -24348,17 +24357,28 @@ resolve(null);
 async function mirrorStateToIndexedDB() {
 try {
 const db = await openHybridIndexedDB();
-if (!db) return;
+if (!db) return false;
+return await new Promise((resolve) => {
+try {
 const tx = db.transaction(IDB_STORE, 'readwrite');
 const store = tx.objectStore(IDB_STORE);
 store.put({
 key: 'PRIMARY_SNAPSHOT',
-updatedAt: new Date().toISOString(),
+updatedAt: (state && state.data && state.data._localUpdatedAt) || new Date().toISOString(),
 data: state.data,
 profile: state.profile,
 templates: state.templates || []
 });
-} catch (e) {}
+tx.oncomplete = () => resolve(true);
+tx.onerror = () => resolve(false);
+tx.onabort = () => resolve(false);
+} catch (txErr) {
+resolve(false);
+}
+});
+} catch (e) {
+return false;
+}
 }
 const _origPersistAll = persistAll;
 persistAll = function(triggerCloud = true) {
@@ -39204,34 +39224,121 @@ merged._localUpdatedAt = new Date(Math.max(localTs, cloudTs, Date.now())).toISOS
 return merged;
 }
 window.mergeTransactionsAndOrdersAcrossDevices = mergeTransactionsAndOrdersAcrossDevices;
-function recoverFromIndexedDBMirrorIfNewer() {
+async function _readSnapshotFromSpecificIndexedDB(dbName, storeName, recordKey, allowCreate = false) {
+return new Promise((resolve) => {
 try {
-if (!("indexedDB" in window)) return;
-const req = indexedDB.open("DPJ_SETTAT_ESTOCK_DB", 1);
+if (!("indexedDB" in window)) return resolve(null);
+let abortedOnCreate = false;
+const req = indexedDB.open(dbName, 1);
+req.onupgradeneeded = (evt) => {
+const db = evt.target.result;
+if (!allowCreate && !db.objectStoreNames.contains(storeName)) {
+abortedOnCreate = true;
+try { evt.target.transaction.abort(); } catch (abortErr) {}
+return;
+}
+if (!db.objectStoreNames.contains(storeName)) {
+db.createObjectStore(storeName, { keyPath: "key" });
+}
+};
+req.onerror = () => resolve(null);
 req.onsuccess = (e) => {
+if (abortedOnCreate) return resolve(null);
 try {
 const db = e.target.result;
-if (!db.objectStoreNames.contains("state_mirror")) return;
-const tx = db.transaction("state_mirror", "readonly");
-const getReq = tx.objectStore("state_mirror").get("latest_state");
+if (!db.objectStoreNames.contains(storeName)) {
+try { db.close(); } catch (_) {}
+return resolve(null);
+}
+const tx = db.transaction(storeName, "readonly");
+const getReq = tx.objectStore(storeName).get(recordKey);
 getReq.onsuccess = () => {
-const rec = getReq.result;
-if (rec && rec.data && Array.isArray(rec.data.transactions)) {
-const beforeCount = (state.data.transactions || []).length;
-const merged = mergeTransactionsAndOrdersAcrossDevices(state.data, rec.data);
-if ((merged.transactions || []).length > beforeCount) {
-const diff = merged.transactions.length - beforeCount;
-const mig = migrateAndNormalizeData(merged, state.profile, !isPrincipalAdminEmail(getActiveUserEmail()));
+const rec = getReq.result || null;
+try { db.close(); } catch (_) {}
+resolve(rec);
+};
+getReq.onerror = () => {
+try { db.close(); } catch (_) {}
+resolve(null);
+};
+} catch (innerErr) {
+resolve(null);
+}
+};
+} catch (err) {
+resolve(null);
+}
+});
+}
+async function recoverFromIndexedDBMirrorIfNewer() {
+try {
+if (!("indexedDB" in window) || !state || !state.data) return { recovered: false, sourcesChecked: 0 };
+const sources = [
+{ dbName: "DPJ_SETTAT_ESTOCK_DB", storeName: "state_mirror", recordKey: "latest_state", isLegacy: true },
+{ dbName: typeof IDB_NAME === "string" ? IDB_NAME : "DPJSettatInventoryDB", storeName: typeof IDB_STORE === "string" ? IDB_STORE : "app_state", recordKey: "PRIMARY_SNAPSHOT", isLegacy: false }
+];
+const beforeTxCount = Array.isArray(state.data.transactions) ? state.data.transactions.length : 0;
+const beforeDevAllocCount = Array.isArray(state.data.devicePark?.allocations) ? state.data.devicePark.allocations.length : 0;
+const beforeItemsStockSum = (state.data.items || []).reduce((s, it) => s + (Number(it?.stock) || 0), 0);
+const beforeCatCount = Array.isArray(state.data.categories) ? state.data.categories.length : 0;
+const beforeDestCount = Object.keys(state.data.destinations || {}).length;
+let workingData = state.data;
+let foundLegacyData = false;
+let mergedAnySource = false;
+let sourcesChecked = 0;
+
+for (const src of sources) {
+const rec = await _readSnapshotFromSpecificIndexedDB(src.dbName, src.storeName, src.recordKey, false);
+sourcesChecked++;
+if (rec && rec.data && typeof rec.data === "object") {
+const hasUsefulPayload = Array.isArray(rec.data.transactions) || Array.isArray(rec.data.items) || Boolean(rec.data.devicePark);
+if (!hasUsefulPayload) continue;
+if (src.isLegacy) foundLegacyData = true;
+workingData = mergeTransactionsAndOrdersAcrossDevices(workingData, rec.data);
+mergedAnySource = true;
+}
+}
+
+if (!mergedAnySource) return { recovered: false, sourcesChecked };
+
+const afterTxCount = Array.isArray(workingData.transactions) ? workingData.transactions.length : 0;
+const afterDevAllocCount = Array.isArray(workingData.devicePark?.allocations) ? workingData.devicePark.allocations.length : 0;
+const afterItemsStockSum = (workingData.items || []).reduce((s, it) => s + (Number(it?.stock) || 0), 0);
+const afterCatCount = Array.isArray(workingData.categories) ? workingData.categories.length : 0;
+const afterDestCount = Object.keys(workingData.destinations || {}).length;
+
+const txAdded = Math.max(0, afterTxCount - beforeTxCount);
+const stateImproved = txAdded > 0 ||
+afterDevAllocCount > beforeDevAllocCount ||
+afterItemsStockSum !== beforeItemsStockSum ||
+afterCatCount > beforeCatCount ||
+afterDestCount > beforeDestCount;
+
+if (stateImproved) {
+const isNonAdmin = typeof isPrincipalAdminEmail === "function" && typeof getActiveUserEmail === "function"
+? !isPrincipalAdminEmail(getActiveUserEmail())
+: false;
+const mig = migrateAndNormalizeData(workingData, state.profile, isNonAdmin);
 state.data = mig.data;
 persistAll(true);
+if (typeof mirrorStateToIndexedDB === "function") {
+await mirrorStateToIndexedDB();
+}
 if (typeof refreshAllViewsAfterAuth === "function") refreshAllViewsAfterAuth();
-showToast(`✓ تم استرجاع ودمج (${diff}) عملية محفوظة في ذاكرة الجهاز ورفعها للسحابة تلقائياً`, "success");
+if (txAdded > 0) {
+showToast(`✓ تم استرجاع ودمج (${txAdded}) عملية من ذاكرة الجهاز (IndexedDB) ومزامنتها تلقائياً`, "success");
+} else {
+showToast("✓ تم استرجاع تحديثات المخزون والأجهزة من ذاكرة الجهاز (IndexedDB) بسلام", "success");
 }
+return { recovered: true, txAdded, migratedLegacy: foundLegacyData, sourcesChecked };
 }
-};
-} catch (innerErr) {}
-};
-} catch (err) {}
+if (foundLegacyData && typeof mirrorStateToIndexedDB === "function") {
+await mirrorStateToIndexedDB();
+}
+return { recovered: false, migratedLegacy: foundLegacyData, sourcesChecked };
+} catch (err) {
+return { recovered: false, error: err && err.message };
+}
 }
 window.recoverFromIndexedDBMirrorIfNewer = recoverFromIndexedDBMirrorIfNewer;
 window._pushStateToFirebaseCloud = async function() {
@@ -39979,7 +40086,127 @@ merged._deletedTxIds = Array.from(allDeletedTxIds);
 merged._deletedDefaultTxIds = Array.from(allDeletedTxIds);
 merged._deletedOrderIds = Array.from(allDeletedOrderIds);
 merged._deletedBatchIds = Array.from(allDeletedBatchIds);
-merged._deletedRecipients = Object.assign({}, cloudData._deletedRecipients || {}, localData._deletedRecipients || {});
+const allDeletedDeviceIds = new Set([
+...(localData._deletedDeviceIds || []),
+...(cloudData._deletedDeviceIds || [])
+]);
+const allDeletedDeviceAllocIds = new Set([
+...(localData._deletedDeviceAllocIds || []),
+...(cloudData._deletedDeviceAllocIds || [])
+]);
+merged._deletedDeviceIds = Array.from(allDeletedDeviceIds);
+merged._deletedDeviceAllocIds = Array.from(allDeletedDeviceAllocIds);
+merged._deletedRecipients = {};
+const allDelRecDestKeys = new Set([
+...Object.keys(cloudData._deletedRecipients || {}),
+...Object.keys(localData._deletedRecipients || {})
+]);
+allDelRecDestKeys.forEach(dk => {
+const cArr = Array.isArray(cloudData._deletedRecipients?.[dk]) ? cloudData._deletedRecipients[dk] : [];
+const lArr = Array.isArray(localData._deletedRecipients?.[dk]) ? localData._deletedRecipients[dk] : [];
+merged._deletedRecipients[dk] = Array.from(new Set([...cArr, ...lArr]));
+});
+
+// 1. Lossless merge of categories (union minus tombstones)
+const deletedCatsSet = new Set(merged._deletedCategories);
+const mergedCats = [];
+const seenCats = new Set();
+[...(basePrimary.categories || []), ...(baseSecondary.categories || [])].forEach(c => {
+const cleanC = String(c || "").trim();
+if (cleanC && !deletedCatsSet.has(cleanC) && !seenCats.has(cleanC)) {
+seenCats.add(cleanC);
+mergedCats.push(cleanC);
+}
+});
+if (mergedCats.length > 0) merged.categories = mergedCats;
+
+// 2. Lossless merge of destinations & their recipients (union minus tombstones)
+const deletedDestsSet = new Set(merged._deletedDestinations);
+const mergedDests = {};
+const allDestNames = new Set([
+...Object.keys(basePrimary.destinations || {}),
+...Object.keys(baseSecondary.destinations || {})
+]);
+allDestNames.forEach(destName => {
+const cleanDest = String(destName || "").trim();
+if (!cleanDest || deletedDestsSet.has(cleanDest)) return;
+const pVal = basePrimary.destinations?.[destName];
+const sVal = baseSecondary.destinations?.[destName];
+const pRecs = Array.isArray(pVal) ? pVal : (pVal && Array.isArray(pVal.recipients) ? pVal.recipients : []);
+const sRecs = Array.isArray(sVal) ? sVal : (sVal && Array.isArray(sVal.recipients) ? sVal.recipients : []);
+const delRecSet = new Set(Array.isArray(merged._deletedRecipients[cleanDest]) ? merged._deletedRecipients[cleanDest] : []);
+const combinedRecs = [];
+const seenRecs = new Set();
+[...pRecs, ...sRecs].forEach(r => {
+const cleanR = String(r || "").trim();
+if (cleanR && !delRecSet.has(cleanR) && !seenRecs.has(cleanR)) {
+seenRecs.add(cleanR);
+combinedRecs.push(cleanR);
+}
+});
+mergedDests[cleanDest] = combinedRecs;
+});
+if (Object.keys(mergedDests).length > 0) merged.destinations = mergedDests;
+
+// 3. Lossless merge of devicePark (devices, allocations, lastGlobalCensusDate)
+const pPark = (basePrimary.devicePark && typeof basePrimary.devicePark === "object") ? basePrimary.devicePark : null;
+const sPark = (baseSecondary.devicePark && typeof baseSecondary.devicePark === "object") ? baseSecondary.devicePark : null;
+if (pPark || sPark) {
+const getRecTimeMs = (rec) => {
+if (!rec || typeof rec !== "object") return 0;
+return Math.max(
+Number(rec._updatedAt) || 0,
+Date.parse(rec.updatedAt || "") || 0,
+Date.parse(rec.createdAt || "") || 0,
+Date.parse(rec.lastCensusDate || "") || 0
+);
+};
+const devById = new Map();
+const devModelToId = new Map();
+const upsertDevice = (d, isSecondary) => {
+if (!d || !d.id || allDeletedDeviceIds.has(d.id)) return;
+const normModel = String(d.model || "").trim().toLowerCase();
+if (!devById.has(d.id)) {
+if (normModel && devModelToId.has(normModel) && d.autoImported) return;
+devById.set(d.id, JSON.parse(JSON.stringify(d)));
+if (normModel && !devModelToId.has(normModel)) devModelToId.set(normModel, d.id);
+} else if (isSecondary) {
+const cur = devById.get(d.id);
+if (getRecTimeMs(d) > getRecTimeMs(cur)) {
+devById.set(d.id, JSON.parse(JSON.stringify(d)));
+}
+}
+};
+(pPark?.devices || []).forEach(d => upsertDevice(d, false));
+(sPark?.devices || []).forEach(d => upsertDevice(d, true));
+
+const allocById = new Map();
+const upsertAlloc = (a, isSecondary) => {
+if (!a || !a.id || allDeletedDeviceAllocIds.has(a.id)) return;
+if (a.deviceId && allDeletedDeviceIds.has(a.deviceId)) return;
+if (!allocById.has(a.id)) {
+allocById.set(a.id, JSON.parse(JSON.stringify(a)));
+} else if (isSecondary) {
+const cur = allocById.get(a.id);
+if (getRecTimeMs(a) > getRecTimeMs(cur)) {
+allocById.set(a.id, JSON.parse(JSON.stringify(a)));
+}
+}
+};
+(pPark?.allocations || []).forEach(a => upsertAlloc(a, false));
+(sPark?.allocations || []).forEach(a => upsertAlloc(a, true));
+
+const pCensus = String(pPark?.lastGlobalCensusDate || "").trim();
+const sCensus = String(sPark?.lastGlobalCensusDate || "").trim();
+const latestCensus = pCensus >= sCensus ? pCensus : sCensus;
+
+merged.devicePark = {
+devices: Array.from(devById.values()),
+allocations: Array.from(allocById.values()),
+lastGlobalCensusDate: latestCensus
+};
+}
+
 merged._rescuedCount = rescuedCount;
 merged._localUpdatedAt = new Date(Math.max(localTs, cloudTs, Date.now())).toISOString();
 return merged;
@@ -46522,6 +46749,7 @@ appId: "1:823192526512:web:e1527a227432b1a78e6575"
 const CURRENT_DEVICE_ID = 'DEV_' + Math.random().toString(36).slice(2, 10);
 const BRIDGE_SYNC_EMAIL = 'sync.bridge.105@estock105.app';
 const BRIDGE_SYNC_PASS = 'Estock_Bridge_105_2026!';
+const FIRESTORE_DOC_LIMIT_BYTES = 1048576;
 let _activePushPromise = null;
 let _myLastPushId = "";
 let _lastKnownCloudPushId = "";
@@ -46531,6 +46759,70 @@ let _dbInstance = null;
 let _fsMod = null;
 let _authMod = null;
 let _sdkReadyPromise = null;
+let _onSnapshotHealthy = false;
+let _lastSnapshotOrSyncAt = 0;
+let _lastFocusSyncAt = 0;
+let _lastSizeAlertLevel = "";
+let _lastSizeAlertAt = 0;
+let _lastCloudDocSizeStats = null;
+
+function measureUtf8ByteLength(str) {
+try {
+if (typeof TextEncoder !== 'undefined') {
+return new TextEncoder().encode(str).length;
+}
+} catch (e) {}
+return unescape(encodeURIComponent(str)).length;
+}
+
+function updateCloudDocSizeMonitor(payloadObj) {
+try {
+if (!payloadObj || typeof payloadObj !== 'object') return null;
+const serialized = JSON.stringify(payloadObj);
+const bytes = measureUtf8ByteLength(serialized);
+const kb = Number((bytes / 1024).toFixed(1));
+const percent = Number(((bytes / FIRESTORE_DOC_LIMIT_BYTES) * 100).toFixed(1));
+const level = percent >= 90 ? 'critical' : (percent >= 70 ? 'warning' : 'ok');
+_lastCloudDocSizeStats = {
+bytes,
+kb,
+limitBytes: FIRESTORE_DOC_LIMIT_BYTES,
+percent,
+level,
+updatedAt: new Date().toISOString()
+};
+window._lastCloudDocSizeStats = _lastCloudDocSizeStats;
+
+const txtEl = document.getElementById('cloud-doc-size-monitor-text');
+const barEl = document.getElementById('cloud-doc-size-monitor-bar');
+const color = level === 'critical' ? '#ef4444' : (level === 'warning' ? '#f59e0b' : '#10b981');
+if (txtEl) {
+txtEl.textContent = `${kb} KB / 1024 KB (${percent}%)`;
+txtEl.style.color = color;
+}
+if (barEl) {
+barEl.style.width = `${Math.min(100, percent)}%`;
+barEl.style.backgroundColor = color;
+}
+
+const now = Date.now();
+const shouldToast = (level === 'critical' && (now - _lastSizeAlertAt > 600000 || _lastSizeAlertLevel !== 'critical'))
+|| (level === 'warning' && _lastSizeAlertLevel !== 'warning' && _lastSizeAlertLevel !== 'critical');
+if (shouldToast && typeof showToast === 'function') {
+_lastSizeAlertLevel = level;
+_lastSizeAlertAt = now;
+if (level === 'critical') {
+showToast(`تحذير حرج: حجم وثيقة السحابة بلغ ${percent}% (${kb} KB) من الحد الأقصى في Firestore (1 MB) — بادر فوراً بتنزيل نسخة احتياطية JSON!`, 'error');
+} else {
+showToast(`تنبيه استباقي: حجم وثيقة السحابة بلغ ${percent}% (${kb} KB) من حد Firestore (1 MB) — يُنصح بتنزيل نسخة احتياطية JSON.`, 'warning');
+}
+}
+return _lastCloudDocSizeStats;
+} catch (e) {
+return null;
+}
+}
+
 function buildLightweightProfileForCloud(profileObj) {
 if (!profileObj || typeof profileObj !== 'object') return {};
 const clone = JSON.parse(JSON.stringify(profileObj));
@@ -46546,13 +46838,23 @@ return clone;
 function computeDatasetSignature(dataObj) {
 if (!dataObj || typeof dataObj !== 'object') return '0:0:0';
 const txs = Array.isArray(dataObj.transactions) ? dataObj.transactions : [];
+const items = Array.isArray(dataObj.items) ? dataObj.items : [];
+const cats = Array.isArray(dataObj.categories) ? dataObj.categories : [];
+const destsObj = (dataObj.destinations && typeof dataObj.destinations === 'object') ? dataObj.destinations : {};
 const ords = Array.isArray(dataObj.orders) ? dataObj.orders : [];
+const audits = Array.isArray(dataObj.auditHistory) ? dataObj.auditHistory : [];
+const park = (dataObj.devicePark && typeof dataObj.devicePark === 'object') ? dataObj.devicePark : { devices: [], allocations: [] };
+const parkDevs = Array.isArray(park.devices) ? park.devices : [];
+const parkAllocs = Array.isArray(park.allocations) ? park.allocations : [];
 const delTxs = Array.isArray(dataObj._deletedTxIds) ? dataObj._deletedTxIds : (Array.isArray(dataObj._deletedDefaultTxIds) ? dataObj._deletedDefaultTxIds : []);
 const trashLen = Array.isArray(dataObj.trash) ? dataObj.trash.length : 0;
+
 let maxU = 0;
 let totalQty = 0;
-let rollingHash = 5381;
-const sortedIds = [];
+let totalStock = 0;
+let totalDevQty = 0;
+const parts = [];
+
 txs.forEach(t => {
 if (!t) return;
 const tid = String(t.id || t.operationId || '').trim();
@@ -46562,14 +46864,44 @@ if (u > maxU) maxU = u;
 let txQty = 0;
 (t.items || []).forEach(it => { txQty += (Number(it?.qty) || 0); });
 totalQty += txQty;
-sortedIds.push(`${tid}@${tdate}#${txQty}`);
+parts.push(`T:${tid}@${tdate}#${txQty}`);
 });
-sortedIds.sort();
-const joined = sortedIds.join('|');
+
+items.forEach(it => {
+if (!it || it.isDeleted) return;
+const st = Number(it.stock) || 0;
+const su = Number(it._stockUpdatedAt) || 0;
+totalStock += st;
+parts.push(`I:${String(it.id || '')}=${st}@${su}`);
+});
+
+cats.forEach(c => parts.push(`C:${String(c || '').trim()}`));
+
+Object.keys(destsObj).sort().forEach(dk => {
+const v = destsObj[dk];
+const recs = Array.isArray(v) ? v : (v && Array.isArray(v.recipients) ? v.recipients : []);
+parts.push(`D:${dk}[${recs.map(r => String(r || '').trim()).sort().join(',')}]`);
+});
+
+parkDevs.forEach(d => {
+if (!d) return;
+parts.push(`PD:${String(d.id || '')}:${String(d.model || '')}:${String(d.type || '')}:${String(d.updatedAt || d.createdAt || '')}`);
+});
+
+parkAllocs.forEach(a => {
+if (!a) return;
+const aq = Number(a.qty) || 0;
+totalDevQty += aq;
+parts.push(`PA:${String(a.id || '')}:${String(a.destination || '')}:${String(a.recipient || '')}:${String(a.deviceId || '')}=${aq}:${String(a.status || '')}:${String(a.lastCensusDate || '')}:${String(a.updatedAt || '')}`);
+});
+
+parts.sort();
+let rollingHash = 5381;
+const joined = parts.join('|');
 for (let i = 0; i < joined.length; i++) {
 rollingHash = ((rollingHash << 5) + rollingHash + joined.charCodeAt(i)) >>> 0;
 }
-return `${txs.length}:${totalQty}:${maxU}:${rollingHash}:${ords.length}:${delTxs.length}:${trashLen}`;
+return `${txs.length}:${totalQty}:${items.length}:${totalStock}:${cats.length}:${Object.keys(destsObj).length}:${parkDevs.length}:${parkAllocs.length}:${totalDevQty}:${maxU}:${rollingHash}:${ords.length}:${audits.length}:${delTxs.length}:${trashLen}`;
 }
 async function loadFirebaseModulesWithFallback() {
 const sdkVersions = ["11.1.0", "10.14.1", "13.1.0"];
@@ -46758,7 +47090,9 @@ deletedTxCount: Array.isArray(compactData._deletedTxIds) ? compactData._deletedT
 profileJson: JSON.stringify(lightProfile),
 dataJson: JSON.stringify(compactData)
 };
+updateCloudDocSizeMonitor(payload);
 await writeUserCloudDocAuthenticated(docKey, payload);
+_lastSnapshotOrSyncAt = Date.now();
 return {
 success: true,
 txCount: payload.txCount
@@ -46805,7 +47139,9 @@ deletedTxCount: Array.isArray(compactData._deletedTxIds) ? compactData._deletedT
 profileJson: JSON.stringify(lightProfile),
 dataJson: JSON.stringify(compactData)
 };
+updateCloudDocSizeMonitor(payload);
 await writeUserCloudDocAuthenticated(docKey, payload);
+_lastSnapshotOrSyncAt = Date.now();
 if (typeof clearPendingCloudSync === 'function') clearPendingCloudSync(docKey);
 if (typeof setLiveCloudSyncVisualState === 'function') {
 const cLen = Array.isArray(compactData.transactions) ? compactData.transactions.length : 0;
@@ -46837,6 +47173,8 @@ const docKey = String(email).trim().toLowerCase();
 const res = await readUserCloudDocAuthenticated(docKey);
 if (res && res.exists && res.data && res.data.dataJson) {
 const cloudDoc = res.data;
+updateCloudDocSizeMonitor(cloudDoc);
+_lastSnapshotOrSyncAt = Date.now();
 if (cloudDoc.lastPushId) {
 _lastKnownCloudPushId = cloudDoc.lastPushId;
 }
@@ -46874,10 +47212,13 @@ await this.pushUserCloudData(docKey, state.data, state.profile, false);
 if (_dbInstance && _fsMod && !_firestoreUnsubscribe) {
 const userDocRef = _fsMod.doc(_dbInstance, 'estock_users', docKey);
 _firestoreUnsubscribe = _fsMod.onSnapshot(userDocRef, (docSnap) => {
+_onSnapshotHealthy = true;
+_lastSnapshotOrSyncAt = Date.now();
 if (docSnap.metadata && docSnap.metadata.hasPendingWrites) return;
 if (docSnap.exists()) {
 const d = docSnap.data();
 if (!d || !d.dataJson || !d.profileJson) return;
+updateCloudDocSizeMonitor(d);
 if (d.lastPushId && (d.lastPushId === _myLastPushId || d.lastPushId === _lastKnownCloudPushId)) return;
 if (d.lastPushId) _lastKnownCloudPushId = d.lastPushId;
 try {
@@ -46909,12 +47250,28 @@ showToast('🔄 تمت مزامنة التحديثات الجديدة من جه�
 } catch (e) {}
 }
 }, (snapErr) => {
-console.warn('onSnapshot listener note:', snapErr);
+_onSnapshotHealthy = false;
+if (_firestoreUnsubscribe) {
+try { _firestoreUnsubscribe(); } catch (unsubErr) {}
+_firestoreUnsubscribe = null;
+}
+console.warn('onSnapshot listener dropped, fallback sync armed:', snapErr);
 });
 }
 } finally {
 _syncInProgress = false;
 }
+},
+getLastCloudDocSizeStats() {
+return _lastCloudDocSizeStats;
+},
+getSyncHealthStatus() {
+return {
+onSnapshotHealthy: _onSnapshotHealthy,
+hasActiveListener: Boolean(_firestoreUnsubscribe),
+lastSnapshotOrSyncAt: _lastSnapshotOrSyncAt,
+docSize: _lastCloudDocSizeStats
+};
 },
 async signInWithGoogle() {
 await ensureSdkInitialized();
@@ -47003,21 +47360,41 @@ provider: 'firebase-auth'
 }
 });
 }
+const triggerResilientSyncIfNeeded = (reason = 'heartbeat') => {
+if (navigator.onLine === false || window._isSessionAuthenticated === false || !_currentAuthUser?.email) return;
+const email = _currentAuthUser.email;
+const now = Date.now();
+const hasPending = (typeof hasPendingCloudSync === 'function' && hasPendingCloudSync(email));
+const snapshotDropped = !_onSnapshotHealthy || !_firestoreUnsubscribe;
+if (reason === 'online') {
+_lastFocusSyncAt = now;
+window.__FIREBASE_BRIDGE__.syncUserFromFirestore(email, false, true).catch(() => {});
+return;
+}
+if (reason === 'visibility' || reason === 'focus') {
+if (hasPending || snapshotDropped || (now - _lastFocusSyncAt) >= 15000) {
+_lastFocusSyncAt = now;
+window.__FIREBASE_BRIDGE__.syncUserFromFirestore(email).catch(() => {});
+}
+return;
+}
+// Adaptive fallback heartbeat: when onSnapshot is healthy, skip redundant reads until 3-min safety check
+const safetyCheckDue = (now - _lastSnapshotOrSyncAt) >= 180000;
+if (hasPending || snapshotDropped || safetyCheckDue) {
+window.__FIREBASE_BRIDGE__.syncUserFromFirestore(email).catch(() => {});
+}
+};
+window.addEventListener('online', () => triggerResilientSyncIfNeeded('online'));
+window.addEventListener('offline', () => {
+_onSnapshotHealthy = false;
+});
 document.addEventListener('visibilitychange', () => {
-if (document.visibilityState === 'visible' && window._isSessionAuthenticated !== false && _currentAuthUser?.email) {
-window.__FIREBASE_BRIDGE__.syncUserFromFirestore(_currentAuthUser.email).catch(() => {});
-}
+if (document.visibilityState === 'visible') triggerResilientSyncIfNeeded('visibility');
 });
-window.addEventListener('focus', () => {
-if (window._isSessionAuthenticated !== false && _currentAuthUser?.email) {
-window.__FIREBASE_BRIDGE__.syncUserFromFirestore(_currentAuthUser.email).catch(() => {});
-}
-});
+window.addEventListener('focus', () => triggerResilientSyncIfNeeded('focus'));
 setInterval(() => {
-if (navigator.onLine !== false && document.visibilityState === 'visible' && window._isSessionAuthenticated !== false && _currentAuthUser?.email) {
-window.__FIREBASE_BRIDGE__.syncUserFromFirestore(_currentAuthUser.email).catch(() => {});
-}
-}, 10000);
+if (document.visibilityState === 'visible') triggerResilientSyncIfNeeded('heartbeat');
+}, 20000);
 })();
 </script>
 <script>
@@ -48680,12 +49057,14 @@ function saveDeviceCatalogEntry() {
       target.model = model;
       target.type = type;
       target.notes = notes;
+      target.updatedAt = new Date().toISOString();
     }
   } else {
     if (devices.some(d => String(d.model || "").trim().toLowerCase() === model.toLowerCase())) {
       showToast("هذا الموديل مسجل مسبقاً في الدليل", "warning");
       return;
     }
+    const nowIso = new Date().toISOString();
     devices.push({
       id: "dev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
       model,
@@ -48693,7 +49072,8 @@ function saveDeviceCatalogEntry() {
       type,
       notes,
       autoImported: false,
-      createdAt: new Date().toISOString()
+      createdAt: nowIso,
+      updatedAt: nowIso
     });
   }
   persistAll(true);
@@ -48705,6 +49085,14 @@ window.saveDeviceCatalogEntry = saveDeviceCatalogEntry;
 
 function deleteDeviceCatalogEntry(devId) {
   ensureDeviceParkInitialized();
+  if (!Array.isArray(state.data._deletedDeviceIds)) state.data._deletedDeviceIds = [];
+  if (!state.data._deletedDeviceIds.includes(devId)) state.data._deletedDeviceIds.push(devId);
+  if (!Array.isArray(state.data._deletedDeviceAllocIds)) state.data._deletedDeviceAllocIds = [];
+  (state.data.devicePark.allocations || []).forEach(a => {
+    if (a && a.deviceId === devId && a.id && !state.data._deletedDeviceAllocIds.includes(a.id)) {
+      state.data._deletedDeviceAllocIds.push(a.id);
+    }
+  });
   state.data.devicePark.devices = state.data.devicePark.devices.filter(d => d.id !== devId);
   state.data.devicePark.allocations = state.data.devicePark.allocations.filter(a => a.deviceId !== devId);
   persistAll(true);
@@ -48851,6 +49239,10 @@ window.adjustDeviceAllocationQty = adjustDeviceAllocationQty;
 
 function deleteDeviceAllocation(allocId) {
   ensureDeviceParkInitialized();
+  if (!Array.isArray(state.data._deletedDeviceAllocIds)) state.data._deletedDeviceAllocIds = [];
+  if (allocId && !state.data._deletedDeviceAllocIds.includes(allocId)) {
+    state.data._deletedDeviceAllocIds.push(allocId);
+  }
   state.data.devicePark.allocations = (state.data.devicePark.allocations || []).filter(a => a.id !== allocId);
   persistAll(true);
   renderDevicesParkView();
