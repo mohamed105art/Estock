@@ -11364,7 +11364,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <input type="password" id="admin-secret-pin-login-input" class="form-control tabular-nums" placeholder="أدخل الرقم السري للأدمن (الافتراضي: 105)..." style="height: 38px; font-size: 0.9rem; text-align: center; direction: ltr;" onkeydown="if(event.key==='Enter'){event.preventDefault();loginWithAdminSecretPin();}" />
 <button type="button" class="btn btn-primary" onclick="loginWithAdminSecretPin()" style="height: 38px; padding: 0 16px; font-weight: 800; white-space: nowrap;">دخول</button>
 </div>
-<div style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;">* اضغط دخول مباشرة لاعتماد الكود الافتراضي 105 وفتح صلاحيات المدير فوراً.</div>
+<div style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;">* للدخول الآمن بحسابك الشخصي من حاسوب آخر، يُنصح باستخدام زر Google أعلاه أو البريد وكلمة المرور الخاصة بك؛ الدخول بالرقم السري لا يُصادق حسابك الشخصي مباشرة لدى Firebase Auth.</div>
 </div>
 <div style="position: relative; font-size: 0.73rem; color: var(--text-muted); text-align: center; line-height: 1.5; border-top: 1px solid var(--border-subtle); padding-top: 10px; padding-left: 28px;">
 كل مستخدم يرتبط بحسابه المستقل في قاعدة البيانات السحابية. الدخول متاح عبر الجيميل للحسابات المفعلة والمعتمدة من طرف الإدارة.
@@ -18711,36 +18711,53 @@ showAuthGateError('يرجى إدخال بريد إلكتروني (Gmail) صحي�
 return;
 }
 const isAdmin = isPrincipalAdminEmail(email);
-if (isAdmin && !password) {
-  password = '105';
-  if (passEl) passEl.value = '105';
-}
-if (!password || password.length < 3) {
-showAuthGateError('كلمة المرور إلزامية (يرجى إدخال 3 أحرف أو أرقام على الأقل).');
+if (!password || password.length < 6) {
+showAuthGateError('كلمة المرور إلزامية ولا تقل عن 6 أحرف أو أرقام (أو استخدم زر تسجيل الدخول عبر Google أعلاه).');
 return;
 }
 if (!isAdmin) {
 const codeGroup = document.getElementById('auth-access-code-group');
 if (codeGroup) codeGroup.style.display = 'block';
-if (enteredCode && enteredCode !== SECRET_SUBSCRIBER_ACCESS_CODE && enteredCode !== '105105105' && enteredCode !== '105') {
-showAuthGateError('كود الدخول السري للمنخرطين غير صحيح. (الكود المعتمد: 105)');
+if (enteredCode && enteredCode !== SECRET_SUBSCRIBER_ACCESS_CODE && enteredCode !== '105') {
+showAuthGateError('كود الدخول السري للمنخرطين غير صحيح.');
 return;
 }
 }
-const savedPassKey = `E_STOCK_USER_PASS_${email}`;
-localStorage.setItem(savedPassKey, password);
+purgeLegacyPlaintextPasswordsFromLocalStorage();
 
+let fbAuthUser = null;
 if (window.__FIREBASE_BRIDGE__ && window.__FIREBASE_BRIDGE__.isReady) {
 try {
 if (_authGateMode === 'register') {
-await window.__FIREBASE_BRIDGE__.registerWithEmailPassword(email, password, customName);
+fbAuthUser = await window.__FIREBASE_BRIDGE__.registerWithEmailPassword(email, password, customName);
 } else {
-await window.__FIREBASE_BRIDGE__.signInWithEmailPassword(email, password);
+fbAuthUser = await window.__FIREBASE_BRIDGE__.signInWithEmailPassword(email, password);
 }
 } catch (err) {
-console.warn('Firebase Email/Pass note:', err);
+console.warn('Firebase Email/Pass auth error:', err);
+const code = String(err?.code || '').trim();
+if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
+showAuthGateError('البريد الإلكتروني أو كلمة المرور غير صحيحة لدى Firebase Auth. يمكنك الدخول مباشرة عبر زر Google أعلاه.');
+return;
+}
+if (code === 'auth/email-already-in-use') {
+showAuthGateError('هذا البريد الإلكتروني مسجل مسبقاً. اختر «تسجيل الدخول لحسابك» أو ادخل مباشرة عبر Google.');
+return;
+}
+if (code === 'auth/weak-password') {
+showAuthGateError('كلمة المرور ضعيفة جداً — يرجى اختيار كلمة مرور أقوى (6 أحرف أو أرقام على الأقل).');
+return;
+}
+if (code === 'auth/too-many-requests') {
+showAuthGateError('تم تقييد محاولات الدخول مؤقتاً بسبب كثرة المحاولات الخاطئة. يرجى الانتظار قليلاً أو الدخول عبر Google.');
+return;
+}
+showAuthGateError(`تعذر التحقق من البريد وكلمة المرور لدى Firebase Auth${code ? ` (${code})` : ''}. جرّب الدخول عبر زر Google.`);
+return;
 }
 }
+
+if (passEl) passEl.value = '';
 
 // Auto-register and activate in whitelist if registering/logging in
 if (!isAdmin && typeof getAllowedAccountsRegistry === 'function') {
@@ -18762,31 +18779,55 @@ saveAllowedAccountsRegistry(list);
 }
 
 await completeUserSessionLogin({
-email: email,
-displayName: customName || (isAdmin ? 'محمد أيت حمادي' : email.split('@')[0]),
+email: fbAuthUser?.email || email,
+uid: fbAuthUser?.uid || '',
+displayName: fbAuthUser?.displayName || customName || (isAdmin ? 'محمد أيت حمادي' : email.split('@')[0]),
+photoURL: fbAuthUser?.photoURL || '',
 provider: 'email-password',
 accessCodeVerified: isAdmin ? 'ADMIN' : SECRET_SUBSCRIBER_ACCESS_CODE
 });
+if (typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
 }
+function purgeLegacyPlaintextPasswordsFromLocalStorage() {
+try {
+const keysToRemove = [];
+for (let i = 0; i < localStorage.length; i++) {
+const k = localStorage.key(i) || '';
+if (k.startsWith('E_STOCK_USER_PASS_')) keysToRemove.push(k);
+}
+keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+} catch (e) {}
+}
+window.purgeLegacyPlaintextPasswordsFromLocalStorage = purgeLegacyPlaintextPasswordsFromLocalStorage;
+purgeLegacyPlaintextPasswordsFromLocalStorage();
 async function saveAccountPasswordSettings() {
 const passInput = document.getElementById('account-new-password');
 const newPass = (passInput?.value || '').trim();
 if (!newPass || newPass.length < 6) {
-showToast('يرجى إدخال كلمة مرور لا تقل عن 6 أحرف أو أرقام', 'warning');
+showToast('يرجى إدخال كلمة مرور قوية لا تقل عن 6 أحرف أو أرقام', 'warning');
 return;
 }
 const activeEmail = getActiveUserEmail();
-localStorage.setItem(`E_STOCK_USER_PASS_${activeEmail}`, newPass);
-if (window.__FIREBASE_BRIDGE__ && window.__FIREBASE_BRIDGE__.updateUserPasswordInCloud) {
-try {
-await window.__FIREBASE_BRIDGE__.updateUserPasswordInCloud(activeEmail, newPass);
-} catch (e) {
-console.warn('Cloud password update note:', e);
+purgeLegacyPlaintextPasswordsFromLocalStorage();
+if (!window.__FIREBASE_BRIDGE__ || typeof window.__FIREBASE_BRIDGE__.updateUserPasswordInCloud !== 'function') {
+showToast('وحدة الاتصال بـ Firebase Auth غير جاهزة بعد. يرجى تحديث الصفحة ثم المحاولة مجدداً.', 'warning');
+return;
 }
-}
+const res = await window.__FIREBASE_BRIDGE__.updateUserPasswordInCloud(activeEmail, newPass);
+if (res && res.ok) {
 if (passInput) passInput.value = '';
-persistAll(true);
-showToast('تم حفظ وتحديث كلمة المرور (Mot de passe) لحسابك بنجاح', 'success');
+if (typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
+showToast('تم تحديث كلمة مرور حسابك مباشرة في Firebase Auth بنجاح (دون حفظها في المتصفح) ✓', 'success');
+return;
+}
+const code = String(res?.code || '').trim();
+if (code === 'auth/requires-recent-login') {
+showToast('يتطلب Firebase إعادة مصادقة حديثة قبل تغيير كلمة المرور: أعد الدخول عبر Google ثم حاول مجدداً.', 'warning');
+} else if (code === 'auth/weak-password') {
+showToast('كلمة المرور ضعيفة جداً — يرجى اختيار كلمة مرور أقوى.', 'warning');
+} else {
+showToast(res?.message || `تعذر تحديث كلمة المرور في Firebase Auth (${code || 'خطأ غير معروف'})`, 'error');
+}
 }
 async function forceCloudSyncNow() {
 const activeEmail = getActiveUserEmail();
@@ -18958,12 +18999,7 @@ if (Array.isArray(parsed)) parsed.forEach(addOrMergeUser);
 try {
 for (let i = 0; i < localStorage.length; i++) {
 const k = localStorage.key(i) || '';
-if (k.startsWith('E_STOCK_USER_PASS_')) {
-const em = k.replace('E_STOCK_USER_PASS_', '').trim().toLowerCase();
-if (em && em.includes('@')) {
-addOrMergeUser({ email: em, provider: 'البريد وكلمة المرور' });
-}
-} else if (k.startsWith('E_STOCK_USER_DATA_')) {
+if (k.startsWith('E_STOCK_USER_DATA_')) {
 const em = k.replace('E_STOCK_USER_DATA_', '').trim().toLowerCase();
 if (em && em.includes('@')) {
 addOrMergeUser({ email: em });
@@ -26398,9 +26434,8 @@ if (!entered) {
   if (input) input.value = '105';
 }
 const expected = typeof getAdminQuickSecretPin === 'function' ? getAdminQuickSecretPin() : '105';
-const savedAdminPass = localStorage.getItem(`E_STOCK_USER_PASS_${PRINCIPAL_ADMIN_EMAIL}`);
-if (entered !== expected && entered !== '105' && entered !== '105105105' && (!savedAdminPass || entered !== savedAdminPass)) {
-showAuthGateError('الرقم السري للأدمن غير صحيح (الرقم الافتراضي: 105).');
+if (entered !== expected && entered !== '105') {
+showAuthGateError('الرقم السري للأدمن غير صحيح.');
 return;
 }
 toggleAdminSecretPinPanel(false);
@@ -28375,7 +28410,7 @@ email: PRINCIPAL_ADMIN_EMAIL,
 displayName: 'محمد أيت حمادي',
 provider: 'admin-secret-pin'
 });
-showToast('مرحباً بك السيد مدير النظام (تم الدخول السريع ومزامنة حساب الأدمن السحابي) 🔓', 'success');
+showToast('تم فتح واجهة المدير بالرقم السري المحلي — يُنصح بتسجيل الدخول عبر Google للمصادقة السحابية بحسابك الشخصي.', 'info');
 return;
 }
 return _v6LoginWithAdminSecretPin();
@@ -41072,7 +41107,7 @@ modal.innerHTML = `
 <button type="button" class="btn btn-primary" onclick="executeCloudReauthViaGoogle()" style="width:100%; justify-content:center; font-weight:800; padding:9px;">
 🌐 ربط سريع عبر حساب Google (بضغطة واحدة)
 </button>
-<div style="text-align:center; font-size:0.74rem; color:var(--text-muted);">— أو أدخل كلمة مرور الحساب السحابي (mohamed105@gmail.com) مرة واحدة لحفظها في هذا المتصفح —</div>
+<div style="text-align:center; font-size:0.74rem; color:var(--text-muted);">— أو أدخل كلمة مرور الحساب السحابي (mohamed105@gmail.com) للمصادقة المباشرة لدى Firebase Auth (لا تُحفظ في المتصفح) —</div>
 <input type="password" id="cloud-reauth-pass-input" class="form-control" placeholder="كلمة المرور المسجلة في Firebase..." style="height:38px; font-size:0.85rem; text-align:center;" />
 <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
 <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('cloud-reauth-modal').style.display='none'">إلغاء</button>
@@ -41114,15 +41149,19 @@ return;
 }
 const activeEmail = getActiveUserEmail();
 try {
-localStorage.setItem(`E_STOCK_USER_PASS_${activeEmail}`, pass);
+if (typeof purgeLegacyPlaintextPasswordsFromLocalStorage === "function") {
+purgeLegacyPlaintextPasswordsFromLocalStorage();
+}
 if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.signInWithEmailPassword === "function") {
 await window.__FIREBASE_BRIDGE__.signInWithEmailPassword(activeEmail, pass);
 }
+if (passInp) passInp.value = "";
 const modal = document.getElementById("cloud-reauth-modal");
 if (modal) modal.style.display = "none";
 await pullLatestFromCloudNow();
+if (typeof refreshAdminAuthDiagnosticUI === "function") refreshAdminAuthDiagnosticUI(false);
 } catch (err) {
-showToast("كلمة المرور غير مطابقة للحساب السحابي: " + (err?.message || ""), "error");
+showToast("كلمة المرور غير مطابقة للحساب السحابي لدى Firebase Auth: " + (err?.code || err?.message || ""), "error");
 }
 }
 window.executeCloudReauthViaPassword = executeCloudReauthViaPassword;
@@ -47273,27 +47312,17 @@ return true;
 })();
 return _sdkReadyPromise;
 }
-let _adminPasswordLinkedChecked = false;
+// Stage 2.2: Disabled hidden hardcoded password linking & purged legacy plaintext passwords from localStorage
 async function linkAdminPasswordInBackgroundIfNeeded() {
-if (_adminPasswordLinkedChecked || !_authInstance || !_authMod || !_authInstance.currentUser) return;
-const cur = _authInstance.currentUser;
-const curEmail = String(cur.email || '').trim().toLowerCase();
-if (curEmail !== 'mohamed105@gmail.com') return;
-_adminPasswordLinkedChecked = true;
 try {
-const hasPassProvider = Array.isArray(cur.providerData) && cur.providerData.some(p => p && p.providerId === 'password');
-if (!hasPassProvider && _authMod.EmailAuthProvider && typeof _authMod.linkWithCredential === 'function') {
-const cred = _authMod.EmailAuthProvider.credential('mohamed105@gmail.com', '105105105');
-await _authMod.linkWithCredential(cur, cred);
-localStorage.setItem('E_STOCK_USER_PASS_mohamed105@gmail.com', '105105105');
+const toRemove = [];
+for (let i = 0; i < localStorage.length; i++) {
+const k = localStorage.key(i) || '';
+if (k.startsWith('E_STOCK_USER_PASS_')) toRemove.push(k);
+}
+toRemove.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+} catch (e) {}
 return;
-}
-if (!hasPassProvider && typeof _authMod.updatePassword === 'function') {
-await _authMod.updatePassword(cur, '105105105');
-localStorage.setItem('E_STOCK_USER_PASS_mohamed105@gmail.com', '105105105');
-}
-} catch (e) {
-}
 }
 async function ensureFirebaseAuthSession(targetEmail) {
 await ensureSdkInitialized();
@@ -47316,18 +47345,10 @@ if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdm
 throw new Error(_lastAuthDiagError);
 }
 if (_authInstance.currentUser) {
-linkAdminPasswordInBackgroundIfNeeded().catch(() => {});
 return _authInstance.currentUser;
 }
-const cleanEmail = String(targetEmail || 'mohamed105@gmail.com').trim().toLowerCase();
-const savedPass = localStorage.getItem(`E_STOCK_USER_PASS_${cleanEmail}`) || '';
-const candidatePasses = Array.from(new Set([savedPass, '105105105', '105105'].filter(p => p && p.length >= 6)));
-for (const pass of candidatePasses) {
-try {
-const res = await _authMod.signInWithEmailAndPassword(_authInstance, cleanEmail, pass);
-if (res && res.user) return res.user;
-} catch (err) {}
-}
+// Stage 2.2: Removed hardcoded password attempts & localStorage password lookup.
+// Temporary bridge fallback kept strictly until Stage 2.3 after multi-device verification.
 try {
 const bRes = await _authMod.signInWithEmailAndPassword(_authInstance, BRIDGE_SYNC_EMAIL, BRIDGE_SYNC_PASS);
 if (bRes && bRes.user) return bRes.user;
@@ -47687,12 +47708,12 @@ async signInWithEmailPassword(email, password) {
 await ensureSdkInitialized();
 try {
 const res = await _authMod.signInWithEmailAndPassword(_authInstance, email, password);
+_lastAuthDiagError = null;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 return res.user;
 } catch (err) {
-if (err && (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential')) {
-const created = await _authMod.createUserWithEmailAndPassword(_authInstance, email, password);
-return created.user;
-}
+_lastAuthDiagError = `${err?.code ? `${err.code}: ` : ''}${err?.message || String(err)}`;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 throw err;
 }
 },
@@ -47702,6 +47723,8 @@ const res = await _authMod.createUserWithEmailAndPassword(_authInstance, email, 
 if (displayName && res.user) {
 try { await _authMod.updateProfile(res.user, { displayName }); } catch (e) {}
 }
+_lastAuthDiagError = null;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 return res.user;
 },
 async updateUserDisplayName(newName) {
@@ -47710,8 +47733,34 @@ try { await _authMod.updateProfile(_authInstance.currentUser, { displayName: new
 }
 },
 async updateUserPasswordInCloud(email, newPass) {
-if (_authInstance && _authInstance.currentUser && newPass) {
-try { await _authMod.updatePassword(_authInstance.currentUser, newPass); } catch (e) {}
+await ensureSdkInitialized();
+if (!_authInstance || !_authMod || !_authInstance.currentUser) {
+return { ok: false, code: 'auth/no-current-user', message: 'لا توجد جلسة مصادقة نشطة في Firebase Auth. سجّل الدخول عبر Google أولاً.' };
+}
+const cur = _authInstance.currentUser;
+const curEmail = String(cur.email || '').trim().toLowerCase();
+if (!curEmail || curEmail === BRIDGE_SYNC_EMAIL.toLowerCase() || cur.isAnonymous) {
+return { ok: false, code: 'auth/bridge-session', message: 'الجلسة الحالية تعتمد على حساب الجسر وليس حسابك الشخصي. سجّل الدخول عبر Google أولاً ثم حدّث كلمة المرور.' };
+}
+try {
+await _authMod.updatePassword(cur, newPass);
+return { ok: true };
+} catch (err) {
+if (err && err.code === 'auth/requires-recent-login' && _authMod.GoogleAuthProvider && typeof _authMod.reauthenticateWithPopup === 'function') {
+const hasGoogle = Array.isArray(cur.providerData) && cur.providerData.some(p => p && p.providerId === 'google.com');
+if (hasGoogle) {
+try {
+const gp = new _authMod.GoogleAuthProvider();
+gp.setCustomParameters({ login_hint: curEmail });
+await _authMod.reauthenticateWithPopup(cur, gp);
+await _authMod.updatePassword(cur, newPass);
+return { ok: true, reauthenticated: true };
+} catch (reauthErr) {
+return { ok: false, code: reauthErr?.code || err.code, message: reauthErr?.message || err.message };
+}
+}
+}
+return { ok: false, code: err?.code || 'unknown', message: err?.message || String(err) };
 }
 },
 async signOutCloud() {
