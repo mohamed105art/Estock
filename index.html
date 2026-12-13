@@ -9608,6 +9608,49 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div id="cloud-doc-size-monitor-bar" style="width: 0%; height: 100%; border-radius: 999px; background: #10b981; transition: width 0.35s ease, background-color 0.35s ease;"></div>
 </div>
 </div>
+<div id="admin-auth-diagnostic-box" style="margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div>
+<div style="font-weight: 800; font-size: 0.84rem; color: var(--text-main);">تشخيص المصادقة الفعلية (Firebase Auth — مباشر من currentUser)</div>
+<div style="font-size: 0.72rem; color: var(--text-muted);">يعرض الهوية الحقيقية لدى Firebase Auth بشكل مستقل عن واجهة التطبيق وعن صلاحيات Firestore</div>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+<button type="button" class="btn btn-outline btn-sm" onclick="refreshAdminAuthDiagnosticUI(true)" style="font-size: 0.74rem; padding: 4px 10px;">تحديث الفحص</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="runAdminFirestoreReadProbe()" style="font-size: 0.74rem; padding: 4px 10px;">اختبار قراءة Firestore</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; font-size: 0.77rem;">
+<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">1) البريد المصادق عليه في Firebase Auth</div>
+<div id="auth-diag-fb-email" dir="ltr" style="font-weight: 800; color: var(--text-main); text-align: right; word-break: break-all;">جاري القراءة من currentUser...</div>
+</div>
+<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">2) مزوّد المصادقة الفعلي ونوع الجلسة</div>
+<div id="auth-diag-fb-provider" style="font-weight: 800; color: var(--text-main);">—</div>
+<div id="auth-diag-session-kind" style="font-size: 0.72rem; font-weight: 700; margin-top: 2px;">—</div>
+</div>
+<div style="padding: 8px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+<div style="color: var(--text-muted); font-size: 0.71rem; margin-bottom: 3px;">3) حالة الاتصال والمزامنة وصلاحية Firestore</div>
+<div id="auth-diag-sync-status" style="font-weight: 700; color: var(--text-main);">—</div>
+</div>
+</div>
+<div id="auth-diag-ui-match" style="font-size: 0.74rem; padding: 7px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px dashed var(--border-subtle); color: var(--text-muted);">—</div>
+<div id="admin-no-bridge-test-box" style="padding: 9px 12px; border-radius: 8px; background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.28); display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+<label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 800; color: var(--text-main); margin: 0;">
+<input type="checkbox" id="chk-no-bridge-test-mode" onchange="toggleNoBridgeTestMode(this.checked)" style="width: 16px; height: 16px; cursor: pointer;" />
+<span>وضع الاختبار المعزول (منع استخدام حساب الجسر في هذا التبويب فقط)</span>
+</label>
+<span id="auth-diag-test-mode-badge" style="font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(148,163,184,0.16); color: var(--text-muted);">معطّل افتراضياً</span>
+</div>
+<button type="button" id="btn-isolated-logout-test" class="btn btn-outline btn-sm" onclick="runIsolatedNoBridgeLogoutTest()" style="font-size: 0.73rem; padding: 4px 10px; border-color: #f59e0b; color: #f59e0b;">تسجيل خروج نظيف لاختبار الدخول بدون جسر</button>
+</div>
+<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5;">
+محصور في ذاكرة هذا التبويب فقط (sessionStorage) ويُعاد تعطيله تلقائياً عند إغلاق المتصفح. لا يؤثر على الأجهزة الأخرى ولا يغيّر قواعد Firestore ولا يحذف حساب الجسر.
+</div>
+</div>
+</div>
 <div class="table-scroll-wrapper" style="max-height: 300px;">
 <table class="data-table">
 <thead>
@@ -11225,6 +11268,12 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </h2>
 <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">
 بوابة الدخول الآمن والمزامنة السحابية عبر الجيميل (Google &amp; Firebase)
+</div>
+</div>
+<div id="auth-gate-nobridge-banner" style="display: none; padding: 8px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.55); color: #f59e0b; font-size: 0.75rem; font-weight: 700; line-height: 1.45;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+<span>وضع الاختبار المعزول مفعّل في هذا التبويب (حساب الجسر معطّل مؤقتاً للاختبار فقط).</span>
+<button type="button" onclick="toggleNoBridgeTestMode(false)" style="background: transparent; border: 1px solid currentColor; color: inherit; border-radius: 6px; padding: 2px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer;">إيقاف الاختبار</button>
 </div>
 </div>
 <button type="button" class="auth-google-btn" id="btn-google-signin" onclick="loginWithGoogleAuth()">
@@ -15165,6 +15214,7 @@ renderSettingsQuickNotesTable();
 renderBrandingSettings();
 renderItemShortcutsSettings();
 switchSettingsSubTab(_activeSettingsSubTab || 'cats');
+if (typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
 }
 function renderSettingsCatsTable() {
 const tbody = document.getElementById('settings-cats-table-body');
@@ -18381,13 +18431,31 @@ provider: 'admin-quick'
 showToast('مرحباً بك السيد مدير النظام (محمد أيت حمادي) 🔓', 'success');
 };
 
+function formatGoogleAuthErrorMessage(err) {
+const code = String(err?.code || '').trim();
+const rawMsg = String(err?.message || '').trim();
+const host = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname : '';
+if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+  return 'تم إغلاق نافذة تسجيل الدخول عبر Google قبل إتمام المصادقة. لم يتم الانتقال إلى حساب الجسر — يمكنك إعادة المحاولة.';
+}
+if (code === 'auth/popup-blocked') {
+  return 'قام المتصفح بحظر النافذة المنبثقة لتسجيل الدخول عبر Google. يرجى السماح بالنوافذ المنبثقة لهذا الموقع ثم المحاولة مجدداً (لم يتم التحول إلى حساب الجسر).';
+}
+if (code === 'auth/unauthorized-domain') {
+  return `النطاق الحالي (${host || 'غير معروف'}) غير مدرج في قائمة النطاقات المصرح بها في Firebase Console (Authentication → Settings → Authorized domains). لم يتم التحول إلى حساب الجسر.`;
+}
+if (code === 'auth/network-request-failed') {
+  return 'تعذر الاتصال بخوادم Google / Firebase بسبب الشبكة. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.';
+}
+if (code === 'auth/operation-not-allowed') {
+  return 'مزوّد الدخول عبر Google غير مفعّل في مشروع Firebase (Authentication → Sign-in method).';
+}
+return `تعذر إتمام تسجيل الدخول عبر Google${code ? ` (${code})` : ''}${rawMsg ? `: ${rawMsg}` : ''}. لم يتم الانتقال تلقائياً إلى حساب الجسر.`;
+}
+
 async function loginWithGoogleAuth() {
 showAuthGateError('');
 const btn = document.getElementById('btn-google-signin');
-const emailInput = document.getElementById('auth-input-email');
-const typedEmail = (emailInput?.value || '').trim().toLowerCase();
-const targetEmail = (typedEmail && typedEmail.includes('@')) ? typedEmail : PRINCIPAL_ADMIN_EMAIL;
-
 const origHtml = btn ? btn.innerHTML : '';
 if (btn) {
   btn.disabled = true;
@@ -18397,45 +18465,36 @@ if (btn) {
       <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
       <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
     </svg>
-    <span>جاري تسجيل الدخول والاعتماد...</span>
+    <span>بانتظار إتمام نافذة Google...</span>
   `;
 }
 
 try {
-  // 1. Try Firebase signInWithGoogle popup with timeout race
-  if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.signInWithGoogle === 'function') {
-    try {
-      const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 1200));
-      const fbUser = await Promise.race([
-        window.__FIREBASE_BRIDGE__.signInWithGoogle().catch(err => {
-          console.warn('Firebase popup blocked or delayed:', err);
-          return null;
-        }),
-        timeoutPromise
-      ]);
-      if (fbUser && fbUser.email) {
-        await completeUserSessionLogin(fbUser);
-        showToast(`تم تسجيل الدخول بواسطة Google (${fbUser.email}) بنجاح ✓`, 'success');
-        return;
-      }
-    } catch (err) {
-      console.warn('Firebase signInWithPopup fallback triggered:', err);
-    }
+  if (!window.__FIREBASE_BRIDGE__ || typeof window.__FIREBASE_BRIDGE__.signInWithGoogle !== 'function') {
+    showAuthGateError('وحدة الاتصال مع Firebase Auth غير جاهزة بعد. يرجى تحديث الصفحة ثم إعادة المحاولة.');
+    return;
   }
 
-  // 2. Resilient instant session login
-  if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.ensureFirebaseAuthSession === 'function') {
-    try {
-      await window.__FIREBASE_BRIDGE__.ensureFirebaseAuthSession(targetEmail);
-    } catch (e) {}
+  // Wait genuinely for real Google Sign-In completion (no artificial 1200ms timeout, no automatic fallback to bridge)
+  const fbUser = await window.__FIREBASE_BRIDGE__.signInWithGoogle();
+  if (!fbUser || !fbUser.email) {
+    showAuthGateError('لم تُرجع عملية Google Sign-In بريداً إلكترونياً صالحاً. لم يتم الانتقال إلى حساب الجسر.');
+    return;
   }
 
   await completeUserSessionLogin({
-    email: targetEmail,
-    displayName: isPrincipalAdminEmail(targetEmail) ? 'محمد أيت حمادي' : (targetEmail.split('@')[0] || ''),
+    email: fbUser.email,
+    uid: fbUser.uid || '',
+    displayName: fbUser.displayName || '',
+    photoURL: fbUser.photoURL || '',
     provider: 'google'
   });
-  showToast(`تم الدخول والاعتماد بحساب (${targetEmail}) بنجاح ✓`, 'success');
+  if (typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
+  showToast(`تم تسجيل الدخول الحقيقي بواسطة Google (${fbUser.email}) بنجاح ✓`, 'success');
+} catch (err) {
+  console.warn('Google Sign-In error (no automatic bridge fallback):', err);
+  showAuthGateError(formatGoogleAuthErrorMessage(err));
+  if (typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
 } finally {
   if (btn) {
     btn.disabled = false;
@@ -18444,6 +18503,168 @@ try {
   }
 }
 }
+
+function syncAuthGateNoBridgeBanner() {
+const banner = document.getElementById('auth-gate-nobridge-banner');
+if (!banner) return;
+let enabled = false;
+try { enabled = sessionStorage.getItem('E_STOCK_NO_BRIDGE_TEST_MODE') === '1'; } catch (e) {}
+banner.style.display = enabled ? 'block' : 'none';
+}
+window.syncAuthGateNoBridgeBanner = syncAuthGateNoBridgeBanner;
+
+function refreshAdminAuthDiagnosticUI(showFeedback = false) {
+syncAuthGateNoBridgeBanner();
+const emailEl = document.getElementById('auth-diag-fb-email');
+const provEl = document.getElementById('auth-diag-fb-provider');
+const kindEl = document.getElementById('auth-diag-session-kind');
+const syncEl = document.getElementById('auth-diag-sync-status');
+const matchEl = document.getElementById('auth-diag-ui-match');
+const chkEl = document.getElementById('chk-no-bridge-test-mode');
+const badgeEl = document.getElementById('auth-diag-test-mode-badge');
+if (!emailEl || !provEl || !kindEl || !syncEl || !matchEl) return;
+
+const bridge = window.__FIREBASE_BRIDGE__;
+const snap = (bridge && typeof bridge.getAuthDiagnosticSnapshot === 'function')
+  ? bridge.getAuthDiagnosticSnapshot()
+  : null;
+
+if (!snap) {
+  emailEl.textContent = 'وحدة Firebase غير مهيأة بعد';
+  provEl.textContent = '—';
+  kindEl.textContent = '—';
+  syncEl.textContent = 'بانتظار تهيئة اتصال Firebase...';
+  matchEl.textContent = '—';
+  return;
+}
+
+if (chkEl) chkEl.checked = Boolean(snap.noBridgeTestMode);
+if (badgeEl) {
+  if (snap.noBridgeTestMode) {
+    badgeEl.textContent = 'مفعّل في هذا التبويب فقط (بدون جسر)';
+    badgeEl.style.background = 'rgba(245, 158, 11, 0.18)';
+    badgeEl.style.color = '#f59e0b';
+  } else {
+    badgeEl.textContent = 'معطّل افتراضياً';
+    badgeEl.style.background = 'rgba(148, 163, 184, 0.16)';
+    badgeEl.style.color = 'var(--text-muted)';
+  }
+}
+
+if (snap.hasFirebaseUser && snap.firebaseEmail) {
+  emailEl.textContent = snap.firebaseEmail;
+  emailEl.style.color = snap.isBridgeSession ? '#f59e0b' : '#10b981';
+} else if (snap.hasFirebaseUser && snap.isAnonymous) {
+  emailEl.textContent = 'جلسة مجهولة (Anonymous — بدون بريد)';
+  emailEl.style.color = '#f59e0b';
+} else {
+  emailEl.textContent = 'غير مصادق عليه في Firebase Auth (currentUser = null)';
+  emailEl.style.color = '#ef4444';
+}
+
+const providerLabels = (snap.providers || []).map(p => {
+  if (p === 'google.com') return 'Google (google.com)';
+  if (p === 'password') return 'البريد وكلمة المرور (password)';
+  return p;
+});
+provEl.textContent = providerLabels.length > 0
+  ? providerLabels.join(' + ')
+  : (snap.isAnonymous ? 'دخول مجهول (anonymous)' : 'لا يوجد مزوّد نشط');
+
+if (snap.sessionKind === 'personal') {
+  kindEl.textContent = '✓ جلسة تعتمد على الحساب الشخصي مباشرة';
+  kindEl.style.color = '#10b981';
+} else if (snap.sessionKind === 'bridge') {
+  kindEl.textContent = '⚠ جلسة تعتمد على حساب الجسر (Bridge Account)';
+  kindEl.style.color = '#f59e0b';
+} else if (snap.sessionKind === 'anonymous') {
+  kindEl.textContent = '⚠ جلسة مجهولة (Anonymous)';
+  kindEl.style.color = '#f59e0b';
+} else {
+  kindEl.textContent = '✕ لا توجد جلسة مصادقة نشطة في Firebase Auth';
+  kindEl.style.color = '#ef4444';
+}
+
+const sh = snap.syncHealth || {};
+const lastSyncTxt = sh.lastSnapshotOrSyncAt
+  ? new Date(sh.lastSnapshotOrSyncAt).toLocaleTimeString('ar-MA')
+  : 'لم تُسجّل بعد';
+if (sh.lastFirestoreError) {
+  syncEl.textContent = `⚠ خطأ Firestore: ${sh.lastFirestoreError}`;
+  syncEl.style.color = '#ef4444';
+} else if (sh.onSnapshotHealthy) {
+  syncEl.textContent = `✓ متصل ومستمع onSnapshot سليم (آخر مزامنة: ${lastSyncTxt})`;
+  syncEl.style.color = '#10b981';
+} else {
+  syncEl.textContent = `بانتظار المزامنة / مستمع onSnapshot غير نشط (آخر مزامنة: ${lastSyncTxt})`;
+  syncEl.style.color = '#f59e0b';
+}
+
+const uiEmail = String(_currentAuthUser?.email || '').trim().toLowerCase();
+const fbEmailLower = String(snap.firebaseEmail || '').trim().toLowerCase();
+if (!uiEmail) {
+  matchEl.textContent = 'واجهة التطبيق: غير مسجّل الدخول حالياً.';
+  matchEl.style.color = 'var(--text-muted)';
+} else if (snap.sessionKind === 'personal' && uiEmail === fbEmailLower) {
+  matchEl.textContent = `تطابق كامل: واجهة التطبيق (${uiEmail}) تطابق هوية Firebase Auth الفعلية (${snap.firebaseEmail}).`;
+  matchEl.style.color = '#10b981';
+} else if (snap.sessionKind === 'bridge') {
+  matchEl.textContent = `فصل واضح: واجهة التطبيق تعرض (${uiEmail}) بينما المصادقة الفعلية في Firebase Auth تتم حالياً عبر حساب الجسر (${snap.firebaseEmail}).`;
+  matchEl.style.color = '#f59e0b';
+} else {
+  matchEl.textContent = `واجهة التطبيق مفتوحة على (${uiEmail})، بينما Firebase Auth حالياً: ${snap.firebaseEmail || 'غير مصادق عليه'}${snap.lastAuthDiagnosticError ? ` — (${snap.lastAuthDiagnosticError})` : ''}.`;
+  matchEl.style.color = '#ef4444';
+}
+
+if (showFeedback) {
+  showToast('تم تحديث قراءة هوية Firebase Auth مباشرة من currentUser', 'info');
+}
+}
+window.refreshAdminAuthDiagnosticUI = refreshAdminAuthDiagnosticUI;
+
+function toggleNoBridgeTestMode(enabled) {
+const nextVal = Boolean(enabled);
+if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.setNoBridgeTestModeEnabled === 'function') {
+  window.__FIREBASE_BRIDGE__.setNoBridgeTestModeEnabled(nextVal);
+} else {
+  try {
+    if (nextVal) sessionStorage.setItem('E_STOCK_NO_BRIDGE_TEST_MODE', '1');
+    else sessionStorage.removeItem('E_STOCK_NO_BRIDGE_TEST_MODE');
+  } catch (e) {}
+}
+refreshAdminAuthDiagnosticUI(false);
+if (nextVal) {
+  showToast('تم تفعيل وضع الاختبار المعزول بدون جسر في هذا التبويب فقط (لا يؤثر على الأجهزة الأخرى).', 'warning');
+} else {
+  showToast('تم تعطيل وضع الاختبار المعزول والعودة إلى الوضع الاعتيادي.', 'info');
+}
+}
+window.toggleNoBridgeTestMode = toggleNoBridgeTestMode;
+
+async function runAdminFirestoreReadProbe() {
+const bridge = window.__FIREBASE_BRIDGE__;
+if (!bridge || typeof bridge.probeFirestorePersonalAccess !== 'function') {
+  showToast('وحدة فحص Firestore غير جاهزة بعد.', 'warning');
+  return;
+}
+const activeEmail = getActiveUserEmail();
+const res = await bridge.probeFirestorePersonalAccess(activeEmail);
+refreshAdminAuthDiagnosticUI(false);
+if (res && res.ok) {
+  const identityLabel = res.isBridgeSession ? `حساب الجسر (${res.firebaseEmail})` : `الحساب الشخصي (${res.firebaseEmail || 'غير معروف'})`;
+  showToast(`✓ نجحت قراءة estock_users/${activeEmail} باستخدام ${identityLabel}`, 'success');
+} else {
+  showToast(`✕ تعذرت قراءة Firestore: ${res?.errorMessage || res?.errorCode || 'خطأ غير معروف'}`, 'error');
+}
+}
+window.runAdminFirestoreReadProbe = runAdminFirestoreReadProbe;
+
+async function runIsolatedNoBridgeLogoutTest() {
+toggleNoBridgeTestMode(true);
+await logoutCurrentUser();
+showToast('تم تسجيل الخروج النظيف من الواجهة ومن Firebase Auth — جرّب الآن تسجيل الدخول الحقيقي عبر Google.', 'info');
+}
+window.runIsolatedNoBridgeLogoutTest = runIsolatedNoBridgeLogoutTest;
 async function submitAuthGateForm() {
 showAuthGateError('');
 const emailEl = document.getElementById('auth-input-email');
@@ -40570,6 +40791,7 @@ window._isSessionAuthenticated = false;
 document.body.classList.add("auth-locked");
 const overlay = document.getElementById("auth-gate-overlay");
 if (overlay) overlay.style.display = "flex";
+if (typeof syncAuthGateNoBridgeBanner === "function") syncAuthGateNoBridgeBanner();
 const emailInput = document.getElementById("auth-input-email");
 if (emailInput) {
 if (!emailInput.value) emailInput.value = PRINCIPAL_ADMIN_EMAIL;
@@ -40644,11 +40866,18 @@ return await _loginPromiseInFlight;
 };
 window.completeUserSessionLogin = completeUserSessionLogin;
 logoutCurrentUser = async function() {
+let isNoBridgeTest = false;
+try { isNoBridgeTest = sessionStorage.getItem("E_STOCK_NO_BRIDGE_TEST_MODE") === "1"; } catch (e) {}
 try {
 if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.flushPendingPush === "function") {
 await window.__FIREBASE_BRIDGE__.flushPendingPush();
 }
 } catch (e) {}
+if (isNoBridgeTest && window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.signOutCloud === "function") {
+try {
+await window.__FIREBASE_BRIDGE__.signOutCloud();
+} catch (e) {}
+}
 window._isSessionAuthenticated = false;
 _lastLoginCompletedEmail = "";
 _lastLoginCompletedAt = 0;
@@ -40681,6 +40910,8 @@ if (el) el.style.display = "none";
 document.body.classList.add("auth-locked");
 const overlay = document.getElementById("auth-gate-overlay");
 if (overlay) overlay.style.display = "flex";
+if (typeof syncAuthGateNoBridgeBanner === "function") syncAuthGateNoBridgeBanner();
+if (typeof refreshAdminAuthDiagnosticUI === "function") refreshAdminAuthDiagnosticUI(false);
 toggleSidebar(false);
 showToast("تم حفظ كافة التعديلات وتسجيل الخروج بنجاح ✓", "info");
 };
@@ -46765,6 +46996,60 @@ let _lastFocusSyncAt = 0;
 let _lastSizeAlertLevel = "";
 let _lastSizeAlertAt = 0;
 let _lastCloudDocSizeStats = null;
+let _lastFirestoreAccessError = null;
+let _lastFirestoreAccessOkAt = 0;
+let _lastAuthDiagError = null;
+const NO_BRIDGE_TEST_STORAGE_KEY = 'E_STOCK_NO_BRIDGE_TEST_MODE';
+
+function isNoBridgeTestModeEnabled() {
+try {
+return sessionStorage.getItem(NO_BRIDGE_TEST_STORAGE_KEY) === '1';
+} catch (e) {
+return false;
+}
+}
+
+function setNoBridgeTestModeEnabled(enabled) {
+try {
+if (enabled) sessionStorage.setItem(NO_BRIDGE_TEST_STORAGE_KEY, '1');
+else sessionStorage.removeItem(NO_BRIDGE_TEST_STORAGE_KEY);
+} catch (e) {}
+if (!enabled) _lastAuthDiagError = null;
+return isNoBridgeTestModeEnabled();
+}
+
+function getAuthDiagnosticSnapshot() {
+const cur = _authInstance ? _authInstance.currentUser : null;
+const fbEmail = cur ? (cur.email || null) : null;
+const isAnon = Boolean(cur && cur.isAnonymous);
+const isBridge = Boolean(fbEmail && fbEmail.toLowerCase() === BRIDGE_SYNC_EMAIL.toLowerCase());
+const providers = (cur && Array.isArray(cur.providerData))
+  ? cur.providerData.map(p => p && p.providerId).filter(Boolean)
+  : [];
+const sessionKind = !cur
+  ? 'none'
+  : (isBridge ? 'bridge' : (isAnon ? 'anonymous' : 'personal'));
+return {
+  sdkReady: Boolean(_authInstance && _dbInstance),
+  hasFirebaseUser: Boolean(cur),
+  firebaseEmail: fbEmail,
+  firebaseUid: cur ? (cur.uid || null) : null,
+  providers,
+  isBridgeSession: isBridge,
+  isAnonymous: isAnon,
+  sessionKind,
+  noBridgeTestMode: isNoBridgeTestModeEnabled(),
+  syncHealth: {
+    onSnapshotHealthy: _onSnapshotHealthy,
+    hasActiveListener: Boolean(_firestoreUnsubscribe),
+    lastSnapshotOrSyncAt: _lastSnapshotOrSyncAt,
+    lastFirestoreAccessOkAt: _lastFirestoreAccessOkAt,
+    lastFirestoreError: _lastFirestoreAccessError
+  },
+  lastAuthDiagnosticError: _lastAuthDiagError,
+  checkedAt: new Date().toISOString()
+};
+}
 
 function measureUtf8ByteLength(str) {
 try {
@@ -46968,6 +47253,23 @@ localStorage.setItem('E_STOCK_USER_PASS_mohamed105@gmail.com', '105105105');
 async function ensureFirebaseAuthSession(targetEmail) {
 await ensureSdkInitialized();
 if (!_authInstance || !_authMod) return null;
+if (isNoBridgeTestModeEnabled()) {
+const cur = _authInstance.currentUser;
+if (cur) {
+const curEmail = String(cur.email || '').trim().toLowerCase();
+const isBridge = curEmail === BRIDGE_SYNC_EMAIL.toLowerCase();
+if (!cur.isAnonymous && curEmail && !isBridge) {
+_lastAuthDiagError = null;
+return cur;
+}
+_lastAuthDiagError = 'وضع الاختبار المعزول: الجلسة الحالية في Firebase Auth هي حساب الجسر وليست الحساب الشخصي';
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
+throw new Error(_lastAuthDiagError);
+}
+_lastAuthDiagError = 'وضع الاختبار المعزول: لا توجد جلسة مصادقة شخصية في Firebase Auth — تم منع الانتقال لحساب الجسر';
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
+throw new Error(_lastAuthDiagError);
+}
 if (_authInstance.currentUser) {
 linkAdminPasswordInBackgroundIfNeeded().catch(() => {});
 return _authInstance.currentUser;
@@ -46999,6 +47301,7 @@ if (anon && anon.user) return anon.user;
 return _authInstance.currentUser;
 }
 async function readUserCloudDocAuthenticated(docKey) {
+try {
 await ensureFirebaseAuthSession(docKey);
 if (!_dbInstance || !_fsMod) {
 throw new Error('لم يتم تهيئة اتصال Firebase بعد');
@@ -47014,20 +47317,63 @@ snap = await _fsMod.getDoc(userDocRef);
 } else {
 snap = await _fsMod.getDoc(userDocRef);
 }
+_lastFirestoreAccessError = null;
+_lastFirestoreAccessOkAt = Date.now();
 return { exists: snap.exists(), data: snap.exists() ? snap.data() : null };
+} catch (err) {
+_lastFirestoreAccessError = `${err?.code ? `${err.code}: ` : ''}${err?.message || String(err)}`;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
+throw err;
+}
 }
 async function writeUserCloudDocAuthenticated(docKey, payloadObj) {
+try {
 await ensureFirebaseAuthSession(docKey);
 if (!_dbInstance || !_fsMod) {
 throw new Error('لم يتم تهيئة اتصال Firebase بعد');
 }
 const userDocRef = _fsMod.doc(_dbInstance, 'estock_users', docKey);
 await _fsMod.setDoc(userDocRef, payloadObj, { merge: true });
+_lastFirestoreAccessError = null;
+_lastFirestoreAccessOkAt = Date.now();
 return true;
+} catch (err) {
+_lastFirestoreAccessError = `${err?.code ? `${err.code}: ` : ''}${err?.message || String(err)}`;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
+throw err;
+}
 }
 window.__FIREBASE_BRIDGE__ = {
 isReady: true,
 ensureFirebaseAuthSession,
+getAuthDiagnosticSnapshot,
+isNoBridgeTestModeEnabled,
+setNoBridgeTestModeEnabled,
+async probeFirestorePersonalAccess(email) {
+const docKey = String(email || 'mohamed105@gmail.com').trim().toLowerCase();
+try {
+const res = await readUserCloudDocAuthenticated(docKey);
+const diag = getAuthDiagnosticSnapshot();
+return {
+  ok: true,
+  exists: Boolean(res && res.exists),
+  docKey,
+  firebaseEmail: diag.firebaseEmail,
+  isBridgeSession: diag.isBridgeSession,
+  providers: diag.providers
+};
+} catch (err) {
+const diag = getAuthDiagnosticSnapshot();
+return {
+  ok: false,
+  docKey,
+  firebaseEmail: diag.firebaseEmail,
+  isBridgeSession: diag.isBridgeSession,
+  errorCode: err?.code || '',
+  errorMessage: err?.message || String(err)
+};
+}
+},
 async flushPendingPush() {
 if (_activePushPromise) {
 try { await _activePushPromise; } catch (e) {}
@@ -47213,6 +47559,7 @@ if (_dbInstance && _fsMod && !_firestoreUnsubscribe) {
 const userDocRef = _fsMod.doc(_dbInstance, 'estock_users', docKey);
 _firestoreUnsubscribe = _fsMod.onSnapshot(userDocRef, (docSnap) => {
 _onSnapshotHealthy = true;
+_lastFirestoreAccessError = null;
 _lastSnapshotOrSyncAt = Date.now();
 if (docSnap.metadata && docSnap.metadata.hasPendingWrites) return;
 if (docSnap.exists()) {
@@ -47251,15 +47598,18 @@ showToast('🔄 تمت مزامنة التحديثات الجديدة من جه�
 }
 }, (snapErr) => {
 _onSnapshotHealthy = false;
+_lastFirestoreAccessError = `${snapErr?.code ? `${snapErr.code}: ` : ''}${snapErr?.message || String(snapErr)}`;
 if (_firestoreUnsubscribe) {
 try { _firestoreUnsubscribe(); } catch (unsubErr) {}
 _firestoreUnsubscribe = null;
 }
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 console.warn('onSnapshot listener dropped, fallback sync armed:', snapErr);
 });
 }
 } finally {
 _syncInProgress = false;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 }
 },
 getLastCloudDocSizeStats() {
@@ -47277,8 +47627,16 @@ async signInWithGoogle() {
 await ensureSdkInitialized();
 const googleProvider = new _authMod.GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+try {
 const res = await _authMod.signInWithPopup(_authInstance, googleProvider);
+_lastAuthDiagError = null;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 return res.user;
+} catch (err) {
+_lastAuthDiagError = `${err?.code ? `${err.code}: ` : ''}${err?.message || String(err)}`;
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
+throw err;
+}
 },
 async signInWithEmailPassword(email, password) {
 await ensureSdkInitialized();
@@ -47350,6 +47708,7 @@ console.warn('Initial cloud sync note:', e);
 }
 if (_authMod && _authInstance) {
 _authMod.onAuthStateChanged(_authInstance, async (fbUser) => {
+if (typeof window.refreshAdminAuthDiagnosticUI === 'function') window.refreshAdminAuthDiagnosticUI(false);
 if (fbUser && fbUser.email && fbUser.email !== BRIDGE_SYNC_EMAIL && document.body.classList.contains('auth-locked')) {
 await completeUserSessionLogin({
 email: fbUser.email,
