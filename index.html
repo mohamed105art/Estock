@@ -8300,6 +8300,514 @@ select.form-control {
   text-align: left;
 }
 
+/* ============================================================================
+   STAGE 3A: COLLECTIVE LIST DISTRIBUTION (لائحة التوزيع الجماعية)
+   ============================================================================ */
+.issuance-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+.issuance-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.35;
+}
+.issuance-mode-btn:hover {
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.1);
+}
+.issuance-mode-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.collective-edit-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--text-main);
+  font-size: 0.82rem;
+}
+.collective-section-card {
+  background: var(--bg-surface, var(--bg-card));
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.collective-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.collective-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.collective-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.collective-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.collective-col-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  color: var(--text-main);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  min-height: 36px;
+}
+.collective-col-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+  margin: 0;
+}
+.collective-summary-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  margin-top: 12px;
+}
+.collective-summary-items-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.collective-summary-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  flex-wrap: wrap;
+}
+.collective-summary-item-chip.is-deficit {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.1);
+}
+.collective-voucher-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  white-space: nowrap;
+}
+.collective-qty-custom-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+.collective-qty-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.73rem;
+}
+.collective-qty-mini-row input {
+  width: 64px;
+  height: 30px;
+  padding: 2px 6px;
+  text-align: center;
+  font-weight: 800;
+}
+@media (max-width: 768px) {
+  .issuance-mode-switch {
+    grid-template-columns: 1fr;
+  }
+  .collective-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .collective-toolbar-group {
+    width: 100%;
+  }
+  .collective-toolbar-group .btn,
+  .collective-toolbar-group select.form-control {
+    min-height: 40px;
+  }
+}
+
+/* ============================================================================
+   STAGE 3B: COLLECTIVE A4 SIGNATURE SHEET PREVIEW & PRINT ISOLATION
+============================================================================ */
+.collective-preview-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.collective-preview-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.collective-preview-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.collective-preview-group-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+.collective-seg-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.collective-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.collective-seg-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 800;
+}
+.collective-preview-stage {
+  background: #cbd5e1;
+  padding: 18px 14px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 68vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+[data-theme="dark"] .collective-preview-stage {
+  background: #0b1120;
+}
+.collective-a4-sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 272mm;
+  background: #ffffff !important;
+  color: #000000 !important;
+  color-scheme: light;
+  direction: rtl;
+  font-family: "Tajawal", "Cairo", "Segoe UI", Arial, sans-serif;
+  padding: 10mm 11mm;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+  border-radius: 4px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.collective-a4-sheet.is-landscape {
+  width: 297mm;
+  min-height: 185mm;
+}
+.collective-a4-header-banner {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.collective-a4-header-banner img {
+  width: 100%;
+  max-height: 92px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.collective-a4-title-box {
+  border: 2px solid #0f172a;
+  background: #f8fafc !important;
+  border-radius: 4px;
+  padding: 7px 12px;
+  text-align: center;
+  margin-bottom: 8px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.collective-a4-title-main {
+  font-size: 13pt;
+  font-weight: 900;
+  color: #0f172a !important;
+  line-height: 1.35;
+  margin: 0;
+}
+.collective-a4-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #1e293b !important;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff !important;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.collective-a4-items-summary {
+  background: #f1f5f9 !important;
+  border: 1px solid #1e293b;
+  border-radius: 3px;
+  padding: 6px 10px;
+  margin-bottom: 9px;
+  font-size: 8.8pt;
+  color: #0f172a !important;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.collective-a4-items-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 3px;
+}
+.collective-a4-item-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  background: #ffffff !important;
+  border: 1px solid #94a3b8;
+  border-radius: 3px;
+  font-size: 8.3pt;
+  font-weight: 700;
+  color: #0f172a !important;
+}
+.collective-sign-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #000000 !important;
+  background: #ffffff !important;
+  margin-bottom: 8px;
+}
+.collective-sign-table thead {
+  display: table-header-group;
+}
+.collective-sign-table tfoot {
+  display: table-footer-group;
+}
+.collective-sign-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.collective-sign-table th {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  padding: 7px 6px;
+  font-size: 9pt;
+  font-weight: 900;
+  text-align: center;
+  vertical-align: middle;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.collective-sign-table td {
+  border: 1px solid #1e293b !important;
+  padding: 6px 7px;
+  height: 40px;
+  min-height: 40px;
+  font-size: 9pt;
+  color: #000000 !important;
+  background: #ffffff !important;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.collective-sign-table tbody tr:nth-child(even) td {
+  background: #fafafa !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.collective-sign-table td.col-idx {
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.collective-sign-table td.col-name {
+  font-weight: 800;
+  text-align: right;
+}
+.collective-sign-table td.col-role {
+  text-align: right;
+  font-size: 8.5pt;
+}
+.collective-sign-table td.col-qty {
+  text-align: center;
+  font-weight: 700;
+  font-size: 8.4pt;
+  line-height: 1.35;
+}
+.collective-sign-table td.col-notes {
+  text-align: right;
+  font-size: 8.2pt;
+}
+.collective-sign-table td.col-sign {
+  text-align: center;
+}
+.collective-a4-totals-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1.5px solid #0f172a;
+  background: #f1f5f9 !important;
+  padding: 6px 10px;
+  font-size: 9pt;
+  font-weight: 900;
+  color: #0f172a !important;
+  margin-bottom: 12px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.collective-a4-signatures-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 8px;
+  margin-bottom: 8px;
+  font-size: 9pt;
+  color: #0f172a !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.collective-a4-sign-box {
+  border: 1px dashed #64748b;
+  border-radius: 4px;
+  padding: 8px 10px 28px 10px;
+  min-height: 62px;
+}
+.collective-a4-footer-banner {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid #cbd5e1;
+  text-align: center;
+}
+.collective-a4-footer-banner img {
+  width: 100%;
+  max-height: 58px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.collective-a4-secret-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  color: #475569 !important;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 768px) {
+  .collective-preview-stage {
+    justify-content: flex-start;
+    padding: 10px;
+  }
+  .collective-a4-sheet {
+    min-width: 680px;
+    padding: 14px;
+    min-height: auto;
+  }
+  .collective-a4-sheet.is-landscape {
+    min-width: 860px;
+  }
+}
+
 @media print {
   #storage-sustainability-studio,
   #admin-auth-diagnostic-box,
@@ -8308,9 +8816,49 @@ select.form-control {
   .toast-container,
   #toast-container,
   .v82-audit-status-banner-compact,
-  .mobile-select-all-bar {
+  .mobile-select-all-bar,
+  .collective-preview-toolbar,
+  .no-print {
     display: none !important;
     visibility: hidden !important;
+  }
+  #print-sandbox-area.is-collective-print {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #print-sandbox-area.is-collective-print .collective-a4-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #print-sandbox-area.is-collective-print .collective-sign-table thead {
+    display: table-header-group !important;
+  }
+  #print-sandbox-area.is-collective-print .collective-sign-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #print-sandbox-area.is-collective-print .collective-sign-table th,
+  #print-sandbox-area.is-collective-print .collective-a4-title-box,
+  #print-sandbox-area.is-collective-print .collective-a4-items-summary,
+  #print-sandbox-area.is-collective-print .collective-a4-totals-row,
+  #print-sandbox-area.is-collective-print .collective-sign-table tbody tr:nth-child(even) td {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }
 </style>
@@ -8797,10 +9345,32 @@ VIEW 2: تسليم جديد (issuance-view)
 <span id="issuance-pending-orders-badge" class="pending-orders-badge" style="display: none;">0</span>
 </button>
 </div>
+<!-- شريط تنبيه وضع تعديل اللائحة الجماعية -->
+<div id="collective-edit-mode-banner" class="collective-edit-banner">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 800;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" style="flex-shrink:0;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+<span id="collective-edit-mode-label">وضع تعديل اللائحة الجماعية</span>
+</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="cancelCollectiveEditMode()" style="min-height: 34px; font-size: 0.76rem;">
+<span>إلغاء التعديل</span>
+</button>
+</div>
+<!-- مفتاح التبديل بين إشهاد فردي ولائحة التوزيع الجماعية -->
+<div id="issuance-mode-switch-bar" class="issuance-mode-switch" role="tablist" aria-label="اختيار نمط التوزيع">
+<button type="button" id="btn-issuance-mode-individual" class="issuance-mode-btn active" role="tab" aria-selected="true" onclick="setIssuanceMode('individual')">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+<span>إشهاد فردي / لجهة</span>
+</button>
+<button type="button" id="btn-issuance-mode-collective" class="issuance-mode-btn" role="tab" aria-selected="false" onclick="setIssuanceMode('collective')">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span>توزيع عبر لائحة جماعية (جدول توقيعات)</span>
+<span id="collective-mode-count-pill" class="badge badge-subtle tabular-nums" style="display: none; font-size: 0.7rem;">0</span>
+</button>
+</div>
 <!-- حاوية الحقول الموحدة عمودياً بعرض متناسق -->
 <div class="issuance-form-container">
 <input type="hidden" id="voucher-num-input" />
-<div class="issuance-top-grid">
+<div id="issuance-individual-top-grid" class="issuance-top-grid">
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" for="voucher-date-input"><span class="req-star">*</span> تاريخ التسليم</label>
 <input type="date" id="voucher-date-input" class="form-control" required />
@@ -8821,9 +9391,38 @@ VIEW 2: تسليم جديد (issuance-view)
 </div>
 </div>
 </div>
+<!-- بيانات رأس اللائحة الجماعية (تظهر فقط في وضع اللائحة الجماعية) -->
+<div id="collective-header-panel" class="collective-section-card" style="display: none; margin-top: 0; margin-bottom: 14px;">
+<div class="collective-section-head">
+<div class="collective-section-title">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+<span>1. بيانات رأس اللائحة الجماعية</span>
+</div>
+<span class="badge badge-subtle" style="font-size: 0.71rem;">تُنسب إحصائياً للجهة الرئيسية</span>
+</div>
+<div class="issuance-top-grid">
+<div class="form-group" style="margin-bottom: 0;">
+<label class="form-label" for="collective-date-input"><span class="req-star">*</span> تاريخ التوزيع</label>
+<input type="date" id="collective-date-input" class="form-control" onchange="onCollectiveDateChange(this.value)" />
+</div>
+<div class="form-group" style="margin-bottom: 0;">
+<label class="form-label" for="collective-entity-select"><span class="req-star">*</span> الجهة الرئيسية</label>
+<select id="collective-entity-select" class="form-control" onchange="onCollectiveEntityChange()">
+<option value="">-- اختر الجهة الرئيسية --</option>
+</select>
+<div id="collective-entity-custom-wrap" style="display: none; margin-top: 6px;">
+<input type="text" id="collective-entity-custom-input" class="form-control" placeholder="اكتب اسم الجهة الرئيسية..." oninput="onCollectiveCustomEntityInput(this.value)" />
+</div>
+</div>
+<div class="form-group" style="margin-bottom: 0;">
+<label class="form-label" for="collective-title-input">عنوان / موضوع اللائحة</label>
+<input type="text" id="collective-title-input" class="form-control" placeholder="مثال: لائحة تسليم لوازم معلوماتية لموظفي المديرية الإقليمية للعدل بسطات" oninput="onCollectiveTitleInput(this.value)" />
+</div>
+</div>
+</div>
 <div class="cart-add-panel">
 <div style="font-weight: 800; font-size: 0.96rem; color: var(--text-main); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-<span>إضافة مادة إلى سلة الإشهاد</span>
+<span id="cart-panel-heading-label">إضافة مادة إلى سلة الإشهاد</span>
 <span class="badge badge-subtle" id="cart-summary-badge">0 مادة بالسلة</span>
 </div>
 <div class="issuance-vertical-stack">
@@ -8924,7 +9523,149 @@ title="مسح البحث">&times;</button>
 </table>
 </div>
 </div>
-<div class="accordion-box" style="margin-top: 4px;">
+<!-- مساحة بناء اللائحة الجماعية وقوائم الموظفين (تظهر فقط في وضع اللائحة الجماعية) -->
+<div id="collective-builder-panel" style="display: none;">
+<div class="collective-section-card">
+<div class="collective-section-head">
+<div class="collective-section-title">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span>2. بناء لائحة الموظفين المستفيدين</span>
+</div>
+<span id="collective-selected-count-badge" class="badge badge-primary tabular-nums" style="font-size: 0.74rem;">0 / 0 محدد</span>
+</div>
+<!-- شريط القوالب المحفوظة واللصق الجماعي الذكي -->
+<div class="collective-toolbar-row">
+<div class="collective-toolbar-group" style="flex: 1 1 280px;">
+<select id="collective-template-select" class="form-control" style="flex: 1 1 200px; min-width: 190px; height: 38px; font-size: 0.8rem;">
+<option value="">-- اختر لائحة موظفين محفوظة --</option>
+</select>
+<button type="button" class="btn btn-outline btn-sm" onclick="applySelectedCollectiveTemplate()" style="min-height: 38px; font-size: 0.77rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<span>تطبيق القالب</span>
+</button>
+</div>
+<div class="collective-toolbar-group">
+<button type="button" class="btn btn-outline btn-sm" onclick="saveCurrentCollectiveAsTemplate()" style="min-height: 38px; font-size: 0.77rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+<span>حفظ كقالب جديد</span>
+</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openCollectiveTemplatesModal()" style="min-height: 38px; font-size: 0.77rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span>إدارة القوالب</span>
+</button>
+<button type="button" class="btn btn-outline btn-sm" id="btn-toggle-collective-paste" onclick="toggleCollectiveBulkPasteDrawer()" style="min-height: 38px; font-size: 0.77rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+<span>لصق جماعي (Word / Excel)</span>
+</button>
+</div>
+</div>
+<!-- درج اللصق الجماعي الذكي -->
+<div id="collective-bulk-paste-drawer" style="display: none; background: var(--bg-muted); border: 1px dashed var(--border-subtle); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+<label for="collective-bulk-paste-input" style="font-size: 0.79rem; font-weight: 800; color: var(--text-main); margin: 0;">الصق قائمة الموظفين (سطر لكل موظف — يدعم الفواصل: | أو Tab أو - لاستخراج الصفة/المصلحة تلقائياً):</label>
+<span id="collective-bulk-paste-count" class="badge badge-subtle tabular-nums" style="font-size: 0.71rem;">0 سطر جاهز</span>
+</div>
+<textarea id="collective-bulk-paste-input" class="form-control" rows="4" placeholder="مثال:&#10;أحمد بنعلي | مصلحة الموارد البشرية&#10;فاطمة الزهراء الإدريسي - مصلحة التجهيز&#10;يوسف العمراني" oninput="updateCollectiveBulkPastePreview()"></textarea>
+<div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+<button type="button" class="btn btn-outline btn-sm" onclick="clearCollectiveBulkPasteInput()" style="min-height: 36px;">مسح النص</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="applyCollectiveBulkPaste()" style="min-height: 36px; font-weight: 800;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+<span>تحويل وإضافة للائحة</span>
+</button>
+</div>
+</div>
+<!-- شريط ضبط الكميات الموحدة والتحكم اليدوي -->
+<div class="collective-toolbar-row" style="padding: 8px 10px; border-radius: 9px; background: var(--bg-muted); border: 1px solid var(--border-subtle);">
+<div class="collective-toolbar-group">
+<label class="collective-col-toggle" style="background: var(--bg-card);">
+<input type="checkbox" id="collective-uniform-qty-toggle" checked onchange="onCollectiveUniformQtyToggle(this.checked)" />
+<span>كمية موحدة لكل مستفيد (حسب السلة)</span>
+</label>
+<label class="collective-col-toggle" style="background: var(--bg-card);">
+<input type="checkbox" id="collective-check-all" checked onchange="toggleAllCollectiveRecipients(this.checked)" />
+<span>تحديد الكل</span>
+</label>
+</div>
+<div class="collective-toolbar-group">
+<button type="button" class="btn btn-primary btn-sm" onclick="addCollectiveRecipientRow()" style="min-height: 36px; font-size: 0.78rem; font-weight: 800;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+<span>إضافة موظف يدوياً</span>
+</button>
+</div>
+</div>
+<!-- جدول الموظفين المستفيدين (متجاوب: جدول على الحاسوب وبطاقات مدمجة على الهاتف) -->
+<div class="table-scroll-wrapper">
+<table id="collective-recipients-table" class="data-table mobile-card-table">
+<thead>
+<tr>
+<th class="col-compact" style="width: 44px; text-align: center;">شمل</th>
+<th class="col-compact" style="width: 40px; text-align: center;">ر.ت</th>
+<th style="min-width: 190px;">الاسم الكامل للمستفيد</th>
+<th style="min-width: 165px;">الصفة / المصلحة</th>
+<th style="min-width: 150px; text-align: center;">الكمية</th>
+<th style="min-width: 130px;">ملاحظات</th>
+<th class="col-compact" style="width: 120px; text-align: center;">الترتيب والحذف</th>
+</tr>
+</thead>
+<tbody id="collective-recipients-tbody">
+<tr>
+<td colspan="7" style="text-align: center; padding: 22px; color: var(--text-muted);">
+لم تتم إضافة أي موظف بعد. اختر قالباً محفوظاً أو استخدم اللصق الجماعي أو أضف موظفاً يدوياً.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- إعدادات أعمدة الطباعة المحفوظة مع السجل (تجهيز للدفعة 3B) -->
+<div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<span style="font-size: 0.78rem; font-weight: 800; color: var(--text-secondary);">أعمدة ورقة التوقيعات (تُحفظ مع السجل):</span>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+<label class="collective-col-toggle">
+<input type="checkbox" id="collective-col-index" checked onchange="onCollectiveColumnToggle('showIndex', this.checked)" />
+<span>الرقم الترتيبي (ر.ت)</span>
+</label>
+<label class="collective-col-toggle">
+<input type="checkbox" id="collective-col-role" checked onchange="onCollectiveColumnToggle('showRole', this.checked)" />
+<span>الصفة / المصلحة</span>
+</label>
+<label class="collective-col-toggle">
+<input type="checkbox" id="collective-col-qty" checked onchange="onCollectiveColumnToggle('showQty', this.checked)" />
+<span>الكمية</span>
+</label>
+<label class="collective-col-toggle">
+<input type="checkbox" id="collective-col-notes" onchange="onCollectiveColumnToggle('showNotes', this.checked)" />
+<span>الملاحظات</span>
+</label>
+</div>
+</div>
+<!-- شريط الملخص الحي ومقارنة الرصيد قبل الاعتماد -->
+<div id="collective-live-summary-bar" class="collective-summary-strip"></div>
+<!-- أزرار اعتماد اللائحة الجماعية والمعاينة -->
+<div id="collective-bottom-actions-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+<button type="button" class="btn btn-outline" onclick="resetCollectiveWorkspace(false)" style="min-height: 42px; font-weight: 700;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+<span>تفريغ اللائحة</span>
+</button>
+<button type="button" class="btn btn-outline" onclick="previewCurrentCollectiveSheet()" style="min-height: 42px; font-weight: 700;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>معاينة الطباعة (A4)</span>
+</button>
+</div>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+<button type="button" id="btn-commit-collective-list" class="btn btn-primary" onclick="commitCollectiveDistribution(false)" style="min-height: 44px; padding: 0 18px; font-weight: 800; font-size: 0.88rem;">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+<span id="btn-commit-collective-label">اعتماد وحفظ اللائحة الجماعية وخصم المخزون</span>
+</button>
+<button type="button" id="btn-commit-print-collective-list" class="btn btn-success" onclick="commitCollectiveDistribution(true)" style="min-height: 44px; padding: 0 16px; font-weight: 800; font-size: 0.86rem;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>حفظ وطباعة (A4)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div id="issuance-order-context-accordion" class="accordion-box" style="margin-top: 4px;">
 <button type="button" class="accordion-header-btn" onclick="toggleOrderContextAccordion()">
 <span style="display: flex; align-items: center; gap: 8px;">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -9054,6 +9795,114 @@ style="background: rgba(14, 165, 233, 0.14); color: #38bdf8; border: 1.5px solid
 </div>
 <div class="modal-footer" style="display: flex; justify-content: flex-end;">
 <button type="button" class="btn btn-secondary btn-sm" onclick="closePendingOrdersModal()">إغلاق</button>
+</div>
+</div>
+</div>
+<!-- نافذة إدارة قوائم الموظفين المحفوظة (Saved Templates) -->
+<div id="collective-templates-modal" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeCollectiveTemplatesModal()">
+<div class="modal-card" style="max-width: 720px; width: 94%;" onclick="event.stopPropagation()">
+<div class="modal-header" style="display: flex; align-items: center; justify-content: space-between;">
+<div style="display: flex; align-items: center; gap: 8px;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<h3 class="modal-title" style="margin: 0; font-size: 1rem; font-weight: 900;">إدارة قوائم الموظفين المحفوظة</h3>
+</div>
+<button type="button" class="sidebar-close-btn" onclick="closeCollectiveTemplatesModal()" aria-label="إغلاق">&times;</button>
+</div>
+<div class="modal-body" style="padding: 14px 16px; max-height: 76vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;">
+<div style="background: var(--bg-muted); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px;">
+<div style="font-size: 0.84rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px;" id="collective-tpl-form-title">إنشاء / تعديل قالب لائحة موظفين</div>
+<input type="hidden" id="collective-tpl-edit-id" value="" />
+<div class="grid-2" style="gap: 10px; margin-bottom: 10px;">
+<div class="form-group" style="margin-bottom: 0;">
+<label class="form-label" for="collective-tpl-name">اسم القالب</label>
+<input type="text" id="collective-tpl-name" class="form-control" placeholder="مثال: موظفو المديرية الإقليمية بسطات" />
+</div>
+<div class="form-group" style="margin-bottom: 0;">
+<label class="form-label" for="collective-tpl-entity">الجهة المرتبطة</label>
+<select id="collective-tpl-entity" class="form-control">
+<option value="">-- كافة الجهات / اختياري --</option>
+</select>
+</div>
+</div>
+<div class="form-group" style="margin-bottom: 10px;">
+<label class="form-label" for="collective-tpl-members">أسماء الموظفين (سطر لكل موظف — يدعم: الاسم | الصفة / المصلحة)</label>
+<textarea id="collective-tpl-members" class="form-control" rows="5" placeholder="أحمد بنعلي | مصلحة الموارد البشرية&#10;خديجة المنصوري | مصلحة التجهيز"></textarea>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+<button type="button" class="btn btn-outline btn-sm" onclick="resetCollectiveTemplateForm()" style="min-height: 36px;">قالب جديد</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="saveCollectiveTemplateFromModal()" style="min-height: 36px; font-weight: 800;">حفظ القالب</button>
+</div>
+</div>
+<div>
+<div style="font-size: 0.82rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px;">القوالب المحفوظة حالياً:</div>
+<div id="collective-templates-modal-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+</div>
+</div>
+<div class="modal-footer" style="display: flex; justify-content: flex-end;">
+<button type="button" class="btn btn-secondary btn-sm" onclick="closeCollectiveTemplatesModal()">إغلاق</button>
+</div>
+</div>
+</div>
+<!-- نافذة معاينة وطباعة ورقة التوقيعات الجماعية الرسمية (A4) وتصدير Excel (.xlsx) -->
+<div id="collective-print-preview-modal" class="modal-overlay no-print" style="display: none;" onclick="if(event.target === this) closeCollectivePrintPreviewModal()">
+<div class="modal-card" style="max-width: 1060px; width: 96%; max-height: 94vh; display: flex; flex-direction: column;" onclick="event.stopPropagation()">
+<div class="modal-header" style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink: 0;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<h3 class="modal-title" id="collective-print-preview-title" style="margin: 0; font-size: 0.98rem; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">معاينة ورقة التوقيعات الجماعية الرسمية (A4)</h3>
+</div>
+<button type="button" class="sidebar-close-btn" onclick="closeCollectivePrintPreviewModal()" aria-label="إغلاق">&times;</button>
+</div>
+<div class="collective-preview-toolbar no-print">
+<div class="collective-preview-controls-row">
+<div class="collective-preview-group" role="group" aria-label="أعمدة جدول التوقيعات">
+<span class="collective-preview-group-label">الأعمدة:</span>
+<label class="collective-col-toggle">
+<input type="checkbox" id="cpv-col-index" checked onchange="onCollectivePreviewOptChange('showIndex', this.checked)" />
+<span>ر.ت</span>
+</label>
+<label class="collective-col-toggle">
+<input type="checkbox" id="cpv-col-role" checked onchange="onCollectivePreviewOptChange('showRole', this.checked)" />
+<span>الصفة / المصلحة</span>
+</label>
+<label class="collective-col-toggle">
+<input type="checkbox" id="cpv-col-qty" checked onchange="onCollectivePreviewOptChange('showQty', this.checked)" />
+<span>الكمية</span>
+</label>
+<label class="collective-col-toggle">
+<input type="checkbox" id="cpv-col-notes" onchange="onCollectivePreviewOptChange('showNotes', this.checked)" />
+<span>الملاحظات</span>
+</label>
+</div>
+<div class="collective-preview-group" role="group" aria-label="اتجاه الورقة وصفوف فارغة">
+<span class="collective-preview-group-label">الورقة:</span>
+<div class="collective-seg-group">
+<button type="button" id="cpv-orient-portrait" class="collective-seg-btn active" onclick="onCollectivePreviewOptChange('orientation', 'portrait')">A4 عمودي</button>
+<button type="button" id="cpv-orient-landscape" class="collective-seg-btn" onclick="onCollectivePreviewOptChange('orientation', 'landscape')">A4 أفقي</button>
+</div>
+<span class="collective-preview-group-label" style="margin-right: 4px;">صفوف إضافية:</span>
+<div class="collective-seg-group">
+<button type="button" id="cpv-blank-0" class="collective-seg-btn active" onclick="onCollectivePreviewOptChange('extraBlankRows', 0)">بدون</button>
+<button type="button" id="cpv-blank-3" class="collective-seg-btn" onclick="onCollectivePreviewOptChange('extraBlankRows', 3)">+3 صفوف</button>
+<button type="button" id="cpv-blank-5" class="collective-seg-btn" onclick="onCollectivePreviewOptChange('extraBlankRows', 5)">+5 صفوف</button>
+</div>
+</div>
+</div>
+<div class="collective-preview-controls-row" style="justify-content: flex-end; gap: 8px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="exportPreviewCollectiveSheetXlsx()" style="min-height: 38px; font-weight: 800; color: #10b981; border-color: rgba(16, 185, 129, 0.45);">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line><line x1="12" y1="9" x2="12" y2="21"></line></svg>
+<span>تصدير Excel (.xlsx)</span>
+</button>
+<button type="button" class="btn btn-success btn-sm" onclick="triggerCollectiveSheetPrint()" style="min-height: 38px; padding: 0 18px; font-weight: 800;">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>طباعة الورقة (A4)</span>
+</button>
+</div>
+</div>
+<div id="collective-preview-paper-stage" class="collective-preview-stage"></div>
+<div class="modal-footer no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+<span style="font-size: 0.76rem; color: var(--text-muted);">الورقة معزولة تلقائياً بخلفية بيضاء نقية وحدود طباعة حادة مع تكرار رأس الجدول.</span>
+<button type="button" class="btn btn-secondary btn-sm" onclick="closeCollectivePrintPreviewModal()">إغلاق المعاينة</button>
 </div>
 </div>
 </div>
@@ -9477,7 +10326,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 </button>
 <button type="button" class="btn btn-outline btn-sm" onclick="exportAiReportCSV()" style="font-size: 0.8rem; padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px;">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-<span>تصدير سريع CSV</span>
+<span>تصدير سريع Excel (.xlsx)</span>
 </button>
 <button type="button" class="btn btn-primary btn-sm" onclick="printAiAnalysisReport()" style="font-size: 0.8rem; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -14371,7 +15220,10 @@ if (search) {
 const sCode = (t.secretCode || generateCertSecretCode(t));
 const vId = (t.id || '');
 const opId = (t.operationId || '');
-const matchVoucherMeta = fuzzyMatch(`${vId} ${opId} ${sCode} ${t.recipient || ''} ${t.destination || ''} ${t.reason || ''}`, search);
+const colMetaText = t.collectiveList
+? `${t.collectiveList.title || ''} ${t.collectiveList.entity || ''} ${(t.collectiveList.recipients || []).map(r => `${r?.name || ''} ${r?.role || ''} ${r?.notes || ''}`).join(' ')}`
+: '';
+const matchVoucherMeta = fuzzyMatch(`${vId} ${opId} ${sCode} ${t.recipient || ''} ${t.destination || ''} ${t.reason || ''} ${colMetaText}`, search);
 const matchItem = (t.items || []).some(i => fuzzyMatch(`${i.name || ''} ${i.category || ''} ${i.notes || ''}`, search));
 if (searchScope === 'items') return matchItem;
 if (searchScope === 'vouchers') return matchVoucherMeta;
@@ -14440,6 +15292,26 @@ const items = t.items || [];
 const catCount = new Set(items.map(i => i.category || 'عام')).size;
 const totalQty = items.reduce((sum, i) => sum + (i.qty || 1), 0);
 const secretCodeStr = escapeHtml(t.secretCode || generateCertSecretCode(t));
+const isCollective = t.voucherType === 'collective_list' && t.collectiveList;
+const colRecipientsCount = isCollective
+? (t.collectiveList.recipients || []).filter(r => r && r.checked !== false).length
+: 0;
+const recipientCellHtml = isCollective
+? `<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<span class="collective-voucher-badge">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+<span>لائحة جماعية • ${colRecipientsCount} مستفيداً</span>
+</span>
+</div>
+<strong>${escapeHtml(t.collectiveList.title || t.recipient)}</strong>
+</div>`
+: `<strong>${escapeHtml(t.recipient)}</strong>`;
+const reuseBtnHtml = isCollective
+? `<button class="btn-icon square-action-btn" onclick="reuseCollectiveVoucher('${t.id}')" title="إعادة استخدام اللائحة (نفس الجهة والموظفين لتوزيع جديد)" aria-label="إعادة استخدام اللائحة" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+</button>`
+: '';
 return `
 <tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}">
 <td class="col-compact m-col-check" style="text-align: center;">
@@ -14449,7 +15321,7 @@ return `
 </label>
 </td>
 <td class="col-compact tabular-nums" data-label="تاريخ التسليم" style="font-weight: 600;"><span class="bidi-nowrap">${escapeHtml(t.isoDate || t.date)}</span></td>
-<td class="sticky-id-col m-col-full" data-label="المستفيد"><strong>${escapeHtml(t.recipient)}</strong></td>
+<td class="sticky-id-col m-col-full" data-label="${isCollective ? 'اللائحة الجماعية' : 'المستفيد'}">${recipientCellHtml}</td>
 <td class="m-col-full" data-label="الجهة">${escapeHtml(t.destination)}</td>
 <td class="col-compact" data-label="عدد الأصناف" style="text-align: center;"><span class="badge badge-subtle">${catCount} صنف</span></td>
 <td class="col-compact" data-label="مجموع المواد" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong></td>
@@ -14462,7 +15334,8 @@ return `
 <rect x="6" y="14" width="12" height="8"></rect>
 </svg>
 </button>
-<button class="btn-icon square-action-btn" onclick="openEditVoucherModal('${t.id}')" title="تعديل العملية" aria-label="تعديل">
+${reuseBtnHtml}
+<button class="btn-icon square-action-btn" onclick="openEditVoucherModal('${t.id}')" title="${isCollective ? 'تعديل اللائحة الجماعية' : 'تعديل العملية'}" aria-label="تعديل">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
@@ -31799,7 +32672,7 @@ if (elDestName) {
 elDestName.textContent = topBen.label;
 elDestName.title = topBen.label;
 }
-if (elDestSub) elDestSub.textContent = `المعدل: ${topBen.avgAnnual}/سنة (24:${topBen.q2024} | 25:${topBen.q2025} | 26:${topBen.q2026})`;
+if (elDestSub) elDestSub.innerHTML = `المعدل: ${topBen.avgAnnual}/سنة <span class="bidi-nowrap">(24:${topBen.q2024} | 25:${topBen.q2025} | 26:${topBen.q2026})</span>`;
 if (elTopDestPct) elTopDestPct.textContent = `${topBen.sharePct}% من العام`;
 } else {
 if (elDestName) elDestName.textContent = "لا توجد عمليات";
@@ -31811,7 +32684,7 @@ const elItemName = document.getElementById("ai-kpi-top-item-name");
 const elItemSub = document.getElementById("ai-kpi-top-item-sub");
 if (topItem && topItem.proposedQuota > 0) {
 if (elItemName) {
-elItemName.textContent = topItem.shortRef || topItem.name;
+elItemName.innerHTML = `<span class="bidi-tech-name">${escapeHtml(topItem.shortRef || topItem.name)}</span>`;
 elItemName.title = formatItemDisplayText(topItem);
 }
 if (elItemSub) elItemSub.textContent = `الحصة المقترحة: ${topItem.proposedQuota} | المعدل السنوي: ${topItem.avgAnnual}`;
@@ -32037,17 +32910,17 @@ const stopped2026Items = analytics.rows.filter(r => r.stateCode === "stopped_in_
 const card1Title = urgentList.closest(".card")?.querySelector(".card-title");
 if (card1Title) {
 card1Title.style.color = "#0284c7";
-card1Title.innerHTML = `🔥 أولويات الصفقة السنوية (المواد النشطة المستمرة حتى 2026 — ${continuingItems.length} مادة)`;
+card1Title.innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span>أولويات الصفقة السنوية (المواد النشطة المستمرة حتى 2026 — ${continuingItems.length} مادة)</span></span>`;
 }
 const card2Title = dormantList.closest(".card")?.querySelector(".card-title");
 if (card2Title) {
 card2Title.style.color = "#f59e0b";
-card2Title.innerHTML = `⚠️ مواد توقف طلبها في 2026 أو لسنتين (${stopped2026Items.length} مادة تتطلب استفساراً أو إلغاءً)`;
+card2Title.innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>مواد توقف طلبها في 2026 أو لسنتين (${stopped2026Items.length} مادة تتطلب استفساراً أو إلغاءً)</span></span>`;
 }
 const card3Title = guidelinesList.closest(".card")?.querySelector(".card-title");
 if (card3Title) {
 card3Title.style.color = "#10b981";
-card3Title.innerHTML = `👥 الخلاصة المنطقية لترشيد الصفقة السنوية`;
+card3Title.innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>الخلاصة المنطقية لترشيد الصفقة السنوية</span></span>`;
 }
 if (continuingItems.length === 0) {
 urgentList.innerHTML = `<div style="font-size: 0.8rem; color: var(--text-muted); padding: 12px; text-align: center;">لا توجد مواد مستمرة في 2026 ضمن هذا الفلتر.</div>`;
@@ -32056,19 +32929,20 @@ urgentList.innerHTML = `
 <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;">
 مواد مستمرة السحب حتى سنة 2026، مرتبة تنازلياً حسب الحصة السنوية المقترحة (باعتماد متوسط السنوات):
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;max-height:330px;overflow-y:auto;padding-left:4px;">
+<div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-left:4px;">
 ${continuingItems.slice(0, 10).map((it, idx) => `
-<div style="background: var(--bg-muted); border-radius: 9px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; border: 1px solid var(--border-subtle); gap: 10px; direction: rtl; text-align: right;">
+<div class="rank-item-row" style="font-size: 0.78rem; direction: rtl; text-align: right;">
 <div style="flex: 1; min-width: 0; text-align: right;">
-<div style="color: var(--text-main); font-weight: 800; font-size: 0.82rem; margin-bottom: 3px; line-height: 1.35;">
-${idx + 1}. ${escapeHtml(it.shortRef || it.name)}
+<div class="rank-item-head">
+<span class="rank-badge">${idx + 1}</span>
+<span class="bidi-tech-name" style="color: var(--text-main); font-weight: 800; font-size: 0.83rem; line-height: 1.35;">${escapeHtml(it.shortRef || it.name)}</span>
 </div>
-<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.4;">
-المعدل السنوي: <strong style="color: var(--text-main);">${it.avgAnnual}</strong>
-<span dir="ltr" class="tabular-nums" style="margin-right: 6px; font-weight: 600;">(24:${it.q2024} | 25:${it.q2025} | 26:${it.q2026})</span>
+<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+<span>المعدل السنوي: <strong class="tabular-nums" style="color: var(--text-main);">${it.avgAnnual}</strong></span>
+<span class="bidi-nowrap" style="font-weight: 600;">(24:${it.q2024} | 25:${it.q2025} | 26:${it.q2026})</span>
 </div>
 </div>
-<span class="badge badge-primary tabular-nums" style="font-size: 0.72rem; flex-shrink: 0; padding: 4px 8px; border-radius: 6px; font-weight: 800;">حصة الصفقة: ${it.proposedQuota}</span>
+<span class="badge badge-primary tabular-nums" style="font-size: 0.72rem; flex-shrink: 0; padding: 4px 9px; border-radius: 6px; font-weight: 800; white-space: nowrap;">حصة الصفقة: ${it.proposedQuota}</span>
 </div>
 `).join("")}
 </div>
@@ -32081,25 +32955,29 @@ dormantList.innerHTML = `
 <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;">
 مواد كان عليها سحب في 2024/2025 لكنها <strong>لم تُطلب طيلة سنة 2026 (0 سحب حتى شهر 11)</strong>؛ تم تقليص حصتها إلى احتياط ضئيل أو صفر:
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding-left:4px;">
-${stopped2026Items.map((it, idx) => `
-<div style="background: var(--bg-muted); border-radius: 9px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; border: 1px solid var(--border-subtle); gap: 10px; direction: rtl; text-align: right;">
+<div style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;padding-left:4px;">
+${stopped2026Items.map((it, idx) => {
+const lastDelSafe = escapeHtml(it.lastDeliveryShort).replace(/(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/g, '<span class="bidi-nowrap">$1</span>');
+return `
+<div class="rank-item-row" style="font-size: 0.78rem; direction: rtl; text-align: right;">
 <div style="flex: 1; min-width: 0; text-align: right;">
-<div style="color: var(--text-main); font-weight: 800; font-size: 0.82rem; margin-bottom: 3px; line-height: 1.35;">
-${idx + 1}. ${escapeHtml(it.shortRef || it.name)}
+<div class="rank-item-head">
+<span class="rank-badge" style="background: rgba(245, 158, 11, 0.14); color: #f59e0b; border-color: rgba(245, 158, 11, 0.35);">${idx + 1}</span>
+<span class="bidi-tech-name" style="color: var(--text-main); font-weight: 800; font-size: 0.83rem; line-height: 1.35;">${escapeHtml(it.shortRef || it.name)}</span>
 </div>
-<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.4;">
-<span dir="ltr" class="tabular-nums" style="font-weight: 600;">2024: ${it.q2024} | 2025: ${it.q2025} | 2026: 0</span>
-<span style="margin-right: 6px; color: #f59e0b; font-weight: 600;">(${escapeHtml(it.lastDeliveryShort)})</span>
+<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+<span class="bidi-nowrap" style="font-weight: 600;">2024: ${it.q2024} | 2025: ${it.q2025} | 2026: 0</span>
+<span style="color: #f59e0b; font-weight: 600;">(${lastDelSafe})</span>
 </div>
 </div>
-<span class="badge ${it.proposedQuota === 0 ? "badge-subtle" : "badge-warning"} tabular-nums" style="font-size: 0.71rem; flex-shrink: 0; padding: 4px 8px; border-radius: 6px; font-weight: 800;">
+<span class="badge ${it.proposedQuota === 0 ? "badge-subtle" : "badge-warning"} tabular-nums" style="font-size: 0.71rem; flex-shrink: 0; padding: 4px 9px; border-radius: 6px; font-weight: 800; white-space: nowrap;">
 ${it.proposedQuota === 0 ? "متوقف لسنتين (0)" : `احتياط: ${it.proposedQuota} (استفسار)`}
 </span>
 </div>
-`).join("")}
+`;
+}).join("")}
 </div>
-<button type="button" class="btn btn-outline btn-sm" onclick="switchAiSubTab('forecast'); setAiForecastFilterMode('stopped2026');" style="margin-top:8px;font-size:0.76rem;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="switchAiSubTab('forecast'); setAiForecastFilterMode('stopped2026');" style="margin-top:8px;font-size:0.76rem;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;">
 <span>عرض كافة المواد المتوقفة في 2026 للتحقق من أجهزتها</span>
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 </button>
@@ -37166,7 +38044,7 @@ const remCurrentYearNeed = (uncoveredDaysIn2026 > 12 && monthlyVelocity > 0)
 let cadenceBadgeText = "";
 let cadenceSummaryAr = "";
 if (opsCount >= 2) {
-const seqDesc = recentWindow.map(p => `${p.isoDate} (${p.qty})`).join(" ⬅️ ");
+const seqDesc = recentWindow.map(p => `${p.isoDate} (${p.qty})`).join(" ← ");
 cadenceBadgeText = `${opsCount} توزيعات بـ 2026 (كل ~${avgGapMonths} شهر)`;
 cadenceSummaryAr = `سلسلة آخر التوزيعات المؤرخة في 2026: [${seqDesc}] — متوسط الفاصل بين الطلبات: ${avgGapDays} يوماً (~${avgGapMonths} شهر) | سرعة الاستهلاك الفعلية: ${monthlyVelocity} وحدة/شهر | آخر دفعة (${lastPt.qty} وحدة في ${lastPt.isoDate}) تكفي لحوالي ${lastBatchCoversMonths} شهر.`;
 } else {
@@ -37376,8 +38254,8 @@ netPurchaseWithMargin: 0,
 coverageYears,
 coverageMonths,
 coverageCode: "sufficient_full",
-coverageBadgeAr: `✅ كافٍ لـ ${yearsDesc}`,
-coverageDecisionAr: `✅ مخزون وافر (${liveStock} وحدة): يكفي ما تبقى من هذه السنة (${remYearUnits}) ويكفي السنة القادمة بالكامل (${baseNeed}) مع فائض (${surplusUnits}) — يُستغنى عن شرائها (0)`
+coverageBadgeAr: `كافٍ لـ ${yearsDesc}`,
+coverageDecisionAr: `مخزون وافر (${liveStock} وحدة): يكفي ما تبقى من هذه السنة (${remYearUnits}) ويكفي السنة القادمة بالكامل (${baseNeed}) مع فائض (${surplusUnits}) — يُستغنى عن شرائها (0)`
 };
 }
 const rawDeficit = totalHorizonBase - liveStock;
@@ -37398,8 +38276,8 @@ rawTinyDeficit: rawDeficit,
 coverageYears,
 coverageMonths,
 coverageCode: "sufficient_near_tiny_diff",
-coverageBadgeAr: `💡 شبه كافٍ (~${coverageMonths} شهراً)`,
-coverageDecisionAr: `💡 مخزون شبه كافٍ (${liveStock} وحدة — يكفي حوالي ${coverageMonths} شهراً أي ما تبقى من السنة وجل السنة القادمة)؛ الفارق الضئيل (${rawDeficit} وحدة فقط) لا يستدعي الشراء`
+coverageBadgeAr: `شبه كافٍ (~${coverageMonths} شهراً)`,
+coverageDecisionAr: `مخزون شبه كافٍ (${liveStock} وحدة — يكفي حوالي ${coverageMonths} شهراً أي ما تبقى من السنة وجل السنة القادمة)؛ الفارق الضئيل (${rawDeficit} وحدة فقط) لا يستدعي الشراء`
 };
 }
 const netPurchaseBase = Math.max(0, totalHorizonBase - liveStock);
@@ -37420,8 +38298,8 @@ netPurchaseWithMargin,
 coverageYears,
 coverageMonths,
 coverageCode: "partial_coverage",
-coverageBadgeAr: `📦 يكفي ~${coverageMonths} أشهر`,
-coverageDecisionAr: `📦 المتوفر (${liveStock} وحدة) يكفي لحوالي ${coverageMonths} أشهر؛ الواجب شراؤه لتأمين السنة القادمة: الثابت (${netPurchaseBase})${safeMargin > 0 ? ` | مع أمان +${safeMargin}%: (${netPurchaseWithMargin})` : ""}`
+coverageBadgeAr: `يكفي ~${coverageMonths} أشهر`,
+coverageDecisionAr: `المتوفر (${liveStock} وحدة) يكفي لحوالي ${coverageMonths} أشهر؛ الواجب شراؤه لتأمين السنة القادمة: الثابت (${netPurchaseBase})${safeMargin > 0 ? ` | مع أمان +${safeMargin}%: (${netPurchaseWithMargin})` : ""}`
 };
 }
 return {
@@ -38320,25 +39198,34 @@ beneficiariesSummary
 };
 };
 window.buildComprehensiveProcurementAnalytics = buildComprehensiveProcurementAnalytics;
+window.dismissAuditStatusBanner = function() {
+window._v82AuditBannerDismissed = true;
+try { sessionStorage.setItem("v82_audit_banner_dismissed", "1"); } catch (_) {}
+document.querySelectorAll(".v82-audit-status-banner-compact, .v82-audit-status-banner").forEach(el => el.remove());
+};
 function buildAuditStatusBannerHtml(auditStatus) {
+let dismissed = !!window._v82AuditBannerDismissed;
+if (!dismissed) {
+try { dismissed = sessionStorage.getItem("v82_audit_banner_dismissed") === "1"; } catch (_) {}
+}
+if (dismissed) return "";
 const st = auditStatus || getSystemAuditStatusSummary();
 return `
-<div class="v82-audit-status-banner no-print" style="margin: 8px 0 12px 0; padding: 10px 14px; border-radius: 10px; background: ${st.bannerBg}; border: 1.5px solid ${st.bannerBorder}; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-<div style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 360px;">
-<div style="font-size: 0.84rem; font-weight: 800; color: ${st.reliabilityColor}; display: flex; align-items: center; gap: 6px;">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+<div class="v82-audit-status-banner v82-audit-status-banner-compact no-print" style="background: ${st.bannerBg}; border: 1px solid ${st.bannerBorder};" title="${escapeHtml(st.detailedMessageAr)}">
+<div class="audit-banner-main" style="color: ${st.reliabilityColor};">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
 <span>${st.shortBadgeText}</span>
 </div>
-<div style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55;">
-${escapeHtml(st.detailedMessageAr)}
-</div>
-</div>
-<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-<button type="button" class="btn btn-sm btn-primary" onclick="openNewAuditModal()" style="font-size: 0.75rem; font-weight: 800; padding: 5px 12px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> ${st.hasAudit ? "تسجيل جرد تحييني جديد" : "إجراء الجرد الميداني الآن"}
+<div class="audit-banner-actions">
+<button type="button" class="btn btn-sm btn-primary" onclick="openNewAuditModal()" style="font-size: 0.73rem; font-weight: 700; padding: 4px 10px; min-height: 30px;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+<span>${st.hasAudit ? "جرد تحييني" : "إجراء الجرد"}</span>
 </button>
-<button type="button" class="btn btn-sm btn-outline" onclick="switchTab('inventory-view')" style="font-size: 0.75rem; padding: 5px 10px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> عرض المخزون والجرد
+<button type="button" class="btn btn-sm btn-outline" onclick="switchTab('inventory-view')" style="font-size: 0.73rem; padding: 4px 9px; min-height: 30px;">
+<span>المخزون</span>
+</button>
+<button type="button" class="audit-banner-dismiss-btn" onclick="dismissAuditStatusBanner()" title="إخفاء التنبيه مؤقتاً" aria-label="إغلاق التنبيه">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
 </button>
 </div>
 </div>
@@ -38424,13 +39311,13 @@ const obsoleteCount = analytics.rows.filter(r => r.baseLogicalQuota === 0 && r.s
 const explainerBar = document.getElementById("ai-forecast-explainer-bar");
 if (explainerBar) {
 const deadStockAlertHtml = (mode === "unused" && deadStockCount > 0) ? `
-<div class="dead-stock-alert-box" style="margin: 8px 0; padding: 10px 14px; border-radius: 8px; background: rgba(239, 68, 68, 0.12); border: 1.5px solid #ef4444; color: #ef4444; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div class="dead-stock-alert-box" style="margin: 6px 0 8px 0; padding: 9px 12px; border-radius: 8px; background: rgba(239, 68, 68, 0.10); border: 1px solid rgba(239, 68, 68, 0.45); color: #ef4444; font-size: 0.79rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
   <div style="display:flex;align-items:center;gap:8px;">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-    <span>⚠️ تنبيه تدبيري استعجالي: توجد (${deadStockCount}) مواد ذات رصيد راكد بالمخزن دون استهلاك — أولوية للتصريف والتوزيع</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+    <span>تنبيه تدبيري: توجد (${deadStockCount}) مواد ذات رصيد راكد بالمخزن دون استهلاك — أولوية للتصريف والتوزيع</span>
   </div>
-  <div style="font-size:0.75rem;color:var(--text-main);font-weight:700;">
-    مواد ملغاة تماماً (الرصيد: 0): <strong style="color:#64748b;">${obsoleteCount} مادة</strong>
+  <div style="font-size:0.74rem;color:var(--text-main);font-weight:700;">
+    مواد ملغاة (الرصيد: 0): <strong style="color:#94a3b8;">${obsoleteCount} مادة</strong>
   </div>
 </div>
 ` : '';
@@ -38438,43 +39325,59 @@ const deadStockAlertHtml = (mode === "unused" && deadStockCount > 0) ? `
 explainerBar.innerHTML = `
 ${buildAuditStatusBannerHtml(analytics.auditStatus)}
 ${deadStockAlertHtml}
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
-<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-<button type="button" class="btn btn-sm ${mode === "continuing" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('continuing')" style="font-size:0.75rem;padding:4px 10px;font-weight:800;display:inline-flex;align-items:center;gap:4px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><polyline points="20 6 9 17 4 12"></polyline></svg> نشطة بـ 2026 (${continuing2026Count})
-</button>
-<button type="button" class="btn btn-sm ${mode === "all" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('all')" style="font-size:0.75rem;padding:4px 10px;">
+<div class="ai-forecast-toolbar-3grp">
+<div class="ai-forecast-toolbar-row">
+<div class="ai-toolbar-group" role="group" aria-label="تصفية حالة المواد">
+<span class="ai-toolbar-group-label">الحالة:</span>
+<button type="button" class="btn btn-sm ${mode === "all" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('all')" style="font-size:0.75rem;padding:4px 10px;min-height:34px;">
 كافة المواد (${analytics.totalItemsCount})
 </button>
-<button type="button" class="btn btn-sm ${mode === "stopped2026" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('stopped2026')" style="font-size:0.75rem;padding:4px 10px;display:inline-flex;align-items:center;gap:4px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> توقفت بـ 2026 (${analytics.stopped2026Count})
+<button type="button" class="btn btn-sm ${mode === "continuing" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('continuing')" style="font-size:0.75rem;padding:4px 10px;min-height:34px;font-weight:700;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<span>نشطة بـ 2026 (${continuing2026Count})</span>
 </button>
-<button type="button" class="btn btn-sm ${mode === "unused" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('unused')" style="font-size:0.75rem;padding:4px 10px;display:inline-flex;align-items:center;gap:4px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> حصة 0 (${analytics.unusedItemsCount})
+<button type="button" class="btn btn-sm ${mode === "stopped2026" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('stopped2026')" style="font-size:0.75rem;padding:4px 10px;min-height:34px;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+<span>توقفت بـ 2026 (${analytics.stopped2026Count})</span>
 </button>
-<button type="button" class="btn btn-sm ${mode === "instock" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('instock')" style="font-size:0.75rem;padding:4px 10px;display:inline-flex;align-items:center;gap:4px;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> متوفرة (${inStockCount})
+<button type="button" class="btn btn-sm ${mode === "unused" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('unused')" style="font-size:0.75rem;padding:4px 10px;min-height:34px;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+<span>حصة 0 (${analytics.unusedItemsCount})</span>
 </button>
-<select id="ai-deal-safety-margin" class="form-control" style="width:auto;height:32px;font-size:0.75rem;font-weight:800;padding:2px 8px;border-radius:6px;">
+<button type="button" class="btn btn-sm ${mode === "instock" ? "btn-primary" : "btn-outline"}" onclick="setAiForecastFilterMode('instock')" style="font-size:0.75rem;padding:4px 10px;min-height:34px;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+<span>متوفرة (${inStockCount})</span>
+</button>
+</div>
+<div class="ai-toolbar-divider" aria-hidden="true"></div>
+<div class="ai-toolbar-group" role="group" aria-label="هامش الأمان">
+<span class="ai-toolbar-group-label">الأمان:</span>
+<select id="ai-deal-safety-margin" class="form-control" style="width:auto;min-width:175px;height:34px;font-size:0.76rem;font-weight:800;border-radius:7px;">
 <option value="0" ${curMargin === 0 ? "selected" : ""}>نسبة الأمان: 0% (صافي)</option>
 <option value="10" ${curMargin === 10 ? "selected" : ""}>نسبة الأمان: +10%</option>
 <option value="20" ${curMargin === 20 ? "selected" : ""}>نسبة الأمان: +20%</option>
 <option value="30" ${curMargin === 30 ? "selected" : ""}>نسبة الأمان: +30%</option>
 </select>
 </div>
-<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllAiForecastCategories(true)" style="font-size:0.73rem;padding:3px 8px;font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="توسيع كافة الأصناف في الجدول">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg> توسيع كافة الأصناف
+<div class="ai-toolbar-divider" aria-hidden="true"></div>
+<div class="ai-toolbar-group" role="group" aria-label="إجراءات الجدول والتصدير">
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllAiForecastCategories(true)" style="font-size:0.74rem;padding:4px 9px;min-height:34px;font-weight:700;" title="توسيع كافة الأصناف في الجدول">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg>
+<span>توسيع الكل</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllAiForecastCategories(false)" style="font-size:0.73rem;padding:3px 8px;font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="طي كافة الأصناف في الجدول">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline></svg> طي كافة الأصناف
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllAiForecastCategories(false)" style="font-size:0.74rem;padding:4px 9px;min-height:34px;font-weight:700;" title="طي كافة الأصناف في الجدول">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline></svg>
+<span>طي الكل</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm" onclick="exportAiReportCSV()" style="font-size:0.75rem;padding:4px 10px;display:inline-flex;align-items:center;gap:4px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> CSV
+<button type="button" class="btn btn-outline btn-sm" onclick="exportAiReportCSV()" style="font-size:0.74rem;padding:4px 10px;min-height:34px;font-weight:700;" title="تصدير الصفوف المفلترة حالياً إلى ملف Excel حقيقي (.xlsx)">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+<span>Excel (.xlsx)</span>
 </button>
-<button type="button" class="btn btn-primary btn-sm" onclick="printAiAnalysisReport()" style="font-size:0.75rem;padding:4px 12px;font-weight:800;display:inline-flex;align-items:center;gap:4px;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> طباعة جدول الصفقة
+<button type="button" class="btn btn-primary btn-sm" onclick="printAiAnalysisReport()" style="font-size:0.75rem;padding:4px 12px;min-height:34px;font-weight:800;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>طباعة الصفقة</span>
 </button>
+</div>
 </div>
 </div>
 `;
@@ -38816,7 +39719,7 @@ if (elMarginQty) elMarginQty.textContent = `+${sanitize(simData.totalSafetyExtra
 const elMarginPct = document.getElementById("fc-metric-margin-pct");
 if (elMarginPct) elMarginPct.textContent = marginPct > 0 ? `مع إضافة +${marginPct}% نسبة أمان = ${simData.totalSimulatedQuota}` : "0% أمان (الرقم الثابت فقط)";
 const elNeeded = document.getElementById("fc-metric-total-needed");
-if (elNeeded) elNeeded.textContent = `${simData.totalBaseLogicalQuota}${marginPct > 0 ? " ⬅️ " + simData.totalSimulatedQuota : ""}`;
+if (elNeeded) elNeeded.textContent = `${simData.totalBaseLogicalQuota}${marginPct > 0 ? " ← " + simData.totalSimulatedQuota : ""}`;
 const elStock = document.getElementById("fc-metric-current-stock");
 if (elStock) elStock.textContent = sanitize(cov.liveStock);
 const elPo = document.getElementById("fc-metric-purchase-order");
@@ -38833,14 +39736,17 @@ const elStrategic = document.getElementById("fc-strategic-summary");
 if (elStrategic) {
 elStrategic.insertAdjacentHTML("afterbegin", buildAuditStatusBannerHtml(simData.auditStatus));
 const cadDiv = document.createElement("div");
-cadDiv.style.cssText = "margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.3);font-size:0.78rem;color:var(--text-main);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;";
+cadDiv.style.cssText = "margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.3);font-size:0.78rem;color:var(--text-main);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;line-height:1.6;";
+const cadSafeHtml = escapeHtml(cad.cadenceSummaryAr)
+.replace(/\d{4}-\d{2}-\d{2}(?:\s*\(\d+\))?/g, m => m.includes("(") ? `<span class="bidi-nowrap" style="background:rgba(2,132,199,0.12);padding:1px 6px;border-radius:4px;font-weight:700;">${m}</span>` : `<span class="bidi-nowrap">${m}</span>`);
 cadDiv.innerHTML = `
-<div>
-<strong style="color:#0284c7;">⏱️ مؤشر التوزيعات المتتالية في 2026:</strong>
-<span>${escapeHtml(cad.cadenceSummaryAr)}</span>
+<div style="flex:1 1 260px;min-width:0;">
+<strong style="color:#0284c7;display:inline-flex;align-items:center;gap:5px;margin-left:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>مؤشر التوزيعات المتتالية في 2026:</span></strong>
+<span>${cadSafeHtml}</span>
 </div>
-<button type="button" class="btn btn-sm btn-outline" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}')" style="font-size:0.74rem;">
-📊 فتح سجل وتواريخ توزيع المادة
+<button type="button" class="btn btn-sm btn-outline" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}')" style="font-size:0.74rem;min-height:36px;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<span>فتح سجل وتواريخ توزيع المادة</span>
 </button>
 `;
 elStrategic.appendChild(cadDiv);
@@ -41137,6 +42043,36 @@ lastGlobalCensusDate: latestCensus
 };
 }
 
+// 4. Lossless merge of collectiveEmployeeLists (Saved Templates minus tombstones)
+const allDeletedColListIds = new Set([
+...(localData._deletedCollectiveListIds || []),
+...(cloudData._deletedCollectiveListIds || [])
+]);
+merged._deletedCollectiveListIds = Array.from(allDeletedColListIds);
+const colListById = new Map();
+const getColListTimeMs = (tpl) => {
+if (!tpl || typeof tpl !== "object") return 0;
+return Math.max(
+Number(tpl._updatedAt) || 0,
+Date.parse(tpl.updatedAt || "") || 0,
+Date.parse(tpl.createdAt || "") || 0
+);
+};
+const upsertColList = (tpl, isSecondary) => {
+if (!tpl || !tpl.id || allDeletedColListIds.has(tpl.id)) return;
+if (!colListById.has(tpl.id)) {
+colListById.set(tpl.id, JSON.parse(JSON.stringify(tpl)));
+} else if (isSecondary) {
+const cur = colListById.get(tpl.id);
+if (getColListTimeMs(tpl) > getColListTimeMs(cur)) {
+colListById.set(tpl.id, JSON.parse(JSON.stringify(tpl)));
+}
+}
+};
+(basePrimary.collectiveEmployeeLists || []).forEach(tpl => upsertColList(tpl, false));
+(baseSecondary.collectiveEmployeeLists || []).forEach(tpl => upsertColList(tpl, true));
+merged.collectiveEmployeeLists = Array.from(colListById.values());
+
 merged._rescuedCount = rescuedCount;
 merged._localUpdatedAt = new Date(Math.max(localTs, cloudTs, Date.now())).toISOString();
 return merged;
@@ -42335,10 +43271,11 @@ const quickBenPillsHtml = allBens.slice(0, 8).map(b => {
 const isSel = b.key === st.selectedBeneficiaryKey;
 return `
 <button type="button"
+class="ai-quick-ben-pill"
 onclick="selectAiBeneficiaryForAnalysis('${escapeHtml(b.key)}')"
-style="padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: ${isSel ? '800' : '600'}; cursor: pointer; transition: all 0.15s ease; border: 1.5px solid ${isSel ? '#38bdf8' : 'var(--border-subtle)'}; background: ${isSel ? 'rgba(56, 189, 248, 0.16)' : 'var(--bg-card)'}; color: ${isSel ? '#38bdf8' : 'var(--text-secondary)'}; display: inline-flex; align-items: center; gap: 5px;">
-<span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> ${escapeHtml(b.displayLabel)}</span>
-<span class="badge badge-subtle tabular-nums" style="font-size: 0.68rem;">${b.units2026 > 0 ? `${b.units2026} بـ 26` : `${b.totalUnits} إجمالي`}</span>
+style="font-weight: ${isSel ? '800' : '600'}; border: 1.5px solid ${isSel ? '#38bdf8' : 'var(--border-subtle)'}; background: ${isSel ? 'rgba(56, 189, 248, 0.14)' : 'var(--bg-card)'}; color: ${isSel ? '#38bdf8' : 'var(--text-secondary)'};">
+<span class="ben-pill-name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>${escapeHtml(b.displayLabel)}</span></span>
+<span class="badge badge-subtle tabular-nums ben-pill-count bidi-nowrap" style="font-size: 0.69rem;">${b.units2026 > 0 ? `${b.units2026} بـ 26` : `${b.totalUnits} إجمالي`}</span>
 </button>
 `;
 }).join("");
@@ -46872,15 +47809,10 @@ const tabDefs = [
 { id: "recommendations", name: "التوصيات الاستباقية", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path></svg>` }
 ];
 
-navBar.style.display = "flex";
-navBar.style.gap = "8px";
-navBar.style.padding = "8px";
+navBar.classList.add("tab-pills-nav");
 navBar.style.borderRadius = "var(--radius-md)";
 navBar.style.background = "var(--bg-card)";
 navBar.style.border = "1px solid var(--border-subtle)";
-navBar.style.overflowX = "auto";
-navBar.style.flexWrap = "nowrap";
-navBar.style.webkitOverflowScrolling = "touch";
 
 tabDefs.forEach(def => {
 let btn = document.getElementById(`ai-subtab-btn-${def.id}`);
@@ -46901,7 +47833,7 @@ btn.style.fontSize = "0.82rem";
 btn.style.padding = "0 14px";
 btn.style.whiteSpace = "nowrap";
 btn.style.flexShrink = "0";
-btn.innerHTML = `${def.icon}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;display:inline-block;vertical-align:middle;">${def.name}</span>`;
+btn.innerHTML = `${def.icon}<span style="white-space:nowrap;display:inline-block;vertical-align:middle;">${def.name}</span>`;
 navBar.appendChild(btn);
 });
 }
@@ -46910,6 +47842,7 @@ simplifyAndOrganizeAiInsightsPageDOM();
 const allowed = ["global_situation", "entities", "forecast", "planning", "simulation", "recommendations"];
 const targetTab = allowed.includes(tabName) ? tabName : "global_situation";
 _aiActiveSubTab = targetTab;
+let activeBtnEl = null;
 allowed.forEach(name => {
 const btn = document.getElementById(`ai-subtab-btn-${name}`);
 const sec = document.getElementById(`ai-section-${name}`);
@@ -46935,12 +47868,20 @@ btn.style.color = "var(--text-main)";
 btn.style.background = "";
 btn.style.borderColor = "";
 btn.style.color = "";
+activeBtnEl = btn;
 }
 }
 if (sec) {
 sec.style.display = isActive ? "block" : "none";
 }
 });
+if (activeBtnEl && typeof activeBtnEl.scrollIntoView === "function") {
+requestAnimationFrame(() => {
+try {
+activeBtnEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+} catch (_) {}
+});
+}
 if (targetTab === "global_situation") {
 renderGlobalSituationSectionInPage();
 } else if (targetTab === "entities") {
@@ -50794,6 +51735,2513 @@ document.addEventListener("DOMContentLoaded", () => {
     try { refreshStorageSustainabilityStudio(); } catch (e) {}
   }, 450);
 });
+
+/* ============================================================================
+   STAGE 3A: COLLECTIVE DISTRIBUTION ENGINE (التوزيع عبر اللائحة الجماعية)
+   - Zero backend/Firebase config changes; leverages existing persistAll & sync
+   - Preserves Zero-Stock Rule (warn only, never block)
+   - Analytics Protection Rule: destination = entity, recipient = entity
+============================================================================ */
+(function initCollectiveDistributionEngine3A() {
+  if (window.__COLLECTIVE_ENGINE_3A_LOADED__) return;
+  window.__COLLECTIVE_ENGINE_3A_LOADED__ = true;
+
+  let _uidCounter = 1;
+  function nextRecipientUid() {
+    _uidCounter += 1;
+    return "crec_" + Date.now().toString(36) + "_" + _uidCounter;
+  }
+
+  function todayIsoDate() {
+    try {
+      return new Date().toISOString().split("T")[0];
+    } catch (e) {
+      return "";
+    }
+  }
+
+  const cState = {
+    mode: "individual",
+    editingTxId: null,
+    entity: "",
+    customEntity: "",
+    date: todayIsoDate(),
+    title: "",
+    titleManual: false,
+    uniformQty: true,
+    templateId: "",
+    columns: {
+      showIndex: true,
+      showRole: true,
+      showQty: true,
+      showNotes: false
+    },
+    recipients: []
+  };
+  window._collectiveState = cState;
+
+  let _isCommittingCollective = false;
+
+  function ensureCollectiveEmployeeLists() {
+    if (!state || !state.data) return [];
+    if (!Array.isArray(state.data.collectiveEmployeeLists)) {
+      state.data.collectiveEmployeeLists = [];
+    }
+    if (!Array.isArray(state.data._deletedCollectiveListIds)) {
+      state.data._deletedCollectiveListIds = [];
+    }
+    return state.data.collectiveEmployeeLists;
+  }
+  window.ensureCollectiveEmployeeLists = ensureCollectiveEmployeeLists;
+
+  function getResolvedCollectiveEntity() {
+    if (cState.entity === "__custom__") {
+      return String(cState.customEntity || "").trim();
+    }
+    return String(cState.entity || "").trim();
+  }
+
+  function getDefaultCollectiveTitle(entityName) {
+    const ent = String(entityName || "").trim();
+    return ent
+      ? `لائحة تسليم لوازم معلوماتية — ${ent}`
+      : "لائحة تسليم لوازم معلوماتية للموظفين";
+  }
+
+  function syncCollectiveHeaderInputsFromState() {
+    const dateEl = document.getElementById("collective-date-input");
+    const entSel = document.getElementById("collective-entity-select");
+    const customWrap = document.getElementById("collective-entity-custom-wrap");
+    const customInp = document.getElementById("collective-entity-custom-input");
+    const titleInp = document.getElementById("collective-title-input");
+    const uniformEl = document.getElementById("collective-uniform-qty-toggle");
+    const colIdx = document.getElementById("collective-col-index");
+    const colRole = document.getElementById("collective-col-role");
+    const colQty = document.getElementById("collective-col-qty");
+    const colNotes = document.getElementById("collective-col-notes");
+
+    if (dateEl) dateEl.value = cState.date || todayIsoDate();
+    if (entSel) {
+      if (cState.entity && cState.entity !== "__custom__") {
+        const exists = Array.from(entSel.options).some(o => o.value === cState.entity);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = cState.entity;
+          opt.textContent = cState.entity;
+          const customOption = entSel.querySelector('option[value="__custom__"]');
+          if (customOption) entSel.insertBefore(opt, customOption);
+          else entSel.appendChild(opt);
+        }
+      }
+      entSel.value = cState.entity || "";
+    }
+    if (customWrap) customWrap.style.display = cState.entity === "__custom__" ? "block" : "none";
+    if (customInp) customInp.value = cState.customEntity || "";
+    if (titleInp) titleInp.value = cState.title || "";
+    if (uniformEl) uniformEl.checked = Boolean(cState.uniformQty);
+    if (colIdx) colIdx.checked = Boolean(cState.columns.showIndex);
+    if (colRole) colRole.checked = Boolean(cState.columns.showRole);
+    if (colQty) colQty.checked = Boolean(cState.columns.showQty);
+    if (colNotes) colNotes.checked = Boolean(cState.columns.showNotes);
+  }
+
+  function updateCollectiveEditBannerAndButton() {
+    const banner = document.getElementById("collective-edit-mode-banner");
+    const bannerLabel = document.getElementById("collective-edit-mode-label");
+    const commitLabel = document.getElementById("btn-commit-collective-label");
+    const isEditing = Boolean(cState.editingTxId) && cState.mode === "collective";
+    if (banner) {
+      banner.classList.toggle("active", isEditing);
+    }
+    if (bannerLabel && isEditing) {
+      bannerLabel.textContent = `وضع تعديل اللائحة الجماعية (${cState.editingTxId}) — سيتم تسوية المخزون آلياً عند الحفظ`;
+    }
+    if (commitLabel) {
+      commitLabel.textContent = isEditing
+        ? "حفظ تعديلات اللائحة وتسوية المخزون"
+        : "اعتماد وحفظ اللائحة الجماعية وخصم المخزون";
+    }
+  }
+
+  function updateCollectiveModeCountPill() {
+    const pill = document.getElementById("collective-mode-count-pill");
+    const badge = document.getElementById("collective-selected-count-badge");
+    const total = cState.recipients.length;
+    const checkedValid = cState.recipients.filter(r => r.checked && String(r.name || "").trim()).length;
+    if (pill) {
+      if (total > 0) {
+        pill.style.display = "inline-flex";
+        pill.textContent = `${checkedValid}`;
+      } else {
+        pill.style.display = "none";
+      }
+    }
+    if (badge) {
+      badge.textContent = `${checkedValid} / ${total} محدد`;
+    }
+  }
+
+  function populateCollectiveEntityOptions() {
+    const sel = document.getElementById("collective-entity-select");
+    const tplSel = document.getElementById("collective-tpl-entity");
+    const destNames = Object.keys((state && state.data && state.data.destinations) || {});
+
+    if (sel) {
+      const prev = cState.entity || sel.value || "";
+      sel.innerHTML = '<option value="">-- اختر الجهة الرئيسية --</option>';
+      destNames.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      const customOpt = document.createElement("option");
+      customOpt.value = "__custom__";
+      customOpt.textContent = "+ كتابة اسم جهة أخرى...";
+      sel.appendChild(customOpt);
+      if (prev && prev !== "__custom__" && !destNames.includes(prev)) {
+        const histOpt = document.createElement("option");
+        histOpt.value = prev;
+        histOpt.textContent = prev;
+        sel.insertBefore(histOpt, customOpt);
+      }
+      sel.value = prev;
+    }
+
+    if (tplSel) {
+      const prevTplEnt = tplSel.value || "";
+      tplSel.innerHTML = '<option value="">-- كافة الجهات / اختياري --</option>';
+      destNames.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        tplSel.appendChild(opt);
+      });
+      if (prevTplEnt && !destNames.includes(prevTplEnt)) {
+        const extra = document.createElement("option");
+        extra.value = prevTplEnt;
+        extra.textContent = prevTplEnt;
+        tplSel.appendChild(extra);
+      }
+      tplSel.value = prevTplEnt;
+    }
+  }
+  window.populateCollectiveEntityOptions = populateCollectiveEntityOptions;
+
+  function populateCollectiveTemplatesSelect() {
+    const sel = document.getElementById("collective-template-select");
+    if (!sel) return;
+    const lists = ensureCollectiveEmployeeLists();
+    const curEntity = getResolvedCollectiveEntity();
+    const prevVal = cState.templateId || sel.value || "";
+    const sorted = [...lists].sort((a, b) => {
+      const aMatch = curEntity && a.entity === curEntity ? 1 : 0;
+      const bMatch = curEntity && b.entity === curEntity ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch;
+      return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+    });
+
+    sel.innerHTML = '<option value="">-- اختر لائحة موظفين محفوظة (' + sorted.length + ') --</option>';
+    sorted.forEach(tpl => {
+      const opt = document.createElement("option");
+      opt.value = tpl.id;
+      const count = Array.isArray(tpl.members) ? tpl.members.length : 0;
+      const entTag = tpl.entity ? ` — ${tpl.entity}` : "";
+      const star = curEntity && tpl.entity === curEntity ? "★ " : "";
+      opt.textContent = `${star}${tpl.name} (${count} موظف)${entTag}`;
+      sel.appendChild(opt);
+    });
+    if (prevVal && sorted.some(t => t.id === prevVal)) {
+      sel.value = prevVal;
+    }
+  }
+  window.populateCollectiveTemplatesSelect = populateCollectiveTemplatesSelect;
+
+  function setIssuanceMode(mode) {
+    const nextMode = mode === "collective" ? "collective" : "individual";
+    cState.mode = nextMode;
+
+    const btnInd = document.getElementById("btn-issuance-mode-individual");
+    const btnCol = document.getElementById("btn-issuance-mode-collective");
+    const indTopGrid = document.getElementById("issuance-individual-top-grid");
+    const colHeader = document.getElementById("collective-header-panel");
+    const colBuilder = document.getElementById("collective-builder-panel");
+    const indAccordion = document.getElementById("issuance-order-context-accordion");
+    const indBottomBar = document.querySelector("#issuance-view .issuance-bottom-bar");
+    const cartHeading = document.getElementById("cart-panel-heading-label");
+
+    if (btnInd) {
+      btnInd.classList.toggle("active", nextMode === "individual");
+      btnInd.setAttribute("aria-selected", nextMode === "individual" ? "true" : "false");
+    }
+    if (btnCol) {
+      btnCol.classList.toggle("active", nextMode === "collective");
+      btnCol.setAttribute("aria-selected", nextMode === "collective" ? "true" : "false");
+    }
+
+    if (indTopGrid) indTopGrid.style.display = nextMode === "individual" ? "" : "none";
+    if (colHeader) colHeader.style.display = nextMode === "collective" ? "block" : "none";
+    if (colBuilder) colBuilder.style.display = nextMode === "collective" ? "block" : "none";
+    if (indAccordion) indAccordion.style.display = nextMode === "individual" ? "" : "none";
+    if (indBottomBar) indBottomBar.style.display = nextMode === "individual" ? "" : "none";
+
+    if (cartHeading) {
+      cartHeading.textContent = nextMode === "collective"
+        ? "إضافة مواد للسلة (الكمية الموحدة لكل مستفيد في اللائحة)"
+        : "إضافة مادة إلى سلة الإشهاد";
+    }
+
+    if (nextMode === "collective") {
+      if (!cState.date) {
+        const indDate = document.getElementById("voucher-date-input");
+        cState.date = (indDate && indDate.value) || todayIsoDate();
+      }
+      populateCollectiveEntityOptions();
+      populateCollectiveTemplatesSelect();
+      syncCollectiveHeaderInputsFromState();
+      renderCollectiveRecipientsTable();
+      renderCollectiveSummaryBar();
+    }
+    updateCollectiveEditBannerAndButton();
+    updateCollectiveModeCountPill();
+  }
+  window.setIssuanceMode = setIssuanceMode;
+
+  function onCollectiveDateChange(val) {
+    cState.date = val || todayIsoDate();
+  }
+  window.onCollectiveDateChange = onCollectiveDateChange;
+
+  function onCollectiveEntityChange() {
+    const sel = document.getElementById("collective-entity-select");
+    const customWrap = document.getElementById("collective-entity-custom-wrap");
+    const customInp = document.getElementById("collective-entity-custom-input");
+    const titleInp = document.getElementById("collective-title-input");
+    cState.entity = sel ? sel.value : "";
+    if (customWrap) customWrap.style.display = cState.entity === "__custom__" ? "block" : "none";
+    if (cState.entity === "__custom__" && customInp) {
+      customInp.focus();
+    }
+    const resolved = getResolvedCollectiveEntity();
+    if (!cState.titleManual && resolved) {
+      cState.title = getDefaultCollectiveTitle(resolved);
+      if (titleInp) titleInp.value = cState.title;
+    }
+    populateCollectiveTemplatesSelect();
+    renderCollectiveSummaryBar();
+  }
+  window.onCollectiveEntityChange = onCollectiveEntityChange;
+
+  function onCollectiveCustomEntityInput(val) {
+    cState.customEntity = String(val || "");
+    const titleInp = document.getElementById("collective-title-input");
+    if (!cState.titleManual && cState.customEntity.trim()) {
+      cState.title = getDefaultCollectiveTitle(cState.customEntity.trim());
+      if (titleInp) titleInp.value = cState.title;
+    }
+    renderCollectiveSummaryBar();
+  }
+  window.onCollectiveCustomEntityInput = onCollectiveCustomEntityInput;
+
+  function onCollectiveTitleInput(val) {
+    cState.title = String(val || "");
+    cState.titleManual = cState.title.trim().length > 0;
+  }
+  window.onCollectiveTitleInput = onCollectiveTitleInput;
+
+  function onCollectiveColumnToggle(colKey, checked) {
+    if (!Object.prototype.hasOwnProperty.call(cState.columns, colKey)) return;
+    cState.columns[colKey] = Boolean(checked);
+  }
+  window.onCollectiveColumnToggle = onCollectiveColumnToggle;
+
+  /* ------------------------------------------------------------------------
+     SMART BULK PASTE PARSER (Word / Excel / Plain Text — Safari-safe)
+  ------------------------------------------------------------------------ */
+  function parseBulkEmployeeLines(rawText) {
+    const lines = String(rawText || "").split(/\r\n|\n|\r/);
+    const parsed = [];
+    const headerKeywords = new Set([
+      "الاسم", "الاسم الكامل", "الاسم والنسب", "المستفيد", "الموظف",
+      "ر.ت", "الرقم", "التوقيع", "الصفة", "المصلحة", "name", "nom"
+    ]);
+
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i].trim();
+      if (!line) continue;
+
+      let name = "";
+      let role = "";
+      let notes = "";
+
+      if (line.indexOf("\t") !== -1) {
+        const cols = line.split("\t").map(c => c.trim()).filter((_, idx, arr) => idx < arr.length);
+        let startIdx = 0;
+        if (cols.length >= 2 && /^\d+[\.\)\-:]?$/.test(cols[0])) {
+          startIdx = 1;
+        }
+        name = (cols[startIdx] || "").trim();
+        role = (cols[startIdx + 1] || "").trim();
+        notes = (cols[startIdx + 2] || "").trim();
+      } else {
+        line = line.replace(/^(?:[\u2022\u25AA\u25CF\-\*]|\d+[\.\)\-:])\s*/, "").trim();
+        if (!line) continue;
+
+        let parts = null;
+        if (line.indexOf("|") !== -1) {
+          parts = line.split("|");
+        } else if (line.indexOf("؛") !== -1 || line.indexOf(";") !== -1) {
+          parts = line.split(/[؛;]/);
+        } else if (/\s+[\-\u2013\u2014]\s+/.test(line)) {
+          parts = line.split(/\s+[\-\u2013\u2014]\s+/);
+        } else if (line.indexOf("،") !== -1 || line.indexOf(",") !== -1) {
+          parts = line.split(/[،,]/);
+        }
+
+        if (parts && parts.length > 0) {
+          name = String(parts[0] || "").trim();
+          role = String(parts[1] || "").trim();
+          notes = String(parts.slice(2).join(" - ") || "").trim();
+        } else {
+          name = line;
+        }
+      }
+
+      name = name.replace(/^(?:[\u2022\u25AA\u25CF\-\*]|\d+[\.\)\-:])\s*/, "").trim();
+      if (!name) continue;
+      if (headerKeywords.has(name.toLowerCase())) continue;
+
+      parsed.push({ name, role, notes });
+    }
+    return parsed;
+  }
+  window.parseBulkEmployeeLines = parseBulkEmployeeLines;
+
+  function toggleCollectiveBulkPasteDrawer() {
+    const drawer = document.getElementById("collective-bulk-paste-drawer");
+    if (!drawer) return;
+    const isHidden = drawer.style.display === "none" || !drawer.style.display;
+    drawer.style.display = isHidden ? "block" : "none";
+    if (isHidden) {
+      const inp = document.getElementById("collective-bulk-paste-input");
+      if (inp) inp.focus();
+      updateCollectiveBulkPastePreview();
+    }
+  }
+  window.toggleCollectiveBulkPasteDrawer = toggleCollectiveBulkPasteDrawer;
+
+  function updateCollectiveBulkPastePreview() {
+    const inp = document.getElementById("collective-bulk-paste-input");
+    const badge = document.getElementById("collective-bulk-paste-count");
+    if (!inp || !badge) return;
+    const items = parseBulkEmployeeLines(inp.value);
+    badge.textContent = `${items.length} سطر جاهز`;
+  }
+  window.updateCollectiveBulkPastePreview = updateCollectiveBulkPastePreview;
+
+  function clearCollectiveBulkPasteInput() {
+    const inp = document.getElementById("collective-bulk-paste-input");
+    if (inp) inp.value = "";
+    updateCollectiveBulkPastePreview();
+  }
+  window.clearCollectiveBulkPasteInput = clearCollectiveBulkPasteInput;
+
+  function applyCollectiveBulkPaste() {
+    const inp = document.getElementById("collective-bulk-paste-input");
+    if (!inp) return;
+    const parsed = parseBulkEmployeeLines(inp.value);
+    if (parsed.length === 0) {
+      showToast("لم يتم العثور على أسماء صالحة في النص الملصق", "warning");
+      return;
+    }
+
+    const existingNorm = new Set(
+      cState.recipients
+        .map(r => String(r.name || "").trim().replace(/\s+/g, " ").toLowerCase())
+        .filter(Boolean)
+    );
+
+    let added = 0;
+    let skipped = 0;
+    parsed.forEach(entry => {
+      const norm = entry.name.replace(/\s+/g, " ").toLowerCase();
+      if (existingNorm.has(norm)) {
+        skipped++;
+        return;
+      }
+      existingNorm.add(norm);
+      cState.recipients.push({
+        uid: nextRecipientUid(),
+        checked: true,
+        name: entry.name,
+        role: entry.role || "",
+        notes: entry.notes || "",
+        customMode: false,
+        customQtyMap: {}
+      });
+      added++;
+    });
+
+    inp.value = "";
+    updateCollectiveBulkPastePreview();
+    const drawer = document.getElementById("collective-bulk-paste-drawer");
+    if (drawer) drawer.style.display = "none";
+
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+    if (added > 0) {
+      const skipMsg = skipped > 0 ? ` (تم تجاهل ${skipped} مكرر)` : "";
+      showToast(`تمت إضافة ${added} موظف إلى اللائحة الجماعية بنجاح${skipMsg}`, "success");
+    } else {
+      showToast("جميع الأسماء الملصقة موجودة بالفعل في اللائحة الحالية", "info");
+    }
+  }
+  window.applyCollectiveBulkPaste = applyCollectiveBulkPaste;
+
+  /* ------------------------------------------------------------------------
+     SAVED EMPLOYEE TEMPLATES (CRUD + APPLY — Zero window.prompt)
+  ------------------------------------------------------------------------ */
+  function applyCollectiveTemplateById(tplId) {
+    const lists = ensureCollectiveEmployeeLists();
+    const tpl = lists.find(t => t.id === tplId);
+    if (!tpl) {
+      showToast("يرجى اختيار قالب موظفين صالح أولاً", "warning");
+      return;
+    }
+    const members = Array.isArray(tpl.members) ? tpl.members : [];
+    if (members.length === 0) {
+      showToast("هذا القالب لا يحتوي على أسماء موظفين", "warning");
+      return;
+    }
+
+    const doLoad = () => {
+      cState.templateId = tpl.id;
+      if (tpl.entity && !getResolvedCollectiveEntity()) {
+        cState.entity = tpl.entity;
+        if (!cState.titleManual) {
+          cState.title = getDefaultCollectiveTitle(tpl.entity);
+        }
+      }
+      cState.recipients = members.map(m => ({
+        uid: nextRecipientUid(),
+        checked: true,
+        name: String(m.name || "").trim(),
+        role: String(m.role || "").trim(),
+        notes: "",
+        customMode: false,
+        customQtyMap: {}
+      })).filter(r => r.name);
+
+      syncCollectiveHeaderInputsFromState();
+      populateCollectiveTemplatesSelect();
+      renderCollectiveRecipientsTable();
+      renderCollectiveSummaryBar();
+      closeCollectiveTemplatesModal();
+      showToast(`تم تحميل قالب "${tpl.name}" (${cState.recipients.length} موظف) بنجاح`, "success");
+    };
+
+    if (cState.recipients.some(r => String(r.name || "").trim())) {
+      openAppConfirmModal(
+        "استبدال اللائحة الحالية بالقالب",
+        `هل تريد استبدال الموظفين الحاليين (${cState.recipients.length}) بموظفي القالب "${tpl.name}" (${members.length} موظف)؟`,
+        doLoad,
+        "تطبيق القالب",
+        false
+      );
+    } else {
+      doLoad();
+    }
+  }
+  window.applyCollectiveTemplateById = applyCollectiveTemplateById;
+
+  function applySelectedCollectiveTemplate() {
+    const sel = document.getElementById("collective-template-select");
+    const tplId = sel ? sel.value : "";
+    if (!tplId) {
+      showToast("يرجى اختيار لائحة موظفين محفوظة من القائمة أولاً", "warning");
+      return;
+    }
+    applyCollectiveTemplateById(tplId);
+  }
+  window.applySelectedCollectiveTemplate = applySelectedCollectiveTemplate;
+
+  function renderCollectiveTemplatesModalList() {
+    const container = document.getElementById("collective-templates-modal-list");
+    if (!container) return;
+    const lists = ensureCollectiveEmployeeLists();
+    if (lists.length === 0) {
+      container.innerHTML = '<div style="text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.83rem; border: 1px dashed var(--border-subtle); border-radius: 10px;">لا توجد قوالب موظفين محفوظة بعد. يمكنك إنشاء أول قالب أعلاه وحفظه لاستخدامه في التوزيعات الدورية.</div>';
+      return;
+    }
+
+    container.innerHTML = lists.map(tpl => {
+      const count = Array.isArray(tpl.members) ? tpl.members.length : 0;
+      const previewNames = (tpl.members || []).slice(0, 4).map(m => escapeHtml(m.name)).join("، ");
+      const moreSuffix = count > 4 ? ` ... (+${count - 4})` : "";
+      return `
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px;">
+          <div style="min-width: 200px; flex: 1;">
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-weight: 800; font-size: 0.86rem; color: var(--text-main);">
+              <span>${escapeHtml(tpl.name)}</span>
+              <span class="badge badge-subtle tabular-nums" style="font-size: 0.7rem;">${count} موظف</span>
+              ${tpl.entity ? `<span class="badge badge-primary" style="font-size: 0.7rem;">${escapeHtml(tpl.entity)}</span>` : ""}
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; line-height: 1.45;">
+              ${previewNames}${moreSuffix}
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyCollectiveTemplateById('${escapeHtml(tpl.id)}')" style="min-height: 36px; font-size: 0.76rem; font-weight: 800;">تطبيق</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editCollectiveTemplateInModal('${escapeHtml(tpl.id)}')" style="min-height: 36px; font-size: 0.76rem;">تعديل</button>
+            <button type="button" class="btn-icon danger" onclick="deleteCollectiveTemplate('${escapeHtml(tpl.id)}')" title="حذف القالب" style="min-width: 36px; min-height: 36px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  window.renderCollectiveTemplatesModalList = renderCollectiveTemplatesModalList;
+
+  function resetCollectiveTemplateForm() {
+    const idEl = document.getElementById("collective-tpl-edit-id");
+    const nameEl = document.getElementById("collective-tpl-name");
+    const entEl = document.getElementById("collective-tpl-entity");
+    const memEl = document.getElementById("collective-tpl-members");
+    const titleEl = document.getElementById("collective-tpl-form-title");
+    if (idEl) idEl.value = "";
+    if (nameEl) nameEl.value = "";
+    if (entEl) entEl.value = getResolvedCollectiveEntity() || "";
+    if (memEl) memEl.value = "";
+    if (titleEl) titleEl.textContent = "إنشاء قالب لائحة موظفين جديد";
+  }
+  window.resetCollectiveTemplateForm = resetCollectiveTemplateForm;
+
+  function openCollectiveTemplatesModal(prefillFromCurrent) {
+    populateCollectiveEntityOptions();
+    renderCollectiveTemplatesModalList();
+    if (prefillFromCurrent === true) {
+      const validRecs = cState.recipients.filter(r => String(r.name || "").trim());
+      const ent = getResolvedCollectiveEntity();
+      const idEl = document.getElementById("collective-tpl-edit-id");
+      const nameEl = document.getElementById("collective-tpl-name");
+      const entEl = document.getElementById("collective-tpl-entity");
+      const memEl = document.getElementById("collective-tpl-members");
+      const titleEl = document.getElementById("collective-tpl-form-title");
+      if (idEl) idEl.value = "";
+      if (nameEl) nameEl.value = ent ? `لائحة موظفي ${ent}` : "لائحة موظفين جديدة";
+      if (entEl) {
+        if (ent && !Array.from(entEl.options).some(o => o.value === ent)) {
+          const opt = document.createElement("option");
+          opt.value = ent;
+          opt.textContent = ent;
+          entEl.appendChild(opt);
+        }
+        entEl.value = ent || "";
+      }
+      if (memEl) {
+        memEl.value = validRecs.map(r => (r.role && r.role.trim()) ? `${r.name.trim()} | ${r.role.trim()}` : r.name.trim()).join("\n");
+      }
+      if (titleEl) titleEl.textContent = "حفظ اللائحة الحالية كقالب قابل لإعادة الاستخدام";
+    } else {
+      resetCollectiveTemplateForm();
+    }
+    const modal = document.getElementById("collective-templates-modal");
+    if (modal) {
+      modal.style.display = "flex";
+      modal.classList.add("open");
+    }
+  }
+  window.openCollectiveTemplatesModal = openCollectiveTemplatesModal;
+
+  function closeCollectiveTemplatesModal() {
+    const modal = document.getElementById("collective-templates-modal");
+    if (modal) {
+      modal.classList.remove("open");
+      modal.style.display = "none";
+    }
+  }
+  window.closeCollectiveTemplatesModal = closeCollectiveTemplatesModal;
+
+  function saveCurrentCollectiveAsTemplate() {
+    const validRecs = cState.recipients.filter(r => String(r.name || "").trim());
+    if (validRecs.length === 0) {
+      showToast("أضف موظفاً واحداً على الأقل في اللائحة قبل حفظها كقالب", "warning");
+      return;
+    }
+    openCollectiveTemplatesModal(true);
+    const nameEl = document.getElementById("collective-tpl-name");
+    if (nameEl) {
+      setTimeout(() => { nameEl.focus(); nameEl.select(); }, 60);
+    }
+  }
+  window.saveCurrentCollectiveAsTemplate = saveCurrentCollectiveAsTemplate;
+
+  function editCollectiveTemplateInModal(tplId) {
+    const lists = ensureCollectiveEmployeeLists();
+    const tpl = lists.find(t => t.id === tplId);
+    if (!tpl) return;
+    const idEl = document.getElementById("collective-tpl-edit-id");
+    const nameEl = document.getElementById("collective-tpl-name");
+    const entEl = document.getElementById("collective-tpl-entity");
+    const memEl = document.getElementById("collective-tpl-members");
+    const titleEl = document.getElementById("collective-tpl-form-title");
+    if (idEl) idEl.value = tpl.id;
+    if (nameEl) nameEl.value = tpl.name || "";
+    if (entEl) {
+      if (tpl.entity && !Array.from(entEl.options).some(o => o.value === tpl.entity)) {
+        const opt = document.createElement("option");
+        opt.value = tpl.entity;
+        opt.textContent = tpl.entity;
+        entEl.appendChild(opt);
+      }
+      entEl.value = tpl.entity || "";
+    }
+    if (memEl) {
+      memEl.value = (tpl.members || []).map(m => m.role ? `${m.name} | ${m.role}` : m.name).join("\n");
+    }
+    if (titleEl) titleEl.textContent = `تعديل القالب: ${tpl.name}`;
+    if (nameEl) nameEl.focus();
+  }
+  window.editCollectiveTemplateInModal = editCollectiveTemplateInModal;
+
+  function saveCollectiveTemplateFromModal() {
+    const idEl = document.getElementById("collective-tpl-edit-id");
+    const nameEl = document.getElementById("collective-tpl-name");
+    const entEl = document.getElementById("collective-tpl-entity");
+    const memEl = document.getElementById("collective-tpl-members");
+
+    const name = String(nameEl ? nameEl.value : "").trim();
+    const entity = String(entEl ? entEl.value : "").trim();
+    const rawMembers = String(memEl ? memEl.value : "");
+
+    if (!name) {
+      showToast("يرجى إدخال اسم واضح للقالب", "warning");
+      if (nameEl) nameEl.focus();
+      return;
+    }
+
+    const parsed = parseBulkEmployeeLines(rawMembers);
+    if (parsed.length === 0) {
+      showToast("يرجى إدخال اسم موظف واحد على الأقل داخل القالب", "warning");
+      if (memEl) memEl.focus();
+      return;
+    }
+
+    const members = parsed.map(p => ({ name: p.name, role: p.role || "" }));
+    const lists = ensureCollectiveEmployeeLists();
+    const editId = String(idEl ? idEl.value : "").trim();
+    const nowIso = new Date().toISOString();
+
+    if (editId) {
+      const existing = lists.find(t => t.id === editId);
+      if (existing) {
+        existing.name = name;
+        existing.entity = entity;
+        existing.members = members;
+        existing.updatedAt = nowIso;
+      } else {
+        lists.unshift({ id: editId, name, entity, members, updatedAt: nowIso });
+      }
+      state.data._deletedCollectiveListIds = (state.data._deletedCollectiveListIds || []).filter(d => d !== editId);
+    } else {
+      const newId = "clist_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      lists.unshift({ id: newId, name, entity, members, updatedAt: nowIso });
+      cState.templateId = newId;
+    }
+
+    persistAll(true);
+    populateCollectiveTemplatesSelect();
+    renderCollectiveTemplatesModalList();
+    resetCollectiveTemplateForm();
+    showToast(`تم حفظ قالب "${name}" (${members.length} موظف) ومزامنته بنجاح ✓`, "success");
+  }
+  window.saveCollectiveTemplateFromModal = saveCollectiveTemplateFromModal;
+
+  function deleteCollectiveTemplate(tplId) {
+    const lists = ensureCollectiveEmployeeLists();
+    const tpl = lists.find(t => t.id === tplId);
+    if (!tpl) return;
+    openAppConfirmModal(
+      "حذف قالب لائحة الموظفين",
+      `هل أنت متأكد من حذف القالب "${tpl.name}"؟ لن تتأثر اللوائح المؤرشفة سابقاً.`,
+      () => {
+        state.data.collectiveEmployeeLists = lists.filter(t => t.id !== tplId);
+        if (!Array.isArray(state.data._deletedCollectiveListIds)) {
+          state.data._deletedCollectiveListIds = [];
+        }
+        if (!state.data._deletedCollectiveListIds.includes(tplId)) {
+          state.data._deletedCollectiveListIds.push(tplId);
+        }
+        if (cState.templateId === tplId) cState.templateId = "";
+        persistAll(true);
+        populateCollectiveTemplatesSelect();
+        renderCollectiveTemplatesModalList();
+        showToast(`تم حذف القالب "${tpl.name}" بنجاح`, "info");
+      },
+      "حذف القالب",
+      true
+    );
+  }
+  window.deleteCollectiveTemplate = deleteCollectiveTemplate;
+
+  /* ------------------------------------------------------------------------
+     RECIPIENTS TABLE & SMART QUANTITIES (Uniform vs Custom Per-Employee)
+  ------------------------------------------------------------------------ */
+  function getCollectiveRowItemQty(row, cartItem) {
+    const baseQty = Math.max(1, sanitize(cartItem.qty));
+    const useCustom = !cState.uniformQty || Boolean(row.customMode);
+    if (!useCustom) return baseQty;
+    if (row.customQtyMap && Object.prototype.hasOwnProperty.call(row.customQtyMap, cartItem.id)) {
+      const v = Number(row.customQtyMap[cartItem.id]);
+      return Number.isFinite(v) && v >= 0 ? Math.floor(v) : baseQty;
+    }
+    return baseQty;
+  }
+
+  function computeCollectiveAggregatedItems() {
+    const cartItems = Array.isArray(state.cart) ? state.cart : [];
+    const activeRecipients = cState.recipients.filter(r => r.checked && String(r.name || "").trim());
+
+    let origDeductedById = {};
+    if (cState.editingTxId) {
+      const origTx = (state.data.transactions || []).find(t => t && t.id === cState.editingTxId);
+      if (origTx && Array.isArray(origTx.items)) {
+        origTx.items.forEach(it => {
+          const prev = (it.actualDeducted !== undefined && it.actualDeducted !== null)
+            ? Math.max(0, sanitize(it.actualDeducted))
+            : Math.max(0, sanitize(it.qty));
+          origDeductedById[it.id] = (origDeductedById[it.id] || 0) + prev;
+        });
+      }
+    }
+
+    const aggregated = cartItems.map(cartItem => {
+      let totalQty = 0;
+      activeRecipients.forEach(row => {
+        totalQty += getCollectiveRowItemQty(row, cartItem);
+      });
+      const stockItem = (state.data.items || []).find(i => i.id === cartItem.id);
+      const rawStock = stockItem ? Math.max(0, sanitize(stockItem.stock)) : 0;
+      const effectiveAvailable = rawStock + (origDeductedById[cartItem.id] || 0);
+      const deficit = Math.max(0, totalQty - effectiveAvailable);
+      return {
+        id: cartItem.id,
+        name: cartItem.name,
+        category: cartItem.category,
+        notes: cartItem.notes || "",
+        unitQty: Math.max(1, sanitize(cartItem.qty)),
+        totalQty,
+        availableStock: effectiveAvailable,
+        deficit
+      };
+    });
+
+    return {
+      activeRecipients,
+      aggregated,
+      grandTotalUnits: aggregated.reduce((s, a) => s + a.totalQty, 0),
+      hasDeficit: aggregated.some(a => a.deficit > 0)
+    };
+  }
+  window.computeCollectiveAggregatedItems = computeCollectiveAggregatedItems;
+
+  function onCollectiveUniformQtyToggle(checked) {
+    cState.uniformQty = Boolean(checked);
+    if (cState.uniformQty) {
+      cState.recipients.forEach(r => { r.customMode = false; });
+    }
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+  }
+  window.onCollectiveUniformQtyToggle = onCollectiveUniformQtyToggle;
+
+  function toggleAllCollectiveRecipients(checked) {
+    const val = Boolean(checked);
+    cState.recipients.forEach(r => { r.checked = val; });
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+  }
+  window.toggleAllCollectiveRecipients = toggleAllCollectiveRecipients;
+
+  function addCollectiveRecipientRow() {
+    cState.recipients.push({
+      uid: nextRecipientUid(),
+      checked: true,
+      name: "",
+      role: "",
+      notes: "",
+      customMode: false,
+      customQtyMap: {}
+    });
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+    setTimeout(() => {
+      const inputs = document.querySelectorAll("#collective-recipients-tbody input[data-col-field='name']");
+      const last = inputs[inputs.length - 1];
+      if (last) last.focus();
+    }, 30);
+  }
+  window.addCollectiveRecipientRow = addCollectiveRecipientRow;
+
+  function removeCollectiveRecipientRow(idx) {
+    if (idx < 0 || idx >= cState.recipients.length) return;
+    cState.recipients.splice(idx, 1);
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+  }
+  window.removeCollectiveRecipientRow = removeCollectiveRecipientRow;
+
+  function moveCollectiveRecipientRow(idx, dir) {
+    const target = idx + dir;
+    if (idx < 0 || target < 0 || target >= cState.recipients.length) return;
+    const tmp = cState.recipients[idx];
+    cState.recipients[idx] = cState.recipients[target];
+    cState.recipients[target] = tmp;
+    renderCollectiveRecipientsTable();
+  }
+  window.moveCollectiveRecipientRow = moveCollectiveRecipientRow;
+
+  function toggleCollectiveRecipientCheck(idx, checked) {
+    if (!cState.recipients[idx]) return;
+    cState.recipients[idx].checked = Boolean(checked);
+    const checkAllEl = document.getElementById("collective-check-all");
+    if (checkAllEl && cState.recipients.length > 0) {
+      checkAllEl.checked = cState.recipients.every(r => r.checked);
+    }
+    updateCollectiveModeCountPill();
+    renderCollectiveSummaryBar();
+  }
+  window.toggleCollectiveRecipientCheck = toggleCollectiveRecipientCheck;
+
+  function updateCollectiveRecipientField(idx, field, val) {
+    if (!cState.recipients[idx]) return;
+    if (field === "name" || field === "role" || field === "notes") {
+      cState.recipients[idx][field] = String(val || "");
+      if (field === "name") {
+        updateCollectiveModeCountPill();
+        renderCollectiveSummaryBar();
+      }
+    }
+  }
+  window.updateCollectiveRecipientField = updateCollectiveRecipientField;
+
+  function toggleCollectiveRowCustomQty(idx) {
+    const row = cState.recipients[idx];
+    if (!row) return;
+    row.customMode = !row.customMode;
+    if (row.customMode) {
+      if (!row.customQtyMap) row.customQtyMap = {};
+      (state.cart || []).forEach(c => {
+        if (!Object.prototype.hasOwnProperty.call(row.customQtyMap, c.id)) {
+          row.customQtyMap[c.id] = Math.max(1, sanitize(c.qty));
+        }
+      });
+    }
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+  }
+  window.toggleCollectiveRowCustomQty = toggleCollectiveRowCustomQty;
+
+  function updateCollectiveRowItemQty(idx, itemId, val) {
+    const row = cState.recipients[idx];
+    if (!row) return;
+    if (!row.customQtyMap) row.customQtyMap = {};
+    const num = Math.max(0, Math.floor(Number(val) || 0));
+    row.customQtyMap[itemId] = num;
+    renderCollectiveSummaryBar();
+  }
+  window.updateCollectiveRowItemQty = updateCollectiveRowItemQty;
+
+  function renderCollectiveRecipientsTable() {
+    const tbody = document.getElementById("collective-recipients-tbody");
+    if (!tbody) return;
+
+    const checkAllEl = document.getElementById("collective-check-all");
+    if (checkAllEl) {
+      checkAllEl.checked = cState.recipients.length > 0 && cState.recipients.every(r => r.checked);
+    }
+
+    updateCollectiveModeCountPill();
+
+    if (cState.recipients.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 22px; color: var(--text-muted);">
+            لم تتم إضافة أي موظف بعد. اختر قالباً محفوظاً أو استخدم اللصق الجماعي أو اضغط «إضافة موظف يدوياً».
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    const cartItems = Array.isArray(state.cart) ? state.cart : [];
+
+    tbody.innerHTML = cState.recipients.map((row, idx) => {
+      const isCustom = !cState.uniformQty || Boolean(row.customMode);
+      let qtyCellHtml = "";
+      if (cartItems.length === 0) {
+        qtyCellHtml = '<span style="font-size: 0.74rem; color: var(--text-muted);">أضف مواد للسلة</span>';
+      } else if (!isCustom) {
+        const rowTotal = cartItems.reduce((s, c) => s + Math.max(1, sanitize(c.qty)), 0);
+        qtyCellHtml = `
+          <div style="display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;">
+            <span class="badge badge-subtle tabular-nums bidi-nowrap" style="font-size: 0.74rem;">موحدة (${rowTotal})</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleCollectiveRowCustomQty(${idx})" style="min-height: 28px; padding: 2px 8px; font-size: 0.71rem;">تخصيص</button>
+          </div>
+        `;
+      } else {
+        const miniInputs = cartItems.map(c => {
+          const qVal = getCollectiveRowItemQty(row, c);
+          return `
+            <div class="collective-qty-mini-row">
+              <span title="${escapeHtml(c.name)}" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; direction: auto;">${escapeHtml(c.name)}</span>
+              <input type="number" min="0" value="${qVal}" class="form-control tabular-nums" style="width: 56px; height: 28px; padding: 2px 6px; text-align: center; font-size: 0.76rem;" oninput="updateCollectiveRowItemQty(${idx}, '${escapeHtml(c.id)}', this.value)" />
+            </div>
+          `;
+        }).join("");
+        const backBtn = cState.uniformQty
+          ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleCollectiveRowCustomQty(${idx})" style="min-height: 24px; padding: 1px 7px; font-size: 0.69rem; margin-top: 2px;">إرجاع للموحدة</button>`
+          : "";
+        qtyCellHtml = `<div class="collective-qty-custom-box">${miniInputs}${backBtn}</div>`;
+      }
+
+      const rowOpacity = row.checked ? "" : "opacity: 0.55;";
+      return `
+        <tr style="${rowOpacity}">
+          <td class="col-compact" data-label="شمل" style="text-align: center;">
+            <input type="checkbox" ${row.checked ? "checked" : ""} onchange="toggleCollectiveRecipientCheck(${idx}, this.checked)" style="width: 17px; height: 17px; cursor: pointer;" aria-label="شمل الموظف ${idx + 1}" />
+          </td>
+          <td class="col-compact tabular-nums" data-label="ر.ت" style="text-align: center; font-weight: 800;">${idx + 1}</td>
+          <td data-label="الاسم الكامل">
+            <input type="text" data-col-field="name" class="form-control" value="${escapeHtml(row.name)}" placeholder="الاسم الكامل للمستفيد..." oninput="updateCollectiveRecipientField(${idx}, 'name', this.value)" style="min-height: 36px; font-size: 0.82rem; font-weight: 700;" />
+          </td>
+          <td data-label="الصفة / المصلحة">
+            <input type="text" class="form-control" value="${escapeHtml(row.role)}" placeholder="المصلحة أو الصفة (اختياري)" oninput="updateCollectiveRecipientField(${idx}, 'role', this.value)" style="min-height: 36px; font-size: 0.8rem;" />
+          </td>
+          <td data-label="الكمية" style="text-align: center;">
+            ${qtyCellHtml}
+          </td>
+          <td data-label="ملاحظات">
+            <input type="text" class="form-control" value="${escapeHtml(row.notes)}" placeholder="ملاحظة..." oninput="updateCollectiveRecipientField(${idx}, 'notes', this.value)" style="min-height: 36px; font-size: 0.78rem;" />
+          </td>
+          <td class="col-compact" data-label="الترتيب والحذف" style="text-align: center;">
+            <div style="display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap;">
+              <button type="button" class="btn-icon" onclick="moveCollectiveRecipientRow(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" style="min-width: 34px; min-height: 34px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+              </button>
+              <button type="button" class="btn-icon" onclick="moveCollectiveRecipientRow(${idx}, 1)" ${idx === cState.recipients.length - 1 ? "disabled" : ""} title="تحريك لأسفل" style="min-width: 34px; min-height: 34px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <button type="button" class="btn-icon danger" onclick="removeCollectiveRecipientRow(${idx})" title="حذف السطر" style="min-width: 34px; min-height: 34px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+  window.renderCollectiveRecipientsTable = renderCollectiveRecipientsTable;
+
+  function renderCollectiveSummaryBar() {
+    const bar = document.getElementById("collective-live-summary-bar");
+    if (!bar) return;
+    const calc = computeCollectiveAggregatedItems();
+    const recCount = calc.activeRecipients.length;
+    const itemsCount = calc.aggregated.length;
+    const entityLabel = getResolvedCollectiveEntity() || "لم تُحدد الجهة بعد";
+
+    const chipsHtml = calc.aggregated.length > 0
+      ? `<div class="collective-summary-items-grid">
+          ${calc.aggregated.map(it => {
+            const isDef = it.deficit > 0;
+            const statusText = isDef
+              ? `عجز ${it.deficit} (المتوفر: ${it.availableStock})`
+              : `المتوفر: ${it.availableStock}`;
+            return `
+              <div class="collective-summary-item-chip ${isDef ? "is-deficit" : ""}">
+                <span style="font-weight: 800; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: auto;" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
+                <span class="bidi-nowrap tabular-nums" style="font-weight: 800; flex-shrink: 0; color: ${isDef ? "#f59e0b" : "var(--primary)"};">
+                  إجمالي: ${it.totalQty} <span style="font-weight: 600; opacity: 0.85;">| ${statusText}</span>
+                </span>
+              </div>
+            `;
+          }).join("")}
+        </div>`
+      : '<div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">أضف مادة واحدة على الأقل إلى السلة أعلاه لحساب الكميات الإجمالية تلقائياً.</div>';
+
+    const deficitBanner = calc.hasDeficit
+      ? `<div style="margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #f59e0b; font-size: 0.78rem; font-weight: 700;">
+          تنبيه الرصيد الصفري: إجمالي الكمية المطلوبة يتجاوز الرصيد المتوفر لبعض المواد — يمكنك إتمام الاعتماد دون منع تلقائي وفق السياسة المعتمدة.
+        </div>`
+      : "";
+
+    bar.innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <div style="font-weight: 900; font-size: 0.85rem; color: var(--text-main);">
+          ملخص الخصم الحي قبل الاعتماد
+          <span style="font-weight: 600; font-size: 0.77rem; color: var(--text-muted);">(${escapeHtml(entityLabel)})</span>
+        </div>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+          <span class="badge badge-primary tabular-nums">${recCount} مستفيد</span>
+          <span class="badge badge-subtle tabular-nums">${itemsCount} مواد بالسلة</span>
+          <span class="badge badge-subtle tabular-nums" style="font-weight: 900;">الإجمالي: ${calc.grandTotalUnits} قطعة</span>
+        </div>
+      </div>
+      ${chipsHtml}
+      ${deficitBanner}
+    `;
+  }
+  window.renderCollectiveSummaryBar = renderCollectiveSummaryBar;
+
+  /* ------------------------------------------------------------------------
+     RESET, CANCEL EDIT, ATOMIC COMMIT / EDIT, AND REUSE
+  ------------------------------------------------------------------------ */
+  function resetCollectiveWorkspace(force) {
+    const doReset = () => {
+      cState.editingTxId = null;
+      cState.entity = "";
+      cState.customEntity = "";
+      cState.date = todayIsoDate();
+      cState.title = "";
+      cState.titleManual = false;
+      cState.uniformQty = true;
+      cState.templateId = "";
+      cState.columns = { showIndex: true, showRole: true, showQty: true, showNotes: false };
+      cState.recipients = [];
+      state.cart = [];
+      renderCartTable();
+      syncCollectiveHeaderInputsFromState();
+      populateCollectiveTemplatesSelect();
+      renderCollectiveRecipientsTable();
+      renderCollectiveSummaryBar();
+      updateCollectiveEditBannerAndButton();
+      updateCollectiveModeCountPill();
+    };
+
+    if (force === true || (cState.recipients.length === 0 && (state.cart || []).length === 0 && !cState.editingTxId)) {
+      doReset();
+      return;
+    }
+
+    openAppConfirmModal(
+      "تفريغ مساحة اللائحة الجماعية",
+      "هل تريد تفريغ السلة ولائحة الموظفين الحالية والبدء من جديد؟",
+      () => {
+        doReset();
+        showToast("تم تفريغ اللائحة الجماعية بنجاح", "info");
+      },
+      "تفريغ اللائحة",
+      false
+    );
+  }
+  window.resetCollectiveWorkspace = resetCollectiveWorkspace;
+
+  function cancelCollectiveEditMode() {
+    if (!cState.editingTxId) return;
+    openAppConfirmModal(
+      "إلغاء تعديل اللائحة الجماعية",
+      "هل تريد إلغاء التعديلات الجارية دون حفظ أي تغيير على الأرشيف أو المخزون؟",
+      () => {
+        resetCollectiveWorkspace(true);
+        showToast("تم إلغاء وضع التعديل دون تعديل الأرشيف", "info");
+      },
+      "إلغاء التعديل",
+      false
+    );
+  }
+  window.cancelCollectiveEditMode = cancelCollectiveEditMode;
+
+  function commitCollectiveDistribution(andPrint) {
+    if (_isCommittingCollective) return;
+    const entity = getResolvedCollectiveEntity();
+    if (!entity) {
+      showToast("يرجى اختيار أو كتابة الجهة الرئيسية أولاً", "warning");
+      const entSel = document.getElementById("collective-entity-select");
+      if (entSel) entSel.focus();
+      return;
+    }
+    if (!Array.isArray(state.cart) || state.cart.length === 0) {
+      showToast("لا يمكن اعتماد لائحة جماعية بسلة فارغة! أضف مادة واحدة على الأقل", "warning");
+      return;
+    }
+
+    const calc = computeCollectiveAggregatedItems();
+    if (calc.activeRecipients.length === 0) {
+      showToast("يرجى إضافة وتحديد موظف واحد على الأقل مع كتابة اسمه الكامل", "warning");
+      return;
+    }
+
+    const activeAggregated = calc.aggregated.filter(a => a.totalQty > 0);
+    if (activeAggregated.length === 0) {
+      showToast("إجمالي الكميات الموزعة يساوي صفر! يرجى ضبط كمية واحدة على الأقل", "warning");
+      return;
+    }
+
+    if (calc.hasDeficit) {
+      showToast("تنبيه: تم اعتماد اللائحة الجماعية مع وجود مواد برصيد غير كافٍ أو صفري بالمخزن", "warning");
+    }
+
+    _isCommittingCollective = true;
+    try {
+      const isoDate = cState.date || todayIsoDate();
+      const title = String(cState.title || "").trim() || getDefaultCollectiveTitle(entity);
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const nowIso = now.toISOString();
+
+      const recipientsSnapshot = calc.activeRecipients.map((row, idx) => {
+        const rowItems = state.cart
+          .map(c => ({
+            id: c.id,
+            name: c.name,
+            category: c.category || "",
+            qty: getCollectiveRowItemQty(row, c)
+          }))
+          .filter(x => x.qty > 0);
+        return {
+          index: idx + 1,
+          name: String(row.name || "").trim(),
+          role: String(row.role || "").trim(),
+          notes: String(row.notes || "").trim(),
+          totalQty: rowItems.reduce((s, x) => s + x.qty, 0),
+          items: rowItems
+        };
+      });
+
+      const collectivePayload = {
+        title,
+        entity,
+        uniformQty: Boolean(cState.uniformQty),
+        templateId: cState.templateId || "",
+        columns: {
+          showIndex: Boolean(cState.columns.showIndex),
+          showRole: Boolean(cState.columns.showRole),
+          showQty: Boolean(cState.columns.showQty),
+          showNotes: Boolean(cState.columns.showNotes)
+        },
+        recipients: recipientsSnapshot
+      };
+
+      const isEdit = Boolean(cState.editingTxId);
+      let targetVoucher = null;
+
+      if (isEdit) {
+        const origVoucher = (state.data.transactions || []).find(t => t && t.id === cState.editingTxId);
+        if (!origVoucher) {
+          showToast("تعذر العثور على اللائحة الأصلية في السجل!", "error");
+          return;
+        }
+        // Step 1: Restore exact previously deducted stock before applying updated quantities
+        (origVoucher.items || []).forEach(prevItem => {
+          const stockItem = (state.data.items || []).find(i => i.id === prevItem.id || i.name === prevItem.name);
+          if (stockItem) {
+            const prevDeducted = (prevItem.actualDeducted !== undefined && prevItem.actualDeducted !== null)
+              ? Math.max(0, sanitize(prevItem.actualDeducted))
+              : Math.max(0, sanitize(prevItem.qty));
+            stockItem.stock = sanitize(stockItem.stock) + prevDeducted;
+          }
+        });
+
+        // Step 2: Deduct updated aggregated totals atomically
+        const updatedItems = activeAggregated.map(agg => {
+          const stockItem = (state.data.items || []).find(i => i.id === agg.id);
+          let actualDeducted = 0;
+          if (stockItem) {
+            const curStock = Math.max(0, sanitize(stockItem.stock));
+            actualDeducted = Math.min(curStock, agg.totalQty);
+            stockItem.stock = Math.max(0, curStock - agg.totalQty);
+          }
+          return {
+            id: agg.id,
+            name: agg.name,
+            category: agg.category,
+            qty: agg.totalQty,
+            requestedQty: agg.totalQty,
+            actualDeducted,
+            notes: agg.notes || ""
+          };
+        });
+
+        // Step 3: Update voucher in place (Analytics Protection: destination & recipient = entity)
+        origVoucher.isoDate = isoDate;
+        origVoucher.destination = entity;
+        origVoucher.recipient = entity;
+        origVoucher.voucherType = "collective_list";
+        origVoucher.items = updatedItems;
+        origVoucher.collectiveList = collectivePayload;
+        origVoucher._updatedAt = nowIso;
+        origVoucher.secretCode = generateCertSecretCode(origVoucher);
+        targetVoucher = origVoucher;
+      } else {
+        // Atomic deduction for new collective voucher
+        const voucherItems = activeAggregated.map(agg => {
+          const stockItem = (state.data.items || []).find(i => i.id === agg.id);
+          let actualDeducted = 0;
+          if (stockItem) {
+            const curStock = Math.max(0, sanitize(stockItem.stock));
+            actualDeducted = Math.min(curStock, agg.totalQty);
+            stockItem.stock = Math.max(0, curStock - agg.totalQty);
+          }
+          return {
+            id: agg.id,
+            name: agg.name,
+            category: agg.category,
+            qty: agg.totalQty,
+            requestedQty: agg.totalQty,
+            actualDeducted,
+            notes: agg.notes || ""
+          };
+        });
+
+        let voucherId = generateNextVoucherNumber();
+        while ((state.data.transactions || []).some(t => t && t.id === voucherId)) {
+          voucherId = generateNextVoucherNumber();
+        }
+
+        const newVoucher = {
+          id: voucherId,
+          operationId: voucherId,
+          voucherType: "collective_list",
+          date: now.toLocaleString("ar-MA"),
+          isoDate,
+          timeStr,
+          destination: entity,
+          recipient: entity,
+          reason: "توزيع جماعي عبر لائحة توقيعات",
+          channel: "لائحة جماعية",
+          status: "استجابة كلية",
+          orderRef: "",
+          items: voucherItems,
+          collectiveList: collectivePayload,
+          _createdAt: nowIso,
+          _updatedAt: nowIso
+        };
+        newVoucher.secretCode = generateCertSecretCode(newVoucher);
+        state.data.transactions.unshift(newVoucher);
+        targetVoucher = newVoucher;
+      }
+
+      if (typeof sortTransactionsByDeliveryDateDesc === "function") {
+        sortTransactionsByDeliveryDateDesc(state.data.transactions);
+      }
+      if (typeof recordTransactionInLocalJournal === "function" && targetVoucher) {
+        recordTransactionInLocalJournal(targetVoucher);
+      }
+      if (typeof logSystemNotification === "function" && targetVoucher) {
+        logSystemNotification(
+          isEdit
+            ? `تعديل لائحة توزيع جماعية (${targetVoucher.id})`
+            : `اعتماد لائحة توزيع جماعية (${targetVoucher.id})`,
+          `الجهة: ${entity} — ${recipientsSnapshot.length} مستفيد — إجمالي ${calc.grandTotalUnits} قطعة.`,
+          "info",
+          "issuance"
+        );
+      }
+      if (typeof scanLowStockNotifications === "function") {
+        scanLowStockNotifications(false);
+      }
+
+      persistAll(true);
+      if (typeof renderHistoryTable === "function") renderHistoryTable();
+      if (typeof renderInventoryTable === "function") renderInventoryTable();
+      if (typeof renderRecentTransactions === "function") renderRecentTransactions();
+      if (typeof updateDashboardDualCardsMetrics === "function") updateDashboardDualCardsMetrics();
+      if (typeof refreshAllBadges === "function") refreshAllBadges();
+
+      const savedId = targetVoucher ? targetVoucher.id : "";
+      const savedVoucherCopy = targetVoucher ? JSON.parse(JSON.stringify(targetVoucher)) : null;
+      resetCollectiveWorkspace(true);
+      showToast(
+        isEdit
+          ? `تم حفظ تعديلات اللائحة الجماعية (${savedId}) وتسوية المخزون بنجاح ✓`
+          : `تم اعتماد وحفظ اللائحة الجماعية (${savedId}) لـ ${recipientsSnapshot.length} مستفيد وخصم ${calc.grandTotalUnits} قطعة ✓`,
+        "success"
+      );
+      if (andPrint === true && savedVoucherCopy && typeof window.openCollectivePrintPreviewModal === "function") {
+        window.openCollectivePrintPreviewModal(savedVoucherCopy, false);
+      }
+    } finally {
+      _isCommittingCollective = false;
+    }
+  }
+  window.commitCollectiveDistribution = commitCollectiveDistribution;
+
+  function openCollectiveVoucherForEdit(txId) {
+    const voucher = (state.data.transactions || []).find(t => t && t.id === txId);
+    if (!voucher || voucher.voucherType !== "collective_list") return;
+
+    const cl = voucher.collectiveList || {};
+    const savedRecs = Array.isArray(cl.recipients) ? cl.recipients : [];
+    const savedItems = Array.isArray(voucher.items) ? voucher.items : [];
+
+    // Reconstruct cart with per-employee base unit quantity
+    const firstRec = savedRecs[0] || null;
+    state.cart = savedItems.map(it => {
+      let baseUnitQty = 1;
+      if (cl.uniformQty !== false && firstRec && Array.isArray(firstRec.items)) {
+        const match = firstRec.items.find(ri => ri.id === it.id);
+        if (match && sanitize(match.qty) > 0) baseUnitQty = sanitize(match.qty);
+      } else if (savedRecs.length > 0) {
+        baseUnitQty = Math.max(1, Math.round(sanitize(it.qty) / savedRecs.length));
+      }
+      return {
+        id: it.id,
+        name: it.name,
+        category: it.category || "",
+        qty: baseUnitQty,
+        notes: it.notes || ""
+      };
+    });
+
+    const destMap = (state && state.data && state.data.destinations) || {};
+    const ent = cl.entity || voucher.destination || "";
+    cState.editingTxId = voucher.id;
+    cState.date = voucher.isoDate || todayIsoDate();
+    if (ent && Object.prototype.hasOwnProperty.call(destMap, ent)) {
+      cState.entity = ent;
+      cState.customEntity = "";
+    } else if (ent) {
+      cState.entity = "__custom__";
+      cState.customEntity = ent;
+    } else {
+      cState.entity = "";
+      cState.customEntity = "";
+    }
+    cState.title = cl.title || getDefaultCollectiveTitle(ent);
+    cState.titleManual = Boolean(cl.title);
+    cState.uniformQty = cl.uniformQty !== false;
+    cState.templateId = cl.templateId || "";
+    cState.columns = {
+      showIndex: cl.columns ? cl.columns.showIndex !== false : true,
+      showRole: cl.columns ? cl.columns.showRole !== false : true,
+      showQty: cl.columns ? cl.columns.showQty !== false : true,
+      showNotes: cl.columns ? Boolean(cl.columns.showNotes) : false
+    };
+
+    cState.recipients = savedRecs.map(r => {
+      const qMap = {};
+      let differsFromBase = false;
+      state.cart.forEach(cartIt => {
+        const match = Array.isArray(r.items) ? r.items.find(ri => ri.id === cartIt.id) : null;
+        const rQty = match ? Math.max(0, sanitize(match.qty)) : 0;
+        qMap[cartIt.id] = rQty;
+        if (rQty !== cartIt.qty) differsFromBase = true;
+      });
+      return {
+        uid: nextRecipientUid(),
+        checked: true,
+        name: String(r.name || "").trim(),
+        role: String(r.role || "").trim(),
+        notes: String(r.notes || "").trim(),
+        customMode: !cState.uniformQty || differsFromBase,
+        customQtyMap: qMap
+      };
+    });
+
+    if (typeof switchTab === "function") switchTab("issuance-view");
+    setIssuanceMode("collective");
+    renderCartTable();
+    syncCollectiveHeaderInputsFromState();
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+    updateCollectiveEditBannerAndButton();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast(`تم فتح اللائحة الجماعية (${voucher.id}) في وضع التعديل`, "info");
+  }
+  window.openCollectiveVoucherForEdit = openCollectiveVoucherForEdit;
+
+  function reuseCollectiveVoucher(txId) {
+    const voucher = (state.data.transactions || []).find(t => t && t.id === txId);
+    if (!voucher || voucher.voucherType !== "collective_list") return;
+
+    const cl = voucher.collectiveList || {};
+    const savedRecs = Array.isArray(cl.recipients) ? cl.recipients : [];
+    const destMap = (state && state.data && state.data.destinations) || {};
+    const ent = cl.entity || voucher.destination || "";
+
+    cState.editingTxId = null;
+    cState.date = todayIsoDate();
+    if (ent && Object.prototype.hasOwnProperty.call(destMap, ent)) {
+      cState.entity = ent;
+      cState.customEntity = "";
+    } else if (ent) {
+      cState.entity = "__custom__";
+      cState.customEntity = ent;
+    } else {
+      cState.entity = "";
+      cState.customEntity = "";
+    }
+    cState.title = cl.title || getDefaultCollectiveTitle(ent);
+    cState.titleManual = Boolean(cl.title);
+    cState.uniformQty = true;
+    cState.templateId = cl.templateId || "";
+    cState.columns = {
+      showIndex: cl.columns ? cl.columns.showIndex !== false : true,
+      showRole: cl.columns ? cl.columns.showRole !== false : true,
+      showQty: cl.columns ? cl.columns.showQty !== false : true,
+      showNotes: cl.columns ? Boolean(cl.columns.showNotes) : false
+    };
+
+    cState.recipients = savedRecs.map(r => ({
+      uid: nextRecipientUid(),
+      checked: true,
+      name: String(r.name || "").trim(),
+      role: String(r.role || "").trim(),
+      notes: "",
+      customMode: false,
+      customQtyMap: {}
+    })).filter(r => r.name);
+
+    state.cart = [];
+    if (typeof switchTab === "function") switchTab("issuance-view");
+    setIssuanceMode("collective");
+    renderCartTable();
+    syncCollectiveHeaderInputsFromState();
+    renderCollectiveRecipientsTable();
+    renderCollectiveSummaryBar();
+    updateCollectiveEditBannerAndButton();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast(`تم استرجاع لائحة "${ent}" (${cState.recipients.length} موظف) — أضف المواد الجديدة للسلة ثم اعتمد التوزيع`, "success");
+  }
+  window.reuseCollectiveVoucher = reuseCollectiveVoucher;
+
+  /* ------------------------------------------------------------------------
+     NON-INTRUSIVE HOOKS INTO EXISTING FUNCTIONS
+  ------------------------------------------------------------------------ */
+  if (typeof openEditVoucherModal === "function") {
+    const _origOpenEditVoucherModal3A = openEditVoucherModal;
+    openEditVoucherModal = function(id) {
+      const voucher = (state.data.transactions || []).find(t => t && t.id === id);
+      if (voucher && voucher.voucherType === "collective_list") {
+        return openCollectiveVoucherForEdit(id);
+      }
+      return _origOpenEditVoucherModal3A.apply(this, arguments);
+    };
+    window.openEditVoucherModal = openEditVoucherModal;
+  }
+
+  if (typeof renderCartTable === "function") {
+    const _origRenderCartTable3A = renderCartTable;
+    renderCartTable = function() {
+      const res = _origRenderCartTable3A.apply(this, arguments);
+      if (cState.mode === "collective") {
+        renderCollectiveRecipientsTable();
+        renderCollectiveSummaryBar();
+      }
+      return res;
+    };
+    window.renderCartTable = renderCartTable;
+  }
+
+  if (typeof populateIssuanceFields === "function") {
+    const _origPopulateIssuanceFields3A = populateIssuanceFields;
+    populateIssuanceFields = function() {
+      const res = _origPopulateIssuanceFields3A.apply(this, arguments);
+      try {
+        populateCollectiveEntityOptions();
+        populateCollectiveTemplatesSelect();
+      } catch (e) {}
+      return res;
+    };
+    window.populateIssuanceFields = populateIssuanceFields;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      try {
+        ensureCollectiveEmployeeLists();
+        populateCollectiveEntityOptions();
+        populateCollectiveTemplatesSelect();
+        syncCollectiveHeaderInputsFromState();
+      } catch (e) {}
+    }, 520);
+  });
+})();
+
+/* ============================================================================
+   STAGE 3B: COLLECTIVE A4 SIGNATURE SHEET + REAL SHEETJS (.xlsx) ENGINE
+   - Zero backend/Firebase/DEFAULT_DATA changes
+   - Individual voucher print layout remains 100% untouched
+   - Automatic offline fallback (.xls UTF-8 BOM) when SheetJS CDN is unavailable
+============================================================================ */
+(function initCollectivePrintAndXlsxEngine3B() {
+  if (window.__STAGE_3B_ENGINE_LOADED__) return;
+  window.__STAGE_3B_ENGINE_LOADED__ = true;
+
+  /* ------------------------------------------------------------------------
+     1. COLLECTIVE A4 SIGNATURE SHEET STATE & RENDERER
+  ------------------------------------------------------------------------ */
+  const previewState = {
+    voucher: null,
+    showIndex: true,
+    showRole: true,
+    showQty: true,
+    showNotes: false,
+    orientation: "portrait",
+    extraBlankRows: 0
+  };
+  window._collectivePreviewState = previewState;
+
+  function formatIsoDateLtr(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return new Date().toISOString().split("T")[0];
+    return raw.split(" ")[0];
+  }
+
+  function formatRecipientQtyCellText(rec, voucherItems, uniformQty) {
+    const recItems = Array.isArray(rec.items) ? rec.items.filter(x => sanitize(x.qty) > 0) : [];
+    if (recItems.length === 0) {
+      return rec.totalQty ? String(sanitize(rec.totalQty)) : "—";
+    }
+    if (recItems.length === 1 && (voucherItems || []).length <= 1) {
+      return String(sanitize(recItems[0].qty));
+    }
+    if (uniformQty && recItems.length === 1) {
+      return String(sanitize(recItems[0].qty));
+    }
+    return recItems.map(ri => {
+      const shortName = String(ri.name || "").trim();
+      const compactName = shortName.length > 26 ? shortName.slice(0, 24) + "…" : shortName;
+      return `${compactName}: ${sanitize(ri.qty)}`;
+    }).join(" | ");
+  }
+
+  function computeCollectiveColumnWidths(opts) {
+    const showIndex = Boolean(opts.showIndex);
+    const showRole = Boolean(opts.showRole);
+    const showQty = Boolean(opts.showQty);
+    const showNotes = Boolean(opts.showNotes);
+    const isLandscape = opts.orientation === "landscape";
+
+    const wIdx = showIndex ? 6 : 0;
+    const wSign = isLandscape ? 24 : 26;
+    const wRole = showRole ? (isLandscape ? 18 : 19) : 0;
+    const wQty = showQty ? (isLandscape ? 14 : 13) : 0;
+    const wNotes = showNotes ? (isLandscape ? 14 : 13) : 0;
+    const wName = Math.max(20, 100 - (wIdx + wSign + wRole + wQty + wNotes));
+    return { wIdx, wName, wRole, wQty, wNotes, wSign };
+  }
+
+  function buildCollectiveA4SheetHtml(voucher, opts) {
+    const cfg = Object.assign({
+      showIndex: true,
+      showRole: true,
+      showQty: true,
+      showNotes: false,
+      orientation: "portrait",
+      extraBlankRows: 0
+    }, opts || {});
+
+    const cl = (voucher && voucher.collectiveList) || {};
+    const recipients = Array.isArray(cl.recipients) ? cl.recipients : [];
+    const items = Array.isArray(voucher && voucher.items) ? voucher.items : [];
+    const entity = cl.entity || (voucher && voucher.destination) || "المديرية الإقليمية للعدل بسطات";
+    const title = cl.title || `لائحة تسليم لوازم معلوماتية — ${entity}`;
+    const isoDate = formatIsoDateLtr((voucher && voucher.isoDate) || (voucher && voucher.date));
+    const voucherId = (voucher && voucher.id) || "معاينة-مؤقتة";
+    const secretCode = (voucher && voucher.secretCode) || (typeof generateCertSecretCode === "function" && voucher ? generateCertSecretCode(voucher) : "");
+    const totalUnits = items.reduce((s, i) => s + Math.max(0, sanitize(i.qty)), 0);
+    const ownerName = (state && state.profile && state.profile.userProfile && state.profile.userProfile.fullName)
+      || (state && state.profile && state.profile.projectMeta && state.profile.projectMeta.ownerName)
+      || "محمد أيت حمادي";
+
+    const headerSrc = escapeHtml((typeof getBrandingAssetSrc === "function" ? getBrandingAssetSrc("header") : "") || "./en_tete.png");
+    const footerSrc = escapeHtml((typeof getBrandingAssetSrc === "function" ? getBrandingAssetSrc("footer") : "") || "./en_pied.png");
+
+    const widths = computeCollectiveColumnWidths(cfg);
+    const thCells = [];
+    if (cfg.showIndex) thCells.push(`<th style="width: ${widths.wIdx}%;">ر.ت</th>`);
+    thCells.push(`<th style="width: ${widths.wName}%;">الاسم الكامل للمستفيد</th>`);
+    if (cfg.showRole) thCells.push(`<th style="width: ${widths.wRole}%;">الصفة / المصلحة</th>`);
+    if (cfg.showQty) thCells.push(`<th style="width: ${widths.wQty}%;">الكمية</th>`);
+    if (cfg.showNotes) thCells.push(`<th style="width: ${widths.wNotes}%;">الملاحظات</th>`);
+    thCells.push(`<th style="width: ${widths.wSign}%;">التوقيع</th>`);
+
+    const bodyRows = [];
+    recipients.forEach((rec, idx) => {
+      const tds = [];
+      if (cfg.showIndex) tds.push(`<td class="col-idx">${idx + 1}</td>`);
+      tds.push(`<td class="col-name">${escapeHtml(rec.name || "")}</td>`);
+      if (cfg.showRole) tds.push(`<td class="col-role">${escapeHtml(rec.role || "")}</td>`);
+      if (cfg.showQty) {
+        const qText = formatRecipientQtyCellText(rec, items, cl.uniformQty !== false);
+        tds.push(`<td class="col-qty"><span dir="auto">${escapeHtml(qText)}</span></td>`);
+      }
+      if (cfg.showNotes) tds.push(`<td class="col-notes">${escapeHtml(rec.notes || "")}</td>`);
+      tds.push(`<td class="col-sign"></td>`);
+      bodyRows.push(`<tr>${tds.join("")}</tr>`);
+    });
+
+    const blankCount = Math.max(0, Math.min(10, parseInt(cfg.extraBlankRows, 10) || 0));
+    for (let b = 0; b < blankCount; b++) {
+      const tds = [];
+      if (cfg.showIndex) tds.push(`<td class="col-idx">${recipients.length + b + 1}</td>`);
+      tds.push(`<td class="col-name"></td>`);
+      if (cfg.showRole) tds.push(`<td class="col-role"></td>`);
+      if (cfg.showQty) tds.push(`<td class="col-qty"></td>`);
+      if (cfg.showNotes) tds.push(`<td class="col-notes"></td>`);
+      tds.push(`<td class="col-sign"></td>`);
+      bodyRows.push(`<tr>${tds.join("")}</tr>`);
+    }
+
+    const itemsPillsHtml = items.map(it => {
+      const itemName = String(it.name || "—");
+      const isUniform = cl.uniformQty !== false && recipients.length > 0;
+      let perPersonNote = "";
+      if (isUniform && recipients[0] && Array.isArray(recipients[0].items)) {
+        const match = recipients[0].items.find(ri => ri.id === it.id);
+        if (match && sanitize(match.qty) > 0) {
+          perPersonNote = ` (${sanitize(match.qty)} لكل مستفيد)`;
+        }
+      }
+      return `
+        <span class="collective-a4-item-pill">
+          <span dir="auto">${escapeHtml(itemName)}</span>
+          <span class="tabular-nums">— الإجمالي: <strong>${sanitize(it.qty)}</strong>${escapeHtml(perPersonNote)}</span>
+        </span>
+      `;
+    }).join("");
+
+    const landscapeClass = cfg.orientation === "landscape" ? "is-landscape" : "";
+
+    return `
+      <div class="collective-a4-sheet ${landscapeClass}" data-voucher-id="${escapeHtml(voucherId)}">
+        <div>
+          <div class="collective-a4-header-banner">
+            <img src="${headerSrc}"
+                 onerror="if(this.src!==window.FALLBACK_EN_TETE_B64)this.src=window.FALLBACK_EN_TETE_B64;"
+                 alt="ترويسة المديرية الإقليمية للعدل بسطات" />
+          </div>
+
+          <div class="collective-a4-title-box">
+            <h2 class="collective-a4-title-main">${escapeHtml(title)}</h2>
+          </div>
+
+          <div class="collective-a4-meta-strip">
+            <div>الجهة المستفيدة: <strong>${escapeHtml(entity)}</strong></div>
+            <div>تاريخ التوزيع: <strong dir="ltr" style="unicode-bidi: isolate; display: inline-block;">${escapeHtml(isoDate)}</strong></div>
+            <div>المرجع: <strong dir="ltr" style="unicode-bidi: isolate; display: inline-block;">${escapeHtml(voucherId)}</strong></div>
+          </div>
+
+          <div class="collective-a4-items-summary">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-weight: 900;">
+              <span>ملخص المواد الموزعة (${items.length} ${items.length === 1 ? "مادة" : "مواد"}):</span>
+              <span class="tabular-nums">عدد المستفيدين: ${recipients.length} &nbsp;|&nbsp; إجمالي الوحدات: ${totalUnits}</span>
+            </div>
+            <div class="collective-a4-items-list">${itemsPillsHtml}</div>
+          </div>
+
+          <table class="collective-sign-table">
+            <thead>
+              <tr>${thCells.join("")}</tr>
+            </thead>
+            <tbody>
+              ${bodyRows.join("")}
+            </tbody>
+          </table>
+
+          <div class="collective-a4-totals-row">
+            <span class="tabular-nums">إجمالي المستفيدين المسجلين: ${recipients.length} مستفيداً</span>
+            <span class="tabular-nums">مجموع الوحدات الموزعة: ${totalUnits} قطعة</span>
+          </div>
+
+          <div class="collective-a4-signatures-footer">
+            <div class="collective-a4-sign-box">
+              <div style="font-weight: 900; margin-bottom: 4px;">المسؤول عن المخزون / المسلّم:</div>
+              <div>الاسم: <strong>${escapeHtml(ownerName)}</strong></div>
+              <div style="margin-top: 6px; font-size: 8.3pt; color: #334155;">التوقيع:</div>
+            </div>
+            <div class="collective-a4-sign-box">
+              <div style="font-weight: 900; margin-bottom: 4px;">تأشيرة المسؤول الإداري وإغلاق اللائحة:</div>
+              <div>حُرر بسطات في: <span dir="ltr" style="unicode-bidi: isolate; display: inline-block; font-weight: 800;">${escapeHtml(isoDate)}</span></div>
+              <div style="margin-top: 6px; font-size: 8.3pt; color: #334155;">الخاتم والتوقيع:</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collective-a4-footer-banner">
+          <div class="collective-a4-secret-line">
+            <span dir="ltr" style="unicode-bidi: isolate;">${escapeHtml(secretCode || voucherId)}</span>
+            <span>وثيقة توزيع إداري جماعي — المنظومة الرقمية لتدبير المخزون بسطات</span>
+          </div>
+          <img src="${footerSrc}"
+               onerror="if(this.src!==window.FALLBACK_EN_PIED_B64)this.src=window.FALLBACK_EN_PIED_B64;"
+               alt="تذييل رسمي" />
+        </div>
+      </div>
+    `;
+  }
+  window.buildCollectiveA4SheetHtml = buildCollectiveA4SheetHtml;
+
+  function syncCollectivePreviewToolbarUI() {
+    const cIdx = document.getElementById("cpv-col-index");
+    const cRole = document.getElementById("cpv-col-role");
+    const cQty = document.getElementById("cpv-col-qty");
+    const cNotes = document.getElementById("cpv-col-notes");
+    if (cIdx) cIdx.checked = Boolean(previewState.showIndex);
+    if (cRole) cRole.checked = Boolean(previewState.showRole);
+    if (cQty) cQty.checked = Boolean(previewState.showQty);
+    if (cNotes) cNotes.checked = Boolean(previewState.showNotes);
+
+    const pBtn = document.getElementById("cpv-orient-portrait");
+    const lBtn = document.getElementById("cpv-orient-landscape");
+    if (pBtn) pBtn.classList.toggle("active", previewState.orientation !== "landscape");
+    if (lBtn) lBtn.classList.toggle("active", previewState.orientation === "landscape");
+
+    [0, 3, 5].forEach(n => {
+      const btn = document.getElementById(`cpv-blank-${n}`);
+      if (btn) btn.classList.toggle("active", Number(previewState.extraBlankRows) === n);
+    });
+  }
+
+  function renderCollectivePreviewStage() {
+    const stage = document.getElementById("collective-preview-paper-stage");
+    if (!stage || !previewState.voucher) return;
+    stage.innerHTML = buildCollectiveA4SheetHtml(previewState.voucher, previewState);
+  }
+
+  function openCollectivePrintPreviewModal(voucher, autoTriggerPrint) {
+    if (!voucher) return;
+    const cl = voucher.collectiveList || {};
+    const cols = cl.columns || {};
+
+    previewState.voucher = voucher;
+    previewState.showIndex = cols.showIndex !== false;
+    previewState.showRole = cols.showRole !== false;
+    previewState.showQty = cols.showQty !== false;
+    previewState.showNotes = Boolean(cols.showNotes);
+    previewState.orientation = (previewState.showRole && previewState.showQty && previewState.showNotes) ? "landscape" : "portrait";
+    previewState.extraBlankRows = 0;
+
+    const titleEl = document.getElementById("collective-print-preview-title");
+    if (titleEl) {
+      const recCount = Array.isArray(cl.recipients) ? cl.recipients.length : 0;
+      titleEl.textContent = `ورقة التوقيعات الجماعية (A4) — ${voucher.id || "معاينة"} (${recCount} مستفيد)`;
+    }
+
+    syncCollectivePreviewToolbarUI();
+    renderCollectivePreviewStage();
+
+    const modal = document.getElementById("collective-print-preview-modal");
+    if (modal) {
+      modal.style.display = "flex";
+      modal.classList.add("open");
+    }
+
+    if (autoTriggerPrint === true) {
+      setTimeout(() => triggerCollectiveSheetPrint(), 120);
+    }
+  }
+  window.openCollectivePrintPreviewModal = openCollectivePrintPreviewModal;
+
+  function closeCollectivePrintPreviewModal() {
+    const modal = document.getElementById("collective-print-preview-modal");
+    if (modal) {
+      modal.classList.remove("open");
+      modal.style.display = "none";
+    }
+    cleanupCollectiveDynamicPrintStyle();
+  }
+  window.closeCollectivePrintPreviewModal = closeCollectivePrintPreviewModal;
+
+  function onCollectivePreviewOptChange(key, value) {
+    if (key === "orientation") {
+      previewState.orientation = value === "landscape" ? "landscape" : "portrait";
+    } else if (key === "extraBlankRows") {
+      previewState.extraBlankRows = parseInt(value, 10) || 0;
+    } else if (key === "showIndex" || key === "showRole" || key === "showQty" || key === "showNotes") {
+      previewState[key] = Boolean(value);
+    }
+    syncCollectivePreviewToolbarUI();
+    renderCollectivePreviewStage();
+  }
+  window.onCollectivePreviewOptChange = onCollectivePreviewOptChange;
+
+  function cleanupCollectiveDynamicPrintStyle() {
+    const dyn = document.getElementById("collective-dynamic-page-style");
+    if (dyn) dyn.remove();
+    const sandbox = document.getElementById("print-sandbox-area");
+    if (sandbox) sandbox.classList.remove("is-collective-print");
+  }
+
+  function triggerCollectiveSheetPrint() {
+    if (!previewState.voucher) return;
+    const html = buildCollectiveA4SheetHtml(previewState.voucher, previewState);
+    const sandbox = document.getElementById("print-sandbox-area");
+    if (!sandbox) return;
+
+    cleanupCollectiveDynamicPrintStyle();
+    const dynStyle = document.createElement("style");
+    dynStyle.id = "collective-dynamic-page-style";
+    const orientCss = previewState.orientation === "landscape" ? "A4 landscape" : "A4 portrait";
+    dynStyle.textContent = `@page { size: ${orientCss}; margin: 12mm; }`;
+    document.head.appendChild(dynStyle);
+
+    sandbox.classList.add("is-collective-print");
+    sandbox.innerHTML = html;
+
+    const onAfterPrint = () => {
+      cleanupCollectiveDynamicPrintStyle();
+      window.removeEventListener("afterprint", onAfterPrint);
+    };
+    window.addEventListener("afterprint", onAfterPrint);
+    window.print();
+  }
+  window.triggerCollectiveSheetPrint = triggerCollectiveSheetPrint;
+
+  function previewCurrentCollectiveSheet() {
+    const cs = window._collectiveState;
+    if (!cs) return;
+    const entity = cs.entity === "__custom__" ? String(cs.customEntity || "").trim() : String(cs.entity || "").trim();
+    if (!Array.isArray(state.cart) || state.cart.length === 0) {
+      showToast("أضف مادة واحدة على الأقل للسلة لمعاينة ورقة التوقيعات", "warning");
+      return;
+    }
+    const calc = typeof window.computeCollectiveAggregatedItems === "function"
+      ? window.computeCollectiveAggregatedItems()
+      : { activeRecipients: [], aggregated: [] };
+    if (!calc.activeRecipients || calc.activeRecipients.length === 0) {
+      showToast("أضف وحدد موظفاً واحداً على الأقل لمعاينة ورقة التوقيعات", "warning");
+      return;
+    }
+
+    const recipientsSnapshot = calc.activeRecipients.map((row, idx) => {
+      const useCustom = !cs.uniformQty || Boolean(row.customMode);
+      const rowItems = state.cart.map(c => {
+        const baseQ = Math.max(1, sanitize(c.qty));
+        let q = baseQ;
+        if (useCustom && row.customQtyMap && Object.prototype.hasOwnProperty.call(row.customQtyMap, c.id)) {
+          const v = Number(row.customQtyMap[c.id]);
+          q = Number.isFinite(v) && v >= 0 ? Math.floor(v) : baseQ;
+        }
+        return { id: c.id, name: c.name, category: c.category || "", qty: q };
+      }).filter(x => x.qty > 0);
+      return {
+        index: idx + 1,
+        name: String(row.name || "").trim(),
+        role: String(row.role || "").trim(),
+        notes: String(row.notes || "").trim(),
+        totalQty: rowItems.reduce((s, x) => s + x.qty, 0),
+        items: rowItems
+      };
+    });
+
+    const tempVoucher = {
+      id: cs.editingTxId || "معاينة-لائحة",
+      voucherType: "collective_list",
+      isoDate: cs.date || new Date().toISOString().split("T")[0],
+      destination: entity || "الجهة لم تُحدد بعد",
+      recipient: entity || "الجهة لم تُحدد بعد",
+      items: calc.aggregated.filter(a => a.totalQty > 0).map(a => ({
+        id: a.id,
+        name: a.name,
+        category: a.category,
+        qty: a.totalQty,
+        notes: a.notes || ""
+      })),
+      collectiveList: {
+        title: String(cs.title || "").trim() || (entity ? `لائحة تسليم لوازم معلوماتية — ${entity}` : "لائحة تسليم لوازم معلوماتية للموظفين"),
+        entity: entity || "الجهة لم تُحدد بعد",
+        uniformQty: Boolean(cs.uniformQty),
+        columns: Object.assign({}, cs.columns),
+        recipients: recipientsSnapshot
+      }
+    };
+    openCollectivePrintPreviewModal(tempVoucher, false);
+  }
+  window.previewCurrentCollectiveSheet = previewCurrentCollectiveSheet;
+
+  // Hook printCertificate cleanly: route ONLY collective_list vouchers to the A4 collective preview!
+  if (typeof printCertificate === "function") {
+    const _origPrintCertificate3B = printCertificate;
+    printCertificate = function(voucherOrId, autoTriggerPrint = false) {
+      let voucher = null;
+      if (typeof voucherOrId === "object" && voucherOrId !== null) {
+        voucher = voucherOrId;
+      } else {
+        voucher = (state.data.transactions || []).find(t =>
+          t && (t.id === voucherOrId || t.operationId === voucherOrId || t.secretCode === voucherOrId)
+        );
+      }
+      if (voucher && voucher.voucherType === "collective_list") {
+        openCollectivePrintPreviewModal(voucher, Boolean(autoTriggerPrint));
+        return "";
+      }
+      cleanupCollectiveDynamicPrintStyle();
+      return _origPrintCertificate3B.apply(this, arguments);
+    };
+    window.printCertificate = printCertificate;
+  }
+
+  // Ensure individual triggerPrint cleans up any leftover collective print state
+  if (typeof triggerPrint === "function") {
+    const _origTriggerPrint3B = triggerPrint;
+    triggerPrint = function() {
+      cleanupCollectiveDynamicPrintStyle();
+      return _origTriggerPrint3B.apply(this, arguments);
+    };
+    window.triggerPrint = triggerPrint;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. UNIFIED SHEETJS (.xlsx) ENGINE WITH AUTOMATIC OFFLINE FALLBACK
+  ------------------------------------------------------------------------ */
+  const SHEETJS_URLS = [
+    "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+  ];
+  let _sheetJsLoadPromise = null;
+
+  function loadScriptWithTimeout(src, timeoutMs) {
+    return new Promise((resolve) => {
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled) { settled = true; resolve(false); }
+      }, timeoutMs);
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => {
+        clearTimeout(timer);
+        if (!settled) {
+          settled = true;
+          resolve(Boolean(window.XLSX && window.XLSX.utils));
+        }
+      };
+      s.onerror = () => {
+        clearTimeout(timer);
+        if (!settled) { settled = true; resolve(false); }
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadSheetJsLibrary() {
+    if (window.XLSX && window.XLSX.utils && typeof window.XLSX.writeFile === "function") {
+      return Promise.resolve(window.XLSX);
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return Promise.resolve(null);
+    }
+    if (_sheetJsLoadPromise) return _sheetJsLoadPromise;
+
+    _sheetJsLoadPromise = (async () => {
+      for (let i = 0; i < SHEETJS_URLS.length; i++) {
+        const ok = await loadScriptWithTimeout(SHEETJS_URLS[i], 5000);
+        if (ok && window.XLSX && window.XLSX.utils) {
+          return window.XLSX;
+        }
+      }
+      _sheetJsLoadPromise = null;
+      return null;
+    })();
+    return _sheetJsLoadPromise;
+  }
+  window.loadSheetJsLibrary = loadSheetJsLibrary;
+
+  function sanitizeSheetName(raw, fallback) {
+    const cleaned = String(raw || fallback || "Sheet1")
+      .replace(/[:\\/?*\[\]]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 31);
+    return cleaned || "Sheet1";
+  }
+
+  function unwrapCellValue(cell) {
+    if (cell && typeof cell === "object" && Object.prototype.hasOwnProperty.call(cell, "text")) {
+      return cell.text;
+    }
+    return cell !== undefined && cell !== null ? cell : "";
+  }
+
+  function computeXlsxColWidths(aoa, startRowIdx) {
+    const colMax = [];
+    const fromIdx = typeof startRowIdx === "number" ? startRowIdx : 0;
+    for (let r = fromIdx; r < aoa.length; r++) {
+      const row = aoa[r];
+      if (!Array.isArray(row)) continue;
+      for (let c = 0; c < row.length; c++) {
+        const val = row[c] !== undefined && row[c] !== null ? String(row[c]) : "";
+        let visualLen = 0;
+        for (let k = 0; k < val.length; k++) {
+          const code = val.charCodeAt(k);
+          visualLen += (code >= 0x0600 && code <= 0x06FF) ? 1.18 : 1.0;
+        }
+        if (!colMax[c] || visualLen > colMax[c]) {
+          colMax[c] = visualLen;
+        }
+      }
+    }
+    return colMax.map(len => ({
+      wch: Math.max(10, Math.min(54, Math.ceil((len || 8) + 4)))
+    }));
+  }
+  window.computeXlsxColWidths = computeXlsxColWidths;
+
+  function downloadOfflineHtmlExcelFallback({ filename, sheets }) {
+    const dateNow = new Date().toISOString().split("T")[0];
+    const safeName = String(filename || "تقرير_مخزون_سطات").replace(/\.xlsx$|\.xls$/i, "");
+    let htmlDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">';
+    htmlDoc += '<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style>';
+    htmlDoc += 'body{font-family:"Tajawal","Calibri",Arial,sans-serif;direction:rtl;} table{border-collapse:collapse;direction:rtl;width:100%;margin-bottom:24px;}';
+    htmlDoc += '.doc-banner{background:#0f4c81;color:#fff;font-size:14pt;font-weight:bold;text-align:center;padding:8px;border:1px solid #0f4c81;}';
+    htmlDoc += '.doc-sub{background:#f1f5f9;color:#1e293b;font-size:10pt;font-weight:bold;text-align:center;padding:6px;border:1px solid #cbd5e1;}';
+    htmlDoc += 'th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #0f172a;padding:7px 9px;text-align:center;}';
+    htmlDoc += 'td{border:1px solid #94a3b8;padding:6px 9px;color:#0f172a;vertical-align:middle;}';
+    htmlDoc += 'tr.footer-row td{background:#e2e8f0;font-weight:bold;border-top:2px solid #0f172a;}';
+    htmlDoc += '</style></head><body>';
+
+    (sheets || []).forEach(sh => {
+      const headers = Array.isArray(sh.headers) ? sh.headers : [];
+      const colCount = Math.max(1, headers.length);
+      htmlDoc += "<table>";
+      if (sh.title) htmlDoc += `<tr><td colspan="${colCount}" class="doc-banner">${escapeHtml(sh.title)}</td></tr>`;
+      if (sh.subtitle) htmlDoc += `<tr><td colspan="${colCount}" class="doc-sub">${escapeHtml(sh.subtitle)}</td></tr>`;
+      if (headers.length > 0) {
+        htmlDoc += "<tr>" + headers.map(h => `<th>${escapeHtml(String(h ?? ""))}</th>`).join("") + "</tr>";
+      }
+      (sh.rows || []).forEach(row => {
+        htmlDoc += "<tr>" + row.map(c => `<td>${escapeHtml(String(unwrapCellValue(c)))}</td>`).join("") + "</tr>";
+      });
+      if (Array.isArray(sh.footerRow) && sh.footerRow.length > 0) {
+        htmlDoc += '<tr class="footer-row">' + sh.footerRow.map(c => `<td style="text-align:center;">${escapeHtml(String(unwrapCellValue(c)))}</td>`).join("") + "</tr>";
+      }
+      htmlDoc += "</table>";
+    });
+    htmlDoc += "</body></html>";
+
+    const blob = new Blob(["\uFEFF" + htmlDoc], { type: "application/vnd.ms-excel;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${safeName}_${dateNow}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("تم التصدير بالوضع البديل (.xls) لعدم توفر الإنترنت", "warning");
+  }
+
+  async function exportWorkbookToXlsx({ filename, sheets }) {
+    const dateNow = new Date().toISOString().split("T")[0];
+    const safeName = String(filename || "تقرير_مخزون_سطات").replace(/\.xlsx$|\.xls$/i, "");
+    const validSheets = Array.isArray(sheets) && sheets.length > 0 ? sheets : [];
+    if (validSheets.length === 0) return false;
+
+    const XLSX = await loadSheetJsLibrary();
+    if (!XLSX || !XLSX.utils) {
+      downloadOfflineHtmlExcelFallback({ filename: safeName, sheets: validSheets });
+      return true;
+    }
+
+    try {
+      const wb = XLSX.utils.book_new();
+      wb.Workbook = wb.Workbook || {};
+      wb.Workbook.Views = [{ RTL: true }];
+      const usedNames = new Set();
+
+      validSheets.forEach((sh, idx) => {
+        const headers = Array.isArray(sh.headers) ? sh.headers : [];
+        const colCount = Math.max(1, headers.length);
+        const aoa = [];
+        const merges = [];
+
+        if (sh.title) {
+          aoa.push([String(sh.title)]);
+          if (colCount > 1) merges.push({ s: { r: aoa.length - 1, c: 0 }, e: { r: aoa.length - 1, c: colCount - 1 } });
+        }
+        if (sh.subtitle) {
+          aoa.push([String(sh.subtitle)]);
+          if (colCount > 1) merges.push({ s: { r: aoa.length - 1, c: 0 }, e: { r: aoa.length - 1, c: colCount - 1 } });
+        }
+        if (sh.title || sh.subtitle) {
+          aoa.push([]);
+        }
+        const tableStartRow = aoa.length;
+        if (headers.length > 0) {
+          aoa.push(headers.map(h => String(h ?? "")));
+        }
+        (sh.rows || []).forEach(r => {
+          aoa.push(r.map(c => unwrapCellValue(c)));
+        });
+        if (Array.isArray(sh.footerRow) && sh.footerRow.length > 0) {
+          aoa.push(sh.footerRow.map(c => unwrapCellValue(c)));
+        }
+
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws["!views"] = [{ rightToLeft: true }];
+        ws["!cols"] = computeXlsxColWidths(aoa, tableStartRow);
+        if (merges.length > 0) ws["!merges"] = merges;
+
+        let tabName = sanitizeSheetName(sh.name, `ورقة_${idx + 1}`);
+        let suffix = 2;
+        while (usedNames.has(tabName)) {
+          tabName = sanitizeSheetName(`${tabName.slice(0, 27)}_${suffix++}`, `ورقة_${idx + 1}`);
+        }
+        usedNames.add(tabName);
+        XLSX.utils.book_append_sheet(wb, ws, tabName);
+      });
+
+      XLSX.writeFile(wb, `${safeName}_${dateNow}.xlsx`);
+      showToast(`تم تصدير ملف Excel الحقيقي (.xlsx) بنجاح ✓`, "success");
+      return true;
+    } catch (err) {
+      downloadOfflineHtmlExcelFallback({ filename: safeName, sheets: validSheets });
+      return true;
+    }
+  }
+  window.exportWorkbookToXlsx = exportWorkbookToXlsx;
+
+  /* ------------------------------------------------------------------------
+     3. COLLECTIVE SHEET EXCEL (.xlsx) EXPORT
+  ------------------------------------------------------------------------ */
+  function exportCollectiveVoucherToXlsx(voucher, opts) {
+    if (!voucher) return;
+    const cl = voucher.collectiveList || {};
+    const cols = Object.assign({
+      showIndex: cl.columns ? cl.columns.showIndex !== false : true,
+      showRole: cl.columns ? cl.columns.showRole !== false : true,
+      showQty: cl.columns ? cl.columns.showQty !== false : true,
+      showNotes: cl.columns ? Boolean(cl.columns.showNotes) : false,
+      extraBlankRows: 0
+    }, opts || {});
+
+    const entity = cl.entity || voucher.destination || "المديرية الإقليمية للعدل بسطات";
+    const title = cl.title || `لائحة تسليم لوازم معلوماتية — ${entity}`;
+    const isoDate = formatIsoDateLtr(voucher.isoDate || voucher.date);
+    const recipients = Array.isArray(cl.recipients) ? cl.recipients : [];
+    const items = Array.isArray(voucher.items) ? voucher.items : [];
+    const totalUnits = items.reduce((s, i) => s + Math.max(0, sanitize(i.qty)), 0);
+
+    const headers = [];
+    if (cols.showIndex) headers.push("ر.ت");
+    headers.push("الاسم الكامل للمستفيد");
+    if (cols.showRole) headers.push("الصفة / المصلحة");
+    if (cols.showQty) headers.push("الكمية");
+    if (cols.showNotes) headers.push("الملاحظات");
+    headers.push("التوقيع");
+
+    const rows = recipients.map((rec, idx) => {
+      const r = [];
+      if (cols.showIndex) r.push(idx + 1);
+      r.push(rec.name || "");
+      if (cols.showRole) r.push(rec.role || "");
+      if (cols.showQty) {
+        const qTxt = formatRecipientQtyCellText(rec, items, cl.uniformQty !== false);
+        r.push(/^\d+$/.test(qTxt) ? Number(qTxt) : qTxt);
+      }
+      if (cols.showNotes) r.push(rec.notes || "");
+      r.push("");
+      return r;
+    });
+
+    const blanks = Math.max(0, Math.min(10, parseInt(cols.extraBlankRows, 10) || 0));
+    for (let b = 0; b < blanks; b++) {
+      const r = [];
+      if (cols.showIndex) r.push(recipients.length + b + 1);
+      r.push("");
+      if (cols.showRole) r.push("");
+      if (cols.showQty) r.push("");
+      if (cols.showNotes) r.push("");
+      r.push("");
+      rows.push(r);
+    }
+
+    const footerRow = headers.map((h, i) => {
+      if (i === 0) return "المجموع";
+      if (h === "الاسم الكامل للمستفيد") return `${recipients.length} مستفيد`;
+      if (h === "الكمية") return `${totalUnits} قطعة`;
+      return "";
+    });
+
+    const itemsRows = items.map((it, idx) => [
+      idx + 1,
+      it.name || "",
+      it.category || "",
+      sanitize(it.qty),
+      recipients.length
+    ]);
+
+    const itemsSummaryLine = items.map(it => `${it.name} (${sanitize(it.qty)})`).join(" | ");
+    exportWorkbookToXlsx({
+      filename: `لائحة_توزيع_جماعية_${voucher.id || "معاينة"}`,
+      sheets: [
+        {
+          name: "لائحة التوقيعات",
+          title: `${title}`,
+          subtitle: `الجهة: ${entity} | التاريخ: ${isoDate} | المرجع: ${voucher.id || "معاينة"} | المواد: ${itemsSummaryLine}`,
+          headers,
+          rows,
+          footerRow
+        },
+        {
+          name: "ملخص المواد الموزعة",
+          title: `ملخص المواد الموزعة — ${entity}`,
+          subtitle: `المرجع: ${voucher.id || "معاينة"} | التاريخ: ${isoDate} | إجمالي الوحدات: ${totalUnits}`,
+          headers: ["#", "بيان المادة والمواصفات", "الصنف", "الكمية الإجمالية", "عدد المستفيدين"],
+          rows: itemsRows,
+          footerRow: ["المجموع", `${items.length} مواد`, "", totalUnits, recipients.length]
+        }
+      ]
+    });
+  }
+  window.exportCollectiveVoucherToXlsx = exportCollectiveVoucherToXlsx;
+
+  function exportPreviewCollectiveSheetXlsx() {
+    if (!previewState.voucher) return;
+    exportCollectiveVoucherToXlsx(previewState.voucher, previewState);
+  }
+  window.exportPreviewCollectiveSheetXlsx = exportPreviewCollectiveSheetXlsx;
+
+  /* ------------------------------------------------------------------------
+     4. UPGRADE MATRIX, HISTORY, INVENTORY & TABLE EXPORTS TO REAL .xlsx
+  ------------------------------------------------------------------------ */
+  function getFilteredAiForecastRowsForExport() {
+    const curMargin = parseInt(
+      (document.getElementById("ai-deal-safety-margin") && document.getElementById("ai-deal-safety-margin").value)
+      ?? (document.getElementById("forecast-safety-margin") && document.getElementById("forecast-safety-margin").value)
+      ?? "0",
+      10
+    ) || 0;
+    const filteredTxs = typeof getFilteredAiTransactions === "function"
+      ? getFilteredAiTransactions()
+      : (state.data.transactions || []);
+    window._aiExplicitMarginPassed = true;
+    const analytics = buildComprehensiveProcurementAnalytics(curMargin, filteredTxs);
+    window._aiExplicitMarginPassed = false;
+
+    const search = String((document.getElementById("ai-forecast-search") && document.getElementById("ai-forecast-search").value) || "").trim().toLowerCase();
+    const mode = window._aiForecastFilterMode || "all";
+    let list = Array.isArray(analytics.rows) ? [...analytics.rows] : [];
+
+    if (mode === "active") list = list.filter(r => r.baseLogicalQuota > 0);
+    else if (mode === "continuing") list = list.filter(r => r.q2026 > 0);
+    else if (mode === "stopped2026") list = list.filter(r => r.stateCode === "stopped_in_2026");
+    else if (mode === "unused") list = list.filter(r => r.baseLogicalQuota === 0);
+    else if (mode === "instock") list = list.filter(r => r.stock > 0);
+
+    if (search) {
+      list = list.filter(r => {
+        const hay = `${r.shortRef || ""} ${r.name || ""} ${r.deviceFull || ""} ${r.category || ""}`.toLowerCase();
+        return hay.includes(search);
+      });
+    }
+    return { rows: list, curMargin, mode, search };
+  }
+
+  exportAiReportCSV = function() {
+    const res = getFilteredAiForecastRowsForExport();
+    const modeLabels = {
+      all: "كافة المواد",
+      continuing: "نشطة بـ 2026",
+      stopped2026: "توقفت بـ 2026",
+      unused: "حصة 0",
+      instock: "متوفرة بالمخزن",
+      active: "نشطة"
+    };
+    const headers = [
+      "ر.ت",
+      "المادة والمواصفات",
+      "الصنف",
+      "استهلاك 2024",
+      "استهلاك 2025",
+      "استهلاك 2026",
+      "المعدل السنوي",
+      "رصيد المخزن",
+      "الرقم الثابت للشراء",
+      `مع هامش الأمان (+${res.curMargin}%)`,
+      "آخر تسليم",
+      "تصنيف الطلب",
+      "قرار تدبير الصفقة"
+    ];
+    let sumStock = 0, sumBase = 0, sumMargin = 0;
+    const rows = res.rows.map((r, idx) => {
+      const st = sanitize(r.stock);
+      const nb = sanitize(r.netPurchaseBase !== undefined ? r.netPurchaseBase : r.proposedQuota);
+      const nm = sanitize(r.netPurchaseWithMargin !== undefined ? r.netPurchaseWithMargin : nb);
+      sumStock += st;
+      sumBase += nb;
+      sumMargin += nm;
+      return [
+        idx + 1,
+        typeof formatItemDisplayText === "function" ? formatItemDisplayText(r) : (r.name || ""),
+        r.category || "",
+        sanitize(r.q2024),
+        sanitize(r.q2025),
+        sanitize(r.q2026),
+        Number(r.avgAnnual) || 0,
+        st,
+        nb,
+        nm,
+        r.lastDeliveryShort || "—",
+        r.statusLabel || "",
+        r.procurementDecision || ""
+      ];
+    });
+    const filterNote = `التصفية: ${modeLabels[res.mode] || "كافة المواد"}${res.search ? ` | البحث: "${res.search}"` : ""} | هامش الأمان: +${res.curMargin}%`;
+    exportWorkbookToXlsx({
+      filename: "مصفوفة_النضوب_والصفقة_السنوية_سطات",
+      sheets: [{
+        name: "مصفوفة الصفقة السنوية",
+        title: "مصفوفة سرعة النضوب وقرار الصفقة السنوية — المديرية الإقليمية للعدل بسطات",
+        subtitle: `${filterNote} | عدد المواد: ${rows.length} مادة`,
+        headers,
+        rows,
+        footerRow: ["المجموع", `${rows.length} مادة`, "", "", "", "", "", sumStock, sumBase, sumMargin, "", "", ""]
+      }]
+    });
+  };
+  window.exportAiReportCSV = exportAiReportCSV;
+  window.exportAiReportXlsx = exportAiReportCSV;
+
+  // Filtered History Archive Export (.xlsx)
+  function getFilteredHistoryForExport() {
+    const allTxs = (state && state.data && state.data.transactions) || [];
+    const q = String((document.getElementById("history-search-input") && document.getElementById("history-search-input").value) || "").trim().toLowerCase();
+    const scope = String((document.getElementById("history-search-scope") && document.getElementById("history-search-scope").value) || "all");
+    const destFilter = String((document.getElementById("history-dest-filter") && document.getElementById("history-dest-filter").value) || "");
+    const yearFilter = String((document.getElementById("history-year-filter") && document.getElementById("history-year-filter").value) || "");
+
+    const filtered = allTxs.filter(t => {
+      if (!t) return false;
+      if (destFilter && t.destination !== destFilter) return false;
+      if (yearFilter && yearFilter !== "all") {
+        const y = String(t.isoDate || t.date || "").slice(0, 4);
+        if (y !== yearFilter) return false;
+      }
+      if (!q) return true;
+      const itemsText = (t.items || []).map(i => `${i.name || ""} ${i.category || ""} ${i.notes || ""}`).join(" ").toLowerCase();
+      const colRecsText = (t.collectiveList && Array.isArray(t.collectiveList.recipients))
+        ? t.collectiveList.recipients.map(r => `${r.name || ""} ${r.role || ""} ${r.notes || ""}`).join(" ").toLowerCase()
+        : "";
+      const colMetaText = t.collectiveList ? `${t.collectiveList.title || ""} ${t.collectiveList.entity || ""} ${colRecsText}`.toLowerCase() : "";
+      if (scope === "item") return itemsText.includes(q);
+      if (scope === "recipient") return String(t.recipient || "").toLowerCase().includes(q) || colRecsText.includes(q);
+      if (scope === "destination") return String(t.destination || "").toLowerCase().includes(q);
+      if (scope === "code") return `${t.id || ""} ${t.secretCode || ""}`.toLowerCase().includes(q);
+      const fullHay = `${t.id || ""} ${t.secretCode || ""} ${t.recipient || ""} ${t.destination || ""} ${t.isoDate || ""} ${itemsText} ${colMetaText}`.toLowerCase();
+      return fullHay.includes(q);
+    });
+    return { filtered, isFiltered: Boolean(q || destFilter || (yearFilter && yearFilter !== "all")), q, destFilter, yearFilter };
+  }
+
+  exportDataExcel = function() {
+    const res = getFilteredHistoryForExport();
+    const txs = res.filtered;
+    let totalPiecesAll = 0;
+    const rows = txs.map((t, idx) => {
+      const itemsStr = (t.items || []).map(i => `${i.name} (عدد: ${sanitize(i.qty || 1)}${i.notes ? " - " + i.notes : ""})`).join(" | ");
+      const totalQty = (t.items || []).reduce((s, i) => s + sanitize(i.qty || 1), 0);
+      totalPiecesAll += totalQty;
+      const sCode = t.secretCode || (typeof generateCertSecretCode === "function" ? generateCertSecretCode(t) : "");
+      const isCol = t.voucherType === "collective_list";
+      const colRecs = isCol && t.collectiveList && Array.isArray(t.collectiveList.recipients) ? t.collectiveList.recipients : [];
+      const typeLabel = isCol ? `لائحة جماعية (${colRecs.length} مستفيد)` : "إشهاد فردي";
+      const recipDisplay = isCol && colRecs.length > 0
+        ? `${t.recipient} — [${colRecs.map(r => r.name).join("، ")}]`
+        : (t.recipient || "");
+      return [
+        idx + 1,
+        t.id || "",
+        typeLabel,
+        sCode,
+        t.isoDate || t.date || "",
+        recipDisplay,
+        t.destination || "",
+        (t.items || []).length,
+        totalQty,
+        t.channel || "كتاب",
+        typeof translateStatus === "function" ? translateStatus(t.status, "استجابة كلية") : (t.status || "استجابة كلية"),
+        itemsStr
+      ];
+    });
+    const filterInfo = res.isFiltered ? " (البيانات المفلترة حالياً)" : " (السجل الكامل)";
+    exportWorkbookToXlsx({
+      filename: "سجل_إشهادات_التسليم_والأرشيف_سطات",
+      sheets: [{
+        name: "سجل الإشهادات",
+        title: `سجل إشهادات التسليم والأرشيف${filterInfo} — المديرية الإقليمية للعدل بسطات`,
+        subtitle: `عدد العمليات: ${txs.length} | مجموع القطع المسلمة: ${totalPiecesAll} قطعة | تاريخ التصدير: ${new Date().toISOString().split("T")[0]}`,
+        headers: ["#", "رقم الإشهاد", "نوع الوثيقة", "الرقم السري (CERT)", "تاريخ التسليم", "المستفيد / لائحة الموظفين", "الجهة المستفيدة", "عدد البنود", "مجموع القطع", "قناة التوصل", "حالة الاستجابة", "تفاصيل المواد المسلمة"],
+        rows,
+        footerRow: ["المجموع", `${txs.length} عملية`, "", "", "", "", "", "", totalPiecesAll, "", "", ""]
+      }]
+    });
+  };
+  window.exportDataExcel = exportDataExcel;
+  window.exportHistoryTableExcel = exportDataExcel;
+
+  // Filtered Inventory Table Export (.xlsx)
+  exportInventoryTableExcel = function() {
+    const critThresh = typeof safeNum === "function" ? safeNum(state.profile?.invThresholds?.critical, 30) : 30;
+    const limThresh = typeof safeNum === "function" ? safeNum(state.profile?.invThresholds?.limited, 100) : 100;
+    const q = String((document.getElementById("inventory-search-input") && document.getElementById("inventory-search-input").value) || "").trim().toLowerCase();
+    const cat = String((document.getElementById("inventory-cat-filter") && document.getElementById("inventory-cat-filter").value) || "");
+    const allItems = (state && state.data && state.data.items) || [];
+    const items = allItems.filter(it => {
+      if (cat && it.category !== cat) return false;
+      if (q) {
+        const hay = `${it.name || ""} ${it.category || ""} ${it.id || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    let totalStock = 0;
+    const rows = items.map((it, idx) => {
+      const st = sanitize(it.stock);
+      totalStock += st;
+      let statusTxt = "متوفر بالمخزون";
+      if (st <= 0) statusTxt = "نفد من المخزون";
+      else if (st <= critThresh) statusTxt = "رصيد حرج";
+      else if (st <= limThresh) statusTxt = "رصيد محدود";
+      return [idx + 1, it.name || "", it.category || "", st, statusTxt];
+    });
+    const filterTag = (q || cat) ? " (المواد المفلترة حالياً)" : "";
+    exportWorkbookToXlsx({
+      filename: "جدول_الجرد_الدوري_للمخزون_سطات",
+      sheets: [{
+        name: "المخزون والجرد",
+        title: `جدول الجرد الدوري للمخزون وأرصدة المستودع${filterTag} — المديرية الإقليمية للعدل بسطات`,
+        subtitle: `عدد المواد: ${items.length} مادة | الرصيد الإجمالي بالمستودع: ${totalStock} قطعة | تاريخ التصدير: ${new Date().toISOString().split("T")[0]}`,
+        headers: ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "الرصيد الحالي بالنظام", "مستوى التوفر"],
+        rows,
+        footerRow: ["المجموع", `${items.length} مادة`, "", totalStock, ""]
+      }]
+    });
+  };
+  window.exportInventoryTableExcel = exportInventoryTableExcel;
+
+  // Upgrade generic exportFormattedExcelTable so remaining tables also produce real .xlsx online + .xls offline
+  if (typeof exportFormattedExcelTable === "function") {
+    exportFormattedExcelTable = function({ title, subtitle, filename, headers, rows, footerCells }) {
+      return exportWorkbookToXlsx({
+        filename: filename || "تقرير_مخزون_سطات",
+        sheets: [{
+          name: "التقرير",
+          title,
+          subtitle,
+          headers: headers || [],
+          rows: rows || [],
+          footerRow: Array.isArray(footerCells) ? footerCells : null
+        }]
+      });
+    };
+    window.exportFormattedExcelTable = exportFormattedExcelTable;
+  }
+
+  // Gentle background prefetch of SheetJS when online (non-blocking)
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      if (typeof navigator === "undefined" || navigator.onLine !== false) {
+        loadSheetJsLibrary().catch(() => {});
+      }
+    }, 2000);
+  });
+})();
 </script>
 </body>
 </html>
