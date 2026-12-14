@@ -10244,21 +10244,155 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 }
 #header-user-avatar-btn {
   position: relative !important;
+  overflow: visible !important;
 }
 #header-user-avatar-btn .header-avatar-status-dot,
 #header-user-avatar-btn.online .header-avatar-status-dot,
 #header-user-avatar-btn.offline .header-avatar-status-dot,
 #header-user-avatar-btn.syncing .header-avatar-status-dot,
 #header-user-avatar-btn.pending .header-avatar-status-dot {
+  display: block !important;
+  position: absolute !important;
   top: 4px !important;
   bottom: auto !important;
-  inset-inline-start: 4px !important;
-  left: auto !important;
+  left: 4px !important;
   right: auto !important;
   width: 8px !important;
   height: 8px !important;
-  border-width: 1.5px !important;
-  box-shadow: 0 0 4px rgba(16, 185, 129, 0.7) !important;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--bg-card) !important;
+  z-index: 6 !important;
+  pointer-events: none !important;
+}
+
+/* ============================================================================
+   UNIFORM DASHBOARD 12PX SPACING, BAR CHART ANTI-CLIP, SIDEBAR LOGO & HISTORY UX
+   ============================================================================ */
+/* 1. Strict identical 12px spacing between EVERY container in Dashboard */
+#dashboard-view .dashboard-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#dashboard-view .dashboard-container > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#dashboard-view .dashboard-header-bar,
+#dashboard-view .metrics-grid,
+#dashboard-view .stats-grid,
+#dashboard-view #box-item-consumption-analytics,
+#dashboard-view .dashboard-dual-ops-grid,
+#dashboard-view .glass-box,
+#dashboard-view .operations-box {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#dashboard-view .metrics-grid,
+#dashboard-view .stats-grid,
+#dashboard-view .dashboard-dual-ops-grid {
+  gap: 12px !important;
+}
+
+/* 2. Full readable multi-line labels in Dashboard bar lists (zero clipped Latin/Arabic text) */
+#dashboard-view .progress-item .prog-info {
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+#dashboard-view .prog-label-wrapper {
+  align-items: flex-start !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  line-height: 1.4 !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+#dashboard-view .prog-label-wrapper > span:first-child {
+  margin-top: 5px !important;
+  flex-shrink: 0 !important;
+}
+#dashboard-view .prog-label-wrapper > span:last-child {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+/* 3. Vertical Item Consumption Chart: prevent start-edge bar slicing & wrap detail bar cleanly */
+#item-consumption-chart-wrapper {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  scrollbar-width: thin !important;
+  padding: 12px 10px 8px 10px !important;
+}
+#item-consumption-chart-container {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-evenly !important;
+  gap: 12px !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  padding: 0 6px 4px 6px !important;
+  box-sizing: border-box !important;
+}
+#box-item-consumption-analytics .vertical-chart-bar-item {
+  flex: 0 0 auto !important;
+}
+#item-consumption-chart-detail-bar {
+  height: auto !important;
+  min-height: 38px !important;
+  padding: 8px 12px !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+#item-consumption-chart-detail-bar #item-chart-detail-content,
+#item-consumption-chart-detail-bar #item-chart-detail-content > div {
+  width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  line-height: 1.45 !important;
+  row-gap: 3px !important;
+}
+
+/* 4. Unified linear brand icon in Sidebar header (matches top header) */
+#sidebar-app-logo-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--bg-muted) !important;
+  border: 1.5px solid var(--border-subtle) !important;
+  color: var(--primary) !important;
+  border-radius: var(--radius-md) !important;
+}
+#sidebar-app-logo-box img#sidebar-app-logo-img {
+  display: none !important;
+}
+
+/* 5. Balanced 2x2 action button grid in History header on mobile */
+@media (max-width: 640px) {
+  #history-view .card-header .header-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  #history-view .card-header .header-actions > button {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    padding: 6px 8px !important;
+    white-space: nowrap !important;
+  }
 }
 </style>
 </head>
@@ -10273,6 +10407,7 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 <div class="sidebar-header">
 <div class="brand-box" onclick="switchTab('dashboard-view'); toggleSidebar(false);" title="المنظومة الرقمية لتدبير المخزون — سطات">
 <div class="sidebar-brand-logo" id="sidebar-app-logo-box" style="padding: 0; overflow: hidden;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
 <img id="sidebar-app-logo-img" src="data:image/png;base64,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" alt="لوغو التطبيق" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;" />
 </div>
 <div class="brand-titles">
@@ -10416,8 +10551,8 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 <line x1="4" y1="18" x2="20" y2="18"></line>
 </svg>
 </button>
-<div class="header-app-logo-badge" onclick="switchTab('dashboard-view')" title="لوغو منظومة تدبير المخزون والتوزيع — سطات">
-<svg class="header-linear-brand-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v2"></path><path d="M12 11v6"></path><path d="M17 7v10"></path></svg>
+<div class="header-app-logo-badge" id="header-section-icon-badge" onclick="switchTab('dashboard-view')" title="لوحة القيادة">
+<svg class="header-linear-brand-icon" id="header-section-icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
 <img id="header-app-logo-img" src="data:image/png;base64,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" alt="لوغو التطبيق" />
 </div>
 <div class="breadcrumb" id="page-breadcrumb">
@@ -10633,11 +10768,11 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 </div>
 <div class="vertical-chart-scroll-wrap" id="item-consumption-chart-wrapper" style="overflow-x: auto; padding: 12px 8px 6px 8px; min-height: 280px; width: 100%; box-sizing: border-box;">
-<div id="item-consumption-chart-container" style="display: flex; align-items: flex-end; justify-content: space-evenly !important; gap: 12px; min-height: 240px; width: 100%; padding-bottom: 4px;">
+<div id="item-consumption-chart-container" style="display: flex; align-items: flex-end; justify-content: space-evenly; gap: 12px; min-height: 240px; width: max-content; min-width: 100%; padding-bottom: 4px;">
 </div>
 </div>
-<div id="item-consumption-chart-detail-bar" class="h-scroll-x" style="margin-top: 6px; padding: 8px 14px; border-radius: 8px; background: #0b1d30; border: 1px solid rgba(255,255,255,0.08); min-height: 38px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 0.82rem; overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; box-sizing: border-box;">
-<div style="display: flex; align-items: center; gap: 8px; color: var(--text-main); width: max-content; min-width: 100%; white-space: nowrap;" id="item-chart-detail-content">
+<div id="item-consumption-chart-detail-bar" style="margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: #0b1d30; border: 1px solid rgba(255,255,255,0.08); min-height: 38px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 0.82rem; width: 100%; box-sizing: border-box;">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--text-main); width: 100%;" id="item-chart-detail-content">
 </div>
 </div>
 </div>
@@ -11578,7 +11713,7 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </div>
 <div class="history-search-shell">
 <div class="history-search-primary-row">
-<input type="text" id="history-search-input" class="form-control" placeholder="بحث سريع (اسم المادة، المستفيد، الجهة، أو الكود السري CERT-...)" oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 160)" />
+<input type="text" id="history-search-input" class="form-control" placeholder="بحث سريع (المادة، المستفيد، الجهة، الكود)..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 160)" />
 <button type="button" class="btn btn-outline btn-sm history-adv-toggle-btn" id="btn-toggle-history-adv-filters" onclick="toggleHistoryAdvancedFilters()" aria-expanded="false">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
 <span>فلاتر متقدمة</span>
@@ -15531,7 +15666,7 @@ return `
 <div class="prog-info">
 <span class="prog-label-wrapper" title="${escapeHtml(e.name)}">
 <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${e.color};flex-shrink:0;"></span>
-<span>${escapeHtml(e.name)}</span>
+<span dir="auto">${escapeHtml(e.name)}</span>
 </span>
 <span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">(${pct}%)</span></span>
 </div>
@@ -56891,10 +57026,76 @@ document.addEventListener("DOMContentLoaded", () => {
     window.switchAiSubTab = switchAiSubTab;
   }
 
+  /* ------------------------------------------------------------------------
+     8. DYNAMIC HEADER SECTION ICON (SYNCED 1:1 WITH SIDEBAR ACTIVE SECTION)
+  ------------------------------------------------------------------------ */
+  const HEADER_SECTION_ICONS = {
+    "dashboard-view": {
+      title: "لوحة القيادة",
+      svg: '<rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect>'
+    },
+    "issuance-view": {
+      title: "تسليم جديد",
+      svg: '<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>'
+    },
+    "orders-view": {
+      title: "الطلبات",
+      svg: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M9 14l2 2 4-4"></path>'
+    },
+    "calendar-view": {
+      title: "التقويم الإداري",
+      svg: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>'
+    },
+    "bulk-distribution-view": {
+      title: "عملية التوزيع",
+      svg: '<rect x="2" y="3" width="6" height="6" rx="1"></rect><rect x="16" y="3" width="6" height="6" rx="1"></rect><rect x="9" y="15" width="6" height="6" rx="1"></rect><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><line x1="12" y1="13" x2="12" y2="15"></line>'
+    },
+    "history-view": {
+      title: "أرشيف العمليات",
+      svg: '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>'
+    },
+    "inventory-view": {
+      title: "جرد المخزون",
+      svg: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>'
+    },
+    "devices-view": {
+      title: "حظيرة الأجهزة والإحصاء",
+      svg: '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>'
+    },
+    "notifications-view": {
+      title: "التنبيهات",
+      svg: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>'
+    },
+    "trash-view": {
+      title: "الحذف المؤقت",
+      svg: '<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>'
+    },
+    "ai-insights-view": {
+      title: "التحليل الذكي",
+      svg: '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle>'
+    },
+    "settings-view": {
+      title: "الإعدادات",
+      svg: '<circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>'
+    }
+  };
+
+  function updateHeaderSectionIcon(viewId) {
+    try {
+      const svgEl = document.getElementById("header-section-icon-svg");
+      const badgeEl = document.getElementById("header-section-icon-badge");
+      const entry = HEADER_SECTION_ICONS[viewId] || HEADER_SECTION_ICONS["dashboard-view"];
+      if (svgEl && entry) svgEl.innerHTML = entry.svg;
+      if (badgeEl && entry) badgeEl.setAttribute("title", `${entry.title} — العودة إلى لوحة القيادة`);
+    } catch (e) {}
+  }
+  window.updateHeaderSectionIcon = updateHeaderSectionIcon;
+
   if (typeof switchTab === "function") {
     const _origSwitchTabHScroll = switchTab;
     switchTab = function(viewId) {
       const res = _origSwitchTabHScroll.apply(this, arguments);
+      updateHeaderSectionIcon(viewId);
       setTimeout(refreshGlobalHorizontalScrollers, 140);
       return res;
     };
@@ -56907,6 +57108,10 @@ document.addEventListener("DOMContentLoaded", () => {
       try { updateFloatingCartDock(); } catch (e) {}
       try { renderSmartRiskRadar(); } catch (e) {}
       try { refreshGlobalHorizontalScrollers(); } catch (e) {}
+      try {
+        const activePanel = document.querySelector(".view-panel:not([style*='display: none'])");
+        updateHeaderSectionIcon((activePanel && activePanel.id) || "dashboard-view");
+      } catch (e) {}
       const custInp = document.getElementById("custom-recipient-input");
       if (custInp && !custInp.dataset.smartBound) {
         custInp.dataset.smartBound = "1";
