@@ -10046,6 +10046,220 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
     padding-bottom: 4px;
   }
 }
+
+/* ============================================================================
+   SURGICAL FIX: FULL-BLEED KPI FOOTERS, NO-CLIP LABELS, WATERMARK ICON,
+   ENTITY DISTRIBUTION BIDI & HEADER POLISH
+   ============================================================================ */
+/* 1. Equal-height KPI grids with structural full-bleed footers (Dashboard 6 + AI 4) */
+#dashboard-view .metrics-grid,
+#ai-insights-view .ai-kpi-grid {
+  align-items: stretch !important;
+  grid-auto-rows: auto !important;
+}
+#dashboard-view .metric-card,
+#ai-insights-view .ai-glass-kpi-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  height: 100% !important;
+  min-height: 148px !important;
+  max-height: none !important;
+  gap: 0 !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+#dashboard-view .metric-card .kpi-card-body,
+#ai-insights-view .ai-glass-kpi-card .kpi-card-body {
+  padding: 14px 12px 10px !important;
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#dashboard-view .metric-card .card-header,
+#dashboard-view .metric-card .card-value,
+#dashboard-view .metric-card .trend-badge,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-header,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-value {
+  position: relative !important;
+  z-index: 1 !important;
+}
+#dashboard-view .metric-card .card-title {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  line-height: 1.3 !important;
+}
+
+/* 2. Full-bleed edge-to-edge KPI footer with natural multi-line wrapping (zero clipping) */
+#dashboard-view .metric-card .card-footer,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-footer-strip,
+.kpi-card-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  background: rgba(0, 0, 0, 0.24) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  flex-shrink: 0 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  height: auto !important;
+  min-height: 32px !important;
+}
+#dashboard-view .metric-card .card-footer span,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-footer-strip span,
+.kpi-card-footer span {
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  text-overflow: unset !important;
+  line-height: 1.35 !important;
+  font-size: 0.72rem !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+#dashboard-view .metric-card .card-footer svg,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-footer-strip svg,
+.kpi-card-footer svg {
+  width: 13px !important;
+  height: 13px !important;
+  margin-top: 2px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 3. Background Watermark Icon (Zero crowding over large KPI values) */
+#dashboard-view .metric-card .card-icon,
+#dashboard-view .metric-card .kpi-bg-icon,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-watermark-icon,
+.kpi-card .kpi-bg-icon {
+  position: absolute !important;
+  inset-inline-end: 8px !important;
+  top: 44% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 54px !important;
+  height: 54px !important;
+  opacity: 0.14 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+#dashboard-view .metric-card:hover .card-icon,
+#ai-insights-view .ai-glass-kpi-card:hover .ai-kpi-watermark-icon,
+.kpi-card:hover .kpi-bg-icon {
+  transform: translateY(-50%) scale(1.06) !important;
+  opacity: 0.19 !important;
+}
+@media (max-width: 768px) {
+  #dashboard-view .metric-card .card-icon,
+  #dashboard-view .metric-card .kpi-bg-icon,
+  #ai-insights-view .ai-glass-kpi-card .ai-kpi-watermark-icon {
+    inset-inline-end: 8px !important;
+    left: 8px !important;
+    right: auto !important;
+    top: 44% !important;
+    transform: translateY(-50%) !important;
+    width: 48px !important;
+    height: 48px !important;
+    opacity: 0.14 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #dashboard-view .metric-card .card-value {
+    font-size: 1.9rem !important;
+  }
+}
+
+/* 4. Entity Distribution BiDi Fix & Full-Width RTL Progress Track */
+#dashboard-view .prog-val {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  margin-right: 8px !important;
+  margin-left: 0 !important;
+}
+#dashboard-view .prog-track {
+  width: 100% !important;
+  direction: rtl !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+#dashboard-view .prog-fill {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+  border-radius: 10px !important;
+}
+
+/* 5. Header Polish: Linear Adaptive Brand Icon & Inside-Border Account Status Dot */
+.header-app-logo-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  background: var(--bg-muted) !important;
+  border: 1.5px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--primary) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.header-app-logo-badge:hover {
+  border-color: var(--primary) !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+}
+.header-app-logo-badge .header-linear-brand-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+.header-app-logo-badge img#header-app-logo-img {
+  display: none !important;
+}
+#header-user-avatar-btn {
+  position: relative !important;
+}
+#header-user-avatar-btn .header-avatar-status-dot,
+#header-user-avatar-btn.online .header-avatar-status-dot,
+#header-user-avatar-btn.offline .header-avatar-status-dot,
+#header-user-avatar-btn.syncing .header-avatar-status-dot,
+#header-user-avatar-btn.pending .header-avatar-status-dot {
+  top: 4px !important;
+  bottom: auto !important;
+  inset-inline-start: 4px !important;
+  left: auto !important;
+  right: auto !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-width: 1.5px !important;
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.7) !important;
+}
 </style>
 </head>
 <body>
@@ -10203,6 +10417,7 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 </svg>
 </button>
 <div class="header-app-logo-badge" onclick="switchTab('dashboard-view')" title="لوغو منظومة تدبير المخزون والتوزيع — سطات">
+<svg class="header-linear-brand-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v2"></path><path d="M12 11v6"></path><path d="M17 7v10"></path></svg>
 <img id="header-app-logo-img" src="data:image/png;base64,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" alt="لوغو التطبيق" />
 </div>
 <div class="breadcrumb" id="page-breadcrumb">
@@ -10285,48 +10500,60 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="metrics-grid">
 <div class="metric-card kpi-card card-1" onclick="switchTab('history-view')" title="النقر للانتقال إلى سجل العمليات والأرشيف">
 <svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+<div class="kpi-card-body">
 <div class="card-header"><span class="card-title">التسليمات المكتملة</span></div>
 <div class="card-value tabular-nums" id="kpi-total-vouchers">0</div>
 <div class="trend-badge" id="kpi-trend-vouchers"><span>—</span></div>
-<div class="card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>إشهاد تسليم معتمد</span></div>
 <strong id="kpi-total-distributed" style="display: none;">0</strong>
+</div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>إشهاد تسليم معتمد</span></div>
 </div>
 <div class="metric-card kpi-card card-2" onclick="switchTab('orders-view')" title="النقر للانتقال إلى صفحة الطلبات">
 <svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg>
+<div class="kpi-card-body">
 <div class="card-header"><span class="card-title">الطلبات قيد المعالجة</span></div>
 <div class="card-value tabular-nums" id="kpi-pending-orders-dash">0</div>
 <div class="trend-badge" id="kpi-trend-orders"><span>—</span></div>
-<div class="card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>طلبية مفتوحة</span></div>
+</div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>طلبية مفتوحة</span></div>
 </div>
 <div class="metric-card kpi-card card-3" onclick="rotateConsumptionMetric(event)" title="انقر للتبديل بين: متوسط سنوي | متوسط شهري | مقارنة سنوية">
 <svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+<div class="kpi-card-body">
 <div class="card-header"><span class="card-title" id="kpi-consumption-title">معدل الاستهلاك</span></div>
 <div class="card-value tabular-nums" id="kpi-consumption-rate">0</div>
 <div class="trend-badge" id="kpi-trend-consumption"><span>—</span></div>
-<div class="card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span id="kpi-consumption-sub">قطعة / سنة</span></div>
 <span id="consumption-period-label" style="display: none;">متوسط سنوي</span>
+</div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span id="kpi-consumption-sub">قطعة / سنة</span></div>
 </div>
 <div class="metric-card kpi-card card-4" onclick="openInventoryFilteredByStatus('critical')" title="انقر لعرض لائحة المواد الحرجة في الجرد">
 <svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><circle cx="12" cy="16.2" r="0.9" fill="currentColor"></circle></svg>
+<div class="kpi-card-body">
 <div class="card-header"><span class="card-title">المواد الحرجة أو النافدة</span></div>
 <div class="card-value tabular-nums" id="kpi-low-stock">0</div>
 <div class="trend-badge" id="kpi-trend-lowstock"><span>—</span></div>
-<div class="card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span id="kpi-low-stock-sub">بلغت الحد الأدنى</span></div>
+</div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span id="kpi-low-stock-sub">بلغت الحد الأدنى</span></div>
 </div>
 <div class="metric-card kpi-card card-5" onclick="openInventoryFilteredByStatus('good')" title="انقر لعرض لائحة المواد المتوفرة بوفرة في الجرد">
 <svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+<div class="kpi-card-body">
 <div class="card-header"><span class="card-title">المواد المتوفرة فعلياً</span></div>
 <div class="card-value tabular-nums" id="kpi-total-stock">0</div>
 <div class="trend-badge" id="kpi-trend-stock"><span>—</span></div>
-<div class="card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span id="kpi-total-stock-sub">مادة بوفرة</span></div>
+</div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span id="kpi-total-stock-sub">مادة بوفرة</span></div>
 </div>
 <div class="metric-card kpi-card card-6" onclick="rotateEntitiesMetric(event)" title="انقر للتبديل بين: عدد الجهات المستفيدة | عدد الأصناف المعتمدة">
 <svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line><line x1="9" y1="18" x2="15" y2="18"></line><line x1="8" y1="6" x2="10" y2="6"></line><line x1="14" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line></svg>
+<div class="kpi-card-body">
 <div class="card-header"><span class="card-title" id="kpi-entities-title">عدد الجهات المستفيدة</span></div>
 <div class="card-value tabular-nums" id="kpi-total-destinations">0</div>
 <div class="trend-badge" id="kpi-trend-destinations"><span>—</span></div>
-<div class="card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"></rect><rect x="3" y="17" width="6" height="4" rx="1"></rect><rect x="15" y="17" width="6" height="4" rx="1"></rect><path d="M12 7v5"></path><path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path></svg><span id="kpi-entities-sub">الأصناف: 0 | المواد: 0</span></div>
 <strong id="kpi-total-categories" class="tabular-nums" style="display: none;">0</strong>
+</div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"></rect><rect x="3" y="17" width="6" height="4" rx="1"></rect><rect x="15" y="17" width="6" height="4" rx="1"></rect><path d="M12 7v5"></path><path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path></svg><span id="kpi-entities-sub">الأصناف: 0 | المواد: 0</span></div>
 </div>
 </div>
 <div class="stats-grid">
@@ -11617,6 +11844,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div class="ai-kpi-grid">
 <div class="ai-glass-kpi-card kpi-card ai-card-teal" onclick="switchAiSubTab('global_situation')" title="اضغط للانتقال إلى الوضعية العامة للتوزيع الشامل" role="button" tabindex="0">
 <svg class="ai-kpi-watermark-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+<div class="kpi-card-body">
 <div class="ai-kpi-header">
 <div class="ai-kpi-title">
 <span>معدل الاستهلاك الدوري</span>
@@ -11624,13 +11852,15 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div class="badge" id="ai-kpi-velocity-trend" style="background: rgba(255,255,255,0.22); color: #fff; font-size: 0.7rem; padding: 2px 7px; white-space: nowrap;">نشط</div>
 </div>
 <div class="ai-kpi-value tabular-nums" id="ai-kpi-velocity-val">0</div>
-<div class="ai-kpi-footer-strip">
+</div>
+<div class="ai-kpi-footer-strip kpi-card-footer">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
 <span id="ai-kpi-velocity-sub">قطعة / شهر في المتوسط</span>
 </div>
 </div>
 <div class="ai-glass-kpi-card kpi-card ai-card-rose" onclick="switchAiSubTab('forecast'); setAiForecastFilterMode('stopped2026');" title="اضغط لعرض المواد المتوقفة في 2026 أو لسنتين (الحصة = 0)" role="button" tabindex="0">
 <svg class="ai-kpi-watermark-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><circle cx="12" cy="16.2" r="0.9" fill="currentColor"></circle></svg>
+<div class="kpi-card-body">
 <div class="ai-kpi-header">
 <div class="ai-kpi-title">
 <span>مواد متوقفة أو 0 استهلاك</span>
@@ -11638,13 +11868,15 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div class="badge" id="ai-kpi-risk-badge" style="background: rgba(255,255,255,0.22); color: #fff; font-size: 0.7rem; padding: 2px 7px; white-space: nowrap;">حرج</div>
 </div>
 <div class="ai-kpi-value tabular-nums" id="ai-kpi-risk-val">0</div>
-<div class="ai-kpi-footer-strip">
+</div>
+<div class="ai-kpi-footer-strip kpi-card-footer">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="17" r="0.8" fill="currentColor"></circle></svg>
 <span id="ai-kpi-risk-sub">تتطلب تزويداً عاجلاً</span>
 </div>
 </div>
 <div class="ai-glass-kpi-card kpi-card ai-card-amber" onclick="switchAiSubTab('entities')" title="اضغط للانتقال إلى تحليل وتوزيع المستفيد" role="button" tabindex="0">
 <svg class="ai-kpi-watermark-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line><line x1="9" y1="18" x2="15" y2="18"></line><line x1="8" y1="6" x2="10" y2="6"></line><line x1="14" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line></svg>
+<div class="kpi-card-body">
 <div class="ai-kpi-header">
 <div class="ai-kpi-title">
 <span>المستفيد الأعلى معدلاً سنوياً</span>
@@ -11652,13 +11884,15 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div class="badge" id="ai-kpi-top-dest-pct" style="background: rgba(255,255,255,0.22); color: #fff; font-size: 0.7rem; padding: 2px 7px;">—</div>
 </div>
 <div class="ai-kpi-value" id="ai-kpi-top-dest-name" style="font-size: 1.12rem;">—</div>
-<div class="ai-kpi-footer-strip">
+</div>
+<div class="ai-kpi-footer-strip kpi-card-footer">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
 <span id="ai-kpi-top-dest-sub">0 قطعة مسحوبة</span>
 </div>
 </div>
 <div class="ai-glass-kpi-card kpi-card ai-card-purple" onclick="switchAiSubTab('forecast')" title="اضغط للانتقال إلى سرعة النفاد وقرار الصفقة السنوية" role="button" tabindex="0">
 <svg class="ai-kpi-watermark-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+<div class="kpi-card-body">
 <div class="ai-kpi-header">
 <div class="ai-kpi-title">
 <span>المادة الأكثر طلباً</span>
@@ -11666,7 +11900,8 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div class="badge" id="ai-kpi-top-item-badge" style="background: rgba(255,255,255,0.22); color: #fff; font-size: 0.7rem; padding: 2px 7px;">الأكثر طلباً</div>
 </div>
 <div class="ai-kpi-value" id="ai-kpi-top-item-name" style="font-size: 1.12rem;">—</div>
-<div class="ai-kpi-footer-strip">
+</div>
+<div class="ai-kpi-footer-strip kpi-card-footer">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polygon></svg>
 <span id="ai-kpi-top-item-sub">0 قطعة موزعة</span>
 </div>
@@ -15298,7 +15533,7 @@ return `
 <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${e.color};flex-shrink:0;"></span>
 <span>${escapeHtml(e.name)}</span>
 </span>
-<span class="prog-val tabular-nums">${e.count} ${escapeHtml(unit)} (${pct}%)</span>
+<span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">(${pct}%)</span></span>
 </div>
 <div class="prog-track">
 <div class="prog-fill" style="--target-width: ${barWidth}%; background-color: ${e.color}; box-shadow: 0 0 8px ${e.color}66;"></div>
