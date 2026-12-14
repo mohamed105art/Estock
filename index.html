@@ -7739,13 +7739,576 @@ table.data-table td strong.inventory-item-name {
     min-height: 40px;
   }
 }
+/* ============================================================================
+   STAGE 2: GLOBAL UI/UX, RESPONSIVE CARDS/TABLES, STRICT BIDI & DARK MODE POLISH
+   ============================================================================ */
+html, body {
+  overflow-x: clip;
+}
+
+/* 1. Zero Broken Arabic Words (Override legacy aggressive word-break/anywhere) */
+table.data-table th,
+table.data-table td,
+table.bulk-matrix-table th,
+table.bulk-matrix-table td,
+.card,
+.modal-card,
+.ai-glass-kpi-card .ai-kpi-value,
+.ai-glass-kpi-card .ai-kpi-title,
+.ai-glass-kpi-card .ai-kpi-footer-strip {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+.ai-glass-kpi-card .ai-kpi-value {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* Single-line discipline for interactive controls, badges, dates & counts */
+.btn,
+.btn-sm,
+.btn-icon,
+.square-action-btn,
+.badge,
+.stock-badge,
+.ai-subtab-btn,
+.v10-tx-time-pill,
+.rank-badge,
+.bidi-nowrap,
+.col-compact {
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+.btn,
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.4;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+/* Select dropdown arrow clearance & dark-mode legibility */
+select.form-control {
+  padding-inline-start: 12px !important;
+  padding-inline-end: 34px !important;
+  text-overflow: ellipsis;
+}
+[data-theme="dark"] select.form-control,
+[data-theme="dark"] select.form-control option {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* 2. Strict BiDi Isolation Helpers */
+.bidi-nowrap {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.bidi-tech-name {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+.rank-item-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-muted);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.rank-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+/* 3. Scrollable Tab Pills with Clean Edge Fade (No Harsh Clipping) */
+.tab-pills-nav {
+  position: relative;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 16px;
+  -webkit-mask-image: linear-gradient(to left, transparent 0px, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0px, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+.tab-pills-nav::-webkit-scrollbar {
+  display: none;
+}
+.ai-subtab-btn {
+  min-height: 38px !important;
+  padding: 0 13px !important;
+}
+.ai-subtab-btn span {
+  max-width: none !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* 4. Compact Single-Line Dismissible Audit Banner */
+.v82-audit-status-banner-compact {
+  margin: 6px 0 12px 0;
+  padding: 8px 12px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.v82-audit-status-banner-compact .audit-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.v82-audit-status-banner-compact .audit-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.audit-banner-dismiss-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+.audit-banner-dismiss-btn:hover {
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.14);
+}
+
+/* 5. Organized 3-Group Toolbar for AI Forecast Matrix */
+.ai-forecast-toolbar-3grp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+.ai-forecast-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ai-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-toolbar-group-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-inline-end: 2px;
+  white-space: nowrap;
+}
+.ai-toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-subtle);
+  margin: 0 4px;
+}
+
+/* 6. History Collapsible Filter Bar */
+.history-search-shell {
+  background: var(--bg-muted);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+}
+.history-search-primary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.history-search-primary-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.history-adv-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.history-adv-toggle-btn {
+  display: none;
+}
+.mobile-select-all-bar {
+  display: none;
+}
+
+/* 7. Desktop/Tablet Sticky First Identifying Column & Compact Numeric Columns */
+.table-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+.card:has(.table-scroll-wrapper),
+.ai-sub-section:has(.table-scroll-wrapper) {
+  overflow: visible;
+}
+@media (min-width: 769px) {
+  table.data-table th.col-compact,
+  table.data-table td.col-compact {
+    width: 1% !important;
+    white-space: nowrap !important;
+  }
+  table.sticky-first-col th.sticky-id-col,
+  table.sticky-first-col td.sticky-id-col {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--bg-card);
+    box-shadow: -6px 0 12px -6px rgba(0, 0, 0, 0.25);
+  }
+  table.sticky-first-col thead th.sticky-id-col {
+    z-index: 4;
+    background: var(--bg-muted);
+  }
+}
+
+/* 8. Quick Beneficiary Access Pills (No 2-Line Splitting on Badges) */
+.ai-quick-ben-pill {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+.ai-quick-ben-pill .ben-pill-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+  line-height: 1.35;
+}
+.ai-quick-ben-pill .ben-pill-count {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* 9. Clean Minimalist Cards on Mobile (<= 768px) — Zero Horizontal Scroll Blindness */
+@media (max-width: 768px) {
+  /* Compact 2-column KPIs on mobile instead of giant vertical stack */
+  .ai-kpi-grid,
+  .kpi-grid,
+  .stats-grid,
+  #fc-metrics-grid,
+  .devices-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .ai-glass-kpi-card {
+    padding: 12px !important;
+    min-height: auto !important;
+  }
+  .ai-glass-kpi-card .ai-kpi-value {
+    font-size: 1.05rem !important;
+  }
+  .ai-glass-kpi-card .ai-kpi-title {
+    font-size: 0.74rem !important;
+  }
+  .ai-glass-kpi-card .ai-kpi-footer-strip {
+    font-size: 0.7rem !important;
+    flex-wrap: wrap;
+  }
+
+  /* Collapsible advanced filters drawer in History view */
+  .history-search-primary-row {
+    flex-wrap: wrap;
+  }
+  .history-search-primary-row input {
+    flex: 1 1 100%;
+    min-height: 40px;
+  }
+  .history-adv-toggle-btn {
+    display: inline-flex !important;
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+  #btn-clear-history-filters {
+    min-height: 40px;
+  }
+  .history-adv-filters-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .history-adv-filters-grid.is-collapsed-mobile {
+    display: none !important;
+  }
+
+  /* Show mobile Select-All bar above History cards */
+  .mobile-select-all-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* AI Forecast 3-group toolbar neat stacking */
+  .ai-toolbar-divider {
+    display: none;
+  }
+  .ai-forecast-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ai-toolbar-group {
+    width: 100%;
+  }
+  .ai-toolbar-group .btn,
+  .ai-toolbar-group select.form-control {
+    min-height: 38px;
+  }
+
+  /* Quick beneficiary pills full width clean single-row layout on mobile */
+  .ai-quick-ben-pill {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  /* Transform wide administrative tables into Compact Mobile Cards cleanly */
+  .table-scroll-wrapper:has(> table.mobile-card-table) {
+    overflow-x: visible !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  table.mobile-card-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    display: block !important;
+  }
+  table.mobile-card-table thead {
+    display: none !important;
+  }
+  table.mobile-card-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  table.mobile-card-table tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px 10px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Keep category group header rows & empty rows full-width cleanly */
+  table.mobile-card-table tbody tr.inventory-group-header,
+  table.mobile-card-table tbody tr.ai-forecast-category-header,
+  table.mobile-card-table tbody tr.ai-cat-group-row,
+  table.mobile-card-table tbody tr:has(> td[colspan]) {
+    display: block !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  table.mobile-card-table tbody tr.inventory-group-header td,
+  table.mobile-card-table tbody tr.ai-forecast-category-header td,
+  table.mobile-card-table tbody tr.ai-cat-group-row td,
+  table.mobile-card-table tbody tr > td[colspan] {
+    display: block !important;
+    width: 100% !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+  }
+  table.mobile-card-table tbody tr > td:not([colspan]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    padding: 4px 0 !important;
+    border: none !important;
+    text-align: right !important;
+    min-width: 0 !important;
+    width: auto !important;
+    position: static !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  table.mobile-card-table tbody tr > td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.25;
+  }
+  table.mobile-card-table tbody tr > td.m-col-full {
+    grid-column: 1 / -1 !important;
+  }
+  table.mobile-card-table tbody tr > td.sticky-id-col.m-col-full {
+    padding-bottom: 8px !important;
+    margin-bottom: 2px !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-hide {
+    display: none !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-check {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 2px !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-check::before {
+    content: none !important;
+  }
+  .mobile-only-inline {
+    display: inline !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-actions {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+    margin-top: 4px !important;
+    border-top: 1px solid var(--border-subtle) !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-actions::before {
+    content: none !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-actions .btn,
+  table.mobile-card-table tbody tr > td.m-col-actions .btn-icon,
+  table.mobile-card-table tbody tr > td.m-col-actions .square-action-btn,
+  table.mobile-card-table tbody tr > td.m-col-actions .sim-tech-icon-btn {
+    min-height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 10px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  table.mobile-card-table tbody tr > td.m-col-actions > div {
+    width: 100%;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+  }
+}
+
+/* Natural-wrapping BiDi chip for long printer/toner model lists (prevents edge clipping) */
+.device-consumable-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  max-width: 100%;
+  text-align: left;
+}
+
 @media print {
   #storage-sustainability-studio,
   #admin-auth-diagnostic-box,
   #cloud-doc-size-monitor-box,
   #auth-gate-overlay,
   .toast-container,
-  #toast-container {
+  #toast-container,
+  .v82-audit-status-banner-compact,
+  .mobile-select-all-bar {
     display: none !important;
     visibility: hidden !important;
   }
@@ -8644,17 +9207,17 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 </div>
 <div id="orders-smart-merge-banner" style="display: none; margin-bottom: 12px; padding: 12px 16px; border-radius: 10px; background: rgba(16, 185, 129, 0.10); border: 1.5px solid rgba(16, 185, 129, 0.4);"></div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table class="data-table mobile-card-table sticky-first-col" id="orders-main-table">
 <thead>
 <tr>
-<th style="width: 100px; text-align: center;">رقم الطلبية</th>
-<th style="width: 100px;">تاريخ الطلب</th>
-<th>الجهة الطالبة</th>
-<th>صاحب الطلب</th>
-<th>المواد المطلوبة</th>
-<th style="text-align: center; width: 90px;">مجموع القطع</th>
-<th style="text-align: center; width: 120px;">الحالة</th>
-<th style="text-align: center; width: 140px;">الإجراءات</th>
+<th class="col-compact" style="text-align: center;">رقم الطلبية</th>
+<th class="col-compact">تاريخ الطلب</th>
+<th class="sticky-id-col" style="min-width: 170px;">الجهة الطالبة</th>
+<th style="min-width: 150px;">صاحب الطلب</th>
+<th style="min-width: 200px;">المواد المطلوبة</th>
+<th class="col-compact" style="text-align: center;">مجموع القطع</th>
+<th class="col-compact" style="text-align: center;">الحالة</th>
+<th class="col-compact" style="text-align: center;">الإجراءات</th>
 </tr>
 </thead>
 <tbody id="orders-table-body">
@@ -8737,51 +9300,60 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </button>
 </div>
 </div>
-<div style="background: var(--bg-muted); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 14px;">
-<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-<span style="font-size: 0.8rem; font-weight: 800; color: var(--text-main);">محرك البحث المرن:</span>
-<select id="history-search-scope" class="form-control" style="width: auto; min-width: 150px; padding: 4px 10px; height: 32px; font-size: 0.78rem; font-weight: 700;" onchange="onHistoryFilterChanged()" aria-label="مجال البحث">
+<div class="history-search-shell">
+<div class="history-search-primary-row">
+<input type="text" id="history-search-input" class="form-control" placeholder="بحث سريع (اسم المادة، المستفيد، الجهة، أو الكود السري CERT-...)" oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 160)" />
+<button type="button" class="btn btn-outline btn-sm history-adv-toggle-btn" id="btn-toggle-history-adv-filters" onclick="toggleHistoryAdvancedFilters()" aria-expanded="false">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+<span>فلاتر متقدمة</span>
+<span id="history-adv-filter-badge" class="badge badge-primary tabular-nums" style="display: none; font-size: 0.68rem; padding: 1px 6px;">0</span>
+</button>
+<button type="button" class="btn btn-outline btn-sm" id="btn-clear-history-filters" onclick="clearFilters()" title="مسح جميع الفلاتر والبحث وعرض كافة السجلات" style="border-color: var(--primary); color: var(--primary); font-weight: 800;">
+عرض الكل
+</button>
+</div>
+<div id="history-adv-filters-drawer" class="history-adv-filters-grid is-collapsed-mobile">
+<div class="form-group" style="margin-bottom: 0;">
+<select id="history-search-scope" class="form-control" onchange="onHistoryFilterChanged()" aria-label="مجال البحث">
 <option value="all" selected>مجال البحث: الكل</option>
 <option value="items">مجال البحث: المواد فقط</option>
 <option value="vouchers">مجال البحث: الإشهادات والمستفيدون</option>
 </select>
 </div>
-<button type="button" class="btn btn-outline btn-sm" id="btn-clear-history-filters" onclick="clearFilters()" title="مسح جميع الفلاتر والبحث وعرض كافة السجلات" style="border-color: var(--primary); color: var(--primary); font-weight: 800;">
-عرض الكل
-</button>
-</div>
-<div class="history-filters-vertical" style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
-<div class="form-group" style="margin-bottom: 0; width: 100%;">
-<input type="text" id="history-search-input" class="form-control" style="width: 100% !important; box-sizing: border-box !important;" placeholder="1. بحث ضبابي ذكي (مثال: HP أو اسم المستفيد أو الجهة أو الكود السري CERT-...)..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 160)" />
-</div>
-<div class="form-group" style="margin-bottom: 0; width: 100%;">
-<select id="history-dest-filter" class="form-control" style="width: 100% !important; box-sizing: border-box !important;" onchange="onHistoryFilterChanged()">
-<option value="">2. اختيار الجهة (كافة الجهات)</option>
+<div class="form-group" style="margin-bottom: 0;">
+<select id="history-dest-filter" class="form-control" onchange="onHistoryFilterChanged()">
+<option value="">اختيار الجهة (كافة الجهات)</option>
 </select>
 </div>
-<div class="form-group" style="margin-bottom: 0; width: 100%;">
-<select id="history-year-filter" class="form-control" style="width: 100% !important; box-sizing: border-box !important;" onchange="onHistoryFilterChanged()">
-<option value="">3. اختيار السنة (كافة السنوات)</option>
+<div class="form-group" style="margin-bottom: 0;">
+<select id="history-year-filter" class="form-control" onchange="onHistoryFilterChanged()">
+<option value="">اختيار السنة (كافة السنوات)</option>
 <option value="2026" selected>2026</option>
 <option value="2025">2025</option>
 </select>
 </div>
 </div>
 </div>
+<div id="mobile-select-all-history-bar" class="mobile-select-all-bar">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+<input type="checkbox" id="check-all-vouchers-mobile" onchange="toggleSelectAllVouchers(this.checked)" style="width: 18px; height: 18px;" />
+<span>تحديد الكل للإجراءات الجماعية</span>
+</label>
+<span id="mobile-selected-vouchers-count" class="badge badge-subtle tabular-nums">0 محدد</span>
+</div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table class="data-table mobile-card-table sticky-first-col" id="history-main-table">
 <thead>
 <tr>
-<th style="width: 36px; text-align: center;">
+<th class="col-compact" style="text-align: center;">
 <input type="checkbox" id="check-all-vouchers" onchange="toggleSelectAllVouchers(this.checked)" />
 </th>
-<th>تاريخ التسليم</th>
-<th>المستفيد</th>
-<th>الجهة</th>
-<th style="text-align: center;">عدد الأصناف</th>
-<th style="text-align: center;">مجموع المواد</th>
-<th style="text-align: center; width: 140px;">الإجراءات</th>
+<th class="col-compact">تاريخ التسليم</th>
+<th class="sticky-id-col" style="min-width: 190px;">المستفيد</th>
+<th style="min-width: 180px;">الجهة</th>
+<th class="col-compact" style="text-align: center;">الأصناف</th>
+<th class="col-compact" style="text-align: center;">المجموع</th>
+<th class="col-compact" style="text-align: center;">الإجراءات</th>
 </tr>
 </thead>
 <tbody id="history-table-body">
@@ -8858,15 +9430,15 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table class="data-table mobile-card-table sticky-first-col" id="inventory-main-table">
 <thead>
 <tr>
-<th style="width: 40px; text-align: center;">#</th>
-<th>بيان المادة والمواصفات</th>
-<th>الصنف</th>
-<th style="text-align: center; width: 130px;">الرصيد بالنظام</th>
-<th style="text-align: center; width: 140px;">مستوى التوفر</th>
-<th style="text-align: center; width: 90px;">إجراء</th>
+<th class="col-compact" style="text-align: center;">#</th>
+<th class="sticky-id-col" style="min-width: 220px;">بيان المادة والمواصفات</th>
+<th class="col-compact">الصنف</th>
+<th class="col-compact" style="text-align: center;">الرصيد بالنظام</th>
+<th class="col-compact" style="text-align: center;">مستوى التوفر</th>
+<th class="col-compact" style="text-align: center;">إجراء</th>
 </tr>
 </thead>
 <tbody id="inventory-table-body">
@@ -9153,7 +9725,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 </div>
 <div id="forecast-drill-content-beneficiaries" style="display: none;">
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table id="fc-beneficiaries-table" class="data-table mobile-card-table sticky-first-col">
 <thead>
 <tr>
 <th style="width: 40px; text-align: center;">#</th>
@@ -9183,7 +9755,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table id="ai-forecast-table" class="data-table mobile-card-table sticky-first-col">
 <thead>
 <tr>
 <th style="width: 40px; text-align: center;">#</th>
@@ -9311,7 +9883,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table id="sim-quota-table" class="data-table mobile-card-table sticky-first-col">
 <thead>
 <tr>
 <th style="width: 40px; text-align: center;">#</th>
@@ -10688,17 +11260,17 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table" style="min-width: 860px;">
+<table class="data-table mobile-card-table sticky-first-col" id="devices-allocations-table" style="min-width: 860px;">
 <thead>
 <tr>
-<th style="width: 42px; text-align: center;">#</th>
-<th style="min-width: 195px;">الجهة والمستفيد</th>
+<th class="col-compact" style="text-align: center;">#</th>
+<th class="sticky-id-col" style="min-width: 195px;">الجهة والمستفيد</th>
 <th style="min-width: 195px;">الجهاز / الموديل والصنف</th>
 <th style="min-width: 145px;">الرقم التسلسلي / الجرد</th>
-<th style="width: 125px; text-align: center;">العدد</th>
-<th style="width: 95px; text-align: center;">الحالة</th>
-<th style="width: 135px; text-align: center;">تاريخ آخر إحصاء</th>
-<th style="width: 115px; text-align: center;">إجراءات</th>
+<th class="col-compact" style="text-align: center;">العدد</th>
+<th class="col-compact" style="text-align: center;">الحالة</th>
+<th class="col-compact" style="text-align: center;">تاريخ آخر إحصاء</th>
+<th class="col-compact" style="text-align: center;">إجراءات</th>
 </tr>
 </thead>
 <tbody id="devices-allocations-tbody"></tbody>
@@ -10740,15 +11312,15 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table" style="min-width: 760px;">
+<table class="data-table mobile-card-table sticky-first-col" id="devices-catalog-table" style="min-width: 760px;">
 <thead>
 <tr>
-<th style="width: 42px; text-align: center;">#</th>
-<th style="min-width: 190px;">الموديل / اسم الجهاز</th>
-<th style="min-width: 155px; text-align: center;">صنف الجهاز</th>
-<th style="min-width: 200px;">المواد والأحبار المرتبطة</th>
-<th style="width: 110px; text-align: center;">العدد الموزع</th>
-<th style="width: 145px; text-align: center;">إجراءات</th>
+<th class="col-compact" style="text-align: center;">#</th>
+<th class="sticky-id-col" style="min-width: 190px;">الموديل / اسم الجهاز</th>
+<th class="col-compact" style="text-align: center;">صنف الجهاز</th>
+<th style="min-width: 210px;">المواد والأحبار المرتبطة</th>
+<th class="col-compact" style="text-align: center;">العدد الموزع</th>
+<th class="col-compact" style="text-align: center;">إجراءات</th>
 </tr>
 </thead>
 <tbody id="devices-catalog-tbody"></tbody>
@@ -13870,16 +14442,19 @@ const totalQty = items.reduce((sum, i) => sum + (i.qty || 1), 0);
 const secretCodeStr = escapeHtml(t.secretCode || generateCertSecretCode(t));
 return `
 <tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}">
-<td style="text-align: center;">
-<input type="checkbox" onchange="toggleSelectVoucher('${t.id}', this.checked)" ${isChecked} />
+<td class="col-compact m-col-check" style="text-align: center;">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+<input type="checkbox" onchange="toggleSelectVoucher('${t.id}', this.checked)" ${isChecked} style="width: 17px; height: 17px;" />
+<span class="mobile-only-inline" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: none;">تحديد الإشهاد</span>
+</label>
 </td>
-<td class="tabular-nums" style="font-weight: 600;">${escapeHtml(t.isoDate || t.date)}</td>
-<td><strong>${escapeHtml(t.recipient)}</strong></td>
-<td>${escapeHtml(t.destination)}</td>
-<td style="text-align: center;"><span class="badge badge-subtle">${catCount} صنف</span></td>
-<td style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong></td>
-<td style="text-align: center;">
-<div style="display: inline-flex; gap: 4px; align-items: center;">
+<td class="col-compact tabular-nums" data-label="تاريخ التسليم" style="font-weight: 600;"><span class="bidi-nowrap">${escapeHtml(t.isoDate || t.date)}</span></td>
+<td class="sticky-id-col m-col-full" data-label="المستفيد"><strong>${escapeHtml(t.recipient)}</strong></td>
+<td class="m-col-full" data-label="الجهة">${escapeHtml(t.destination)}</td>
+<td class="col-compact" data-label="عدد الأصناف" style="text-align: center;"><span class="badge badge-subtle">${catCount} صنف</span></td>
+<td class="col-compact" data-label="مجموع المواد" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong></td>
+<td class="col-compact m-col-actions" style="text-align: center;">
+<div style="display: inline-flex; gap: 6px; align-items: center;">
 <button class="btn-icon square-action-btn" onclick="printSingleVoucherA4('${t.id}')" title="طباعة الإشهاد" aria-label="طباعة">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -13904,10 +14479,48 @@ return `
 </tr>
 `;
 }).join('');
+updateHistorySelectionCountersUI();
+updateHistoryFilterBadgeUI();
 }
+function updateHistorySelectionCountersUI() {
+const count = state.selectedVouchersForPrint ? state.selectedVouchersForPrint.size : 0;
+const badgeEl = document.getElementById('mobile-selected-vouchers-count');
+if (badgeEl) badgeEl.textContent = `${count} محدد`;
+const totalVisible = document.querySelectorAll('#history-table-body input[type="checkbox"]').length;
+const checkedVisible = document.querySelectorAll('#history-table-body input[type="checkbox"]:checked').length;
+const allChecked = totalVisible > 0 && checkedVisible === totalVisible;
+const deskAll = document.getElementById('check-all-vouchers');
+const mobAll = document.getElementById('check-all-vouchers-mobile');
+if (deskAll) deskAll.checked = allChecked;
+if (mobAll) mobAll.checked = allChecked;
+}
+function updateHistoryFilterBadgeUI() {
+const badge = document.getElementById('history-adv-filter-badge');
+if (!badge) return;
+let activeCount = 0;
+const scope = document.getElementById('history-search-scope')?.value || 'all';
+const dest = document.getElementById('history-dest-filter')?.value || '';
+const yr = document.getElementById('history-year-filter')?.value || '';
+if (scope !== 'all') activeCount++;
+if (dest) activeCount++;
+if (yr) activeCount++;
+badge.textContent = String(activeCount);
+badge.style.display = activeCount > 0 ? 'inline-flex' : 'none';
+}
+function toggleHistoryAdvancedFilters() {
+const drawer = document.getElementById('history-adv-filters-drawer');
+const btn = document.getElementById('btn-toggle-history-adv-filters');
+if (!drawer) return;
+const isCollapsed = drawer.classList.toggle('is-collapsed-mobile');
+if (btn) btn.setAttribute('aria-expanded', String(!isCollapsed));
+}
+window.toggleHistoryAdvancedFilters = toggleHistoryAdvancedFilters;
+window.updateHistorySelectionCountersUI = updateHistorySelectionCountersUI;
+window.updateHistoryFilterBadgeUI = updateHistoryFilterBadgeUI;
 function toggleSelectVoucher(id, checked) {
 if (checked) state.selectedVouchersForPrint.add(id);
 else state.selectedVouchersForPrint.delete(id);
+updateHistorySelectionCountersUI();
 }
 function toggleSelectAllVouchers(checked) {
 const checkboxes = document.querySelectorAll('#history-table-body input[type="checkbox"]');
@@ -13917,6 +14530,11 @@ state.data.transactions.forEach(t => state.selectedVouchersForPrint.add(t.id));
 } else {
 state.selectedVouchersForPrint.clear();
 }
+const deskAll = document.getElementById('check-all-vouchers');
+const mobAll = document.getElementById('check-all-vouchers-mobile');
+if (deskAll) deskAll.checked = checked;
+if (mobAll) mobAll.checked = checked;
+updateHistorySelectionCountersUI();
 }
 function deleteSelectedVouchersBatch() {
 const ids = Array.from(state.selectedVouchersForPrint || []);
@@ -14293,14 +14911,14 @@ const fullNameEsc = escapeHtml(item.name);
 const smartDisplayHtml = formatItemDisplayHtml(item.name);
 html += `
 <tr class="inventory-cat-item-row ${rowStatusClass}" data-parent-cat="${catAttrEsc}" style="${isExpanded ? '' : 'display: none;'}">
-<td style="text-align: center; font-size: 0.75rem;" class="tabular-nums">${rowIdx++}</td>
-<td><strong class="inventory-item-name" onclick="openEditItemModal('${item.id}')" title="${fullNameEsc} (انقر لتعديل المادة وتخصيص حد الوفرة والندرة)">${smartDisplayHtml}</strong></td>
-<td><span class="inventory-item-cat">${escapeHtml(item.category)}</span></td>
-<td style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.88rem;">${itemStock}</strong></td>
-<td style="text-align: center;">${statusBadge}</td>
-<td style="text-align: center;">
-<button class="btn-icon" style="width: 30px; height: 30px;" onclick="openEditItemModal('${item.id}')" title="تعديل المادة">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+<td class="col-compact m-col-hide tabular-nums" style="text-align: center; font-size: 0.75rem;">${rowIdx++}</td>
+<td class="sticky-id-col m-col-full" data-label="بيان المادة والمواصفات"><strong class="inventory-item-name bidi-tech-name" onclick="openEditItemModal('${item.id}')" title="${fullNameEsc} (انقر لتعديل المادة وتخصيص حد الوفرة والندرة)">${smartDisplayHtml}</strong></td>
+<td class="col-compact" data-label="الصنف"><span class="badge badge-subtle inventory-item-cat">${escapeHtml(item.category)}</span></td>
+<td class="col-compact" data-label="الرصيد بالنظام" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.92rem;">${itemStock}</strong></td>
+<td class="col-compact" data-label="مستوى التوفر" style="text-align: center;">${statusBadge}</td>
+<td class="col-compact m-col-actions" style="text-align: center;">
+<button class="btn-icon square-action-btn" onclick="openEditItemModal('${item.id}')" title="تعديل المادة" aria-label="تعديل المادة">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
 </button>
 </td>
 </tr>
@@ -15062,19 +15680,19 @@ actionHtml = `
 }
 return `
 <tr>
-<td style="text-align: center;"><strong class="tabular-nums" style="color: var(--primary); font-size: 0.82rem;">${o.id}</strong></td>
-<td class="tabular-nums" style="font-size: 0.8rem;">${o.date}</td>
-<td><strong style="font-size: 0.82rem;">${o.destination}</strong></td>
-<td style="font-size: 0.82rem; color: var(--text-main);">${o.requester}</td>
-<td>
-<div style="font-size: 0.78rem; color: var(--text-secondary); max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${itemsSummary}">
-${itemsSummary}
+<td class="col-compact" data-label="رقم الطلبية" style="text-align: center;"><strong class="bidi-nowrap" style="color: var(--primary); font-size: 0.82rem;">${escapeHtml(o.id)}</strong></td>
+<td class="col-compact tabular-nums" data-label="تاريخ الطلب" style="font-size: 0.8rem;"><span class="bidi-nowrap">${escapeHtml(o.date)}</span></td>
+<td class="sticky-id-col m-col-full" data-label="الجهة الطالبة"><strong style="font-size: 0.84rem;">${escapeHtml(o.destination)}</strong></td>
+<td class="m-col-full" data-label="صاحب الطلب" style="font-size: 0.82rem; color: var(--text-main);">${escapeHtml(o.requester)}</td>
+<td class="m-col-full" data-label="المواد المطلوبة">
+<div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45;" title="${escapeHtml(itemsSummary)}">
+${escapeHtml(itemsSummary)}
 </div>
-${o.notes ? `<div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">ملاحظة: ${o.notes}</div>` : ''}
+${o.notes ? `<div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">ملاحظة: ${escapeHtml(o.notes)}</div>` : ''}
 </td>
-<td style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.85rem;">${totalItemsCount}</strong></td>
-<td style="text-align: center;">${statusBadge}</td>
-<td style="text-align: center;">${actionHtml}</td>
+<td class="col-compact" data-label="مجموع القطع" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.88rem;">${totalItemsCount}</strong></td>
+<td class="col-compact" data-label="الحالة" style="text-align: center;">${statusBadge}</td>
+<td class="col-compact m-col-actions" style="text-align: center;">${actionHtml}</td>
 </tr>
 `;
 }).join('');
@@ -37876,13 +38494,13 @@ renderAiForecastTable();
 const theadTr = tbody.closest("table")?.querySelector("thead tr");
 if (theadTr) {
 theadTr.innerHTML = `
-<th style="width: 38px; text-align: center;">#</th>
-<th style="min-width: 220px;">المادة والمراجع والجهاز</th>
-<th style="text-align: center; width: 140px;">المسار (24–26)</th>
-<th style="text-align: center; width: 110px;">رصيد المخزن</th>
-<th style="text-align: center; width: 105px;">الرقم الثابت</th>
-<th style="text-align: center; width: 120px;">مع الأمان (+${curMargin}%)</th>
-<th style="text-align: center; width: 190px;">القرار وسجل التوزيع</th>
+<th class="col-compact" style="width: 38px; text-align: center;">#</th>
+<th class="sticky-id-col" style="min-width: 220px;">المادة والمراجع والجهاز</th>
+<th class="col-compact" style="text-align: center;">المسار (24–26)</th>
+<th class="col-compact" style="text-align: center;">رصيد المخزن</th>
+<th class="col-compact" style="text-align: center;">الرقم الثابت</th>
+<th class="col-compact" style="text-align: center;">مع الأمان (+${curMargin}%)</th>
+<th class="col-compact" style="text-align: center;">القرار وسجل التوزيع</th>
 `;
 }
 let list = analytics.rows;
@@ -37956,20 +38574,20 @@ const chgSign = r.changePct > 0 ? "+" : "";
 const chgCol = r.changePct > 0 ? "#38bdf8" : (r.changePct < 0 ? "#f59e0b" : "#10b981");
 const trajText = `24:${r.q2024} | 25:${r.q2025} | 26:${r.q2026}`;
 const cadBadge = r.cadence2026 && r.cadence2026.opsCount > 0
-? `<div style="font-size:0.66rem;color:#0284c7;font-weight:700;margin-top:2px;">${escapeHtml(r.cadence2026.cadenceBadgeText)}</div>`
+? `<div class="bidi-nowrap" style="font-size:0.66rem;color:#0284c7;font-weight:700;margin-top:2px;">${escapeHtml(r.cadence2026.cadenceBadgeText)}</div>`
 : "";
 const extraUnits = Math.max(0, r.netPurchaseWithMargin - r.netPurchaseBase);
 const marginCellHtml = curMargin > 0 && r.netPurchaseBase > 0
-? `<strong style="font-size:0.94rem;color:#0284c7;">${r.netPurchaseWithMargin}</strong> <span style="font-size:0.7rem;color:#10b981;font-weight:700;" dir="ltr">(+${extraUnits})</span>`
-: `<span style="color:var(--text-muted);font-size:0.82rem;">${r.netPurchaseBase} (بدون زيادة)</span>`;
+? `<strong style="font-size:0.94rem;color:#0284c7;">${r.netPurchaseWithMargin}</strong> <span class="bidi-nowrap" style="font-size:0.7rem;color:#10b981;font-weight:700;">(+${extraUnits})</span>`
+: `<span style="color:var(--text-muted);font-size:0.82rem;white-space:nowrap;">${r.netPurchaseBase} (بدون زيادة)</span>`;
 
 let refBadgesHtml = '';
 const refRaw = (r.shortRef || '').trim();
 if (refRaw && refRaw !== (r.cleanName || r.name)) {
 const refs = refRaw.split(/[\/,]/).map(s => s.trim()).filter(Boolean);
 const badges = refs.map(rf => `
-<span class="badge badge-subtle tabular-nums" style="font-family: monospace; font-size: 0.71rem; font-weight: 700; color: #0284c7; background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.2); padding: 1px 6px; border-radius: 4px;">
-<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; display: inline-block; margin-left: 2px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg> ${escapeHtml(rf)}
+<span class="badge badge-subtle tabular-nums bidi-nowrap" style="font-family: monospace; font-size: 0.71rem; font-weight: 700; color: #0284c7; background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.2); padding: 1px 6px; border-radius: 4px;">
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; display: inline-block; margin-left: 2px; flex-shrink: 0;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg> ${escapeHtml(rf)}
 </span>
 `).join(" ");
 refBadgesHtml = `<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center;">${badges}</div>`;
@@ -37981,65 +38599,65 @@ if (devText) {
 deviceLineHtml = `
 <div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; display: flex; align-items: center; gap: 4px; line-height: 1.35;">
 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink: 0;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-<span>${escapeHtml(devText)}</span>
+<span class="bidi-tech-name">${escapeHtml(devText)}</span>
 </div>
 `;
 }
 
 html += `
 <tr>
-<td style="text-align: center; font-size: 0.75rem;" class="tabular-nums">${globalIdx}</td>
-<td style="padding: 10px 12px; vertical-align: middle;">
+<td style="text-align: center; font-size: 0.75rem;" class="col-compact m-col-hide tabular-nums">${globalIdx}</td>
+<td class="sticky-id-col m-col-full" data-label="المادة والمراجع والجهاز" style="padding: 10px 12px; vertical-align: middle;">
 <div style="display:flex;flex-direction:column;gap:5px;line-height:1.35;">
-<div style="font-weight: 800; font-size: 0.85rem; color: var(--text-main); line-height: 1.35;">
+<div class="bidi-tech-name" style="font-weight: 800; font-size: 0.85rem; color: var(--text-main); line-height: 1.35;">
 ${formatItemDisplayHtml(r.cleanName || r.name)}
 </div>
 ${refBadgesHtml}
 ${deviceLineHtml}
 </div>
 </td>
-<td style="text-align: center; vertical-align: middle; padding: 10px 8px;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="المسار (24–26)" style="text-align: center; vertical-align: middle; padding: 10px 8px;">
 <div style="display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;line-height:1.35;">
-<div style="font-weight:800;font-size:0.78rem;" dir="ltr">${trajText}</div>
-<div style="font-size:0.68rem;color:var(--text-muted);">المتوسط: ${r.avgAnnual}/سنة</div>
+<div class="bidi-nowrap" style="font-weight:800;font-size:0.78rem;">${trajText}</div>
+<div class="bidi-nowrap" style="font-size:0.68rem;color:var(--text-muted);">المتوسط: ${r.avgAnnual}/سنة</div>
 ${cadBadge}
 </div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
-<span class="badge ${r.stock > 0 ? "badge-success" : "badge-subtle"}" style="font-size:0.73rem;">الرصيد: ${r.stock}</span>
-<div style="font-size:0.66rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(r.coverage?.coverageBadgeAr || "")}</div>
+<td class="col-compact tabular-nums" data-label="رصيد المخزن" style="text-align: center;">
+<span class="badge ${r.stock > 0 ? "badge-success" : "badge-subtle"}" style="font-size:0.73rem;white-space:nowrap;">الرصيد: ${r.stock}</span>
+<div style="font-size:0.66rem;color:var(--text-muted);margin-top:2px;white-space:nowrap;">${escapeHtml(r.coverage?.coverageBadgeAr || "")}</div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="الرقم الثابت" style="text-align: center;">
 <strong style="font-size:0.98rem;color:${r.netPurchaseBase > 0 ? "#10b981" : "#94a3b8"};">${r.netPurchaseBase}</strong>
-<div style="font-size:0.65rem;color:var(--text-muted);">الرقم الثابت</div>
+<div style="font-size:0.65rem;color:var(--text-muted);white-space:nowrap;">الرقم الثابت</div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="مع الأمان (+${curMargin}%)" style="text-align: center;">
 ${marginCellHtml}
 </td>
-<td style="text-align: center; vertical-align: middle; padding: 10px 8px;">
-<div style="display:flex;flex-direction:column;gap:5px;align-items:center;">
+<td class="col-compact m-col-actions" style="text-align: center; vertical-align: middle; padding: 10px 8px;">
+<div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
 ${r.baseLogicalQuota === 0 ? (r.stock > 0 ? `
-<button type="button" class="btn btn-sm" onclick="openDecisionAnalysisDetailsModal('${escapeHtml(r.id)}')" style="font-size:0.72rem;font-weight:900;color:#ef4444;background:rgba(239,68,68,0.14);border:1.5px solid #ef4444;padding:3px 9px;border-radius:6px;line-height:1.3;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;cursor:pointer;box-shadow:0 0 8px rgba(239,68,68,0.22);" title="مخزون راكد بالمخزن — أولوية قصوى للتصريف لتفادي التلف">
-<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+<button type="button" class="btn btn-sm" onclick="openDecisionAnalysisDetailsModal('${escapeHtml(r.id)}')" style="font-size:0.72rem;font-weight:800;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.45);padding:4px 10px;min-height:32px;border-radius:6px;line-height:1.3;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="مخزون راكد بالمخزن — أولوية قصوى للتصريف لتفادي التلف">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
 <span>مخزون راكد (${r.stock} قطعة) — أولوية للتصريف</span>
 </button>
 ` : `
-<button type="button" class="btn btn-sm" onclick="openDecisionAnalysisDetailsModal('${escapeHtml(r.id)}')" style="font-size:0.72rem;font-weight:700;color:#64748b;background:rgba(100,116,139,0.10);border:1px solid rgba(100,116,139,0.3);padding:3px 9px;border-radius:6px;line-height:1.3;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;cursor:pointer;" title="مادة متوقفة والرصيد 0 — ملغاة من الصفقة">
-<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+<button type="button" class="btn btn-sm" onclick="openDecisionAnalysisDetailsModal('${escapeHtml(r.id)}')" style="font-size:0.72rem;font-weight:700;color:#94a3b8;background:rgba(100,116,139,0.10);border:1px solid rgba(100,116,139,0.3);padding:4px 10px;min-height:32px;border-radius:6px;line-height:1.3;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="مادة متوقفة والرصيد 0 — ملغاة من الصفقة">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
 <span>مادة ملغاة (الرصيد: 0) — توفير ميزانية</span>
 </button>
 `) : `
-<button type="button" class="btn btn-sm" onclick="openDecisionAnalysisDetailsModal('${escapeHtml(r.id)}')" style="font-size:0.72rem;font-weight:800;color:${r.decisionColor};background:${r.decisionBg};border:1px solid ${r.decisionColor}45;padding:3px 9px;border-radius:6px;line-height:1.3;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.06);" title="اضغط لعرض التشخيص والقرار المفصل">
+<button type="button" class="btn btn-sm" onclick="openDecisionAnalysisDetailsModal('${escapeHtml(r.id)}')" style="font-size:0.72rem;font-weight:800;color:${r.decisionColor};background:${r.decisionBg};border:1px solid ${r.decisionColor}45;padding:4px 10px;min-height:32px;border-radius:6px;line-height:1.3;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="اضغط لعرض التشخيص والقرار المفصل">
 <span>${escapeHtml(r.shortBadgeText || r.procurementDecision)}</span>
-<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"></polyline></svg>
 </button>
 `}
-<div style="display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center;">
-<button type="button" class="btn btn-outline btn-sm" onclick="openItemDistributionAnalysisModal('${escapeHtml(r.id)}')" style="font-size:0.68rem;padding:2px 7px;display:inline-flex;align-items:center;gap:4px;" title="عرض سجل وتواريخ التوزيع">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> السجل (${r.txCount})
+<div style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+<button type="button" class="btn btn-outline btn-sm" onclick="openItemDistributionAnalysisModal('${escapeHtml(r.id)}')" style="font-size:0.7rem;padding:4px 9px;min-height:32px;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;" title="عرض سجل وتواريخ التوزيع">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> السجل (${r.txCount})
 </button>
-<button type="button" class="btn btn-outline btn-sm v10-btn-item-consumers" onclick="openV10ItemConsumersDrillModal('${escapeHtml(r.id)}')" style="font-size:0.68rem;padding:2px 7px;color:#38bdf8;border-color:rgba(56,189,248,0.4);display:inline-flex;align-items:center;gap:4px;" title="المستفيدون الذين سحبوا هذه المادة">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> المستفيدون
+<button type="button" class="btn btn-outline btn-sm v10-btn-item-consumers" onclick="openV10ItemConsumersDrillModal('${escapeHtml(r.id)}')" style="font-size:0.7rem;padding:4px 9px;min-height:32px;white-space:nowrap;flex-shrink:0;color:#38bdf8;border-color:rgba(56,189,248,0.4);display:inline-flex;align-items:center;gap:4px;" title="المستفيدون الذين سحبوا هذه المادة">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> المستفيدون
 </button>
 </div>
 </div>
@@ -38232,13 +38850,13 @@ if (recipTbody && simData.quotaRows.length > 0) {
 const thRow = recipTbody.closest("table")?.querySelector("thead tr");
 if (thRow) {
 thRow.innerHTML = `
-<th style="width: 36px; text-align: center;">#</th>
-<th style="text-align: right;">المستفيد وآخر تسليم</th>
-<th style="text-align: center;">المسار (24–26) وإيقاع 2026</th>
-<th style="text-align: center;">الرقم المنطقي الثابت</th>
-<th style="text-align: center;">مع نسبة الأمان (+${marginPct}%)</th>
-<th style="text-align: center;">نسبة الحصة</th>
-<th style="text-align: center;">التحليل والتدقيق</th>
+<th class="col-compact" style="width: 36px; text-align: center;">#</th>
+<th class="sticky-id-col" style="text-align: right; min-width: 220px;">المستفيد وآخر تسليم</th>
+<th class="col-compact" style="text-align: center;">المسار (24–26) وإيقاع 2026</th>
+<th class="col-compact" style="text-align: center;">الرقم الثابت</th>
+<th class="col-compact" style="text-align: center;">مع نسبة الأمان (+${marginPct}%)</th>
+<th class="col-compact" style="text-align: center;">نسبة الحصة</th>
+<th class="col-compact" style="text-align: center;">التحليل والتدقيق</th>
 `;
 }
 recipTbody.innerHTML = simData.quotaRows.map((row, idx) => {
@@ -38246,43 +38864,45 @@ const pct = (row.ratio * 100).toFixed(1);
 const chgSign = row.changePct > 0 ? "+" : "";
 const chgColor = row.changePct > 0 ? "#38bdf8" : (row.changePct < 0 ? "#f59e0b" : "#10b981");
 const trajText = `24:${row.q2024} | 25:${row.q2025} | 26:${row.q2026}`;
+const lastDelSafe = escapeHtml(row.lastDeliveryShort).replace(/(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/g, '<span class="bidi-nowrap">$1</span>');
 const cadInfo = row.cadence2026 && row.cadence2026.opsCount >= 2
-? `<div style="font-size:0.65rem;color:#0284c7;font-weight:700;">⏱️ ${row.cadence2026.opsCount} دفعات بـ 2026 (كل ~${row.cadence2026.avgGapMonths} شهر)</div>`
+? `<div class="bidi-nowrap" style="font-size:0.66rem;color:#0284c7;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>${row.cadence2026.opsCount} دفعات بـ 2026 (كل ~${row.cadence2026.avgGapMonths} شهر)</span></div>`
 : "";
 const withMarginHtml = marginPct > 0 && row.baseLogicalQuota > 0
-? `<strong style="color:#0284c7;font-size:0.92rem;">${row.quotaWithMargin}</strong> <span style="font-size:0.7rem;color:#10b981;" dir="ltr">(+${row.safetyExtraUnits})</span>`
+? `<strong style="color:#0284c7;font-size:0.92rem;">${row.quotaWithMargin}</strong> <span class="bidi-nowrap" style="font-size:0.7rem;color:#10b981;">(+${row.safetyExtraUnits})</span>`
 : `<span style="color:var(--text-muted);font-size:0.82rem;">${row.baseLogicalQuota}</span>`;
 return `
 <tr>
-<td style="text-align: center;" class="tabular-nums">${idx + 1}</td>
-<td style="text-align: right;">
-<span style="color: var(--text-main); font-weight: 700;">${escapeHtml(row.beneficiaryDisplay)}</span>
-<div style="font-size: 0.69rem; color: var(--text-muted); cursor: pointer; text-decoration: underline;" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}', '${escapeHtml(row.entityKey)}')">
-📅 آخر تسليم: ${escapeHtml(row.lastDeliveryShort)} (عرض التواريخ)
+<td style="text-align: center;" class="col-compact m-col-hide tabular-nums">${idx + 1}</td>
+<td class="sticky-id-col m-col-full" data-label="المستفيد وآخر تسليم" style="text-align: right;">
+<span style="color: var(--text-main); font-weight: 700; line-height: 1.4;">${escapeHtml(row.beneficiaryDisplay)}</span>
+<div style="font-size: 0.7rem; color: var(--text-muted); cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 2px;" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}', '${escapeHtml(row.entityKey)}')">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+<span>آخر تسليم: ${lastDelSafe} (عرض التواريخ)</span>
 </div>
 </td>
-<td style="text-align: center;">
-<div class="sim-cons-cell-wrap" style="justify-content:center;">
-<button type="button" class="sim-cons-avg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'avg')">
-<span dir="ltr">${trajText}</span>
+<td class="col-compact" data-label="المسار (24–26)" style="text-align: center;">
+<div class="sim-cons-cell-wrap" style="justify-content:center;flex-wrap:wrap;gap:4px;">
+<button type="button" class="sim-cons-avg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'avg')" style="white-space:nowrap;">
+<span class="bidi-nowrap">${trajText}</span>
 </button>
-<button type="button" class="sim-cons-chg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'chg')" style="color:${chgColor};">
-<span dir="ltr">${chgSign}${row.changePct}%</span>
+<button type="button" class="sim-cons-chg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'chg')" style="color:${chgColor};white-space:nowrap;">
+<span class="bidi-nowrap">${chgSign}${row.changePct}%</span>
 </button>
 </div>
 ${cadInfo}
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="الرقم الثابت" style="text-align: center;">
 <strong style="color: ${row.baseLogicalQuota > 0 ? "#10b981" : "#94a3b8"}; font-size: 0.96rem;">${row.baseLogicalQuota}</strong>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="مع نسبة الأمان (+${marginPct}%)" style="text-align: center;">
 ${withMarginHtml}
 </td>
-<td style="text-align: center;">
-<span class="badge badge-subtle tabular-nums">${pct}%</span>
+<td class="col-compact" data-label="نسبة الحصة" style="text-align: center;">
+<span class="badge badge-subtle tabular-nums bidi-nowrap">${pct}%</span>
 </td>
-<td style="text-align: center;">
-<button type="button" class="sim-tech-icon-btn" onclick="openSimQuotaDetailModal(${idx}, 'tech')" style="background:${row.techBgColor};border-color:${row.techBorderColor};color:${row.techTextColor};">
+<td class="col-compact m-col-actions" style="text-align: center;">
+<button type="button" class="sim-tech-icon-btn" onclick="openSimQuotaDetailModal(${idx}, 'tech')" style="background:${row.techBgColor};border-color:${row.techBorderColor};color:${row.techTextColor};white-space:nowrap;flex-shrink:0;">
 <span>${escapeHtml(row.badgeLabel || "تحليل")}</span>
 </button>
 </td>
@@ -38320,12 +38940,12 @@ if (!tbody || quotaRows.length === 0) return;
 const theadTr = tbody.closest("table")?.querySelector("thead tr");
 if (theadTr) {
 theadTr.innerHTML = `
-<th style="text-align: right;">المستفيد وآخر توزيع</th>
-<th style="text-align: center;">المسار (24–26) وإيقاع 2026</th>
-<th style="text-align: center;">الرقم المنطقي الثابت</th>
-<th style="text-align: center;">بعد نسبة الأمان (+${marginPct}%)</th>
-<th style="text-align: center;">نسبة الحصة</th>
-<th style="text-align: center;">التحليل التقني</th>
+<th class="sticky-id-col" style="text-align: right; min-width: 220px;">المستفيد وآخر توزيع</th>
+<th class="col-compact" style="text-align: center;">المسار (24–26) وإيقاع 2026</th>
+<th class="col-compact" style="text-align: center;">الرقم الثابت</th>
+<th class="col-compact" style="text-align: center;">بعد نسبة الأمان (+${marginPct}%)</th>
+<th class="col-compact" style="text-align: center;">نسبة الحصة</th>
+<th class="col-compact" style="text-align: center;">التحليل التقني</th>
 `;
 }
 tbody.innerHTML = quotaRows.map((row, idx) => {
@@ -38333,42 +38953,44 @@ const pct = (row.ratio * 100).toFixed(1);
 const chgSign = row.changePct > 0 ? "+" : "";
 const chgColor = row.changePct > 0 ? "#38bdf8" : (row.changePct < 0 ? "#f59e0b" : "#10b981");
 const trajText = `24:${row.q2024} | 25:${row.q2025} | 26:${row.q2026}`;
+const lastDelSafe = escapeHtml(row.lastDeliveryShort).replace(/(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/g, '<span class="bidi-nowrap">$1</span>');
 const cadSub = row.cadence2026 && row.cadence2026.opsCount >= 2
-? `<div style="font-size:0.65rem;color:#0284c7;font-weight:700;">⏱️ ${row.cadence2026.opsCount} توزيعات بـ 2026 (كل ~${row.cadence2026.avgGapMonths} شهر)</div>`
+? `<div class="bidi-nowrap" style="font-size:0.66rem;color:#0284c7;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>${row.cadence2026.opsCount} توزيعات بـ 2026 (كل ~${row.cadence2026.avgGapMonths} شهر)</span></div>`
 : "";
 const marginHtml = marginPct > 0 && row.baseLogicalQuota > 0
-? `<strong style="color:#0284c7;">${row.quotaWithMargin}</strong> <span style="font-size:0.69rem;color:#10b981;" dir="ltr">(+${row.safetyExtraUnits})</span>`
+? `<strong style="color:#0284c7;">${row.quotaWithMargin}</strong> <span class="bidi-nowrap" style="font-size:0.69rem;color:#10b981;">(+${row.safetyExtraUnits})</span>`
 : `<span style="color:var(--text-muted);">${row.baseLogicalQuota}</span>`;
 return `
 <tr>
-<td style="text-align: right;">
-<span style="color: var(--text-main); font-weight: 700;">${escapeHtml(row.beneficiaryDisplay)}</span>
-<div style="font-size:0.68rem;color:var(--text-muted);cursor:pointer;text-decoration:underline;" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}', '${escapeHtml(row.entityKey)}')">
-📅 آخر تسليم: ${escapeHtml(row.lastDeliveryShort)} (تواريخ السحب)
+<td class="sticky-id-col m-col-full" data-label="المستفيد وآخر توزيع" style="text-align: right;">
+<span style="color: var(--text-main); font-weight: 700; line-height: 1.4;">${escapeHtml(row.beneficiaryDisplay)}</span>
+<div style="font-size:0.7rem;color:var(--text-muted);cursor:pointer;text-decoration:underline;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px;" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}', '${escapeHtml(row.entityKey)}')">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+<span>آخر تسليم: ${lastDelSafe} (تواريخ السحب)</span>
 </div>
 </td>
-<td style="text-align: center;">
-<div class="sim-cons-cell-wrap" style="justify-content:center;">
-<button type="button" class="sim-cons-avg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'avg')">
-<span dir="ltr">${trajText}</span>
+<td class="col-compact" data-label="المسار (24–26)" style="text-align: center;">
+<div class="sim-cons-cell-wrap" style="justify-content:center;flex-wrap:wrap;gap:4px;">
+<button type="button" class="sim-cons-avg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'avg')" style="white-space:nowrap;">
+<span class="bidi-nowrap">${trajText}</span>
 </button>
-<button type="button" class="sim-cons-chg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'chg')" style="color:${chgColor};">
-<span dir="ltr">${chgSign}${row.changePct}%</span>
+<button type="button" class="sim-cons-chg-btn tabular-nums" onclick="openSimQuotaDetailModal(${idx}, 'chg')" style="color:${chgColor};white-space:nowrap;">
+<span class="bidi-nowrap">${chgSign}${row.changePct}%</span>
 </button>
 </div>
 ${cadSub}
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="الرقم الثابت" style="text-align: center;">
 <strong style="color: ${row.baseLogicalQuota > 0 ? "#10b981" : "#94a3b8"}; font-size: 0.96rem;">${row.baseLogicalQuota}</strong>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="بعد نسبة الأمان (+${marginPct}%)" style="text-align: center;">
 ${marginHtml}
 </td>
-<td style="text-align: center;">
-<span class="tabular-nums" style="color: var(--text-secondary);">${pct}%</span>
+<td class="col-compact" data-label="نسبة الحصة" style="text-align: center;">
+<span class="tabular-nums bidi-nowrap" style="color: var(--text-secondary);">${pct}%</span>
 </td>
-<td style="text-align: center;">
-<button type="button" class="sim-tech-icon-btn" onclick="openSimQuotaDetailModal(${idx}, 'tech')" style="background:${row.techBgColor};border-color:${row.techBorderColor};color:${row.techTextColor};">
+<td class="col-compact m-col-actions" style="text-align: center;">
+<button type="button" class="sim-tech-icon-btn" onclick="openSimQuotaDetailModal(${idx}, 'tech')" style="background:${row.techBgColor};border-color:${row.techBorderColor};color:${row.techTextColor};white-space:nowrap;flex-shrink:0;">
 <span>${escapeHtml(row.badgeLabel || "تحليل")}</span>
 </button>
 </td>
@@ -41725,56 +42347,57 @@ const chosenPeriodQty = row[periodMeta.propKey] || 0;
 const stockBadgeClass = row.currentStock >= chosenPeriodQty && chosenPeriodQty > 0
 ? "badge-success"
 : (row.currentStock > 0 ? "badge-warning" : "badge-subtle");
+const statusNoteSafe = escapeHtml(row.statusNoteAr).replace(/(\d{2}-\d{2}-\d{4}|\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})/g, '<span class="bidi-nowrap">$1</span>');
 return `
 <tr style="${row.rowHighlightStyle}">
-<td style="text-align: center; font-weight: 800;" class="tabular-nums">${idx + 1}</td>
-<td>
-<div style="display: flex; flex-direction: column; gap: 2px;">
-<div>${formatItemDisplayHtml(row.item)}</div>
-<div style="font-size: 0.72rem; color: ${row.isRedDormant ? '#ef4444' : 'var(--text-muted)'}; line-height: 1.4;">
-${escapeHtml(row.statusNoteAr)}
+<td style="text-align: center; font-weight: 800;" class="col-compact m-col-hide tabular-nums">${idx + 1}</td>
+<td class="sticky-id-col m-col-full" data-label="المادة والمرجع والمواصفات">
+<div style="display: flex; flex-direction: column; gap: 3px;">
+<div class="bidi-tech-name">${formatItemDisplayHtml(row.item)}</div>
+<div style="font-size: 0.72rem; color: ${row.isRedDormant ? '#ef4444' : 'var(--text-muted)'}; line-height: 1.45;">
+${statusNoteSafe}
 </div>
 </div>
 </td>
-<td style="text-align: center;">
-<span class="badge badge-subtle" style="font-size: 0.72rem;">${escapeHtml(row.category)}</span>
+<td class="col-compact" data-label="الصنف" style="text-align: center;">
+<span class="badge badge-subtle" style="font-size: 0.72rem; white-space: nowrap; flex-shrink: 0;">${escapeHtml(row.category)}</span>
 </td>
-<td style="text-align: center;" class="tabular-nums">
-<div style="display: inline-flex; align-items: center; gap: 5px; direction: ltr; font-size: 0.78rem; background: var(--bg-muted); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border-subtle);">
+<td class="col-compact tabular-nums" data-label="مسار الاستهلاك (24–26)" style="text-align: center;">
+<div class="bidi-nowrap" style="display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; background: var(--bg-muted); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border-subtle);">
 <span style="color: var(--text-muted);">24: <strong>${row.q2024}</strong></span>
 <span>|</span>
 <span style="color: var(--text-secondary);">25: <strong>${row.q2025}</strong></span>
 <span>|</span>
 <span style="color: ${row.q2026 > 0 ? '#10b981' : '#ef4444'}; font-weight: 900;">26: ${row.q2026}</span>
 </div>
-<div style="font-size: 0.69rem; color: var(--text-muted); margin-top: 2px;">
+<div class="bidi-nowrap" style="font-size: 0.69rem; color: var(--text-muted); margin-top: 2px;">
 آخر 12 شهراً: <strong>${row.last12MonthsQty}</strong> | المجموع: ${row.totalHistorical}
 </div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
-<div style="font-weight: 800; color: #38bdf8; font-size: 0.84rem;">${row.share2026Pct}%</div>
-<div style="font-size: 0.68rem; color: var(--text-muted);">تاريخياً: ${row.shareHistoricalPct}%</div>
+<td class="col-compact tabular-nums" data-label="نسبته من العام" style="text-align: center;">
+<div class="bidi-nowrap" style="font-weight: 800; color: #38bdf8; font-size: 0.84rem;">${row.share2026Pct}%</div>
+<div style="font-size: 0.68rem; color: var(--text-muted); white-space: nowrap;">تاريخياً: <span class="bidi-nowrap">${row.shareHistoricalPct}%</span></div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="حالة النشاط وآخر سحب" style="text-align: center;">
 <div>${row.statusBadgeHtml}</div>
-<div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 3px;">
-آخر سحب: <strong>${escapeHtml(row.lastIsoDate)}</strong>
+<div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; white-space: nowrap;">
+آخر سحب: <strong class="bidi-nowrap">${escapeHtml(row.lastIsoDate)}</strong>
 </div>
 </td>
-<td style="text-align: center; background: rgba(16, 185, 129, 0.06);" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="السنوي المقترح" style="text-align: center; background: rgba(16, 185, 129, 0.06);">
 <div style="font-size: 1.05rem; font-weight: 900; color: ${row.proposedAnnual > 0 ? '#10b981' : '#ef4444'};">${row.proposedAnnual}</div>
-<div style="font-size: 0.68rem; color: var(--text-muted);">وحدة / سنة</div>
+<div style="font-size: 0.68rem; color: var(--text-muted); white-space: nowrap;">وحدة / سنة</div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="نصف السنوي (6 أشهر)" style="text-align: center;">
 <div style="font-size: 0.92rem; font-weight: 800; color: ${row.proposedSemiAnnual > 0 ? '#38bdf8' : 'var(--text-muted)'};">${row.proposedSemiAnnual}</div>
-<div style="font-size: 0.68rem; color: var(--text-muted);">لكل 6 أشهر</div>
+<div style="font-size: 0.68rem; color: var(--text-muted); white-space: nowrap;">لكل 6 أشهر</div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
+<td class="col-compact tabular-nums" data-label="الشهري المقترح" style="text-align: center;">
 <div style="font-size: 0.92rem; font-weight: 800; color: ${row.proposedMonthly > 0 ? '#a855f7' : 'var(--text-muted)'};">${row.proposedMonthly}</div>
-<div style="font-size: 0.68rem; color: var(--text-muted);">(${row.exactMonthlyRate}/شهر)</div>
+<div class="bidi-nowrap" style="font-size: 0.68rem; color: var(--text-muted);">(${row.exactMonthlyRate}/شهر)</div>
 </td>
-<td style="text-align: center;" class="tabular-nums">
-<span class="badge ${stockBadgeClass}" style="font-size: 0.74rem;">${row.currentStock}</span>
+<td class="col-compact tabular-nums" data-label="الرصيد الحالي" style="text-align: center;">
+<span class="badge ${stockBadgeClass}" style="font-size: 0.74rem; white-space: nowrap;">${row.currentStock}</span>
 </td>
 </tr>
 `;
@@ -41882,19 +42505,19 @@ ${quickBenPillsHtml}
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table">
+<table id="ai-beneficiary-items-table" class="data-table mobile-card-table sticky-first-col">
 <thead>
 <tr>
-<th style="width: 38px; text-align: center;">#</th>
-<th>المادة والمرجع والمواصفات (مرتبة من الأكثر استهلاكاً إلى الأقل فالمتوقف)</th>
-<th style="width: 115px; text-align: center;">الصنف</th>
-<th style="width: 155px; text-align: center;">مسار الاستهلاك (24–26)</th>
-<th style="width: 95px; text-align: center;">نسبته من العام</th>
-<th style="width: 165px; text-align: center;">حالة النشاط وآخر سحب</th>
-<th style="width: 115px; text-align: center; background: rgba(16, 185, 129, 0.12); color: #10b981;">التوزيع السنوي المقترح</th>
-<th style="width: 110px; text-align: center;">نصف السنوي (6 أشهر)</th>
-<th style="width: 105px; text-align: center;">الشهري المقترح</th>
-<th style="width: 85px; text-align: center;">الرصيد الحالي</th>
+<th class="col-compact" style="width: 38px; text-align: center;">#</th>
+<th class="sticky-id-col" style="min-width: 220px;">المادة والمرجع والمواصفات (مرتبة من الأكثر استهلاكاً إلى الأقل فالمتوقف)</th>
+<th class="col-compact" style="text-align: center;">الصنف</th>
+<th class="col-compact" style="text-align: center;">مسار الاستهلاك (24–26)</th>
+<th class="col-compact" style="text-align: center;">نسبته من العام</th>
+<th class="col-compact" style="text-align: center;">حالة النشاط وآخر سحب</th>
+<th class="col-compact" style="text-align: center; background: rgba(16, 185, 129, 0.12); color: #10b981;">التوزيع السنوي المقترح</th>
+<th class="col-compact" style="text-align: center;">نصف السنوي (6 أشهر)</th>
+<th class="col-compact" style="text-align: center;">الشهري المقترح</th>
+<th class="col-compact" style="text-align: center;">الرصيد الحالي</th>
 </tr>
 </thead>
 <tbody>
@@ -49361,40 +49984,40 @@ function renderDevicesAllocationsTable() {
 
     return `
       <tr>
-        <td style="text-align: center; font-weight: 800;" class="tabular-nums">${idx + 1}</td>
-        <td>
+        <td class="col-compact m-col-hide tabular-nums" style="text-align: center; font-weight: 800;">${idx + 1}</td>
+        <td class="sticky-id-col m-col-full" data-label="الجهة والمستفيد">
           <div style="font-weight: 800; color: var(--text-main); font-size: 0.86rem; line-height: 1.45;">${escapeHtml(a.recipient || "كامل الجهة")}</div>
           <div style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.4;">${escapeHtml(a.destination || "")}</div>
           ${a.notes ? `<div style="font-size: 0.72rem; color: #38bdf8; margin-top: 2px;">${escapeHtml(a.notes)}</div>` : ""}
         </td>
-        <td>
-          <div style="font-weight: 800; color: var(--text-main); font-size: 0.85rem;" dir="ltr">${escapeHtml(dev.model)}</div>
-          <span class="badge badge-subtle" style="font-size: 0.7rem; margin-top: 3px;">${escapeHtml(normalizeDeviceArabicType(dev.type))}</span>
+        <td class="m-col-full" data-label="الجهاز / الموديل والصنف">
+          <div class="bidi-tech-name" style="font-weight: 800; color: var(--text-main); font-size: 0.85rem;">${escapeHtml(dev.model)}</div>
+          <div style="margin-top: 4px;"><span class="badge badge-subtle" style="font-size: 0.7rem;">${escapeHtml(normalizeDeviceArabicType(dev.type))}</span></div>
         </td>
-        <td>${trackingHtml}</td>
-        <td style="text-align: center;">
+        <td data-label="الرقم التسلسلي / الجرد">${trackingHtml}</td>
+        <td class="col-compact" data-label="العدد" style="text-align: center;">
           <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--bg-muted); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 3px 6px;">
-            <button type="button" onclick="adjustDeviceAllocationQty('${safeId}', -1)" style="width: 26px; height: 26px; border: none; border-radius: 6px; background: var(--bg-card); color: var(--text-main); font-weight: 900; cursor: pointer;">−</button>
+            <button type="button" onclick="adjustDeviceAllocationQty('${safeId}', -1)" style="width: 28px; height: 28px; border: none; border-radius: 6px; background: var(--bg-card); color: var(--text-main); font-weight: 900; cursor: pointer;">−</button>
             <strong class="tabular-nums" style="min-width: 24px; text-align: center; font-size: 0.95rem; color: var(--text-main);">${sanitize(a.qty)}</strong>
-            <button type="button" onclick="adjustDeviceAllocationQty('${safeId}', 1)" style="width: 26px; height: 26px; border: none; border-radius: 6px; background: rgba(16, 185, 129, 0.18); color: #10b981; font-weight: 900; cursor: pointer;">+</button>
+            <button type="button" onclick="adjustDeviceAllocationQty('${safeId}', 1)" style="width: 28px; height: 28px; border: none; border-radius: 6px; background: rgba(16, 185, 129, 0.18); color: #10b981; font-weight: 900; cursor: pointer;">+</button>
           </div>
         </td>
-        <td style="text-align: center;">
+        <td class="col-compact" data-label="الحالة" style="text-align: center;">
           <span class="badge ${st.cls}" style="font-size: 0.75rem;">${st.label}</span>
         </td>
-        <td style="text-align: center;">
-          <div class="tabular-nums" style="font-weight: 700; font-size: 0.82rem; color: var(--text-main);">${escapeHtml(a.lastCensusDate || "غير محدد")}</div>
-          ${isOverdue
-            ? `<span class="device-park-helper-badge warn" style="margin-top: 3px; font-size: 0.68rem;">يحتاج تحديث جرد</span>`
-            : `<span style="font-size: 0.7rem; color: #10b981; font-weight: 700;">محدث</span>`
-          }
+        <td class="col-compact" data-label="تاريخ آخر إحصاء" style="text-align: center;">
+          <div class="bidi-nowrap" style="font-weight: 700; font-size: 0.82rem; color: var(--text-main);">${escapeHtml(a.lastCensusDate || "غير محدد")}</div>
+          <div style="margin-top: 3px;">${isOverdue
+            ? `<span class="device-park-helper-badge warn" style="font-size: 0.68rem; white-space: nowrap;">يحتاج تحديث جرد</span>`
+            : `<span style="font-size: 0.7rem; color: #10b981; font-weight: 700; white-space: nowrap;">محدث</span>`
+          }</div>
         </td>
-        <td style="text-align: center;">
-          <div style="display: inline-flex; align-items: center; gap: 5px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceAllocationModal('${safeId}')" title="تعديل" style="padding: 4px 8px;">
+        <td class="col-compact m-col-actions" style="text-align: center;">
+          <div style="display: inline-flex; align-items: center; gap: 6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceAllocationModal('${safeId}')" title="تعديل" aria-label="تعديل" style="min-height: 34px; min-width: 34px; padding: 0 9px; white-space: nowrap; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
             </button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="deleteDeviceAllocation('${safeId}')" title="حذف" style="padding: 4px 8px; color: #ef4444; border-color: rgba(239, 68, 68, 0.35);">
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteDeviceAllocation('${safeId}')" title="حذف" aria-label="حذف" style="min-height: 34px; min-width: 34px; padding: 0 9px; color: #ef4444; border-color: rgba(239, 68, 68, 0.35); white-space: nowrap; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             </button>
           </div>
@@ -49440,28 +50063,31 @@ function renderDevicesCatalogTable() {
       .filter(a => a.deviceId === d.id)
       .reduce((s, a) => s + Math.max(0, sanitize(a.qty)), 0);
     const chipsHtml = linkedConsumables.length > 0
-      ? linkedConsumables.slice(0, 6).map(it => `<span class="badge badge-subtle" style="font-size:0.71rem;margin:2px;" dir="ltr">${escapeHtml(it.shortRef || it.name)}${it.colorTag ? " (" + escapeHtml(it.colorTag) + ")" : ""}</span>`).join("")
+      ? linkedConsumables.slice(0, 6).map(it => `<span class="device-consumable-chip" dir="ltr">${escapeHtml(it.shortRef || it.name)}${it.colorTag ? " (" + escapeHtml(it.colorTag) + ")" : ""}</span>`).join("")
       : `<span style="font-size:0.76rem;color:var(--text-muted);">جهاز مستقل (غير مرتبط بحبر حالياً)</span>`;
     const safeId = escapeHtml(d.id);
     const normType = normalizeDeviceArabicType(d.type);
 
     return `
       <tr>
-        <td style="text-align: center; font-weight: 800;" class="tabular-nums">${idx + 1}</td>
-        <td>
-          <div style="font-weight: 800; color: var(--text-main); font-size: 0.88rem;" dir="ltr">${escapeHtml(d.model)}</div>
+        <td class="col-compact m-col-hide tabular-nums" style="text-align: center; font-weight: 800;">${idx + 1}</td>
+        <td class="sticky-id-col m-col-full" data-label="الموديل / اسم الجهاز">
+          <div class="bidi-tech-name" style="font-weight: 800; color: var(--text-main); font-size: 0.88rem;">${escapeHtml(d.model)}</div>
           ${d.notes ? `<div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(d.notes)}</div>` : ""}
         </td>
-        <td style="text-align: center;"><span class="badge badge-subtle">${escapeHtml(normType)}</span></td>
-        <td><div style="display:flex;flex-wrap:wrap;gap:3px;">${chipsHtml}</div></td>
-        <td style="text-align: center; font-weight: 900; font-size: 0.95rem; color: ${deployedCount > 0 ? "#10b981" : "var(--text-muted)"};" class="tabular-nums">${deployedCount}</td>
-        <td style="text-align: center;">
-          <div style="display: inline-flex; gap: 5px; align-items: center;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceAllocationModal('', '${safeId}')" title="توزيع / إحصاء هذا الجهاز لجهة" style="padding: 4px 8px; color: #10b981; border-color: rgba(16,185,129,0.35);">+ إحصاء</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceCatalogModal('${safeId}')" title="تعديل" style="padding: 4px 8px;">
+        <td class="col-compact" data-label="صنف الجهاز" style="text-align: center;"><span class="badge badge-subtle">${escapeHtml(normType)}</span></td>
+        <td class="m-col-full" data-label="المواد والأحبار المرتبطة"><div style="display:flex;flex-wrap:wrap;gap:5px;width:100%;">${chipsHtml}</div></td>
+        <td class="col-compact tabular-nums" data-label="العدد الموزع" style="text-align: center; font-weight: 900; font-size: 0.95rem; color: ${deployedCount > 0 ? "#10b981" : "var(--text-muted)"};">${deployedCount}</td>
+        <td class="col-compact m-col-actions" style="text-align: center;">
+          <div style="display: inline-flex; gap: 6px; align-items: center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceAllocationModal('', '${safeId}')" title="توزيع / إحصاء هذا الجهاز لجهة" style="min-height: 34px; padding: 0 10px; color: #10b981; border-color: rgba(16,185,129,0.4); font-weight: 700; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>إحصاء</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceCatalogModal('${safeId}')" title="تعديل" aria-label="تعديل" style="min-height: 34px; min-width: 34px; padding: 0 9px; white-space: nowrap; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
             </button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="deleteDeviceCatalogEntry('${safeId}')" title="حذف" style="padding: 4px 8px; color: #ef4444; border-color: rgba(239,68,68,0.35);">
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteDeviceCatalogEntry('${safeId}')" title="حذف" aria-label="حذف" style="min-height: 34px; min-width: 34px; padding: 0 9px; color: #ef4444; border-color: rgba(239,68,68,0.35); white-space: nowrap; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             </button>
           </div>
