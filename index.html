@@ -8861,6 +8861,380 @@ select.form-control {
     print-color-adjust: exact !important;
   }
 }
+
+/* ============================================================================
+   FINAL MASTER POLISH: MODALS, OVERFLOW, SEARCH CLEAR, FLOATING CART & SMART UI
+============================================================================ */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.modal-overlay {
+  padding: 12px !important;
+  overscroll-behavior: contain;
+}
+.modal-card {
+  max-width: calc(100vw - 24px) !important;
+  max-height: 90dvh !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex-shrink: 0;
+  background: var(--bg-card);
+}
+.modal-header .sidebar-close-btn {
+  flex-shrink: 0;
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+}
+.modal-footer {
+  flex-shrink: 0;
+}
+
+/* Global Search Clear (x) Button */
+.search-clear-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.search-clear-wrap > input.form-control {
+  width: 100%;
+  padding-left: 34px !important;
+}
+.search-clear-x-btn {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  z-index: 3;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.search-clear-x-btn:hover {
+  background: var(--bg-muted);
+  color: var(--text-main);
+}
+.search-clear-x-btn.visible {
+  display: inline-flex;
+}
+
+/* Floating Cart Dock */
+#floating-cart-dock {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 9px 10px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1.5px solid var(--primary);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+  max-width: calc(100vw - 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+#floating-cart-dock.visible {
+  display: inline-flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+@media print {
+  #floating-cart-dock {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* Smart Distribution Helpers */
+.smart-dup-guard-box {
+  display: none;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.smart-dup-guard-box.active {
+  display: block;
+}
+.smart-dup-guard-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-bottom: 4px;
+}
+.smart-dup-guard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.smart-freq-wrap {
+  margin-bottom: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.smart-freq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.smart-freq-panel {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  flex-direction: column;
+  gap: 6px;
+}
+.smart-freq-panel.open {
+  display: flex;
+}
+.smart-freq-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+}
+.cart-stock-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.cart-stock-hint-pill.is-low {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #f59e0b;
+}
+
+/* Smart Risk & Anomaly Radar */
+.smart-radar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.smart-radar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+.smart-radar-body {
+  padding: 12px 14px;
+}
+.smart-radar-body.collapsed {
+  display: none;
+}
+.smart-radar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 960px) {
+  .smart-radar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.smart-radar-col {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.smart-radar-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--text-main);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.smart-radar-item-btn {
+  width: 100%;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.smart-radar-item-btn:hover {
+  border-color: var(--primary);
+}
+.smart-copy-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  min-height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.smart-copy-mini-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* 1-Page Executive Brief A4 */
+.exec-brief-a4 {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  color-scheme: light;
+  direction: rtl;
+  font-family: "Tajawal", "Cairo", Arial, sans-serif;
+  padding: 8mm 10mm;
+  box-sizing: border-box;
+}
+.exec-brief-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.exec-brief-kpi {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc !important;
+  border-radius: 4px;
+  padding: 7px 8px;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.exec-brief-kpi-val {
+  font-size: 13pt;
+  font-weight: 900;
+  color: #0f4c81 !important;
+  font-variant-numeric: tabular-nums;
+}
+.exec-brief-kpi-lbl {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #475569 !important;
+}
+.exec-brief-sec-title {
+  font-size: 9.5pt;
+  font-weight: 900;
+  color: #0f172a !important;
+  background: #e2e8f0 !important;
+  border-right: 3px solid #0f4c81;
+  padding: 4px 8px;
+  margin: 9px 0 5px 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.exec-brief-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.3pt;
+  margin-bottom: 6px;
+}
+.exec-brief-table th {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #334155 !important;
+  padding: 4px 6px;
+  font-weight: 800;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.exec-brief-table td {
+  border: 1px solid #64748b !important;
+  padding: 4px 6px;
+  color: #0f172a !important;
+  background: #ffffff !important;
+}
+@media print {
+  .exec-brief-a4 {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -9419,6 +9793,21 @@ VIEW 2: تسليم جديد (issuance-view)
 <input type="text" id="collective-title-input" class="form-control" placeholder="مثال: لائحة تسليم لوازم معلوماتية لموظفي المديرية الإقليمية للعدل بسطات" oninput="onCollectiveTitleInput(this.value)" />
 </div>
 </div>
+</div>
+<!-- حارس التكرار الحديث (آخر 30 يوماً) والتعبئة السريعة من المواد المعتادة -->
+<div id="smart-recent-delivery-guard" class="smart-dup-guard-box" role="status" aria-live="polite"></div>
+<div id="smart-frequent-items-wrap" class="smart-freq-wrap">
+<div class="smart-freq-head">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+<button type="button" id="btn-toggle-frequent-items" class="btn btn-outline btn-sm" onclick="toggleSmartFrequentItemsPanel()" style="min-height: 36px; font-weight: 800; font-size: 0.78rem;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<span>المواد المعتادة للجهة/المستفيد</span>
+</button>
+<span id="smart-freq-context-label" style="font-size: 0.75rem; color: var(--text-muted);">اختر الجهة أو المستلم لعرض أكثر 5 مواد استهلاكاً وإضافتها بنقرة واحدة</span>
+</div>
+<span id="smart-freq-count-badge" class="badge badge-subtle tabular-nums" style="display: none; font-size: 0.71rem;">0</span>
+</div>
+<div id="smart-frequent-items-panel" class="smart-freq-panel"></div>
 </div>
 <div class="cart-add-panel">
 <div style="font-weight: 800; font-size: 0.96rem; color: var(--text-main); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
@@ -10332,6 +10721,10 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
 <span>طباعة التقرير</span>
 </button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openExecutiveBriefA4Modal()" style="font-size: 0.8rem; padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 800; border-color: var(--primary); color: var(--primary);">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span>طباعة الخلاصة الإدارية (A4)</span>
+</button>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; padding: 12px 14px; background: var(--bg-muted); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
@@ -10366,6 +10759,28 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <option value="all">كافة الجهات المستفيدة</option>
 </select>
 </div>
+</div>
+</div>
+<!-- رادار التنبيهات والحالات الشاذة (Smart Risk & Anomaly Radar) -->
+<div id="smart-risk-anomaly-radar" class="smart-radar-card">
+<div class="smart-radar-header" onclick="toggleSmartRiskRadar()">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="flex-shrink: 0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+<strong style="font-size: 0.88rem; color: var(--text-main);">رادار التنبيهات والحالات الشاذة</strong>
+<span id="smart-radar-summary-pills" style="display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;"></span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px;" onclick="event.stopPropagation()">
+<button type="button" class="smart-copy-mini-btn" onclick="copySmartRiskRadarSummary()" title="نسخ ملخص الرادار للحافظة">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>نسخ ملخص</span>
+</button>
+<button type="button" class="smart-copy-mini-btn" id="smart-radar-toggle-btn" onclick="toggleSmartRiskRadar()" aria-expanded="true">
+<span>طي</span>
+</button>
+</div>
+</div>
+<div id="smart-radar-body" class="smart-radar-body">
+<div id="smart-radar-grid" class="smart-radar-grid"></div>
 </div>
 </div>
 <div class="ai-kpi-grid">
@@ -13607,14 +14022,16 @@ function toggleTheme() {
 const current = document.documentElement.getAttribute('data-theme') || 'dark';
 const target = current === 'dark' ? 'light' : 'dark';
 document.documentElement.setAttribute('data-theme', target);
+const sunEl = document.getElementById('theme-icon-sun');
+const moonEl = document.getElementById('theme-icon-moon');
 if (target === 'dark') {
 document.documentElement.classList.add('dark-mode');
-document.getElementById('theme-icon-sun').style.display = 'block';
-document.getElementById('theme-icon-moon').style.display = 'none';
+if (sunEl) sunEl.style.display = 'block';
+if (moonEl) moonEl.style.display = 'none';
 } else {
 document.documentElement.classList.remove('dark-mode');
-document.getElementById('theme-icon-sun').style.display = 'none';
-document.getElementById('theme-icon-moon').style.display = 'block';
+if (sunEl) sunEl.style.display = 'none';
+if (moonEl) moonEl.style.display = 'block';
 }
 localStorage.setItem(STORAGE_KEYS.THEME, target);
 }
@@ -14748,9 +15165,12 @@ tbody.innerHTML = state.cart.map((it, idx) => `
 function _doResetIssuanceForm() {
 state.cart = [];
 state.pendingConvertedOrderId = null;
-document.getElementById('voucher-num-input').value = generateNextVoucherNumber();
-document.getElementById('voucher-date-input').value = new Date().toISOString().split('T')[0];
-document.getElementById('voucher-dest-select').value = '';
+const vNum = document.getElementById('voucher-num-input');
+const vDate = document.getElementById('voucher-date-input');
+const vDest = document.getElementById('voucher-dest-select');
+if (vNum) vNum.value = generateNextVoucherNumber();
+if (vDate) vDate.value = new Date().toISOString().split('T')[0];
+if (vDest) vDest.value = '';
 onDestinationChanged();
 renderCartTable();
 }
@@ -18749,14 +19169,17 @@ e.preventDefault();
 openCommandPalette();
 }
 if (e.key === 'Escape') {
-closeCommandPalette();
-closeDocPreviewModal();
-closeNewItemModal();
-closeEditItemModal();
-closeEditVoucherModal();
-closeCalendarDayModal();
-closeAboutAppModal();
-toggleSidebar(false);
+if (typeof window.closeTopmostOpenModalSafe === 'function' && window.closeTopmostOpenModalSafe()) {
+return;
+}
+if (typeof closeCommandPalette === 'function') closeCommandPalette();
+if (typeof closeDocPreviewModal === 'function') closeDocPreviewModal();
+if (typeof closeNewItemModal === 'function') closeNewItemModal();
+if (typeof closeEditItemModal === 'function') closeEditItemModal();
+if (typeof closeEditVoucherModal === 'function') closeEditVoucherModal();
+if (typeof closeCalendarDayModal === 'function') closeCalendarDayModal();
+if (typeof closeAboutAppModal === 'function') closeAboutAppModal();
+if (typeof toggleSidebar === 'function') toggleSidebar(false);
 }
 });
 const SECRET_SUBSCRIBER_ACCESS_CODE = '105';
@@ -31717,18 +32140,24 @@ const elStrategic = document.getElementById("fc-strategic-summary");
 if (elStrategic) {
 let strategicNote = "";
 if (tot26 === 0 && tot25 > 0) {
-strategicNote = `<span style="color:#f59e0b;font-weight:700;">⚠️ تنبيه استراتيجي مهم:</span> سُحب من هذه المادة (<strong>${tot24}</strong> في 2024 و<strong>${tot25}</strong> في 2025)، غير أنه <strong>لم يُسجل أي سحب (0 وحدة) طيلة سنة 2026 (حتى شهر 11)</strong>. لذلك قلّص النظام الحصة التقديرية من المعدل السنوي (${annualBurnUnits}) إلى حصة احتياطية ضئيلة جداً (<strong>${totalNeeded} وحدة</strong>) مع وجوب الاستفسار من المستفيدين ما إذا تم الاستغناء عن الطابعات/الأجهزة المرتبطة بها.`;
+strategicNote = `<span style="color:#f59e0b;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> تنبيه استراتيجي مهم:</span> سُحب من هذه المادة (<strong>${tot24}</strong> في 2024 و<strong>${tot25}</strong> في 2025)، غير أنه <strong>لم يُسجل أي سحب (0 وحدة) طيلة سنة 2026 (حتى شهر 11)</strong>. لذلك قلّص النظام الحصة التقديرية من المعدل السنوي (${annualBurnUnits}) إلى حصة احتياطية ضئيلة جداً (<strong>${totalNeeded} وحدة</strong>) مع وجوب الاستفسار من المستفيدين ما إذا تم الاستغناء عن الطابعات/الأجهزة المرتبطة بها.`;
 } else if (tot26 === 0 && tot25 === 0 && tot24 > 0) {
-strategicNote = `<span style="color:#ef4444;font-weight:700;">🛑 توقف تام لسنتين متتاليتين:</span> هذه المادة استُهلكت في 2024 فقط (${tot24} وحدة) وانقطع طلبها تماماً في سنتي 2025 و2026 (-100% لمرتين متتاليتين)؛ لذلك الحصة المقترحة هي <strong>0 وحدة</strong>.`;
+strategicNote = `<span style="color:#ef4444;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> توقف تام لسنتين متتاليتين:</span> هذه المادة استُهلكت في 2024 فقط (${tot24} وحدة) وانقطع طلبها تماماً في سنتي 2025 و2026 (-100% لمرتين متتاليتين)؛ لذلك الحصة المقترحة هي <strong>0 وحدة</strong>.`;
 } else {
 strategicNote = `بناءً على المسار السنوي الفعلي (2024: <strong>${tot24}</strong> | 2025: <strong>${tot25}</strong> | 2026: <strong>${tot26}</strong>)، يبلغ مجموع المعدل السنوي للمستفيدين <strong>${annualBurnUnits} وحدة/سنة</strong>، وتبلغ الحصة السنوية المقترحة (مع مراعاة هامش +${marginPct}% وحالة كل مستفيد) <strong>${totalNeeded} وحدة</strong>.${stoppedCount > 0 ? ` (ملاحظة: تم تقليص حصة ${stoppedCount} مستفيدين توقف سحبهم في 2026).` : ""}`;
 }
 elStrategic.innerHTML = `
-<div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-التحليل المنطقي والتوجيه السنوي لمادة: "${escapeHtml(selectedItem.shortRef || selectedItem.name)}"
+<div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div style="display: flex; align-items: center; gap: 6px;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+<span>التحليل المنطقي والتوجيه السنوي لمادة: "<span dir="auto">${escapeHtml(selectedItem.shortRef || selectedItem.name)}</span>"</span>
 </div>
-<div style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.6;">
+<button type="button" class="smart-copy-mini-btn" onclick="copyStrategicItemAnalysisSummary()" title="نسخ ملخص التحليل المنطقي للحافظة">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>نسخ الملخص</span>
+</button>
+</div>
+<div id="strategic-item-analysis-text" style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.6;">
 ${strategicNote}
 </div>
 `;
@@ -54240,6 +54669,981 @@ document.addEventListener("DOMContentLoaded", () => {
         loadSheetJsLibrary().catch(() => {});
       }
     }, 2000);
+  });
+})();
+
+/* ============================================================================
+   FINAL MASTER POLISH & SMART WORKFLOW ENGINE
+   - Zero Backend / Firebase / Sync / DEFAULT_DATA modifications
+   - Universal Escape modal closer + Global search clear (x) + Floating Cart Dock
+   - Smart Distribution Helpers (30-Day Duplicate Guard, Frequent Items, Cart Hints)
+   - Decision-Ready Analytics (Risk & Anomaly Radar, 1-Page A4 Brief, One-Click Copy)
+============================================================================ */
+(function initFinalMasterPolishAndSmartWorkflow() {
+  if (window.__MASTER_POLISH_SMART_LOADED__) return;
+  window.__MASTER_POLISH_SMART_LOADED__ = true;
+
+  /* ------------------------------------------------------------------------
+     1. UNIVERSAL ESCAPE MODAL CLOSER & CLIPBOARD HELPER
+  ------------------------------------------------------------------------ */
+  function closeTopmostOpenModalSafe() {
+    const overlays = Array.from(document.querySelectorAll(".modal-overlay"));
+    const visible = overlays.filter(el => {
+      if (!el) return false;
+      if (el.classList.contains("open")) return true;
+      const st = window.getComputedStyle ? window.getComputedStyle(el) : el.style;
+      return st && st.display !== "none" && st.visibility !== "hidden";
+    });
+    if (visible.length === 0) return false;
+
+    const topModal = visible[visible.length - 1];
+    const closeById = {
+      "collective-print-preview-modal": "closeCollectivePrintPreviewModal",
+      "collective-templates-modal": "closeCollectiveTemplatesModal",
+      "doc-preview-modal": "closeDocPreviewModal",
+      "command-palette-modal": "closeCommandPalette",
+      "edit-voucher-modal": "closeEditVoucherModal",
+      "edit-item-modal": "closeEditItemModal",
+      "new-item-modal": "closeNewItemModal",
+      "calendar-day-modal": "closeCalendarDayModal",
+      "about-app-modal": "closeAboutAppModal",
+      "favorites-modal": "closeFavoritesModal",
+      "delete-stock-choice-modal": "closeDeleteStockChoiceModal",
+      "new-audit-modal": "closeNewAuditModal",
+      "audit-history-modal": "closeAuditHistoryModal",
+      "view-audit-modal": "closeViewAuditModal",
+      "share-voucher-modal": "closeShareVoucherModal",
+      "pending-orders-modal": "closePendingOrdersModal",
+      "timeframe-modal": "closeTimeframeModal",
+      "inventory-print-options-modal": "closeInventoryPrintOptionsModal",
+      "factory-reset-modal": "closeFactoryResetModal"
+    };
+    const fnName = closeById[topModal.id];
+    if (fnName && typeof window[fnName] === "function") {
+      try { window[fnName](); return true; } catch (e) {}
+    }
+    topModal.classList.remove("open");
+    topModal.style.display = "none";
+    return true;
+  }
+  window.closeTopmostOpenModalSafe = closeTopmostOpenModalSafe;
+
+  function copyTextToClipboardClean(text, successMsg) {
+    const cleanText = String(text || "").trim();
+    if (!cleanText) {
+      showToast("لا يوجد محتوى متاح للنسخ حالياً", "warning");
+      return;
+    }
+    const done = () => showToast(successMsg || "تم النسخ إلى الحافظة بنجاح ✓", "success");
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = cleanText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        done();
+      } catch (e) {
+        showToast("تعذر النسخ التلقائي إلى الحافظة", "error");
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(cleanText).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  window.copyTextToClipboardClean = copyTextToClipboardClean;
+
+  /* ------------------------------------------------------------------------
+     2. GLOBAL SEARCH CLEAR (x) ENHANCER (Idempotent, Zero Duplicate Listeners)
+  ------------------------------------------------------------------------ */
+  function enhanceAllSearchInputsWithClearBtn() {
+    const inputs = document.querySelectorAll('input[type="text"], input[type="search"], input:not([type])');
+    inputs.forEach(inp => {
+      if (!inp || inp.dataset.clearEnhanced === "1") return;
+      if (inp.id === "cart-quick-ref-search") {
+        inp.dataset.clearEnhanced = "1";
+        return;
+      }
+      const idLow = String(inp.id || "").toLowerCase();
+      const phLow = String(inp.placeholder || "").toLowerCase();
+      const isSearch = inp.type === "search"
+        || idLow.includes("search")
+        || phLow.includes("بحث")
+        || phLow.includes("ابحث");
+      if (!isSearch || !inp.parentNode) return;
+
+      inp.dataset.clearEnhanced = "1";
+      const wrap = document.createElement("div");
+      wrap.className = "search-clear-wrap";
+      const computedWidth = inp.style.width;
+      const computedFlex = inp.style.flex;
+      if (computedWidth && computedWidth !== "100%") wrap.style.width = computedWidth;
+      if (computedFlex) wrap.style.flex = computedFlex;
+
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-clear-x-btn";
+      btn.setAttribute("aria-label", "مسح البحث");
+      btn.setAttribute("title", "مسح البحث");
+      btn.innerHTML = "&times;";
+      wrap.appendChild(btn);
+
+      const syncBtn = () => {
+        btn.classList.toggle("visible", String(inp.value || "").length > 0);
+      };
+      inp.addEventListener("input", syncBtn);
+      inp.addEventListener("change", syncBtn);
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        inp.value = "";
+        syncBtn();
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+        inp.dispatchEvent(new Event("change", { bubbles: true }));
+        inp.focus();
+      });
+      syncBtn();
+    });
+  }
+  window.enhanceAllSearchInputsWithClearBtn = enhanceAllSearchInputsWithClearBtn;
+
+  /* ------------------------------------------------------------------------
+     3. FLOATING CART DOCK (#floating-cart-dock)
+  ------------------------------------------------------------------------ */
+  function ensureFloatingCartDock() {
+    let dock = document.getElementById("floating-cart-dock");
+    if (dock) return dock;
+    dock = document.createElement("div");
+    dock.id = "floating-cart-dock";
+    dock.setAttribute("role", "region");
+    dock.setAttribute("aria-label", "سلة التوزيع العائمة");
+    dock.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); flex-shrink: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        </span>
+        <div style="line-height: 1.25;">
+          <div style="font-size: 0.78rem; font-weight: 900; color: var(--text-main);">سلة التوزيع النشطة</div>
+          <div id="floating-cart-dock-meta" class="tabular-nums" style="font-size: 0.72rem; color: var(--text-muted);">0 مادة</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="goToIssuanceFromFloatingCart()" style="min-height: 36px; padding: 0 12px; font-weight: 800; font-size: 0.77rem; white-space: nowrap;">
+        <span>إتمام التوزيع</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    `;
+    document.body.appendChild(dock);
+    return dock;
+  }
+
+  function goToIssuanceFromFloatingCart() {
+    if (typeof switchTab === "function") switchTab("issuance-view");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  window.goToIssuanceFromFloatingCart = goToIssuanceFromFloatingCart;
+
+  function updateFloatingCartDock() {
+    const dock = ensureFloatingCartDock();
+    const cart = (state && Array.isArray(state.cart)) ? state.cart : [];
+    const issuancePanel = document.getElementById("issuance-view");
+    const isInIssuance = Boolean(issuancePanel && issuancePanel.style.display !== "none");
+
+    if (cart.length === 0 || isInIssuance) {
+      dock.classList.remove("visible");
+      return;
+    }
+    const totalUnits = cart.reduce((s, i) => s + Math.max(1, sanitize(i.qty)), 0);
+    const metaEl = document.getElementById("floating-cart-dock-meta");
+    if (metaEl) {
+      metaEl.textContent = `${cart.length} ${cart.length === 1 ? "مادة" : "مواد"} (${totalUnits} قطعة)`;
+    }
+    dock.classList.add("visible");
+  }
+  window.updateFloatingCartDock = updateFloatingCartDock;
+
+  /* ------------------------------------------------------------------------
+     4. SMART DISTRIBUTION HELPERS (Duplicate Guard, Frequent Items, Cart Hints)
+  ------------------------------------------------------------------------ */
+  let _freqPanelOpen = false;
+
+  function getActiveDistributionContext() {
+    const cs = window._collectiveState;
+    if (cs && cs.mode === "collective") {
+      const ent = cs.entity === "__custom__"
+        ? String(cs.customEntity || "").trim()
+        : String(cs.entity || "").trim();
+      return { mode: "collective", entity: ent, recipient: ent };
+    }
+    const destEl = document.getElementById("voucher-dest-select");
+    const recEl = document.getElementById("voucher-recipient-select");
+    const custEl = document.getElementById("custom-recipient-input");
+    const entity = destEl ? String(destEl.value || "").trim() : "";
+    let recipient = recEl ? String(recEl.value || "").trim() : "";
+    if (recipient === "__custom__") {
+      recipient = custEl ? String(custEl.value || "").trim() : "";
+    }
+    return { mode: "individual", entity, recipient };
+  }
+
+  function parseTxTimestamp(tx) {
+    const iso = String((tx && (tx.isoDate || tx.date)) || "").trim().slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      const ts = Date.parse(iso + "T00:00:00");
+      if (Number.isFinite(ts)) return { iso, ts };
+    }
+    return { iso: iso || "—", ts: NaN };
+  }
+
+  function findLastDrawForEntityItem(itemId, itemName, ctx) {
+    if (!ctx || (!ctx.entity && !ctx.recipient)) return null;
+    const txs = (state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions : [];
+    const editingId = window._collectiveState && window._collectiveState.editingTxId;
+    let best = null;
+    for (let i = 0; i < txs.length; i++) {
+      const tx = txs[i];
+      if (!tx || (editingId && tx.id === editingId)) continue;
+      const matchesTarget = (ctx.recipient && tx.recipient === ctx.recipient)
+        || (ctx.entity && tx.destination === ctx.entity);
+      if (!matchesTarget) continue;
+      const items = Array.isArray(tx.items) ? tx.items : [];
+      const found = items.find(it => (itemId && it.id === itemId) || (itemName && it.name === itemName));
+      if (!found) continue;
+      const parsed = parseTxTimestamp(tx);
+      if (!best || (Number.isFinite(parsed.ts) && (!Number.isFinite(best.ts) || parsed.ts > best.ts))) {
+        best = {
+          iso: parsed.iso,
+          ts: parsed.ts,
+          qty: Math.max(1, sanitize(found.qty)),
+          recipient: tx.recipient || tx.destination || ""
+        };
+      }
+    }
+    return best;
+  }
+
+  function updateSmartRecentDeliveryGuard() {
+    const box = document.getElementById("smart-recent-delivery-guard");
+    if (!box) return;
+    const ctx = getActiveDistributionContext();
+    const cart = (state && Array.isArray(state.cart)) ? state.cart : [];
+    if ((!ctx.entity && !ctx.recipient) || cart.length === 0) {
+      box.classList.remove("active");
+      box.innerHTML = "";
+      return;
+    }
+
+    const nowMs = Date.now();
+    const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+    const warnings = [];
+
+    cart.forEach(cartItem => {
+      const last = findLastDrawForEntityItem(cartItem.id, cartItem.name, ctx);
+      if (!last || !Number.isFinite(last.ts)) return;
+      const diffMs = nowMs - last.ts;
+      if (diffMs >= 0 && diffMs <= thirtyDaysMs) {
+        const daysAgo = Math.max(0, Math.floor(diffMs / (24 * 60 * 60 * 1000)));
+        const daysLabel = daysAgo === 0 ? "اليوم" : (daysAgo === 1 ? "منذ يوم واحد" : `منذ ${daysAgo} يوماً`);
+        warnings.push({
+          name: cartItem.name,
+          iso: last.iso,
+          qty: last.qty,
+          daysLabel
+        });
+      }
+    });
+
+    if (warnings.length === 0) {
+      box.classList.remove("active");
+      box.innerHTML = "";
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="smart-dup-guard-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span>حارس التكرار الحديث (آخر 30 يوماً — تنبيه إرشادي غير مانع):</span>
+      </div>
+      <div class="smart-dup-guard-list">
+        ${warnings.map(w => `
+          <div>
+            • تنبيه: سبق تسليم <strong dir="auto">${escapeHtml(w.name)}</strong> لهذه الجهة بتاريخ
+            <strong dir="ltr" style="unicode-bidi: isolate; display: inline-block;">${escapeHtml(w.iso)}</strong>
+            بكمية <strong class="tabular-nums">${w.qty}</strong> (${escapeHtml(w.daysLabel)}).
+          </div>
+        `).join("")}
+      </div>
+    `;
+    box.classList.add("active");
+  }
+  window.updateSmartRecentDeliveryGuard = updateSmartRecentDeliveryGuard;
+
+  function computeFrequentItemsForContext(ctx) {
+    if (!ctx || (!ctx.entity && !ctx.recipient)) return [];
+    const txs = (state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions : [];
+    const itemsCatalog = (state && state.data && Array.isArray(state.data.items)) ? state.data.items : [];
+    const byId = new Map();
+
+    // 1. Historical consumption frequency for recipient (priority) or entity
+    txs.forEach(tx => {
+      if (!tx) return;
+      const exactRec = ctx.recipient && tx.recipient === ctx.recipient;
+      const exactEnt = ctx.entity && tx.destination === ctx.entity;
+      if (!exactRec && !exactEnt) return;
+      const weight = exactRec ? 2 : 1;
+      (tx.items || []).forEach(it => {
+        const catItem = itemsCatalog.find(c => c.id === it.id || c.name === it.name);
+        const key = catItem ? catItem.id : (it.id || it.name);
+        if (!key) return;
+        const entry = byId.get(key) || {
+          id: catItem ? catItem.id : it.id,
+          name: catItem ? catItem.name : it.name,
+          category: catItem ? catItem.category : (it.category || ""),
+          stock: catItem ? sanitize(catItem.stock) : 0,
+          draws: 0,
+          totalQty: 0,
+          score: 0,
+          deviceLinked: false
+        };
+        entry.draws += 1;
+        entry.totalQty += Math.max(1, sanitize(it.qty));
+        entry.score += weight * 10 + Math.min(20, sanitize(it.qty));
+        byId.set(key, entry);
+      });
+    });
+
+    // 2. Also inspect assigned devices in state.data.devicePark for this entity
+    const park = (state && state.data && Array.isArray(state.data.devicePark)) ? state.data.devicePark : [];
+    if (ctx.entity && park.length > 0) {
+      const entityModels = new Set();
+      park.forEach(d => {
+        if (!d) return;
+        const dEnt = String(d.entity || d.destination || d.court || "").trim();
+        if (dEnt && (dEnt === ctx.entity || dEnt.includes(ctx.entity) || ctx.entity.includes(dEnt))) {
+          const modelStr = String(d.model || d.deviceModel || d.name || "").trim().toLowerCase();
+          if (modelStr) entityModels.add(modelStr);
+          if (Array.isArray(d.linkedItemIds)) {
+            d.linkedItemIds.forEach(lid => {
+              const catItem = itemsCatalog.find(c => c.id === lid);
+              if (!catItem) return;
+              const entry = byId.get(catItem.id) || {
+                id: catItem.id, name: catItem.name, category: catItem.category || "",
+                stock: sanitize(catItem.stock), draws: 0, totalQty: 0, score: 5, deviceLinked: true
+              };
+              entry.deviceLinked = true;
+              entry.score += 6;
+              byId.set(catItem.id, entry);
+            });
+          }
+        }
+      });
+      if (entityModels.size > 0) {
+        itemsCatalog.forEach(catItem => {
+          const itemHay = `${catItem.name || ""} ${catItem.compatibleDevices || ""}`.toLowerCase();
+          for (const m of entityModels) {
+            if (m.length >= 4 && itemHay.includes(m)) {
+              const entry = byId.get(catItem.id) || {
+                id: catItem.id, name: catItem.name, category: catItem.category || "",
+                stock: sanitize(catItem.stock), draws: 0, totalQty: 0, score: 4, deviceLinked: true
+              };
+              entry.deviceLinked = true;
+              entry.score += 5;
+              byId.set(catItem.id, entry);
+              break;
+            }
+          }
+        });
+      }
+    }
+
+    return Array.from(byId.values())
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+  }
+
+  function renderSmartFrequentItems() {
+    const labelEl = document.getElementById("smart-freq-context-label");
+    const badgeEl = document.getElementById("smart-freq-count-badge");
+    const panelEl = document.getElementById("smart-frequent-items-panel");
+    if (!panelEl) return;
+
+    const ctx = getActiveDistributionContext();
+    const targetName = ctx.recipient || ctx.entity;
+    const topItems = computeFrequentItemsForContext(ctx);
+
+    if (!targetName) {
+      if (labelEl) labelEl.textContent = "اختر الجهة أو المستلم لعرض أكثر 5 مواد استهلاكاً وإضافتها بنقرة واحدة";
+      if (badgeEl) badgeEl.style.display = "none";
+      panelEl.innerHTML = '<div style="font-size: 0.77rem; color: var(--text-muted); text-align: center; padding: 8px;">يرجى اختيار الجهة أو المستفيد أولاً لعرض المواد المعتادة.</div>';
+      return;
+    }
+
+    if (labelEl) labelEl.textContent = `للمستفيد/الجهة: ${targetName}`;
+    if (badgeEl) {
+      badgeEl.style.display = "inline-flex";
+      badgeEl.textContent = `${topItems.length} مواد`;
+    }
+
+    if (topItems.length === 0) {
+      panelEl.innerHTML = '<div style="font-size: 0.77rem; color: var(--text-muted); text-align: center; padding: 8px;">لا يوجد سجل استهلاك سابق لهذه الجهة بعد.</div>';
+      return;
+    }
+
+    panelEl.innerHTML = topItems.map(it => {
+      const metaTag = it.draws > 0
+        ? `${it.draws} سحبات (${it.totalQty} قطعة)`
+        : (it.deviceLinked ? "مرتبط بحظيرة الأجهزة" : "");
+      return `
+        <div class="smart-freq-row">
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-weight: 800; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" dir="auto" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; font-size: 0.71rem; color: var(--text-muted);">
+              <span class="bidi-nowrap tabular-nums">المتوفر: <strong style="color: ${it.stock > 0 ? "var(--text-main)" : "#f59e0b"};">${it.stock}</strong></span>
+              ${metaTag ? `<span>• ${escapeHtml(metaTag)}</span>` : ""}
+              ${it.deviceLinked && it.draws > 0 ? '<span class="badge badge-subtle" style="font-size: 0.66rem;">جهاز مسجل</span>' : ""}
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="quickAddFrequentItemToCart('${escapeHtml(it.id)}')" style="min-height: 32px; padding: 0 10px; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; white-space: nowrap;">
+            + للسلة
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+  window.renderSmartFrequentItems = renderSmartFrequentItems;
+
+  function toggleSmartFrequentItemsPanel() {
+    const panelEl = document.getElementById("smart-frequent-items-panel");
+    if (!panelEl) return;
+    _freqPanelOpen = !_freqPanelOpen;
+    panelEl.classList.toggle("open", _freqPanelOpen);
+    if (_freqPanelOpen) renderSmartFrequentItems();
+  }
+  window.toggleSmartFrequentItemsPanel = toggleSmartFrequentItemsPanel;
+
+  function quickAddFrequentItemToCart(itemId) {
+    const stockItem = (state && state.data && state.data.items || []).find(i => i.id === itemId);
+    if (!stockItem) {
+      showToast("تعذر العثور على هذه المادة في المخزون", "error");
+      return;
+    }
+    if (!Array.isArray(state.cart)) state.cart = [];
+    const existing = state.cart.find(c => c.id === stockItem.id);
+    if (existing) {
+      existing.qty = Math.max(1, sanitize(existing.qty)) + 1;
+    } else {
+      state.cart.push({
+        id: stockItem.id,
+        name: stockItem.name,
+        category: stockItem.category || "",
+        qty: 1,
+        notes: ""
+      });
+    }
+    if (typeof renderCartTable === "function") renderCartTable();
+    showToast(`تمت إضافة "${stockItem.name}" إلى السلة ✓`, "success");
+  }
+  window.quickAddFrequentItemToCart = quickAddFrequentItemToCart;
+
+  function injectCartStockAndLastDrawHints() {
+    const tbody = document.getElementById("cart-table-body");
+    if (!tbody || !Array.isArray(state.cart) || state.cart.length === 0) return;
+    const ctx = getActiveDistributionContext();
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((tr, idx) => {
+      const cartItem = state.cart[idx];
+      if (!cartItem) return;
+      const qtyCell = tr.children[3];
+      if (!qtyCell || qtyCell.querySelector(".cart-stock-hint-pill")) return;
+      const stockItem = (state.data.items || []).find(i => i.id === cartItem.id);
+      const curStock = stockItem ? sanitize(stockItem.stock) : 0;
+      const last = findLastDrawForEntityItem(cartItem.id, cartItem.name, ctx);
+      const lastLabel = last ? String(last.qty) : "—";
+      const isLow = curStock < Math.max(1, sanitize(cartItem.qty));
+      const hint = document.createElement("div");
+      hint.className = `cart-stock-hint-pill tabular-nums bidi-nowrap${isLow ? " is-low" : ""}`;
+      hint.textContent = `المتوفر: ${curStock} | آخر سحب: ${lastLabel}`;
+      qtyCell.appendChild(hint);
+    });
+  }
+
+  function refreshAllSmartDistributionHelpers() {
+    try { updateSmartRecentDeliveryGuard(); } catch (e) {}
+    try { renderSmartFrequentItems(); } catch (e) {}
+    try { injectCartStockAndLastDrawHints(); } catch (e) {}
+    try { updateFloatingCartDock(); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------------
+     5. DECISION-READY ANALYTICS: SMART RISK RADAR, 1-PAGE A4 BRIEF & COPY
+  ------------------------------------------------------------------------ */
+  let _radarCollapsed = false;
+  let _lastRadarSnapshot = null;
+
+  function computeSmartRiskRadarData() {
+    const items = (state && state.data && Array.isArray(state.data.items)) ? state.data.items : [];
+    const txs = (state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions : [];
+
+    // Determine active analytical year (latest year present in transactions or current calendar year)
+    const yearsFound = txs
+      .map(t => parseInt(String((t && (t.isoDate || t.date)) || "").slice(0, 4), 10))
+      .filter(y => y >= 2020 && y <= 2100);
+    const curYear = yearsFound.length > 0 ? Math.max(...yearsFound) : new Date().getFullYear();
+    const prevYears = Array.from(new Set(yearsFound.filter(y => y < curYear)));
+
+    // Estimate elapsed days in curYear from earliest tx in curYear to latest tx in curYear (min 60 days)
+    const curYearTs = txs
+      .filter(t => String((t && (t.isoDate || t.date)) || "").startsWith(String(curYear)))
+      .map(t => parseTxTimestamp(t).ts)
+      .filter(Number.isFinite);
+    let elapsedDays = 180;
+    if (curYearTs.length >= 2) {
+      const spanDays = Math.round((Math.max(...curYearTs) - Math.min(...curYearTs)) / (24 * 60 * 60 * 1000));
+      elapsedDays = Math.max(60, Math.min(365, spanDays + 15));
+    }
+
+    const itemCurQty = new Map();
+    const itemPrevQty = new Map();
+    const entityCurQty = new Map();
+    const entityPrevQty = new Map();
+
+    txs.forEach(tx => {
+      if (!tx) return;
+      const y = parseInt(String(tx.isoDate || tx.date || "").slice(0, 4), 10);
+      if (!Number.isFinite(y)) return;
+      const ent = String(tx.destination || tx.recipient || "").trim();
+      const txTotal = (tx.items || []).reduce((s, it) => s + Math.max(1, sanitize(it.qty)), 0);
+
+      if (ent) {
+        if (y === curYear) entityCurQty.set(ent, (entityCurQty.get(ent) || 0) + txTotal);
+        else if (y < curYear) entityPrevQty.set(ent, (entityPrevQty.get(ent) || 0) + txTotal);
+      }
+
+      (tx.items || []).forEach(it => {
+        const key = it.id || it.name;
+        const q = Math.max(1, sanitize(it.qty));
+        if (y === curYear) itemCurQty.set(key, (itemCurQty.get(key) || 0) + q);
+        else if (y < curYear) itemPrevQty.set(key, (itemPrevQty.get(key) || 0) + q);
+      });
+    });
+
+    const prevYearsDivisor = Math.max(1, prevYears.length);
+    const soonDeplete = [];
+    const surgeAnomalies = [];
+    const stagnantStock = [];
+
+    items.forEach(it => {
+      const stock = Math.max(0, sanitize(it.stock));
+      const curQ = (itemCurQty.get(it.id) || 0) + (it.id !== it.name ? (itemCurQty.get(it.name) || 0) : 0);
+      const prevTot = (itemPrevQty.get(it.id) || 0) + (it.id !== it.name ? (itemPrevQty.get(it.name) || 0) : 0);
+      const prevAvg = prevTot / prevYearsDivisor;
+
+      // 1. Depletion < 30 days
+      const dailyBurn = curQ > 0 ? (curQ / elapsedDays) : (prevAvg > 0 ? prevAvg / 365 : 0);
+      if (dailyBurn > 0 && curQ > 0) {
+        const daysLeft = stock === 0 ? 0 : Math.floor(stock / dailyBurn);
+        if (daysLeft < 30) {
+          soonDeplete.push({
+            id: it.id,
+            name: it.name,
+            category: it.category || "",
+            stock,
+            curQ,
+            daysLeft
+          });
+        }
+      }
+
+      // 2. Unusual consumption surge (> +40% vs previous annual average)
+      if (prevAvg >= 3 && curQ >= 4) {
+        const pct = Math.round(((curQ - prevAvg) / prevAvg) * 100);
+        if (pct > 40) {
+          surgeAnomalies.push({
+            kind: "item",
+            id: it.id,
+            name: it.name,
+            curQ,
+            prevAvg: Math.round(prevAvg),
+            pct
+          });
+        }
+      }
+
+      // 3. Stagnant stock (stock > 0 and 0 distributed in curYear)
+      if (stock > 0 && curQ === 0) {
+        stagnantStock.push({
+          id: it.id,
+          name: it.name,
+          category: it.category || "",
+          stock
+        });
+      }
+    });
+
+    // Also include entities with > +40% consumption surge
+    entityCurQty.forEach((curQ, ent) => {
+      const prevAvg = (entityPrevQty.get(ent) || 0) / prevYearsDivisor;
+      if (prevAvg >= 10 && curQ > prevAvg) {
+        const pct = Math.round(((curQ - prevAvg) / prevAvg) * 100);
+        if (pct > 40) {
+          surgeAnomalies.push({
+            kind: "entity",
+            id: ent,
+            name: ent,
+            curQ,
+            prevAvg: Math.round(prevAvg),
+            pct
+          });
+        }
+      }
+    });
+
+    soonDeplete.sort((a, b) => a.daysLeft - b.daysLeft || b.curQ - a.curQ);
+    surgeAnomalies.sort((a, b) => b.pct - a.pct);
+    stagnantStock.sort((a, b) => b.stock - a.stock);
+
+    const snapshot = {
+      curYear,
+      prevYearsCount: prevYears.length,
+      soonDeplete,
+      surgeAnomalies,
+      stagnantStock,
+      entityCurQty,
+      entityPrevQty,
+      prevYearsDivisor
+    };
+    _lastRadarSnapshot = snapshot;
+    return snapshot;
+  }
+
+  function focusRadarItemInAnalytics(searchTerm) {
+    const q = String(searchTerm || "").trim();
+    if (!q) return;
+    if (typeof switchAiSubTab === "function") {
+      try { switchAiSubTab("forecast"); } catch (e) {}
+    }
+    const inp = document.getElementById("ai-forecast-search");
+    if (inp) {
+      inp.value = q;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      inp.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+  window.focusRadarItemInAnalytics = focusRadarItemInAnalytics;
+
+  function renderSmartRiskRadar() {
+    const pillsEl = document.getElementById("smart-radar-summary-pills");
+    const gridEl = document.getElementById("smart-radar-grid");
+    if (!gridEl) return;
+
+    const data = computeSmartRiskRadarData();
+    if (pillsEl) {
+      pillsEl.innerHTML = `
+        <span class="badge badge-subtle tabular-nums" style="color: #ef4444; font-size: 0.71rem;">نفاد قريب: ${data.soonDeplete.length}</span>
+        <span class="badge badge-subtle tabular-nums" style="color: #f59e0b; font-size: 0.71rem;">ارتفاع +40%: ${data.surgeAnomalies.length}</span>
+        <span class="badge badge-subtle tabular-nums" style="color: #38bdf8; font-size: 0.71rem;">مخزون راكد: ${data.stagnantStock.length}</span>
+      `;
+    }
+
+    const col1Rows = data.soonDeplete.slice(0, 5).map(r => `
+      <button type="button" class="smart-radar-item-btn" onclick="focusRadarItemInAnalytics('${escapeHtml(r.name)}')">
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;" dir="auto" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
+        <span class="bidi-nowrap tabular-nums" style="font-weight: 800; color: ${r.daysLeft <= 7 ? "#ef4444" : "#f59e0b"}; flex-shrink: 0;">${r.daysLeft === 0 ? "نفد (0)" : `${r.daysLeft} يوم`}</span>
+      </button>
+    `).join("") || '<div style="font-size: 0.74rem; color: var(--text-muted); padding: 6px;">لا توجد مواد مهددة بالنفاد خلال 30 يوماً.</div>';
+
+    const col2Rows = data.surgeAnomalies.slice(0, 5).map(r => `
+      <button type="button" class="smart-radar-item-btn" onclick="${r.kind === "item" ? `focusRadarItemInAnalytics('${escapeHtml(r.name)}')` : `showToast('${escapeHtml(r.name)}: ${r.curQ} مقابل معدل ${r.prevAvg}', 'info')`}">
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;" dir="auto" title="${escapeHtml(r.name)}">${r.kind === "entity" ? "[جهة] " : ""}${escapeHtml(r.name)}</span>
+        <span class="bidi-nowrap tabular-nums" style="font-weight: 800; color: #f59e0b; flex-shrink: 0;" dir="ltr">+${r.pct}%</span>
+      </button>
+    `).join("") || '<div style="font-size: 0.74rem; color: var(--text-muted); padding: 6px;">معدلات الاستهلاك ضمن النطاق الاعتيادي.</div>';
+
+    const col3Rows = data.stagnantStock.slice(0, 5).map(r => `
+      <button type="button" class="smart-radar-item-btn" onclick="focusRadarItemInAnalytics('${escapeHtml(r.name)}')">
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;" dir="auto" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
+        <span class="bidi-nowrap tabular-nums" style="font-weight: 800; color: #38bdf8; flex-shrink: 0;">رصيد: ${r.stock}</span>
+      </button>
+    `).join("") || '<div style="font-size: 0.74rem; color: var(--text-muted); padding: 6px;">لا يوجد مخزون راكد خلال هذه السنة.</div>';
+
+    gridEl.innerHTML = `
+      <div class="smart-radar-col">
+        <div class="smart-radar-col-head">
+          <span style="color: #ef4444;">مهددة بالنفاد (&lt; 30 يوماً)</span>
+          <span class="badge badge-subtle tabular-nums">${data.soonDeplete.length}</span>
+        </div>
+        ${col1Rows}
+      </div>
+      <div class="smart-radar-col">
+        <div class="smart-radar-col-head">
+          <span style="color: #f59e0b;">ارتفاع غير معتاد (&gt; +40%)</span>
+          <span class="badge badge-subtle tabular-nums">${data.surgeAnomalies.length}</span>
+        </div>
+        ${col2Rows}
+      </div>
+      <div class="smart-radar-col">
+        <div class="smart-radar-col-head">
+          <span style="color: #38bdf8;">مخزون راكد (${data.curYear})</span>
+          <span class="badge badge-subtle tabular-nums">${data.stagnantStock.length}</span>
+        </div>
+        ${col3Rows}
+      </div>
+    `;
+  }
+  window.renderSmartRiskRadar = renderSmartRiskRadar;
+
+  function toggleSmartRiskRadar() {
+    const body = document.getElementById("smart-radar-body");
+    const btn = document.getElementById("smart-radar-toggle-btn");
+    if (!body) return;
+    _radarCollapsed = !_radarCollapsed;
+    body.classList.toggle("collapsed", _radarCollapsed);
+    if (btn) {
+      btn.setAttribute("aria-expanded", _radarCollapsed ? "false" : "true");
+      btn.innerHTML = `<span>${_radarCollapsed ? "عرض" : "طي"}</span>`;
+    }
+  }
+  window.toggleSmartRiskRadar = toggleSmartRiskRadar;
+
+  function copySmartRiskRadarSummary() {
+    const d = _lastRadarSnapshot || computeSmartRiskRadarData();
+    const lines = [
+      `ملخص رادار التنبيهات والحالات الشاذة — المديرية الإقليمية للعدل بسطات (${d.curYear})`,
+      `--------------------------------------------------`,
+      `1) مواد مهددة بالنفاد قريباً (< 30 يوماً): ${d.soonDeplete.length} مادة`,
+      ...d.soonDeplete.slice(0, 5).map((r, i) => `   ${i + 1}. ${r.name} — الرصيد: ${r.stock} | التغطية: ${r.daysLeft} يوم`),
+      `2) ارتفاع غير معتاد في الاستهلاك (> +40%): ${d.surgeAnomalies.length} حالة`,
+      ...d.surgeAnomalies.slice(0, 5).map((r, i) => `   ${i + 1}. ${r.name} (+${r.pct}% — ${r.curQ} مقابل معدل ${r.prevAvg})`),
+      `3) مخزون راكد دون توزيع في ${d.curYear}: ${d.stagnantStock.length} مادة`,
+      ...d.stagnantStock.slice(0, 5).map((r, i) => `   ${i + 1}. ${r.name} (رصيد راكد: ${r.stock})`)
+    ];
+    copyTextToClipboardClean(lines.join("\n"), "تم نسخ ملخص رادار التنبيهات ✓");
+  }
+  window.copySmartRiskRadarSummary = copySmartRiskRadarSummary;
+
+  function copyStrategicItemAnalysisSummary() {
+    const txtEl = document.getElementById("strategic-item-analysis-text");
+    const headerEl = txtEl && txtEl.previousElementSibling;
+    const title = headerEl ? headerEl.textContent.replace(/نسخ الملخص/g, "").trim() : "التحليل المنطقي والتوجيه السنوي";
+    const body = txtEl ? txtEl.textContent.trim() : "";
+    if (!body) {
+      showToast("لا يوجد تحليل نصي معروض حالياً للنسخ", "warning");
+      return;
+    }
+    copyTextToClipboardClean(`${title}\n${body}`, "تم نسخ ملخص التحليل المنطقي ✓");
+  }
+  window.copyStrategicItemAnalysisSummary = copyStrategicItemAnalysisSummary;
+
+  function openExecutiveBriefA4Modal() {
+    const radar = computeSmartRiskRadarData();
+    const items = (state && state.data && Array.isArray(state.data.items)) ? state.data.items : [];
+    const txs = (state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions : [];
+    const totalStockUnits = items.reduce((s, i) => s + Math.max(0, sanitize(i.stock)), 0);
+    const curYearTxs = txs.filter(t => String((t && (t.isoDate || t.date)) || "").startsWith(String(radar.curYear)));
+    const curYearPieces = curYearTxs.reduce((s, t) => s + (t.items || []).reduce((a, i) => a + sanitize(i.qty), 0), 0);
+    const activeEntitiesCount = radar.entityCurQty.size;
+
+    const top5Entities = Array.from(radar.entityCurQty.entries())
+      .map(([ent, curQ]) => {
+        const prevAvg = Math.round((radar.entityPrevQty.get(ent) || 0) / radar.prevYearsDivisor);
+        const diffPct = prevAvg > 0 ? Math.round(((curQ - prevAvg) / prevAvg) * 100) : null;
+        return { ent, curQ, prevAvg, diffPct };
+      })
+      .sort((a, b) => b.curQ - a.curQ)
+      .slice(0, 5);
+
+    let top5Procurement = [];
+    let totalProposedPurchase = 0;
+    if (typeof buildComprehensiveProcurementAnalytics === "function") {
+      try {
+        window._aiExplicitMarginPassed = true;
+        const an = buildComprehensiveProcurementAnalytics(0, txs);
+        window._aiExplicitMarginPassed = false;
+        const rows = Array.isArray(an && an.rows) ? an.rows : [];
+        const needRows = rows
+          .map(r => ({
+            name: r.shortRef || r.name || "",
+            stock: sanitize(r.stock),
+            need: sanitize(r.netPurchaseBase !== undefined ? r.netPurchaseBase : r.proposedQuota)
+          }))
+          .filter(r => r.need > 0)
+          .sort((a, b) => b.need - a.need);
+        totalProposedPurchase = needRows.reduce((s, r) => s + r.need, 0);
+        top5Procurement = needRows.slice(0, 5);
+      } catch (e) {}
+    }
+
+    const headerSrc = escapeHtml((typeof getBrandingAssetSrc === "function" ? getBrandingAssetSrc("header") : "") || "./en_tete.png");
+    const footerSrc = escapeHtml((typeof getBrandingAssetSrc === "function" ? getBrandingAssetSrc("footer") : "") || "./en_pied.png");
+    const todayIso = new Date().toISOString().split("T")[0];
+    const ownerName = (state && state.profile && state.profile.userProfile && state.profile.userProfile.fullName)
+      || (state && state.profile && state.profile.projectMeta && state.profile.projectMeta.ownerName)
+      || "محمد أيت حمادي";
+
+    const criticalRowsHtml = (radar.soonDeplete.length > 0 ? radar.soonDeplete.slice(0, 5) : items.slice().sort((a, b) => sanitize(a.stock) - sanitize(b.stock)).slice(0, 5).map(i => ({ name: i.name, stock: sanitize(i.stock), curQ: 0, daysLeft: i.stock === 0 ? 0 : "—" })))
+      .map((r, i) => `
+        <tr>
+          <td style="text-align:center;width:6%;" class="tabular-nums">${i + 1}</td>
+          <td style="text-align:right;font-weight:700;"><span dir="auto">${escapeHtml(r.name)}</span></td>
+          <td style="text-align:center;width:14%;" class="tabular-nums">${r.stock}</td>
+          <td style="text-align:center;width:16%;" class="tabular-nums">${r.curQ || "—"}</td>
+          <td style="text-align:center;width:18%;font-weight:800;" class="tabular-nums">${r.daysLeft === 0 ? "نفد (0)" : (typeof r.daysLeft === "number" ? `${r.daysLeft} يوم` : "—")}</td>
+        </tr>
+      `).join("");
+
+    const entitiesRowsHtml = top5Entities.map((e, i) => {
+      const pctLabel = e.diffPct === null ? "جديد" : `${e.diffPct >= 0 ? "+" : ""}${e.diffPct}%`;
+      return `
+        <tr>
+          <td style="text-align:center;width:6%;" class="tabular-nums">${i + 1}</td>
+          <td style="text-align:right;font-weight:700;">${escapeHtml(e.ent)}</td>
+          <td style="text-align:center;width:16%;" class="tabular-nums">${e.prevAvg}</td>
+          <td style="text-align:center;width:16%;font-weight:800;" class="tabular-nums">${e.curQ}</td>
+          <td style="text-align:center;width:16%;font-weight:800;" dir="ltr">${pctLabel}</td>
+        </tr>
+      `;
+    }).join("") || '<tr><td colspan="5" style="text-align:center;">لا توجد بيانات كافية</td></tr>';
+
+    const procRowsHtml = top5Procurement.map((p, i) => `
+      <tr>
+        <td style="text-align:center;width:6%;" class="tabular-nums">${i + 1}</td>
+        <td style="text-align:right;font-weight:700;"><span dir="auto">${escapeHtml(p.name)}</span></td>
+        <td style="text-align:center;width:18%;" class="tabular-nums">${p.stock}</td>
+        <td style="text-align:center;width:20%;font-weight:900;color:#0f4c81;" class="tabular-nums">${p.need}</td>
+      </tr>
+    `).join("") || '<tr><td colspan="4" style="text-align:center;">المخزون الحالي يغطي الاحتياج المسجل</td></tr>';
+
+    const briefHtml = `
+      <div class="exec-brief-a4">
+        <div style="text-align: center; margin-bottom: 6px;">
+          <img src="${headerSrc}" onerror="if(this.src!==window.FALLBACK_EN_TETE_B64)this.src=window.FALLBACK_EN_TETE_B64;" style="width: 100%; max-height: 82px; object-fit: contain;" alt="ترويسة رسمية" />
+        </div>
+        <div style="border: 2px solid #0f172a; background: #f8fafc; padding: 6px 10px; text-align: center; margin-bottom: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+          <div style="font-size: 12.5pt; font-weight: 900; color: #0f172a;">الخلاصة الإدارية التنفيذية لوضعية المخزون والتوزيع — سنة ${radar.curYear}</div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #334155;">المديرية الإقليمية للعدل بسطات &nbsp;|&nbsp; تاريخ الإصدار: <span dir="ltr" style="unicode-bidi: isolate; display: inline-block;">${todayIso}</span></div>
+        </div>
+
+        <div class="exec-brief-kpi-row">
+          <div class="exec-brief-kpi">
+            <div class="exec-brief-kpi-val">${totalStockUnits}</div>
+            <div class="exec-brief-kpi-lbl">إجمالي الرصيد (${items.length} مادة)</div>
+          </div>
+          <div class="exec-brief-kpi">
+            <div class="exec-brief-kpi-val">${curYearPieces}</div>
+            <div class="exec-brief-kpi-lbl">الموزع بـ ${radar.curYear} (${curYearTxs.length} عملية)</div>
+          </div>
+          <div class="exec-brief-kpi">
+            <div class="exec-brief-kpi-val">${activeEntitiesCount}</div>
+            <div class="exec-brief-kpi-lbl">الجهات المستفيدة النشطة</div>
+          </div>
+          <div class="exec-brief-kpi">
+            <div class="exec-brief-kpi-val" style="color: ${radar.soonDeplete.length > 0 ? "#dc2626" : "#059669"} !important;">${radar.soonDeplete.length}</div>
+            <div class="exec-brief-kpi-lbl">مواد مهددة (&lt; 30 يوماً)</div>
+          </div>
+        </div>
+
+        <div class="exec-brief-sec-title">1. أهم 5 مواد حرجة / مهددة بالنفاد قريباً</div>
+        <table class="exec-brief-table">
+          <thead><tr><th>#</th><th>المادة والمواصفات</th><th>الرصيد الحالي</th><th>سحب ${radar.curYear}</th><th>التغطية المقدرة</th></tr></thead>
+          <tbody>${criticalRowsHtml}</tbody>
+        </table>
+
+        <div class="exec-brief-sec-title">2. أعلى 5 جهات استهلاكاً مقارنة بالمعدل السنوي السابق</div>
+        <table class="exec-brief-table">
+          <thead><tr><th>#</th><th>الجهة المستفيدة</th><th>المعدل السابق</th><th>استهلاك ${radar.curYear}</th><th>التطور</th></tr></thead>
+          <tbody>${entitiesRowsHtml}</tbody>
+        </table>
+
+        <div class="exec-brief-sec-title">3. خلاصة أولويات الصفقة السنوية المقترحة (إجمالي الاحتياج الصافي: ${totalProposedPurchase} وحدة)</div>
+        <table class="exec-brief-table">
+          <thead><tr><th>#</th><th>المادة ذات الأولوية</th><th>الرصيد المتوفر</th><th>الكمية المقترحة للشراء</th></tr></thead>
+          <tbody>${procRowsHtml}</tbody>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; padding-top: 8px; border-top: 1px solid #cbd5e1; font-size: 8.5pt;">
+          <div>إعداد المسؤول عن المخزون: <strong>${escapeHtml(ownerName)}</strong></div>
+          <div>تأشيرة المسؤول الإداري: ...............................</div>
+        </div>
+        <div style="text-align: center; margin-top: 8px;">
+          <img src="${footerSrc}" onerror="if(this.src!==window.FALLBACK_EN_PIED_B64)this.src=window.FALLBACK_EN_PIED_B64;" style="width: 100%; max-height: 52px; object-fit: contain;" alt="تذييل رسمي" />
+        </div>
+      </div>
+    `;
+
+    if (typeof openDocPreviewModal === "function") {
+      openDocPreviewModal(`الخلاصة الإدارية في صفحة واحدة (A4) — ${todayIso}`, briefHtml);
+    }
+  }
+  window.openExecutiveBriefA4Modal = openExecutiveBriefA4Modal;
+
+  /* ------------------------------------------------------------------------
+     6. NON-INTRUSIVE HOOKS INTO EXISTING LIFECYCLE FUNCTIONS
+  ------------------------------------------------------------------------ */
+  if (typeof renderCartTable === "function") {
+    const _origRenderCartPolish = renderCartTable;
+    renderCartTable = function() {
+      const res = _origRenderCartPolish.apply(this, arguments);
+      refreshAllSmartDistributionHelpers();
+      return res;
+    };
+    window.renderCartTable = renderCartTable;
+  }
+
+  if (typeof switchTab === "function") {
+    const _origSwitchTabPolish = switchTab;
+    switchTab = function(viewId) {
+      const res = _origSwitchTabPolish.apply(this, arguments);
+      try { updateFloatingCartDock(); } catch (e) {}
+      try { enhanceAllSearchInputsWithClearBtn(); } catch (e) {}
+      if (viewId === "ai-insights-view") {
+        setTimeout(() => { try { renderSmartRiskRadar(); } catch (e) {} }, 80);
+      } else if (viewId === "issuance-view") {
+        setTimeout(() => refreshAllSmartDistributionHelpers(), 60);
+      }
+      return res;
+    };
+    window.switchTab = switchTab;
+  }
+
+  ["onDestinationChanged", "onRecipientChanged", "onCollectiveEntityChange", "onCollectiveCustomEntityInput", "setIssuanceMode"].forEach(fnName => {
+    if (typeof window[fnName] === "function") {
+      const orig = window[fnName];
+      window[fnName] = function() {
+        const r = orig.apply(this, arguments);
+        setTimeout(() => refreshAllSmartDistributionHelpers(), 20);
+        return r;
+      };
+    }
+  });
+
+  if (typeof onAiFilterChanged === "function") {
+    const _origAiFilterPolish = onAiFilterChanged;
+    onAiFilterChanged = function() {
+      const r = _origAiFilterPolish.apply(this, arguments);
+      try { renderSmartRiskRadar(); } catch (e) {}
+      return r;
+    };
+    window.onAiFilterChanged = onAiFilterChanged;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      try { enhanceAllSearchInputsWithClearBtn(); } catch (e) {}
+      try { updateFloatingCartDock(); } catch (e) {}
+      try { renderSmartRiskRadar(); } catch (e) {}
+      const custInp = document.getElementById("custom-recipient-input");
+      if (custInp && !custInp.dataset.smartBound) {
+        custInp.dataset.smartBound = "1";
+        custInp.addEventListener("input", () => refreshAllSmartDistributionHelpers());
+      }
+    }, 650);
   });
 })();
 </script>
