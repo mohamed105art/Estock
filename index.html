@@ -1354,7 +1354,7 @@ display: none;
 }
 .grid-2 {
 display: grid;
-grid-template-columns: 1fr 1fr;
+grid-template-columns: repeat(2, minmax(0, 1fr));
 gap: 12px;
 }
 @media (max-width: 640px) {
@@ -1796,8 +1796,12 @@ border-bottom: 1px solid var(--border-subtle) !important;
 }
 .group-header-inner {
 display: flex;
+flex-wrap: wrap;
 align-items: center;
-gap: 10px;
+gap: 6px 8px;
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
 }
 /* ==========================================================================
 12. النوافذ المنبثقة والإشعارات (Modals & Toast)
@@ -7766,7 +7770,7 @@ table.bulk-matrix-table td,
   height: auto !important;
 }
 
-/* Single-line discipline for interactive controls, badges, dates & counts */
+/* Single-line discipline for atomic short interactive controls, badges, dates & counts */
 .btn,
 .btn-sm,
 .btn-icon,
@@ -7776,8 +7780,7 @@ table.bulk-matrix-table td,
 .ai-subtab-btn,
 .v10-tx-time-pill,
 .rank-badge,
-.bidi-nowrap,
-.col-compact {
+.bidi-nowrap {
   white-space: nowrap !important;
   flex-shrink: 0;
 }
@@ -7800,8 +7803,12 @@ table.bulk-matrix-table td,
 /* Select dropdown arrow clearance & dark-mode legibility */
 select.form-control {
   padding-inline-start: 12px !important;
-  padding-inline-end: 34px !important;
+  padding-inline-end: 36px !important;
   text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 [data-theme="dark"] select.form-control,
 [data-theme="dark"] select.form-control option {
@@ -7822,8 +7829,9 @@ select.form-control {
   display: inline-block;
   text-align: left;
   max-width: 100%;
-  overflow-wrap: break-word;
-  word-break: normal;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
 }
 .rank-badge {
   display: inline-flex;
@@ -7839,26 +7847,54 @@ select.form-control {
   background: rgba(56, 189, 248, 0.14);
   color: #38bdf8;
   border: 1px solid rgba(56, 189, 248, 0.3);
+  flex-shrink: 0 !important;
 }
 .rank-item-row {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
   background: var(--bg-muted);
   border-radius: 10px;
   padding: 10px 12px;
   border: 1px solid var(--border-subtle);
-  height: auto;
+  height: auto !important;
+  max-height: none !important;
   min-height: 0;
-  overflow: visible;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
 }
 .rank-item-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.rank-item-head .bidi-tech-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  line-height: 1.4;
+  text-align: right;
+}
+.rank-item-meta-row {
+  display: flex;
   flex-wrap: wrap;
-  margin-bottom: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* 3. Scrollable Tab Pills with Clean Edge Fade (No Harsh Clipping) */
@@ -9233,6 +9269,456 @@ html, body {
     margin: 0 !important;
     background: #ffffff !important;
     color: #000000 !important;
+  }
+}
+
+/* ============================================================================
+   SURGICAL MOBILE LAYOUT FIX & GLOBAL OVERFLOW GUARDRAILS (<= 768px)
+   ============================================================================ */
+.ai-quick-ben-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#ai-section-recommendations .card,
+#ai-recom-urgent-list,
+#ai-recom-dormant-list,
+#ai-recom-guidelines-list {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#ai-recom-guidelines-list {
+  padding-bottom: 16px !important;
+}
+#ai-recom-urgent-list > div,
+#ai-recom-dormant-list > div,
+#ai-recom-guidelines-list > div {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Never trap horizontal scroll on non-card tables or horizontal pill strips */
+.table-scroll-wrapper:not(:has(> table.mobile-card-table)),
+.table-responsive:not(:has(> table.mobile-card-table)),
+.tab-pills-nav {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+}
+
+@media (max-width: 768px) {
+  /* 1. Beat legacy .table-scroll-wrapper table.data-table { min-width: 580px !important } specificity */
+  .table-scroll-wrapper > table.data-table.mobile-card-table,
+  .table-responsive > table.data-table.mobile-card-table,
+  .table-scroll-wrapper table.data-table.mobile-card-table,
+  .table-responsive table.data-table.mobile-card-table,
+  table.data-table.mobile-card-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Global Grid/Flex Blowout Guardrails */
+  .card,
+  .ai-card,
+  .ai-sub-section,
+  #ai-entities-patterns-grid,
+  #ai-section-recommendations > div,
+  table.data-table.mobile-card-table tbody,
+  table.data-table.mobile-card-table tbody tr,
+  table.data-table.mobile-card-table tbody td {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Prevent minmax(320px, 1fr) from exceeding 375px phone container width */
+  #ai-entities-patterns-grid,
+  #ai-section-recommendations > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Guarantee min-width: 0 on flex/grid direct children inside cards */
+  .card > *,
+  .ai-sub-section > *,
+  .rank-item-row > *,
+  table.data-table.mobile-card-table tbody tr > td > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Strict 2-column minmax(0, 1fr) mobile card grid */
+  table.data-table.mobile-card-table tbody tr:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row):not(:has(> td[colspan])) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: dense !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* 3. Override legacy .data-table td { white-space: nowrap !important } on mobile cards */
+  table.data-table.mobile-card-table tbody td,
+  table.data-table.mobile-card-table tbody td.tabular-nums,
+  table.data-table.mobile-card-table tbody td.col-compact,
+  table.data-table.mobile-card-table tbody td:first-child,
+  #inventory-view table.data-table.mobile-card-table td,
+  #settings-pane-items table.data-table.mobile-card-table td {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Technical names, descriptions, and card header cells wrap cleanly inside 100% width */
+  .bidi-tech-name,
+  table.data-table.mobile-card-table tbody td.sticky-id-col.m-col-full,
+  table.data-table.mobile-card-table tbody td.sticky-id-col.m-col-full *,
+  table.data-table.mobile-card-table tbody td strong.inventory-item-name,
+  table.data-table.mobile-card-table tbody td .inventory-item-name {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Allow compound trajectory/status pills inside mobile cards to wrap smoothly instead of clipping left */
+  table.data-table.mobile-card-table tbody td .bidi-nowrap,
+  table.data-table.mobile-card-table tbody td .badge {
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    overflow-wrap: break-word !important;
+    max-width: 100% !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Give compound trajectory & activity status cells full width inside #ai-beneficiary-items-table cards */
+  #ai-beneficiary-items-table.mobile-card-table tbody tr > td:nth-child(4),
+  #ai-beneficiary-items-table.mobile-card-table tbody tr > td:nth-child(6) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #ai-beneficiary-items-table.mobile-card-table tbody tr > td:nth-child(2) > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Forecast matrix category group header: never clip left totals */
+  table.data-table.mobile-card-table tbody tr.ai-forecast-category-header td {
+    white-space: normal !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  table.data-table.mobile-card-table tbody tr.ai-forecast-category-header td > div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  table.data-table.mobile-card-table tbody tr.ai-forecast-category-header td > div > div {
+    flex-wrap: wrap !important;
+    gap: 6px 10px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Forecast matrix action buttons stay contained within card width */
+  #ai-forecast-table.mobile-card-table tbody tr > td.m-col-actions .btn {
+    max-width: 100% !important;
+    white-space: normal !important;
+    height: auto !important;
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 4. Quick Beneficiary Access: Smooth Horizontal Chip Strip on Mobile */
+  .ai-quick-ben-strip {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 8px !important;
+    padding: 2px 0 8px 0 !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    scrollbar-width: thin;
+  }
+  .ai-quick-ben-strip .ai-quick-ben-pill {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 82vw !important;
+    min-height: 38px !important;
+    padding: 6px 11px !important;
+    white-space: nowrap !important;
+  }
+  .ai-quick-ben-strip .ai-quick-ben-pill .ben-pill-name {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 56vw;
+  }
+
+  /* Comfortable select dropdown typography & arrow clearance on mobile */
+  select.form-control {
+    font-size: 0.79rem !important;
+    padding-inline-start: 10px !important;
+    padding-inline-end: 34px !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+
+  /* Search input containers scale cleanly to 100% on mobile */
+  #ai-forecast-search,
+  #ai-entities-patterns-grid input.form-control {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ============================================================================
+   INVENTORY CATEGORY COLLAPSE FIX + FAST MOBILE STOCK EDITING
+   ============================================================================ */
+/* 1. Global Highest-Priority Hidden/Collapsed Table Row Override (All Viewports) */
+tbody tr[style*="display: none"],
+tbody tr[style*="display:none"],
+tbody tr[hidden],
+tbody tr.hidden,
+tbody tr.cat-collapsed,
+tbody tr.is-collapsed,
+tbody tr.collapsed:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row),
+table.data-table tbody tr[style*="display: none"],
+table.data-table tbody tr[style*="display:none"],
+table.data-table tbody tr[hidden],
+table.data-table tbody tr.hidden,
+table.data-table tbody tr.cat-collapsed,
+table.data-table tbody tr.is-collapsed,
+table.data-table tbody tr.collapsed:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row),
+table.data-table.mobile-card-table tbody tr[style*="display: none"],
+table.data-table.mobile-card-table tbody tr[style*="display:none"],
+table.data-table.mobile-card-table tbody tr[hidden],
+table.data-table.mobile-card-table tbody tr.hidden,
+table.data-table.mobile-card-table tbody tr.cat-collapsed,
+table.data-table.mobile-card-table tbody tr.is-collapsed,
+table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row) {
+  display: none !important;
+}
+
+/* 2. Inventory Primary Search Row, Collapsible Mobile Filter Drawer & Quick Category Bar */
+.inv-search-primary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.inv-search-primary-row .inv-search-box-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.inv-adv-toggle-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.inv-adv-filters-drawer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.inv-cat-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+.inv-cat-controls-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.inv-cat-controls-summary {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* 3. Prominent Stock Quantity Pill & Clean Wrapping Last-Distribution Note */
+.inv-stock-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 54px;
+  min-height: 32px;
+  padding: 3px 11px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.inv-stock-pill:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.inv-stock-pill.is-critical {
+  background: rgba(239, 68, 68, 0.13);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #ef4444;
+}
+.inv-stock-pill.is-normal {
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #f59e0b;
+}
+.inv-stock-pill.is-abundant {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: #10b981;
+}
+.v82-item-last-dist-chip {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-top: 5px !important;
+  font-size: 0.72rem !important;
+  line-height: 1.45 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  max-width: 100% !important;
+}
+.inv-edit-btn-label {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Re-assert collapsed row hiding after mobile-card-table grid rules */
+  table.data-table.mobile-card-table tbody tr[style*="display: none"],
+  table.data-table.mobile-card-table tbody tr[style*="display:none"],
+  table.data-table.mobile-card-table tbody tr[hidden],
+  table.data-table.mobile-card-table tbody tr.hidden,
+  table.data-table.mobile-card-table tbody tr.cat-collapsed,
+  table.data-table.mobile-card-table tbody tr.is-collapsed,
+  table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row) {
+    display: none !important;
+  }
+
+  .inv-search-primary-row {
+    flex-wrap: wrap;
+  }
+  .inv-search-primary-row .inv-search-box-wrap {
+    flex: 1 1 100%;
+  }
+  .inv-adv-toggle-btn {
+    display: inline-flex !important;
+    width: 100%;
+  }
+  .inv-adv-filters-drawer {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .inv-adv-filters-drawer.is-collapsed-mobile {
+    display: none !important;
+  }
+  .inv-cat-controls-bar {
+    padding: 8px;
+  }
+  .inv-cat-controls-actions {
+    width: 100%;
+  }
+  .inv-cat-controls-actions .btn {
+    flex: 1 1 auto;
+    min-height: 38px;
+    font-size: 0.76rem;
+  }
+
+  /* Category Header: full wrap with zero left clipping */
+  #inventory-main-table.mobile-card-table tbody tr.inventory-group-header td {
+    white-space: normal !important;
+    overflow: visible !important;
+    max-width: 100% !important;
+  }
+  #inventory-main-table.mobile-card-table tbody tr.inventory-group-header .group-header-inner {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #inventory-main-table.mobile-card-table tbody tr.inventory-group-header .inv-cat-toggle-hint {
+    margin-right: auto;
+    font-size: 0.72rem;
+  }
+
+  /* Mobile Inventory Card: highlight stock pill & clear >= 40px action buttons */
+  #inventory-main-table.mobile-card-table tbody tr > td[data-label="الرصيد بالنظام"] {
+    align-items: flex-start !important;
+  }
+  #inventory-main-table.mobile-card-table .inv-stock-pill {
+    min-height: 38px;
+    padding: 5px 14px;
+    font-size: 1.05rem;
+  }
+  #inventory-main-table.mobile-card-table tbody tr > td.m-col-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  #inventory-main-table.mobile-card-table tbody tr > td.m-col-actions .v82-btn-item-dist-history,
+  #inventory-main-table.mobile-card-table tbody tr > td.m-col-actions .square-action-btn {
+    flex: 1 1 auto;
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    margin-left: 0 !important;
+    width: auto !important;
+  }
+  #inventory-main-table.mobile-card-table .inv-edit-btn-label {
+    display: inline !important;
+    font-size: 0.76rem;
+    font-weight: 700;
   }
 }
 </style>
@@ -10637,19 +11123,26 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </div>
 </div>
 <div class="inventory-filters-container">
-<div class="inventory-filter-grid">
-<div class="form-group" style="margin-bottom: 0;">
-<label class="form-label" style="font-size: 0.78rem; margin-bottom: 4px;">البحث في المخزون</label>
+<div class="inv-search-primary-row">
+<div class="form-group inv-search-box-wrap" style="margin-bottom: 0;">
+<label class="form-label" for="inventory-search-input" style="font-size: 0.78rem; margin-bottom: 4px;">البحث في المخزون</label>
 <input type="text" id="inventory-search-input" class="form-control" placeholder="ابحث باسم المادة أو الصنف..." oninput="window.__debouncedUiCall('inventorySearch', renderInventoryTable, 150)" />
 </div>
+<button type="button" id="btn-toggle-inv-adv-filters" class="btn btn-outline btn-sm inv-adv-toggle-btn" onclick="toggleInventoryAdvFiltersMobile()" aria-expanded="false">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+<span>فلاتر متقدمة</span>
+<span id="inv-adv-filter-count" class="badge badge-primary tabular-nums" style="display: none; font-size: 0.68rem; padding: 1px 6px;">0</span>
+</button>
+</div>
+<div id="inv-adv-filters-drawer" class="inventory-filter-grid inv-adv-filters-drawer is-collapsed-mobile">
 <div class="form-group" style="margin-bottom: 0;">
-<label class="form-label" style="font-size: 0.78rem; margin-bottom: 4px;">تصفية بالصنف</label>
+<label class="form-label" for="inventory-cat-filter" style="font-size: 0.78rem; margin-bottom: 4px;">تصفية بالصنف</label>
 <select id="inventory-cat-filter" class="form-control" onchange="renderInventoryTable()">
 <option value="">كافة الأصناف</option>
 </select>
 </div>
 <div class="form-group" style="margin-bottom: 0;">
-<label class="form-label" style="font-size: 0.78rem; margin-bottom: 4px;">مستوى التوفر (حسب كل مادة)</label>
+<label class="form-label" for="inventory-status-filter" style="font-size: 0.78rem; margin-bottom: 4px;">مستوى التوفر (حسب كل مادة)</label>
 <select id="inventory-status-filter" class="form-control" onchange="renderInventoryTable()">
 <option value="">كافة مستويات التوفر</option>
 <option value="critical">مستوى حرج</option>
@@ -10657,7 +11150,7 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </select>
 </div>
 <div class="form-group" style="margin-bottom: 0;">
-<label class="form-label" style="font-size: 0.78rem; margin-bottom: 4px;">النتائج المعروضة</label>
+<label class="form-label" for="inventory-limit-filter" style="font-size: 0.78rem; margin-bottom: 4px;">النتائج المعروضة</label>
 <select id="inventory-limit-filter" class="form-control" onchange="renderInventoryTable()">
 <option value="all" selected>كافة المواد</option>
 <option value="10">10 مواد</option>
@@ -10666,6 +11159,19 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </select>
 </div>
 </div>
+</div>
+<div class="inv-cat-controls-bar" id="inv-cat-controls-bar">
+<div class="inv-cat-controls-actions">
+<button type="button" class="btn btn-outline btn-sm" onclick="collapseAllInventoryCategories()" title="طي كافة الأصناف لعرض العناوين فقط">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+<span>طي كافة الأصناف</span>
+</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="expandAllInventoryCategories()" title="توسيع كافة الأصناف لعرض جميع المواد">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+<span>توسيع كافة الأصناف</span>
+</button>
+</div>
+<span id="inv-cat-controls-summary" class="inv-cat-controls-summary tabular-nums"></span>
 </div>
 <div class="table-scroll-wrapper">
 <table class="data-table mobile-card-table sticky-first-col" id="inventory-main-table">
@@ -11014,7 +11520,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <h3 class="card-title" style="font-size: 1.05rem;">مصفوفة سرعة النضوب ومؤشرات الأيام المتبقية قبل النفاد</h3>
 <div class="card-subtitle">حساب معدل الاستهلاك اليومي والتنبؤ بعدد الأيام المتبقية حتى نفاد الرصيد وفقاً لنشاط التوزيع الفعلي</div>
 </div>
-<div style="width: 240px;">
+<div style="width: 100%; max-width: 260px;">
 <input type="text" id="ai-forecast-search" class="form-control" placeholder="بحث سريع في المواد..." oninput="window.__debouncedUiCall('aiForecastSearch', renderAiForecastTable, 160)" style="height: 32px; font-size: 0.8rem;" />
 </div>
 </div>
@@ -11044,12 +11550,12 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <h3 class="card-title" style="font-size: 1.05rem;">تحليل سلوك ونمط السحب لدى الجهات والمستفيدين</h3>
 <div class="card-subtitle">كشف المؤشرات غير النمطية (طفرات سحب مفاجئة، جهات مستقرة، أو جهات خاملة) مقارنة بالمتوسط العام</div>
 </div>
-<div id="ai-entities-patterns-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 10px;">
+<div id="ai-entities-patterns-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; margin-top: 10px;">
 </div>
 </div>
 </div>
 <div id="ai-section-recommendations" class="ai-sub-section" style="display: none;">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px;">
 <div class="card" style="border-right: 4px solid #ef4444;">
 <div class="card-header" style="margin-bottom: 8px;">
 <h3 class="card-title" style="font-size: 0.98rem; color: #ef4444; display: flex; align-items: center; gap: 6px;">
@@ -16167,11 +16673,18 @@ let rowIdx = 1;
 if (!state.expandedInventoryCategories) {
 state.expandedInventoryCategories = {};
 }
-const hasActiveSearchOrFilter = Boolean(search || catFilter || (statusFilter && statusFilter !== 'all'));
-for (const catName in grouped) {
+const devFilterVal = document.getElementById('inventory-device-filter')?.value || '';
+const hasActiveSearchOrFilter = Boolean(search || catFilter || devFilterVal || (statusFilter && statusFilter !== 'all'));
+const catNamesList = Object.keys(grouped);
+const summaryBarEl = document.getElementById('inv-cat-controls-summary');
+if (summaryBarEl) {
+const grandStock = filtered.reduce((acc, it) => acc + Math.max(0, sanitize(it.stock)), 0);
+summaryBarEl.textContent = `${catNamesList.length} أصناف • ${filtered.length} مادة • ${grandStock} وحدة`;
+}
+for (const catName of catNamesList) {
 const itemsInGroup = grouped[catName];
 const isExpanded = hasActiveSearchOrFilter || Boolean(state.expandedInventoryCategories[catName]);
-const totalCatStock = itemsInGroup.reduce((acc, it) => acc + sanitize(it.stock), 0);
+const totalCatStock = itemsInGroup.reduce((acc, it) => acc + Math.max(0, sanitize(it.stock)), 0);
 const catAttrEsc = escapeHtml(catName);
 html += `
 <tr class="inventory-group-header ${isExpanded ? 'expanded' : 'collapsed'}"
@@ -16181,10 +16694,10 @@ title="انقر لفتح أو طي مواد صنف: ${catAttrEsc}">
 <td colspan="6">
 <div class="group-header-inner">
 <span class="inv-cat-chevron" aria-hidden="true">▼</span>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-<strong style="font-size: 0.95rem;">الصنف: ${catAttrEsc}</strong>
-<span class="badge badge-subtle">(${itemsInGroup.length} مادة — الرصيد: ${totalCatStock})</span>
-<span style="margin-right: auto; font-size: 0.75rem; font-weight: 600; color: var(--text-muted);" class="inv-cat-toggle-hint">${isExpanded ? 'إخفاء المواد ▲' : 'عرض المواد ▼'}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+<strong style="font-size: 0.92rem;">الصنف: ${catAttrEsc}</strong>
+<span class="badge badge-subtle tabular-nums" style="font-size: 0.72rem;">(${itemsInGroup.length} مادة • ${totalCatStock} وحدة)</span>
+<span style="margin-right: auto; font-size: 0.74rem; font-weight: 600; color: var(--text-muted);" class="inv-cat-toggle-hint">${isExpanded ? 'إخفاء المواد ▲' : 'عرض المواد ▼'}</span>
 </div>
 </td>
 </tr>
@@ -16195,23 +16708,35 @@ const cMin = getItemCriticalThreshold(item);
 const aMin = getItemAbundantThreshold(item);
 const level = getItemAvailabilityLevel(item);
 let rowStatusClass = 'inv-row-abundant';
+let stockPillState = 'is-abundant';
 let statusBadge = `<span class="badge badge-success">متوفر</span>`;
 if (level === 'critical') {
 rowStatusClass = 'inv-row-critical';
+stockPillState = 'is-critical';
 statusBadge = `<span class="badge badge-danger">حرج</span>`;
+} else if (level === 'limited') {
+rowStatusClass = 'inv-row-limited';
+stockPillState = 'is-normal';
+statusBadge = `<span class="badge badge-warning">عادي</span>`;
 }
 const fullNameEsc = escapeHtml(item.name);
 const smartDisplayHtml = formatItemDisplayHtml(item.name);
 html += `
-<tr class="inventory-cat-item-row ${rowStatusClass}" data-parent-cat="${catAttrEsc}" style="${isExpanded ? '' : 'display: none;'}">
+<tr class="inventory-cat-item-row ${rowStatusClass}${isExpanded ? '' : ' cat-collapsed'}" data-parent-cat="${catAttrEsc}" ${isExpanded ? '' : 'hidden'} style="${isExpanded ? '' : 'display: none;'}">
 <td class="col-compact m-col-hide tabular-nums" style="text-align: center; font-size: 0.75rem;">${rowIdx++}</td>
 <td class="sticky-id-col m-col-full" data-label="بيان المادة والمواصفات"><strong class="inventory-item-name bidi-tech-name" onclick="openEditItemModal('${item.id}')" title="${fullNameEsc} (انقر لتعديل المادة وتخصيص حد الوفرة والندرة)">${smartDisplayHtml}</strong></td>
 <td class="col-compact" data-label="الصنف"><span class="badge badge-subtle inventory-item-cat">${escapeHtml(item.category)}</span></td>
-<td class="col-compact" data-label="الرصيد بالنظام" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.92rem;">${itemStock}</strong></td>
+<td class="col-compact" data-label="الرصيد بالنظام" style="text-align: center;">
+<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${item.id}')" title="الرصيد الحالي (${itemStock} وحدة) — انقر لتعديل الكمية بسرعة">
+<span>${itemStock}</span>
+<span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">وحدة</span>
+</button>
+</td>
 <td class="col-compact" data-label="مستوى التوفر" style="text-align: center;">${statusBadge}</td>
 <td class="col-compact m-col-actions" style="text-align: center;">
-<button class="btn-icon square-action-btn" onclick="openEditItemModal('${item.id}')" title="تعديل المادة" aria-label="تعديل المادة">
+<button type="button" class="btn-icon square-action-btn" onclick="openEditItemModal('${item.id}')" title="تعديل المادة والكمية" aria-label="تعديل المادة والكمية">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+<span class="inv-edit-btn-label">تعديل الكمية</span>
 </button>
 </td>
 </tr>
@@ -16219,6 +16744,7 @@ html += `
 });
 }
 tbody.innerHTML = html;
+if (typeof updateInventoryAdvFilterBadge === 'function') updateInventoryAdvFilterBadge();
 }
 function toggleInventoryCategoryGroup(catName) {
 if (!catName) return;
@@ -16242,10 +16768,72 @@ if (hintEl) hintEl.textContent = nextExpanded ? 'إخفاء المواد ▲' : 
 }
 tbody.querySelectorAll('tr.inventory-cat-item-row').forEach(row => {
 if (row.getAttribute('data-parent-cat') === catName) {
+row.classList.toggle('cat-collapsed', !nextExpanded);
+row.hidden = !nextExpanded;
 row.style.display = nextExpanded ? '' : 'none';
 }
 });
 }
+function collapseAllInventoryCategories() {
+if (!state.expandedInventoryCategories) state.expandedInventoryCategories = {};
+const tbody = document.getElementById('inventory-table-body');
+if (!tbody) return;
+tbody.querySelectorAll('tr.inventory-group-header').forEach(tr => {
+const cat = tr.getAttribute('data-cat-name');
+if (cat) state.expandedInventoryCategories[cat] = false;
+tr.classList.remove('expanded');
+tr.classList.add('collapsed');
+const hintEl = tr.querySelector('.inv-cat-toggle-hint');
+if (hintEl) hintEl.textContent = 'عرض المواد ▼';
+});
+tbody.querySelectorAll('tr.inventory-cat-item-row').forEach(row => {
+row.classList.add('cat-collapsed');
+row.hidden = true;
+row.style.display = 'none';
+});
+}
+function expandAllInventoryCategories() {
+if (!state.expandedInventoryCategories) state.expandedInventoryCategories = {};
+const tbody = document.getElementById('inventory-table-body');
+if (!tbody) return;
+tbody.querySelectorAll('tr.inventory-group-header').forEach(tr => {
+const cat = tr.getAttribute('data-cat-name');
+if (cat) state.expandedInventoryCategories[cat] = true;
+tr.classList.add('expanded');
+tr.classList.remove('collapsed');
+const hintEl = tr.querySelector('.inv-cat-toggle-hint');
+if (hintEl) hintEl.textContent = 'إخفاء المواد ▲';
+});
+tbody.querySelectorAll('tr.inventory-cat-item-row').forEach(row => {
+row.classList.remove('cat-collapsed');
+row.hidden = false;
+row.style.display = '';
+});
+}
+function toggleInventoryAdvFiltersMobile() {
+const drawer = document.getElementById('inv-adv-filters-drawer');
+const btn = document.getElementById('btn-toggle-inv-adv-filters');
+if (!drawer) return;
+const willOpen = drawer.classList.contains('is-collapsed-mobile');
+drawer.classList.toggle('is-collapsed-mobile', !willOpen);
+if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}
+function updateInventoryAdvFilterBadge() {
+const badge = document.getElementById('inv-adv-filter-count');
+if (!badge) return;
+let active = 0;
+if ((document.getElementById('inventory-cat-filter')?.value || '') !== '') active++;
+if ((document.getElementById('inventory-device-filter')?.value || '') !== '') active++;
+if ((document.getElementById('inventory-status-filter')?.value || '') !== '') active++;
+const lim = document.getElementById('inventory-limit-filter')?.value || 'all';
+if (lim !== 'all') active++;
+badge.textContent = String(active);
+badge.style.display = active > 0 ? 'inline-flex' : 'none';
+}
+window.collapseAllInventoryCategories = collapseAllInventoryCategories;
+window.expandAllInventoryCategories = expandAllInventoryCategories;
+window.toggleInventoryAdvFiltersMobile = toggleInventoryAdvFiltersMobile;
+window.updateInventoryAdvFilterBadge = updateInventoryAdvFilterBadge;
 function openNewAuditModal() {
 const dateEl = document.getElementById('audit-form-date');
 const auditorEl = document.getElementById('audit-form-auditor');
@@ -33358,20 +33946,20 @@ urgentList.innerHTML = `
 <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;">
 مواد مستمرة السحب حتى سنة 2026، مرتبة تنازلياً حسب الحصة السنوية المقترحة (باعتماد متوسط السنوات):
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-left:4px;">
+<div style="display:flex;flex-direction:column;gap:8px;height:auto;max-height:none;overflow:visible;">
 ${continuingItems.slice(0, 10).map((it, idx) => `
 <div class="rank-item-row" style="font-size: 0.78rem; direction: rtl; text-align: right;">
-<div style="flex: 1; min-width: 0; text-align: right;">
 <div class="rank-item-head">
 <span class="rank-badge">${idx + 1}</span>
-<span class="bidi-tech-name" style="color: var(--text-main); font-weight: 800; font-size: 0.83rem; line-height: 1.35;">${escapeHtml(it.shortRef || it.name)}</span>
+<span class="bidi-tech-name" style="color: var(--text-main); font-weight: 800; font-size: 0.83rem; line-height: 1.4;">${escapeHtml(it.shortRef || it.name)}</span>
 </div>
-<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+<div class="rank-item-meta-row">
+<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;">
 <span>المعدل السنوي: <strong class="tabular-nums" style="color: var(--text-main);">${it.avgAnnual}</strong></span>
 <span class="bidi-nowrap" style="font-weight: 600;">(24:${it.q2024} | 25:${it.q2025} | 26:${it.q2026})</span>
 </div>
-</div>
 <span class="badge badge-primary tabular-nums" style="font-size: 0.72rem; flex-shrink: 0; padding: 4px 9px; border-radius: 6px; font-weight: 800; white-space: nowrap;">حصة الصفقة: ${it.proposedQuota}</span>
+</div>
 </div>
 `).join("")}
 </div>
@@ -33384,45 +33972,45 @@ dormantList.innerHTML = `
 <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;">
 مواد كان عليها سحب في 2024/2025 لكنها <strong>لم تُطلب طيلة سنة 2026 (0 سحب حتى شهر 11)</strong>؛ تم تقليص حصتها إلى احتياط ضئيل أو صفر:
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;padding-left:4px;">
+<div style="display:flex;flex-direction:column;gap:8px;height:auto;max-height:none;overflow:visible;">
 ${stopped2026Items.map((it, idx) => {
 const lastDelSafe = escapeHtml(it.lastDeliveryShort).replace(/(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/g, '<span class="bidi-nowrap">$1</span>');
 return `
 <div class="rank-item-row" style="font-size: 0.78rem; direction: rtl; text-align: right;">
-<div style="flex: 1; min-width: 0; text-align: right;">
 <div class="rank-item-head">
 <span class="rank-badge" style="background: rgba(245, 158, 11, 0.14); color: #f59e0b; border-color: rgba(245, 158, 11, 0.35);">${idx + 1}</span>
-<span class="bidi-tech-name" style="color: var(--text-main); font-weight: 800; font-size: 0.83rem; line-height: 1.35;">${escapeHtml(it.shortRef || it.name)}</span>
+<span class="bidi-tech-name" style="color: var(--text-main); font-weight: 800; font-size: 0.83rem; line-height: 1.4;">${escapeHtml(it.shortRef || it.name)}</span>
 </div>
-<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+<div class="rank-item-meta-row">
+<div style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;">
 <span class="bidi-nowrap" style="font-weight: 600;">2024: ${it.q2024} | 2025: ${it.q2025} | 2026: 0</span>
 <span style="color: #f59e0b; font-weight: 600;">(${lastDelSafe})</span>
-</div>
 </div>
 <span class="badge ${it.proposedQuota === 0 ? "badge-subtle" : "badge-warning"} tabular-nums" style="font-size: 0.71rem; flex-shrink: 0; padding: 4px 9px; border-radius: 6px; font-weight: 800; white-space: nowrap;">
 ${it.proposedQuota === 0 ? "متوقف لسنتين (0)" : `احتياط: ${it.proposedQuota} (استفسار)`}
 </span>
 </div>
+</div>
 `;
 }).join("")}
 </div>
-<button type="button" class="btn btn-outline btn-sm" onclick="switchAiSubTab('forecast'); setAiForecastFilterMode('stopped2026');" style="margin-top:8px;font-size:0.76rem;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="switchAiSubTab('forecast'); setAiForecastFilterMode('stopped2026');" style="margin-top:8px;font-size:0.76rem;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;white-space:normal;line-height:1.35;padding:6px 10px;">
 <span>عرض كافة المواد المتوقفة في 2026 للتحقق من أجهزتها</span>
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 </button>
 `;
 }
 const topBen = analytics.beneficiariesSummary[0];
 guidelinesList.innerHTML = `
-<div style="font-size: 0.79rem; line-height: 1.55; display: flex; flex-direction: column; gap: 8px;">
-<div style="background: var(--bg-muted); padding: 8px 10px; border-radius: 8px; border-right: 3px solid #0284c7;">
+<div style="font-size: 0.79rem; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; height: auto; overflow: visible; padding-bottom: 16px;">
+<div style="background: var(--bg-muted); padding: 10px 12px; border-radius: 8px; border-right: 3px solid #0284c7; overflow-wrap: break-word;">
 <strong>1. قاعدة التوقف لسنتين متتاليتين (2025 و2026 = 0):</strong> كل مادة أو مستفيد انقطع سحبه لسنتين متتاليتين تُسند له حصة <strong>(0)</strong> تلقائياً لتأكيد انتهاء الحاجة إليها.
 </div>
-<div style="background: var(--bg-muted); padding: 8px 10px; border-radius: 8px; border-right: 3px solid #f59e0b;">
-<strong>2. قاعدة التوقف طيلة سنة 2026 (حتى شهر 11):</strong> توجد <strong>${analytics.stopped2026Count} مادة</strong> كانت تُستهلك في 2025 ولم يُطلب منها شيء في 2026 (مثل <code>SAMSUNG MLT-D203L</code> و<code>Clé USB 32 Go</code>)؛ خُفضت حصتها إلى <strong>10% كاحتياط ضئيل فقط</strong> مع التوصية بالاستفسار من المحاكم قبل الشراء.
+<div style="background: var(--bg-muted); padding: 10px 12px; border-radius: 8px; border-right: 3px solid #f59e0b; overflow-wrap: break-word;">
+<strong>2. قاعدة التوقف طيلة سنة 2026 (حتى شهر 11):</strong> توجد <strong>${analytics.stopped2026Count} مادة</strong> كانت تُستهلك في 2025 ولم يُطلب منها شيء في 2026 (مثل <code class="bidi-tech-name">SAMSUNG MLT-D203L</code> و<code class="bidi-tech-name">Clé USB 32 Go</code>)؛ خُفضت حصتها إلى <strong>10% كاحتياط ضئيل فقط</strong> مع التوصية بالاستفسار من المحاكم قبل الشراء.
 </div>
 ${topBen ? `
-<div style="background: var(--bg-muted); padding: 8px 10px; border-radius: 8px; border-right: 3px solid #10b981;">
+<div style="background: var(--bg-muted); padding: 10px 12px; border-radius: 8px; border-right: 3px solid #10b981; overflow-wrap: break-word;">
 <strong>3. التخطيط السنوي الموحد للمستفيدين:</strong> يتصدر المستفيد <strong>«${escapeHtml(topBen.label)}»</strong> القائمة بمعدل سنوي قدره <strong>${topBen.avgAnnual} وحدة/سنة</strong>، وتظهر جميع الجداول مرتبة تنازلياً من الحصة الأكبر إلى الصفر.
 </div>
 ` : ""}
@@ -35005,23 +35593,30 @@ if (filteredItems.length === 0) {
 tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">لا توجد مواد مرتبطة بهذا الجهاز</td></tr>`;
 } else {
 tbody.innerHTML = filteredItems.map((item, idx) => {
-const curStock = sanitize(item.stock);
+const curStock = Math.max(0, sanitize(item.stock));
 const cMin = getItemCriticalThreshold(item);
 const aMin = getItemAbundantThreshold(item);
 const level = getItemAvailabilityLevel(item);
+const stockPillState = level === 'critical' ? 'is-critical' : (level === 'good' ? 'is-abundant' : 'is-normal');
 const statusBadge = level === 'critical'
-? `<span class="badge badge-danger">رصيد حرج (&le; ${cMin})</span>`
-: (level === 'good' ? `<span class="badge badge-success">متوفر بوفرة (&gt; ${aMin})</span>` : `<span class="badge badge-warning">رصيد عادي</span>`);
+? `<span class="badge badge-danger">حرج (&le; ${cMin})</span>`
+: (level === 'good' ? `<span class="badge badge-success">متوفر (&gt; ${aMin})</span>` : `<span class="badge badge-warning">عادي</span>`);
 return `
 <tr>
-<td style="text-align:center;white-space:nowrap;" class="tabular-nums">${idx + 1}</td>
-<td style="min-width:410px;white-space:nowrap;"><strong class="inventory-item-name" onclick="openEditItemModal('${escapeHtml(item.id)}')" style="cursor:pointer;">${formatItemDisplayHtml(item)}</strong></td>
-<td style="min-width:150px;white-space:nowrap;"><span class="badge badge-subtle">${escapeHtml(item.category)}</span></td>
-<td style="text-align:center;white-space:nowrap;"><strong class="tabular-nums font-bold">${curStock}</strong></td>
-<td style="text-align:center;white-space:nowrap;">${statusBadge}</td>
-<td style="text-align:center;white-space:nowrap;">
-<button type="button" class="btn-icon" style="width:30px;height:30px;" onclick="openEditItemModal('${escapeHtml(item.id)}')" title="تعديل المادة">
+<td class="col-compact m-col-hide tabular-nums" style="text-align:center;">${idx + 1}</td>
+<td class="sticky-id-col m-col-full" data-label="بيان المادة والمواصفات"><strong class="inventory-item-name bidi-tech-name" onclick="openEditItemModal('${escapeHtml(item.id)}')" style="cursor:pointer;">${formatItemDisplayHtml(item)}</strong></td>
+<td class="col-compact" data-label="الصنف"><span class="badge badge-subtle">${escapeHtml(item.category)}</span></td>
+<td class="col-compact" data-label="الرصيد بالنظام" style="text-align:center;">
+<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${escapeHtml(item.id)}')" title="الرصيد الحالي (${curStock} وحدة) — انقر لتعديل الكمية بسرعة">
+<span>${curStock}</span>
+<span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">وحدة</span>
+</button>
+</td>
+<td class="col-compact" data-label="مستوى التوفر" style="text-align:center;">${statusBadge}</td>
+<td class="col-compact m-col-actions" style="text-align:center;">
+<button type="button" class="btn-icon square-action-btn" onclick="openEditItemModal('${escapeHtml(item.id)}')" title="تعديل المادة والكمية">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+<span class="inv-edit-btn-label">تعديل الكمية</span>
 </button>
 </td>
 </tr>
@@ -35030,6 +35625,7 @@ return `
 }
 }
 }
+if (typeof updateInventoryAdvFilterBadge === "function") updateInventoryAdvFilterBadge();
 };
 window.renderInventoryTable = renderInventoryTable;
 renderSettingsCatsTable = function() {
@@ -39881,15 +40477,15 @@ const catMargin = catRows.reduce((sum, r) => sum + (r.netPurchaseWithMargin || 0
 html += `
 <tr class="ai-forecast-category-header" onclick="toggleAiForecastCategory('${escapeHtml(cat)}')" style="cursor: pointer; background: var(--bg-surface); border-top: 2px solid var(--border-subtle); border-bottom: 1.5px solid var(--border-subtle); user-select: none;">
 <td colspan="7" style="padding: 10px 14px;">
-<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-<div style="display: flex; align-items: center; gap: 8px;">
-<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: var(--bg-muted); color: var(--text-main); transition: transform 0.2s ease; ${isOpen ? 'transform: rotate(0deg);' : 'transform: rotate(-90deg);'}">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; width: 100%; max-width: 100%; box-sizing: border-box;">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%;">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: var(--bg-muted); color: var(--text-main); flex-shrink: 0; transition: transform 0.2s ease; ${isOpen ? 'transform: rotate(0deg);' : 'transform: rotate(-90deg);'}">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
 </span>
-<strong style="font-size: 0.95rem; color: var(--text-main);">${escapeHtml(cat)}</strong>
+<strong style="font-size: 0.95rem; color: var(--text-main); overflow-wrap: break-word;">${escapeHtml(cat)}</strong>
 <span class="badge badge-subtle tabular-nums" style="font-size: 0.72rem; font-weight: 700;">${catRows.length} مادة</span>
 </div>
-<div style="display: flex; align-items: center; gap: 14px; font-size: 0.76rem; color: var(--text-muted);" class="tabular-nums">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.76rem; color: var(--text-muted); max-width: 100%; min-width: 0;" class="tabular-nums">
 <span>إجمالي المخزن: <strong style="color: var(--text-main);">${catStock}</strong></span>
 <span>الرقم الثابت: <strong style="color: #10b981;">${catBase}</strong></span>
 ${curMargin > 0 ? `<span>مع الأمان: <strong style="color: #0284c7;">${catMargin}</strong></span>` : ''}
@@ -39911,27 +40507,27 @@ const cadBadge = r.cadence2026 && r.cadence2026.opsCount > 0
 const extraUnits = Math.max(0, r.netPurchaseWithMargin - r.netPurchaseBase);
 const marginCellHtml = curMargin > 0 && r.netPurchaseBase > 0
 ? `<strong style="font-size:0.94rem;color:#0284c7;">${r.netPurchaseWithMargin}</strong> <span class="bidi-nowrap" style="font-size:0.7rem;color:#10b981;font-weight:700;">(+${extraUnits})</span>`
-: `<span style="color:var(--text-muted);font-size:0.82rem;white-space:nowrap;">${r.netPurchaseBase} (بدون زيادة)</span>`;
+: `<span style="color:var(--text-muted);font-size:0.82rem;">${r.netPurchaseBase} (بدون زيادة)</span>`;
 
 let refBadgesHtml = '';
 const refRaw = (r.shortRef || '').trim();
 if (refRaw && refRaw !== (r.cleanName || r.name)) {
 const refs = refRaw.split(/[\/,]/).map(s => s.trim()).filter(Boolean);
 const badges = refs.map(rf => `
-<span class="badge badge-subtle tabular-nums bidi-nowrap" style="font-family: monospace; font-size: 0.71rem; font-weight: 700; color: #0284c7; background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.2); padding: 1px 6px; border-radius: 4px;">
+<span class="badge badge-subtle tabular-nums bidi-tech-name" style="font-family: monospace; font-size: 0.71rem; font-weight: 700; color: #0284c7; background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.2); padding: 2px 6px; border-radius: 4px; max-width: 100%;">
 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; display: inline-block; margin-left: 2px; flex-shrink: 0;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg> ${escapeHtml(rf)}
 </span>
 `).join(" ");
-refBadgesHtml = `<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center;">${badges}</div>`;
+refBadgesHtml = `<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; max-width: 100%;">${badges}</div>`;
 }
 
 let deviceLineHtml = '';
 const devText = (r.deviceFull || r.specDetail || '').trim();
 if (devText) {
 deviceLineHtml = `
-<div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; display: flex; align-items: center; gap: 4px; line-height: 1.35;">
-<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink: 0;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-<span class="bidi-tech-name">${escapeHtml(devText)}</span>
+<div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; display: flex; align-items: flex-start; gap: 4px; line-height: 1.35; max-width: 100%; min-width: 0;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink: 0; margin-top: 2px;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+<span class="bidi-tech-name" style="min-width: 0; flex: 1;">${escapeHtml(devText)}</span>
 </div>
 `;
 }
@@ -39940,8 +40536,8 @@ html += `
 <tr>
 <td style="text-align: center; font-size: 0.75rem;" class="col-compact m-col-hide tabular-nums">${globalIdx}</td>
 <td class="sticky-id-col m-col-full" data-label="المادة والمراجع والجهاز" style="padding: 10px 12px; vertical-align: middle;">
-<div style="display:flex;flex-direction:column;gap:5px;line-height:1.35;">
-<div class="bidi-tech-name" style="font-weight: 800; font-size: 0.85rem; color: var(--text-main); line-height: 1.35;">
+<div style="display:flex;flex-direction:column;gap:5px;line-height:1.35;width:100%;max-width:100%;min-width:0;">
+<div class="bidi-tech-name" style="font-weight: 800; font-size: 0.85rem; color: var(--text-main); line-height: 1.4; width: 100%; max-width: 100%;">
 ${formatItemDisplayHtml(r.cleanName || r.name)}
 </div>
 ${refBadgesHtml}
@@ -40614,32 +41210,33 @@ const nameCell = tr.children[1];
 if (nameCell && !nameCell.querySelector(".v82-item-last-dist-chip")) {
 const chip = document.createElement("div");
 chip.className = "v82-item-last-dist-chip";
-chip.style.cssText = "margin-top: 3px; font-size: 0.7rem; color: #0284c7; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;";
+chip.style.cssText = "margin-top: 4px; font-size: 0.72rem; color: #0284c7; font-weight: 700; cursor: pointer; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 5px; white-space: normal; overflow-wrap: break-word; max-width: 100%; line-height: 1.45;";
 chip.onclick = (e) => {
 e.stopPropagation();
 openItemDistributionAnalysisModal(itemId);
 };
+const calSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`;
 chip.innerHTML = lastInfo.count > 0
-? `<span>📅 آخر توزيع: <strong dir="ltr">${escapeHtml(lastInfo.lastIso)}</strong> (الكمية: ${lastInfo.lastQty} — إجمالي ${lastInfo.count} عمليات) — <u style="color:#10b981;">انقر للتحليل</u></span>`
-: `<span style="color:var(--text-muted);">📅 لم تُوزع بعد (0 عملية) — <u>انقر للتفاصيل</u></span>`;
+? `${calSvg}<span style="min-width:0;flex:1;">آخر توزيع: <strong class="bidi-nowrap">${escapeHtml(lastInfo.lastIso)}</strong> (الكمية: ${lastInfo.lastQty} — إجمالي ${lastInfo.count} عمليات) — <u style="color:#10b981;">انقر للتحليل</u></span>`
+: `${calSvg}<span style="color:var(--text-muted);min-width:0;flex:1;">لم تُوزع بعد (0 عملية) — <u>انقر للتفاصيل</u></span>`;
 nameCell.appendChild(chip);
 }
 const actionCell = tr.lastElementChild;
 if (actionCell && !actionCell.querySelector(".v82-btn-item-dist-history")) {
-actionCell.style.whiteSpace = "nowrap";
 const histBtn = document.createElement("button");
 histBtn.type = "button";
 histBtn.className = "btn btn-outline btn-sm v82-btn-item-dist-history";
-histBtn.style.cssText = "padding: 3px 8px; font-size: 0.72rem; margin-left: 4px; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;";
+histBtn.style.cssText = "padding: 4px 10px; font-size: 0.74rem; margin-left: 4px; display: inline-flex; align-items: center; gap: 5px; font-weight: 700;";
 histBtn.title = "عرض تواريخ وتحليل عمليات توزيع هذه المادة";
 histBtn.onclick = (e) => {
 e.stopPropagation();
 openItemDistributionAnalysisModal(itemId);
 };
-histBtn.innerHTML = `📊 سجل التوزيع (${lastInfo.count})`;
+histBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>سجل التوزيع (${lastInfo.count})</span>`;
 actionCell.insertBefore(histBtn, actionCell.firstChild);
 }
 });
+if (typeof updateInventoryAdvFilterBadge === "function") updateInventoryAdvFilterBadge();
 };
 window.renderInventoryTable = renderInventoryTable;
 const _v81RenderSettingsItemsTable = renderSettingsItemsTable;
@@ -40659,10 +41256,10 @@ if (actionCell && !actionCell.querySelector(".v82-btn-item-dist-history")) {
 const histBtn = document.createElement("button");
 histBtn.type = "button";
 histBtn.className = "btn btn-outline btn-sm v82-btn-item-dist-history";
-histBtn.style.cssText = "padding: 3px 7px; font-size: 0.7rem; margin-left: 4px; font-weight: 700;";
+histBtn.style.cssText = "padding: 3px 7px; font-size: 0.7rem; margin-left: 4px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;";
 histBtn.title = "عرض تواريخ وتحليل عمليات توزيع هذه المادة";
 histBtn.onclick = () => openItemDistributionAnalysisModal(itemId);
-histBtn.innerHTML = `📊 التوزيع (${lastInfo.count})`;
+histBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>التوزيع (${lastInfo.count})</span>`;
 actionCell.insertBefore(histBtn, actionCell.firstChild);
 }
 });
@@ -43798,17 +44395,19 @@ ${escapeHtml(b.displayLabel)} (${b.opsCount} عملية — 2026: ${b.units2026}
 </select>
 </div>
 </div>
-<div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); display: flex; flex-direction: column; gap: 6px; max-width: 100%; min-width: 0;">
 <span style="font-size: 0.74rem; font-weight: 800; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> وصول سريع للمستفيدين:</span>
+<div class="ai-quick-ben-strip">
 ${quickBenPillsHtml}
 </div>
 </div>
-<div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88)); border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 16px; margin-bottom: 14px; color: #f8fafc;">
+</div>
+<div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88)); border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 16px; margin-bottom: 14px; color: #f8fafc; max-width: 100%; box-sizing: border-box;">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
-<div>
+<div style="min-width: 0; max-width: 100%;">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
 <span class="badge badge-primary" style="font-size: 0.75rem; padding: 3px 10px;">المستفيد المختار</span>
-<h4 style="margin: 0; font-size: 1.12rem; font-weight: 900; color: #38bdf8;">${escapeHtml(profile.beneficiary.recipient)}</h4>
+<h4 style="margin: 0; font-size: 1.12rem; font-weight: 900; color: #38bdf8; overflow-wrap: break-word;">${escapeHtml(profile.beneficiary.recipient)}</h4>
 <span style="font-size: 0.86rem; color: #cbd5e1; font-weight: 700;">— ${escapeHtml(profile.beneficiary.destination)}</span>
 </div>
 <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.55;">
@@ -43818,7 +44417,7 @@ ${quickBenPillsHtml}
 المواد ذات الاستهلاك (0): <strong>مستبعدة تلقائياً</strong>.
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 100%;">
 <div style="font-size: 0.75rem; font-weight: 800; color: #38bdf8;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> إصدار توزيع ذكي وإشهاد رسمي لهذا المستفيد (مرتب حسب الأصناف):</div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="btn btn-primary btn-sm" onclick="openBeneficiarySmartDistributionModal('${escapeHtml(profile.beneficiary.key)}', 'annual')" style="background: #10b981; border-color: #059669; font-weight: 800; padding: 7px 14px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px;">
@@ -43836,7 +44435,7 @@ ${quickBenPillsHtml}
 </div>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.2);">
 <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 9px 12px;">
 <div style="font-size: 0.72rem; color: #94a3b8;">استهلاك السنة الحالية (2026 — المرجع الأدق)</div>
 <div style="font-size: 1.25rem; font-weight: 900; color: #10b981; margin-top: 2px;" class="tabular-nums">${profile.total2026Units} <span style="font-size:0.74rem;font-weight:600;color:#cbd5e1;">وحدة</span></div>
@@ -43859,14 +44458,14 @@ ${quickBenPillsHtml}
 </div>
 </div>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.76rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; max-width: 100%;">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.76rem; min-width: 0; max-width: 100%;">
 <span style="font-weight: 800; color: var(--text-main);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> المواد التي سبق للمستفيد استهلاكها (${displayedItems.length} مادة — مرتبة من الأكثر استهلاكاً إلى الأقل):</span>
 <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#10b981;display:inline-block;"></span> نشط حديثاً (2026)</span>
 <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#f59e0b;display:inline-block;"></span> منذ > 6 أشهر</span>
 <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#ef4444;display:inline-block;"></span> متوقف منذ > سنة / سنتين (في الأسفل)</span>
 </div>
-<div style="width: 260px;">
+<div style="width: 100%; max-width: 260px;">
 <input type="text" class="form-control" style="height: 34px; font-size: 0.8rem;" placeholder="بحث سريع في مواد هذا المستفيد..." value="${escapeHtml(st.searchQuery)}" oninput="onAiBeneficiarySearchInput(this.value)" />
 </div>
 </div>
