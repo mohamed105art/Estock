@@ -8203,7 +8203,7 @@ select.form-control {
     gap: 10px !important;
     width: 100% !important;
   }
-  table.mobile-card-table tbody tr {
+  table.mobile-card-table tbody tr:where(:not([hidden]):not(.cat-collapsed):not(.is-collapsed):not(.hidden):not([style*="display: none"]):not([style*="display:none"])) {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px 10px !important;
@@ -9357,8 +9357,8 @@ html, body {
     box-sizing: border-box !important;
   }
 
-  /* Strict 2-column minmax(0, 1fr) mobile card grid */
-  table.data-table.mobile-card-table tbody tr:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row):not(:has(> td[colspan])) {
+  /* Strict 2-column minmax(0, 1fr) mobile card grid (zero-specificity :where() so collapsed/hidden rows ALWAYS stay display:none) */
+  table.data-table.mobile-card-table tbody tr:where(:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row):not(:has(> td[colspan])):not([hidden]):not(.cat-collapsed):not(.is-collapsed):not(.hidden):not([style*="display: none"]):not([style*="display:none"])) {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-flow: dense !important;
@@ -9634,14 +9634,18 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 }
 
 @media (max-width: 768px) {
-  /* Re-assert collapsed row hiding after mobile-card-table grid rules */
-  table.data-table.mobile-card-table tbody tr[style*="display: none"],
-  table.data-table.mobile-card-table tbody tr[style*="display:none"],
-  table.data-table.mobile-card-table tbody tr[hidden],
-  table.data-table.mobile-card-table tbody tr.hidden,
-  table.data-table.mobile-card-table tbody tr.cat-collapsed,
-  table.data-table.mobile-card-table tbody tr.is-collapsed,
-  table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row) {
+  /* Re-assert collapsed row hiding after mobile-card-table grid rules with unbeatable specificity */
+  html body table.data-table.mobile-card-table tbody tr[style*="display: none"],
+  html body table.data-table.mobile-card-table tbody tr[style*="display:none"],
+  html body table.data-table.mobile-card-table tbody tr[hidden],
+  html body table.data-table.mobile-card-table tbody tr.hidden,
+  html body table.data-table.mobile-card-table tbody tr.cat-collapsed,
+  html body table.data-table.mobile-card-table tbody tr.is-collapsed,
+  html body table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-header):not(.ai-forecast-category-header):not(.ai-cat-group-row),
+  html body #inventory-main-table tbody tr.cat-collapsed,
+  html body #inventory-main-table tbody tr[hidden],
+  html body #inventory-main-table tbody tr[style*="display: none"],
+  html body #inventory-main-table tbody tr[style*="display:none"] {
     display: none !important;
   }
 
