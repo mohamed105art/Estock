@@ -9098,13 +9098,16 @@ html, body {
   color: #f59e0b;
 }
 
-/* Smart Risk & Anomaly Radar */
+/* Smart Risk & Anomaly Radar (Anti-Clipping + Smooth Horizontal Scroll) */
 .smart-radar-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
-  overflow: hidden;
+  overflow: visible;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .smart-radar-header {
   display: flex;
@@ -9115,10 +9118,16 @@ html, body {
   padding: 11px 14px;
   background: var(--bg-muted);
   border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   cursor: pointer;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .smart-radar-body {
   padding: 12px 14px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .smart-radar-body.collapsed {
   display: none;
@@ -9127,10 +9136,13 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 @media (max-width: 960px) {
   .smart-radar-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 .smart-radar-col {
@@ -9141,37 +9153,94 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
 }
 .smart-radar-col-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 6px;
   font-size: 0.79rem;
   font-weight: 800;
   color: var(--text-main);
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.smart-radar-scroll-hint {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary);
+  opacity: 0.88;
+  padding: 2px 2px 0;
+  user-select: none;
+}
+.smart-radar-col.has-h-overflow .smart-radar-scroll-hint {
+  display: inline-flex;
+}
+.smart-radar-list-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
+.smart-radar-list-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: max-content;
+  min-width: 100%;
 }
 .smart-radar-item-btn {
   width: 100%;
+  min-width: 100%;
   text-align: right;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px;
+  gap: 14px;
+  padding: 7px 10px;
   border-radius: 7px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .smart-radar-item-btn:hover {
   border-color: var(--primary);
+}
+.smart-radar-item-name {
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.smart-radar-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .smart-copy-mini-btn {
   display: inline-flex;
@@ -9725,6 +9794,258 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
     font-weight: 700;
   }
 }
+
+/* ============================================================================
+   UNIVERSAL HORIZONTAL SCROLL & ANTI-CLIPPING SYSTEM (ALL APP SECTIONS)
+   ============================================================================ */
+.h-scroll-x {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+  box-sizing: border-box;
+}
+.h-scroll-line {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  text-overflow: clip !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+.h-scroll-line::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clean slim horizontal scrollbars across all horizontal scroll containers */
+.h-scroll-x::-webkit-scrollbar,
+.smart-radar-list-scroll::-webkit-scrollbar,
+.table-scroll-wrapper::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar,
+.bulk-matrix-wrap::-webkit-scrollbar,
+.bulk-cat-acc-body::-webkit-scrollbar,
+.donut-bottom-detail-bar::-webkit-scrollbar,
+#item-consumption-chart-detail-bar::-webkit-scrollbar,
+.chart-container-box::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.h-scroll-x::-webkit-scrollbar-track,
+.smart-radar-list-scroll::-webkit-scrollbar-track,
+.table-scroll-wrapper::-webkit-scrollbar-track,
+.table-responsive::-webkit-scrollbar-track,
+.bulk-matrix-wrap::-webkit-scrollbar-track,
+.bulk-cat-acc-body::-webkit-scrollbar-track,
+.donut-bottom-detail-bar::-webkit-scrollbar-track,
+#item-consumption-chart-detail-bar::-webkit-scrollbar-track,
+.chart-container-box::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 999px;
+}
+.h-scroll-x::-webkit-scrollbar-thumb,
+.smart-radar-list-scroll::-webkit-scrollbar-thumb,
+.table-scroll-wrapper::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb,
+.bulk-matrix-wrap::-webkit-scrollbar-thumb,
+.bulk-cat-acc-body::-webkit-scrollbar-thumb,
+.donut-bottom-detail-bar::-webkit-scrollbar-thumb,
+#item-consumption-chart-detail-bar::-webkit-scrollbar-thumb,
+.chart-container-box::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+
+/* 1. Dashboard & Analytics Chart Boxes, Detail Bars, Legend & Progress Rows */
+.chart-container-box,
+.donut-bottom-detail-bar,
+#item-consumption-chart-detail-bar,
+#item-chart-detail-content,
+#sim-quota-metric-item-name {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  text-overflow: clip !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  scrollbar-width: thin;
+}
+#dashboard-view .prog-label-wrapper,
+#dashboard-view .prog-label-wrapper span,
+#dashboard-view .legend-label,
+.legend-text,
+#dashboard-view .op-title,
+#dashboard-view .op-subtitle,
+.recent-tx-name,
+.recent-tx-dest,
+#dashboard-view .metric-card .card-title,
+#dashboard-view .metric-card .card-footer,
+#dashboard-view .metric-card .card-footer span,
+#dashboard-view .kpi-matte-title,
+#dashboard-view .kpi-matte-sub,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-title,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-title span,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-value,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-footer-strip,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-footer-strip span {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  text-overflow: clip !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  scrollbar-width: none;
+  max-width: 100% !important;
+}
+#dashboard-view .prog-label-wrapper::-webkit-scrollbar,
+#dashboard-view .legend-label::-webkit-scrollbar,
+.legend-text::-webkit-scrollbar,
+#dashboard-view .op-title::-webkit-scrollbar,
+#dashboard-view .op-subtitle::-webkit-scrollbar,
+.recent-tx-name::-webkit-scrollbar,
+.recent-tx-dest::-webkit-scrollbar,
+#dashboard-view .metric-card .card-title::-webkit-scrollbar,
+#dashboard-view .metric-card .card-footer::-webkit-scrollbar,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-title::-webkit-scrollbar,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-value::-webkit-scrollbar,
+#ai-insights-view .ai-glass-kpi-card .ai-kpi-footer-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* 2. All Non-Card Tables, Bulk Accordions, Matrices, Modals & Global Search */
+.bulk-cat-acc-body,
+.bulk-matrix-wrap,
+.auto-table-scroll-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  scrollbar-width: thin;
+  box-sizing: border-box !important;
+}
+.bulk-cat-items-scroll-table {
+  width: 100%;
+  min-width: 440px;
+}
+.gs-entity-block {
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible !important;
+}
+.gs-entity-block .gs-entity-header {
+  border-radius: 11px 11px 0 0;
+}
+
+/* 3. Issuance Combobox, Collective Chips & Quick Beneficiary Pills */
+.combobox-option > div {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.combobox-option > div > span:first-child,
+.combobox-option > div > div:first-child {
+  display: block;
+  overflow-x: auto !important;
+  text-overflow: clip !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.combobox-option > div > span:first-child::-webkit-scrollbar,
+.combobox-option > div > div:first-child::-webkit-scrollbar {
+  display: none;
+}
+.collective-summary-item-chip {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.collective-summary-item-chip::-webkit-scrollbar {
+  display: none;
+}
+
+/* 4. Subtle Visual Affordance Badge for Overflowing Scrollable Tables/Panels */
+.h-scroll-auto-hint {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 4px 0;
+  opacity: 0.9;
+  user-select: none;
+}
+.h-scroll-auto-hint.is-visible {
+  display: flex;
+}
+
+/* 5. Global Grid Blowout Prevention Across ALL 9 App Views on Mobile/Tablet */
+@media (max-width: 900px) {
+  .settings-layout-vertical {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 768px) {
+  .view-panel,
+  .view-panel > *,
+  #dashboard-view .dashboard-container,
+  #dashboard-view .glass-box,
+  #dashboard-view .metric-card,
+  #ai-insights-view .ai-glass-kpi-card,
+  .modal-body {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #dashboard-view .glass-box {
+    overflow-x: visible !important;
+  }
+  .kpi-grid-6,
+  #dashboard-view .kpi-grid-6.kpi-matte-grid-6,
+  #dashboard-view .stats-grid,
+  #dashboard-view .dashboard-dual-ops-grid,
+  #ai-insights-view .ai-kpi-grid,
+  .ai-kpi-grid,
+  .devices-kpi-grid,
+  .grid-2,
+  #bulk-entity-bubble-grid,
+  .gs-entity-items-grid,
+  .gs-entity-bens-grid,
+  #storage-breakdown-grid,
+  #admin-auth-diagnostic-box > div[style*="grid-template-columns"],
+  .history-adv-filters-grid,
+  .issuance-mode-switch {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ai-quick-ben-strip .ai-quick-ben-pill {
+    max-width: none !important;
+  }
+  .ai-quick-ben-strip .ai-quick-ben-pill .ben-pill-name {
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  /* Guarantee horizontal scroll on every non-card table wrapper across all views */
+  .table-scroll-wrapper:not(:has(> table.mobile-card-table)),
+  .table-responsive:not(:has(> table.mobile-card-table)) {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    padding-bottom: 4px;
+  }
+}
 </style>
 </head>
 <body>
@@ -10088,8 +10409,8 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div id="item-consumption-chart-container" style="display: flex; align-items: flex-end; justify-content: space-evenly !important; gap: 12px; min-height: 240px; width: 100%; padding-bottom: 4px;">
 </div>
 </div>
-<div id="item-consumption-chart-detail-bar" style="margin-top: 6px; padding: 8px 14px; border-radius: 8px; background: #0b1d30; border: 1px solid rgba(255,255,255,0.08); min-height: 38px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 0.82rem; overflow: hidden; width: 100%; box-sizing: border-box;">
-<div style="display: flex; align-items: center; gap: 8px; color: var(--text-main); width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;" id="item-chart-detail-content">
+<div id="item-consumption-chart-detail-bar" class="h-scroll-x" style="margin-top: 6px; padding: 8px 14px; border-radius: 8px; background: #0b1d30; border: 1px solid rgba(255,255,255,0.08); min-height: 38px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 0.82rem; overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 8px; color: var(--text-main); width: max-content; min-width: 100%; white-space: nowrap;" id="item-chart-detail-content">
 </div>
 </div>
 </div>
@@ -11637,7 +11958,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;">
 <div style="background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px;">
 <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">المادة المختارة</div>
-<div style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="sim-quota-metric-item-name">—</div>
+<div class="h-scroll-x" style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-top: 4px; white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;" id="sim-quota-metric-item-name">—</div>
 <div style="font-size: 0.72rem; color: var(--text-muted);" id="sim-quota-metric-item-stock">الرصيد: 0</div>
 </div>
 <div style="background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px;">
@@ -23484,7 +23805,8 @@ content.innerHTML = `
 <span>طباعة الكل</span>
 </button>
 </div>
-<table class="data-table" style="font-size:0.82rem;margin:0;">
+<div class="table-scroll-wrapper">
+<table class="data-table" style="font-size:0.82rem;margin:0;min-width:640px;">
 <thead>
 <tr>
 <th>رقم الإشهاد</th>
@@ -23527,6 +23849,7 @@ return `
 }).join('')}
 </tbody>
 </table>
+</div>
 </div>
 `;
 }
@@ -24013,7 +24336,7 @@ const detailContent = document.getElementById('item-chart-detail-content');
 if (!detailContent) return;
 let cleanLabel = (label || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
 detailContent.innerHTML = `
-<div style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; white-space: nowrap; width: max-content; min-width: 100%;">
 <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: ${dotColor}; flex-shrink: 0;"></span>
 <span style="font-weight: 700; color: var(--text-main);">${escapeHtml(cleanLabel)}</span>
 <span style="color: var(--text-secondary); font-family: monospace; font-weight: 700;">(${qty})</span>
@@ -25488,9 +25811,9 @@ const bar = document.getElementById(`donut-bottom-detail-${containerId}`);
 if (!bar) return;
 const dotCol = color || '#38bdf8';
 bar.innerHTML = `
-<div style="display:flex;align-items:center;gap:8px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.82rem;">
+<div style="display:flex;align-items:center;gap:8px;width:max-content;min-width:100%;white-space:nowrap;font-size:0.82rem;">
 <span style="width:9px;height:9px;border-radius:50%;background:${dotCol};flex-shrink:0;display:inline-block;"></span>
-<strong style="color:#f8fafc;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</strong>
+<strong style="color:#f8fafc;">${escapeHtml(name)}</strong>
 <span class="tabular-nums" style="color:#94a3b8;font-weight:700;margin-right:auto;flex-shrink:0;">${count} ${escapeHtml(unit)} (${pct}%)</span>
 </div>
 `;
@@ -25593,9 +25916,9 @@ const detailContent = document.getElementById('item-chart-detail-content');
 if (!detailContent) return;
 let cleanLabel = String(label || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
 detailContent.innerHTML = `
-<div style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; white-space: nowrap; width: max-content; min-width: 100%;">
 <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: ${dotColor}; flex-shrink: 0;"></span>
-<span style="font-weight: 800; color: #f8fafc; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(cleanLabel)}</span>
+<span style="font-weight: 800; color: #f8fafc;">${escapeHtml(cleanLabel)}</span>
 <span class="tabular-nums" style="color: #94a3b8; font-weight: 800; flex-shrink: 0;">(${sanitize(qty)} قطعة)</span>
 </div>
 `;
@@ -25949,9 +26272,9 @@ const inPool = (bulkDistState.pool || []).find(p => p.itemId === it.id);
 const st = sanitize(it.stock);
 return `
 <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;background:${isStaged ? 'rgba(56,189,248,0.14)' : 'var(--bg-card)'};border:1px solid ${isStaged ? '#38bdf8' : 'var(--border-subtle)'};cursor:pointer;font-size:0.8rem;user-select:none;">
-<div style="display:flex;align-items:center;gap:7px;overflow:hidden;">
+<div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
 <input type="checkbox" class="bulk-multiselect-cb" value="${escapeHtml(it.id)}" ${isStaged ? 'checked' : ''} onchange="toggleStageBulkItem('${escapeHtml(it.id)}', this.checked)" style="width:15px;height:15px;accent-color:#38bdf8;flex-shrink:0;">
-<span style="font-weight:700;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(it.name)}">${formatItemDisplayHtml(it.name)}</span>
+<span class="h-scroll-line" style="font-weight:700;color:var(--text-main);" title="${escapeHtml(it.name)}">${formatItemDisplayHtml(it.name)}</span>
 </div>
 <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
 ${inPool ? `<span class="badge badge-primary tabular-nums" style="font-size:0.68rem;">بالسلة: ${inPool.qty}</span>` : ''}
@@ -53727,8 +54050,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const qVal = getCollectiveRowItemQty(row, c);
           return `
             <div class="collective-qty-mini-row">
-              <span title="${escapeHtml(c.name)}" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; direction: auto;">${escapeHtml(c.name)}</span>
-              <input type="number" min="0" value="${qVal}" class="form-control tabular-nums" style="width: 56px; height: 28px; padding: 2px 6px; text-align: center; font-size: 0.76rem;" oninput="updateCollectiveRowItemQty(${idx}, '${escapeHtml(c.id)}', this.value)" />
+              <span class="h-scroll-line" title="${escapeHtml(c.name)}" style="max-width: 170px; direction: auto;">${escapeHtml(c.name)}</span>
+              <input type="number" min="0" value="${qVal}" class="form-control tabular-nums" style="width: 56px; height: 28px; padding: 2px 6px; text-align: center; font-size: 0.76rem; flex-shrink: 0;" oninput="updateCollectiveRowItemQty(${idx}, '${escapeHtml(c.id)}', this.value)" />
             </div>
           `;
         }).join("");
@@ -53793,7 +54116,7 @@ document.addEventListener("DOMContentLoaded", () => {
               : `المتوفر: ${it.availableStock}`;
             return `
               <div class="collective-summary-item-chip ${isDef ? "is-deficit" : ""}">
-                <span style="font-weight: 800; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: auto;" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
+                <span class="h-scroll-line" style="font-weight: 800; color: var(--text-main); direction: auto;" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
                 <span class="bidi-nowrap tabular-nums" style="font-weight: 800; flex-shrink: 0; color: ${isDef ? "#f59e0b" : "var(--primary)"};">
                   إجمالي: ${it.totalQty} <span style="font-weight: 600; opacity: 0.85;">| ${statusText}</span>
                 </span>
@@ -55706,7 +56029,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return `
         <div class="smart-freq-row">
           <div style="min-width: 0; flex: 1;">
-            <div style="font-weight: 800; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" dir="auto" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
+            <div class="h-scroll-line" style="font-weight: 800; color: var(--text-main);" dir="auto" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
             <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; font-size: 0.71rem; color: var(--text-muted);">
               <span class="bidi-nowrap tabular-nums">المتوفر: <strong style="color: ${it.stock > 0 ? "var(--text-main)" : "#f59e0b"};">${it.stock}</strong></span>
               ${metaTag ? `<span>• ${escapeHtml(metaTag)}</span>` : ""}
@@ -55955,24 +56278,39 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
+    const swipeHintHtml = `
+      <div class="smart-radar-scroll-hint" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>اسحب أفقياً لعرض كامل التفاصيل</span>
+      </div>
+    `;
+
     const col1Rows = data.soonDeplete.slice(0, 5).map(r => `
       <button type="button" class="smart-radar-item-btn" onclick="focusRadarItemInAnalytics('${escapeHtml(r.name)}')">
-        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;" dir="auto" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
-        <span class="bidi-nowrap tabular-nums" style="font-weight: 800; color: ${r.daysLeft <= 7 ? "#ef4444" : "#f59e0b"}; flex-shrink: 0;">${r.daysLeft === 0 ? "نفد (0)" : `${r.daysLeft} يوم`}</span>
+        <span class="smart-radar-item-name" dir="auto" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
+        <span class="smart-radar-item-meta tabular-nums">
+          <span class="badge badge-subtle bidi-nowrap" style="font-size: 0.69rem; color: var(--text-muted);">رصيد: ${r.stock}</span>
+          <span class="bidi-nowrap" style="font-weight: 800; color: ${r.daysLeft <= 7 ? "#ef4444" : "#f59e0b"};">${r.daysLeft === 0 ? "نفد (0)" : `${r.daysLeft} يوم`}</span>
+        </span>
       </button>
     `).join("") || '<div style="font-size: 0.74rem; color: var(--text-muted); padding: 6px;">لا توجد مواد مهددة بالنفاد خلال 30 يوماً.</div>';
 
     const col2Rows = data.surgeAnomalies.slice(0, 5).map(r => `
       <button type="button" class="smart-radar-item-btn" onclick="${r.kind === "item" ? `focusRadarItemInAnalytics('${escapeHtml(r.name)}')` : `showToast('${escapeHtml(r.name)}: ${r.curQ} مقابل معدل ${r.prevAvg}', 'info')`}">
-        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;" dir="auto" title="${escapeHtml(r.name)}">${r.kind === "entity" ? "[جهة] " : ""}${escapeHtml(r.name)}</span>
-        <span class="bidi-nowrap tabular-nums" style="font-weight: 800; color: #f59e0b; flex-shrink: 0;" dir="ltr">+${r.pct}%</span>
+        <span class="smart-radar-item-name" dir="auto" title="${escapeHtml(r.name)}">${r.kind === "entity" ? "[جهة] " : ""}${escapeHtml(r.name)}</span>
+        <span class="smart-radar-item-meta tabular-nums">
+          <span class="badge badge-subtle bidi-nowrap" style="font-size: 0.69rem; color: var(--text-muted);">${r.curQ} مقابل ${r.prevAvg}</span>
+          <span class="bidi-nowrap" style="font-weight: 800; color: #f59e0b;" dir="ltr">+${r.pct}%</span>
+        </span>
       </button>
     `).join("") || '<div style="font-size: 0.74rem; color: var(--text-muted); padding: 6px;">معدلات الاستهلاك ضمن النطاق الاعتيادي.</div>';
 
     const col3Rows = data.stagnantStock.slice(0, 5).map(r => `
       <button type="button" class="smart-radar-item-btn" onclick="focusRadarItemInAnalytics('${escapeHtml(r.name)}')">
-        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;" dir="auto" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
-        <span class="bidi-nowrap tabular-nums" style="font-weight: 800; color: #38bdf8; flex-shrink: 0;">رصيد: ${r.stock}</span>
+        <span class="smart-radar-item-name" dir="auto" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</span>
+        <span class="smart-radar-item-meta tabular-nums">
+          <span class="bidi-nowrap" style="font-weight: 800; color: #38bdf8;">رصيد راكد: ${r.stock}</span>
+        </span>
       </button>
     `).join("") || '<div style="font-size: 0.74rem; color: var(--text-muted); padding: 6px;">لا يوجد مخزون راكد خلال هذه السنة.</div>';
 
@@ -55982,23 +56320,30 @@ document.addEventListener("DOMContentLoaded", () => {
           <span style="color: #ef4444;">مهددة بالنفاد (&lt; 30 يوماً)</span>
           <span class="badge badge-subtle tabular-nums">${data.soonDeplete.length}</span>
         </div>
-        ${col1Rows}
+        ${swipeHintHtml}
+        <div class="smart-radar-list-scroll h-scroll-x"><div class="smart-radar-list-inner">${col1Rows}</div></div>
       </div>
       <div class="smart-radar-col">
         <div class="smart-radar-col-head">
           <span style="color: #f59e0b;">ارتفاع غير معتاد (&gt; +40%)</span>
           <span class="badge badge-subtle tabular-nums">${data.surgeAnomalies.length}</span>
         </div>
-        ${col2Rows}
+        ${swipeHintHtml}
+        <div class="smart-radar-list-scroll h-scroll-x"><div class="smart-radar-list-inner">${col2Rows}</div></div>
       </div>
       <div class="smart-radar-col">
         <div class="smart-radar-col-head">
           <span style="color: #38bdf8;">مخزون راكد (${data.curYear})</span>
           <span class="badge badge-subtle tabular-nums">${data.stagnantStock.length}</span>
         </div>
-        ${col3Rows}
+        ${swipeHintHtml}
+        <div class="smart-radar-list-scroll h-scroll-x"><div class="smart-radar-list-inner">${col3Rows}</div></div>
       </div>
     `;
+
+    if (typeof refreshGlobalHorizontalScrollers === "function") {
+      requestAnimationFrame(() => refreshGlobalHorizontalScrollers());
+    }
   }
   window.renderSmartRiskRadar = renderSmartRiskRadar;
 
@@ -56236,11 +56581,97 @@ document.addEventListener("DOMContentLoaded", () => {
     window.onAiFilterChanged = onAiFilterChanged;
   }
 
+  /* ------------------------------------------------------------------------
+     7. UNIVERSAL HORIZONTAL SCROLL & OVERFLOW INDICATOR MANAGER (ALL VIEWS)
+  ------------------------------------------------------------------------ */
+  let _hScrollDebounce = null;
+  function refreshGlobalHorizontalScrollers() {
+    try {
+      // 1. Auto-wrap any bare data-table outside print sheets so NO table ever gets clipped
+      document.querySelectorAll("table.data-table").forEach(tbl => {
+        if (tbl.closest(".table-scroll-wrapper, .table-responsive, .auto-table-scroll-wrap, .official-cert-page, .exec-brief-a4, .collective-a4-page, #print-area")) return;
+        const parent = tbl.parentElement;
+        if (!parent) return;
+        const wrap = document.createElement("div");
+        wrap.className = "table-scroll-wrapper auto-table-scroll-wrap";
+        parent.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+
+      // 2. Toggle subtle horizontal scroll hint inside Risk Radar columns when overflowing
+      document.querySelectorAll(".smart-radar-col").forEach(col => {
+        const scroller = col.querySelector(".smart-radar-list-scroll");
+        if (!scroller) return;
+        const hasOverflow = scroller.scrollWidth > scroller.clientWidth + 6;
+        col.classList.toggle("has-h-overflow", hasOverflow);
+      });
+
+      // 3. Toggle subtle scroll hint on overflowing non-card tables & matrices across all views
+      document.querySelectorAll(".table-scroll-wrapper, .table-responsive, .bulk-matrix-wrap").forEach(wrap => {
+        if (wrap.offsetParent === null) return;
+        const isMobileCard = window.innerWidth <= 768 && wrap.querySelector(":scope > table.mobile-card-table");
+        const hasOverflow = !isMobileCard && (wrap.scrollWidth > wrap.clientWidth + 8);
+        wrap.classList.toggle("has-h-overflow", hasOverflow);
+
+        let hint = wrap.previousElementSibling;
+        const isExistingHint = hint && hint.classList && hint.classList.contains("h-scroll-auto-hint");
+        if (hasOverflow) {
+          if (!isExistingHint && wrap.parentElement) {
+            hint = document.createElement("div");
+            hint.className = "h-scroll-auto-hint is-visible no-print";
+            hint.setAttribute("aria-hidden", "true");
+            hint.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span>اسحب الجدول أفقياً لعرض جميع الأعمدة</span>';
+            wrap.parentElement.insertBefore(hint, wrap);
+          } else if (isExistingHint) {
+            hint.classList.add("is-visible");
+          }
+        } else if (isExistingHint) {
+          hint.classList.remove("is-visible");
+        }
+      });
+    } catch (e) {}
+  }
+  window.refreshGlobalHorizontalScrollers = refreshGlobalHorizontalScrollers;
+
+  function scheduleRefreshHorizontalScrollers() {
+    clearTimeout(_hScrollDebounce);
+    _hScrollDebounce = setTimeout(refreshGlobalHorizontalScrollers, 120);
+  }
+
+  window.addEventListener("resize", scheduleRefreshHorizontalScrollers, { passive: true });
+  window.addEventListener("orientationchange", scheduleRefreshHorizontalScrollers, { passive: true });
+  document.addEventListener("click", (e) => {
+    if (e && e.target && e.target.closest("button, .nav-item, .tab-pill-btn, .ai-subtab-btn, .bulk-cat-acc-header, .smart-radar-header, .settings-nav-btn")) {
+      scheduleRefreshHorizontalScrollers();
+    }
+  }, { passive: true });
+
+  if (typeof switchAiSubTab === "function") {
+    const _origSwitchAiSubTabHScroll = switchAiSubTab;
+    switchAiSubTab = function() {
+      const res = _origSwitchAiSubTabHScroll.apply(this, arguments);
+      scheduleRefreshHorizontalScrollers();
+      return res;
+    };
+    window.switchAiSubTab = switchAiSubTab;
+  }
+
+  if (typeof switchTab === "function") {
+    const _origSwitchTabHScroll = switchTab;
+    switchTab = function(viewId) {
+      const res = _origSwitchTabHScroll.apply(this, arguments);
+      setTimeout(refreshGlobalHorizontalScrollers, 140);
+      return res;
+    };
+    window.switchTab = switchTab;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       try { enhanceAllSearchInputsWithClearBtn(); } catch (e) {}
       try { updateFloatingCartDock(); } catch (e) {}
       try { renderSmartRiskRadar(); } catch (e) {}
+      try { refreshGlobalHorizontalScrollers(); } catch (e) {}
       const custInp = document.getElementById("custom-recipient-input");
       if (custInp && !custInp.dataset.smartBound) {
         custInp.dataset.smartBound = "1";
