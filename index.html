@@ -8575,7 +8575,7 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 </div>
 <div class="history-filters-grid">
 <div class="form-group" style="margin-bottom: 0;">
-<input type="text" id="orders-search-input" class="form-control" placeholder="ابحث برقم الطلبية، الجهة، أو صاحب الطلب..." oninput="renderOrdersList()" />
+<input type="text" id="orders-search-input" class="form-control" placeholder="ابحث برقم الطلبية، الجهة، أو صاحب الطلب..." oninput="window.__debouncedUiCall('ordersSearch', renderOrdersList, 150)" />
 </div>
 <div class="form-group" style="margin-bottom: 0;">
 <select id="orders-dest-filter" class="form-control" onchange="renderOrdersList()">
@@ -8702,7 +8702,7 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </div>
 <div class="history-filters-vertical" style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
 <div class="form-group" style="margin-bottom: 0; width: 100%;">
-<input type="text" id="history-search-input" class="form-control" style="width: 100% !important; box-sizing: border-box !important;" placeholder="1. بحث ضبابي ذكي (مثال: HP أو اسم المستفيد أو الجهة أو الكود السري CERT-...)..." oninput="onHistoryFilterChanged()" />
+<input type="text" id="history-search-input" class="form-control" style="width: 100% !important; box-sizing: border-box !important;" placeholder="1. بحث ضبابي ذكي (مثال: HP أو اسم المستفيد أو الجهة أو الكود السري CERT-...)..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 160)" />
 </div>
 <div class="form-group" style="margin-bottom: 0; width: 100%;">
 <select id="history-dest-filter" class="form-control" style="width: 100% !important; box-sizing: border-box !important;" onchange="onHistoryFilterChanged()">
@@ -8779,7 +8779,7 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <div class="inventory-filter-grid">
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" style="font-size: 0.78rem; margin-bottom: 4px;">البحث في المخزون</label>
-<input type="text" id="inventory-search-input" class="form-control" placeholder="ابحث باسم المادة أو الصنف..." oninput="renderInventoryTable()" />
+<input type="text" id="inventory-search-input" class="form-control" placeholder="ابحث باسم المادة أو الصنف..." oninput="window.__debouncedUiCall('inventorySearch', renderInventoryTable, 150)" />
 </div>
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" style="font-size: 0.78rem; margin-bottom: 4px;">تصفية بالصنف</label>
@@ -9128,7 +9128,7 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <div class="card-subtitle">حساب معدل الاستهلاك اليومي والتنبؤ بعدد الأيام المتبقية حتى نفاد الرصيد وفقاً لنشاط التوزيع الفعلي</div>
 </div>
 <div style="width: 240px;">
-<input type="text" id="ai-forecast-search" class="form-control" placeholder="بحث سريع في المواد..." oninput="renderAiForecastTable()" style="height: 32px; font-size: 0.8rem;" />
+<input type="text" id="ai-forecast-search" class="form-control" placeholder="بحث سريع في المواد..." oninput="window.__debouncedUiCall('aiForecastSearch', renderAiForecastTable, 160)" style="height: 32px; font-size: 0.8rem;" />
 </div>
 </div>
 <div class="table-scroll-wrapper">
@@ -9329,7 +9329,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">المعلومات الإدارية وعتبات الرصيد الحرج</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-backup" onclick="switchSettingsSubTab('backup')">
+<button type="button" class="settings-nav-card" id="settings-sub-tab-backup" onclick="switchSettingsSubTab('backup'); if(typeof refreshStorageSustainabilityStudio==='function') refreshStorageSustainabilityStudio();">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </span>
@@ -9424,7 +9424,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <select id="settings-items-cat-filter" class="form-control" style="flex: 1 1 220px; min-width: 160px;" onchange="renderSettingsItemsTable()" aria-label="تصفية المواد حسب الصنف">
 <option value="">-- كافة الأصناف المسجلة --</option>
 </select>
-<input type="text" id="settings-items-search" class="form-control" style="flex: 2 1 240px; min-width: 0; width: 100% !important; box-sizing: border-box !important;" placeholder="بحث في المواد..." oninput="renderSettingsItemsTable()" />
+<input type="text" id="settings-items-search" class="form-control" style="flex: 2 1 240px; min-width: 0; width: 100% !important; box-sizing: border-box !important;" placeholder="بحث في المواد..." oninput="window.__debouncedUiCall('settingsItemsSearch', renderSettingsItemsTable, 150)" />
 <button type="button" class="btn btn-primary btn-sm btn-icon" onclick="openNewItemModalForCurrentCat()" title="إضافة مادة جديدة ضمن الصنف المختار" aria-label="إضافة مادة جديدة">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
@@ -9606,6 +9606,38 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 <div style="width: 100%; height: 7px; border-radius: 999px; background: rgba(148,163,184,0.22); overflow: hidden;">
 <div id="cloud-doc-size-monitor-bar" style="width: 0%; height: 100%; border-radius: 999px; background: #10b981; transition: width 0.35s ease, background-color 0.35s ease;"></div>
+</div>
+</div>
+<div id="storage-sustainability-studio" style="margin-bottom: 14px; padding: 14px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+<div>
+<div style="font-weight: 800; font-size: 0.9rem; color: var(--text-main);">مركز تحليل السعة والأرشفة الذكية</div>
+<div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">توزيع الحجم الفعلي لبياناتك مع تنظيف آمن للسجلات المؤقتة وأرشفة السنوات المنتهية دون المساس بالرصيد الحالي</div>
+</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="refreshStorageSustainabilityStudio()">تحديث التحليل</button>
+</div>
+<div id="storage-breakdown-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px;">
+<div style="padding: 9px 11px; border-radius: 9px; background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.76rem; color: var(--text-muted);">اضغط «تحديث التحليل» لحساب توزيع السعة...</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border-subtle);">
+<div style="font-size: 0.78rem; color: var(--text-main); flex: 1; min-width: 220px;">
+<div style="font-weight: 700;">تنظيف السجلات المؤقتة بأمان</div>
+<div id="storage-hygiene-summary" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">يفرغ سلة المهملات والإشعارات المقروءة القديمة فقط ولا يمس المخزون أو الإشهادات النشطة.</div>
+</div>
+<button type="button" class="btn btn-secondary btn-sm" id="btn-run-safe-hygiene" onclick="runSafeTemporaryRecordsCleanup()">تنظيف السجلات المؤقتة</button>
+</div>
+<div style="padding: 11px 12px; border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 0.8rem; font-weight: 800; color: var(--text-main);">أرشفة السنوات المنتهية واسترجاعها (لضمان استدامة السحابة)</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+<select id="archive-year-select" class="form-control" style="max-width: 240px; min-height: 36px; font-size: 0.8rem;">
+<option value="">لا توجد سنوات سابقة متاحة للأرشفة</option>
+</select>
+<button type="button" class="btn btn-outline btn-sm" onclick="exportCompletedYearArchiveJSON()">تصدير أرشيف السنة (JSON)</button>
+<button type="button" class="btn btn-warning btn-sm" onclick="archiveCompletedYearWithBackup()" style="background: rgba(245, 158, 11, 0.14); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35);">أرشفة السنة وتفريغ المساحة</button>
+<input type="file" id="restore-year-archive-file" accept=".json" style="display: none;" onchange="handleRestoreYearArchiveJSON(event)" />
+<button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('restore-year-archive-file').click()">استرجاع أرشيف سنة (JSON)</button>
+</div>
+<div id="archived-years-summary-strip" style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.55;">عند الأرشفة يُنزَّل ملف النسخة الاحتياطية الكاملة للسنة على جهازك أولاً، ويبقى المخزون الحالي دون أي تغيير، ويمكنك استرجاع أي سنة مؤرشفة بنقرة واحدة في أي وقت.</div>
 </div>
 </div>
 <div class="table-scroll-wrapper" style="max-height: 300px;">
@@ -10169,7 +10201,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <span>قائمة المواد المتاحة للاختيار السريع:</span>
 </label>
 <div style="display:flex;gap:6px;align-items:center;">
-<input type="text" id="bulk-multiselect-search" class="form-control" placeholder="بحث سريع في مواد الفئة..." oninput="filterBulkMultiSelectItems(this.value)" style="height:30px;width:180px;font-size:0.76rem;padding:2px 8px;">
+<input type="text" id="bulk-multiselect-search" class="form-control" placeholder="بحث سريع في مواد الفئة..." oninput="var _v=this.value; window.__debouncedUiCall('bulkMultiSearch', function(){ filterBulkMultiSelectItems(_v); }, 140)" style="height:30px;width:180px;font-size:0.76rem;padding:2px 8px;">
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelectAllBulkCategoryItems(true)" style="padding:2px 8px;font-size:0.74rem;">تحديد الكل</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelectAllBulkCategoryItems(false)" style="padding:2px 8px;font-size:0.74rem;">إلغاء التحديد</button>
 </div>
@@ -10595,7 +10627,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <option value="faulty">معطل</option>
 <option value="backup">احتياطي</option>
 </select>
-<input type="text" id="devices-filter-search" class="form-control" placeholder="بحث بالمستفيد، الموديل، الرقم التسلسلي أو الجرد..." style="min-width: 200px; font-size: 0.82rem;" oninput="renderDevicesParkView()" />
+<input type="text" id="devices-filter-search" class="form-control" placeholder="بحث بالمستفيد، الموديل، الرقم التسلسلي أو الجرد..." style="min-width: 200px; font-size: 0.82rem;" oninput="window.__debouncedUiCall('devicesFilterSearch', renderDevicesParkView, 150)" />
 </div>
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="btn btn-outline btn-sm" onclick="markFilteredDevicesCensusToday()" title="تحديث تاريخ آخر إحصاء للسجلات الظاهرة بتاريخ اليوم" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700;">
@@ -10625,7 +10657,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <div id="devices-subtab-catalog" class="card" style="display: none;">
 <div class="global-situation-toolbar">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1;">
-<input type="text" id="devices-catalog-search" class="form-control" placeholder="ابحث عن طابعة، آلة نسخ، حاسوب أو حبر مرتبط..." style="min-width: 240px; font-size: 0.82rem;" oninput="renderDevicesCatalogTable()" />
+<input type="text" id="devices-catalog-search" class="form-control" placeholder="ابحث عن طابعة، آلة نسخ، حاسوب أو حبر مرتبط..." style="min-width: 240px; font-size: 0.82rem;" oninput="window.__debouncedUiCall('devicesCatalogSearch', renderDevicesCatalogTable, 150)" />
 <select id="devices-catalog-type-filter" class="form-control" style="min-width: 190px; font-size: 0.82rem;" onchange="renderDevicesCatalogTable()">
 <option value="all">جميع أصناف الأجهزة</option>
 <optgroup label="الطابعات">
@@ -11081,7 +11113,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <option value="items">المجال: المواد</option>
 <option value="vouchers">المجال: الإشهادات</option>
 </select>
-<input type="text" id="command-search-input" class="form-control" placeholder="بحث ضبابي ذكي في المواد، الإشهادات، المستفيدين، أو الأوامر (مثال: HP)..." oninput="filterCommandPalette()" style="border: none; font-size: 0.95rem; box-shadow: none; flex: 1;" />
+<input type="text" id="command-search-input" class="form-control" placeholder="بحث ضبابي ذكي في المواد، الإشهادات، المستفيدين، أو الأوامر (مثال: HP)..." oninput="window.__debouncedUiCall('commandSearch', filterCommandPalette, 120)" style="border: none; font-size: 0.95rem; box-shadow: none; flex: 1;" />
 </div>
 <div class="modal-body" id="command-list-body" style="padding: 8px; max-height: 320px;">
 </div>
@@ -11265,15 +11297,15 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
     showPreHydrationNotice('جاري استكمال تحميل المنظومة... يرجى الانتظار لحظة.');
   };
   window.onAuthEmailInputChanged = window.onAuthEmailInputChanged || function() {};
-  window.toggleNoBridgeTestMode = window.toggleNoBridgeTestMode || function() {
-    showPreHydrationNotice('جاري استكمال تحميل المنظومة... يرجى الانتظار لحظة.');
-  };
-  window.toggleAdminSecretPinPanel = window.toggleAdminSecretPinPanel || function(forceState) {
-    var panel = document.getElementById('admin-secret-pin-panel');
-    if (!panel) return;
-    var isHidden = panel.style.display === 'none' || panel.style.display === '';
-    var show = forceState !== undefined ? Boolean(forceState) : isHidden;
-    panel.style.display = show ? 'block' : 'none';
+  window.__uiDebounceTimers = window.__uiDebounceTimers || {};
+  window.__debouncedUiCall = function(key, fn, delayMs) {
+    if (typeof fn !== 'function') return;
+    var wait = typeof delayMs === 'number' ? delayMs : 150;
+    if (window.__uiDebounceTimers[key]) clearTimeout(window.__uiDebounceTimers[key]);
+    window.__uiDebounceTimers[key] = setTimeout(function() {
+      delete window.__uiDebounceTimers[key];
+      try { fn(); } catch (e) { console.warn('Debounced UI call error:', key, e); }
+    }, wait);
   };
 })();
 </script>
@@ -12179,6 +12211,7 @@ else if (viewId === 'ai-insights-view') renderAiInsightsView();
 else if (viewId === 'settings-view') {
 renderSettings();
 refreshCloudBackupsList();
+if (typeof refreshStorageSustainabilityStudio === 'function') refreshStorageSustainabilityStudio();
 }
 }
 function setDestChartMode(mode) {
@@ -33918,7 +33951,7 @@ pane.innerHTML = `
 <div id="analytics-scope-summary-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px;"></div>
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:10px 12px;background:var(--bg-muted);border:1px solid var(--border-subtle);border-radius:10px;">
 <div style="flex:1 1 260px;position:relative;">
-<input type="text" id="analytics-scope-search-input" class="form-control" placeholder="ابحث بالمرجع أو اسم المادة أو الجهاز أو الصنف..." oninput="renderAnalyticsScopeCategoriesAndItems()" style="height:38px;font-size:0.84rem;padding-right:12px;" />
+<input type="text" id="analytics-scope-search-input" class="form-control" placeholder="ابحث بالمرجع أو اسم المادة أو الجهاز أو الصنف..." oninput="window.__debouncedUiCall('analyticsScopeSearch', renderAnalyticsScopeCategoriesAndItems, 150)" style="height:38px;font-size:0.84rem;padding-right:12px;" />
 </div>
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
 <button type="button" id="btn-scope-filter-all" class="btn btn-primary btn-sm" onclick="setAnalyticsScopeFilterMode('all')" style="font-size:0.75rem;padding:4px 10px;">كافة المواد</button>
@@ -39151,6 +39184,43 @@ return true;
 }
 };
 window.createPreRestoreSafetySnapshot = createPreRestoreSafetySnapshot;
+window._lastPersistedBrandCache = window._lastPersistedBrandCache || {};
+window._cloudPushDebounceTimer = window._cloudPushDebounceTimer || null;
+window._pendingDebouncedCloudPush = null;
+window.flushDebouncedCloudPushNow = function() {
+  if (window._cloudPushDebounceTimer) {
+    clearTimeout(window._cloudPushDebounceTimer);
+    window._cloudPushDebounceTimer = null;
+  }
+  const job = window._pendingDebouncedCloudPush;
+  window._pendingDebouncedCloudPush = null;
+  if (!job) return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.pushUserCloudData === "function") {
+    const freshCompact = typeof buildCompactDataForStorage === "function" ? buildCompactDataForStorage(state.data) : state.data;
+    window.__FIREBASE_BRIDGE__.pushUserCloudData(job.email, freshCompact, state.profile)
+      .then(() => {
+        clearPendingCloudSync(job.email);
+        if (typeof saveOfflineSyncQueue === "function") saveOfflineSyncQueue([]);
+        if (typeof updatePwaSyncIndicatorUI === "function") updatePwaSyncIndicatorUI("online");
+      })
+      .catch(cloudErr => {
+        console.warn("Cloud push deferred:", cloudErr);
+        if (typeof enqueueOfflineSyncTask === "function") {
+          enqueueOfflineSyncTask("STATE_UPDATE", { updatedAt: job.nowIso });
+        }
+      });
+  }
+};
+if (!window._cloudFlushLifecycleBound) {
+  window._cloudFlushLifecycleBound = true;
+  window.addEventListener("pagehide", () => { try { window.flushDebouncedCloudPushNow(); } catch (e) {} });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      try { window.flushDebouncedCloudPushNow(); } catch (e) {}
+    }
+  });
+}
 persistAll = function(syncCloud = true) {
 if (window._isSessionAuthenticated === false) {
 return;
@@ -39190,10 +39260,21 @@ console.warn("LocalStorage quota still tight after cleanup; falling back to Inde
 }
 }
 try {
-if (state.profile?.branding?.appLogo) localStorage.setItem(scopedKeys.BRAND_APP_LOGO, state.profile.branding.appLogo);
-if (state.profile?.branding?.logo) localStorage.setItem(scopedKeys.BRAND_LOGO, state.profile.branding.logo);
-if (state.profile?.branding?.header) localStorage.setItem(scopedKeys.BRAND_HEADER, state.profile.branding.header);
-if (state.profile?.branding?.footer) localStorage.setItem(scopedKeys.BRAND_FOOTER, state.profile.branding.footer);
+const brandCache = window._lastPersistedBrandCache;
+const bPairs = [
+  [scopedKeys.BRAND_APP_LOGO, state.profile?.branding?.appLogo],
+  [scopedKeys.BRAND_LOGO, state.profile?.branding?.logo],
+  [scopedKeys.BRAND_HEADER, state.profile?.branding?.header],
+  [scopedKeys.BRAND_FOOTER, state.profile?.branding?.footer]
+];
+for (let i = 0; i < bPairs.length; i++) {
+  const bKey = bPairs[i][0];
+  const bVal = bPairs[i][1];
+  if (bVal && brandCache[bKey] !== bVal) {
+    localStorage.setItem(bKey, bVal);
+    brandCache[bKey] = bVal;
+  }
+}
 } catch (brandErr) {
 }
 if (typeof mirrorStateToIndexedDB === "function") {
@@ -39208,22 +39289,19 @@ if (typeof setCloudStatusBadge === "function") {
 setCloudStatusBadge(false, "وضع عدم الاتصال — محفوظ في الجهاز وسيُرفع للسحابة فور عودة الإنترنت");
 }
 } else if (window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.pushUserCloudData === "function") {
-window.__FIREBASE_BRIDGE__.pushUserCloudData(activeEmail, compactData, state.profile)
-.then(() => {
-clearPendingCloudSync(activeEmail);
-if (typeof saveOfflineSyncQueue === "function") saveOfflineSyncQueue([]);
-if (typeof updatePwaSyncIndicatorUI === "function") updatePwaSyncIndicatorUI("online");
-})
-.catch(cloudErr => {
-console.warn("Cloud push deferred:", cloudErr);
-if (typeof enqueueOfflineSyncTask === "function") {
-enqueueOfflineSyncTask("STATE_UPDATE", { updatedAt: nowIso });
-}
-});
+window._pendingDebouncedCloudPush = { email: activeEmail, nowIso };
+if (window._cloudPushDebounceTimer) clearTimeout(window._cloudPushDebounceTimer);
+window._cloudPushDebounceTimer = setTimeout(() => {
+  window.flushDebouncedCloudPushNow();
+}, 750);
 }
 }
 if (typeof updateGlobalSettingsSavedBadge === "function") {
 updateGlobalSettingsSavedBadge();
+}
+const backupPane = document.getElementById("settings-pane-backup");
+if (backupPane && backupPane.style.display !== "none" && typeof refreshStorageSustainabilityStudio === "function") {
+window.__debouncedUiCall("storageStudioRefresh", refreshStorageSustainabilityStudio, 350);
 }
 return savedToLocalStorage;
 };
@@ -39330,6 +39408,16 @@ merged._deletedItemIds = Array.from(new Set([
 ]));
 merged._deletedRecipients = Object.assign({}, cloudData._deletedRecipients || {}, localData._deletedRecipients || {});
 merged.purgedIds = Array.from(purgedIds);
+const localArchTs = Date.parse(localData._archivedYearsUpdatedAt || "") || 0;
+const cloudArchTs = Date.parse(cloudData._archivedYearsUpdatedAt || "") || 0;
+if (localArchTs > 0 || cloudArchTs > 0) {
+  merged.archivedYearsMeta = localArchTs >= cloudArchTs
+    ? Object.assign({}, localData.archivedYearsMeta || {})
+    : Object.assign({}, cloudData.archivedYearsMeta || {});
+  merged._archivedYearsUpdatedAt = new Date(Math.max(localArchTs, cloudArchTs)).toISOString();
+} else if (localData.archivedYearsMeta || cloudData.archivedYearsMeta) {
+  merged.archivedYearsMeta = Object.assign({}, cloudData.archivedYearsMeta || {}, localData.archivedYearsMeta || {});
+}
 merged._rescuedCount = rescuedLocalTxsCount;
 merged._localUpdatedAt = new Date(Math.max(localTs, cloudTs, Date.now())).toISOString();
 return merged;
@@ -49570,9 +49658,397 @@ function exportDevicesParkExcel() {
 }
 window.exportDevicesParkExcel = exportDevicesParkExcel;
 
+// === Package 3: Storage Sustainability & Smart Annual Archive Studio ===
+function _utf8ByteLength(obj) {
+  try {
+    const str = typeof obj === "string" ? obj : JSON.stringify(obj || "");
+    return typeof TextEncoder !== "undefined" ? new TextEncoder().encode(str).length : str.length * 2;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function _formatBytesKB(bytes) {
+  const b = Number(bytes) || 0;
+  if (b < 1024) return `${b} B`;
+  return `${(b / 1024).toFixed(1)} KB`;
+}
+
+function extractVoucherYear(tx) {
+  if (!tx) return "";
+  const iso = String(tx.isoDate || "").trim();
+  const mIso = iso.match(/^(\d{4})-/);
+  if (mIso) return mIso[1];
+  const dStr = String(tx.date || "").trim();
+  const mDmy = dStr.match(/\b(\d{4})\b/);
+  return mDmy ? mDmy[1] : "";
+}
+
+function computeStorageBreakdownMetrics() {
+  const data = (typeof buildCompactDataForStorage === "function" && state?.data)
+    ? buildCompactDataForStorage(state.data)
+    : (state?.data || {});
+  const profile = state?.profile || {};
+  const txs = Array.isArray(data.transactions) ? data.transactions : [];
+  const itemsBytes = _utf8ByteLength(data.items || []);
+  const txBytes = _utf8ByteLength(txs);
+  const parkOrdersInvBytes = _utf8ByteLength({
+    devicePark: data.devicePark || {},
+    orders: data.orders || [],
+    inventories: data.inventories || [],
+    destinations: data.destinations || {},
+    categories: data.categories || []
+  });
+  const tempLogsBytes = _utf8ByteLength({
+    trash: data.trash || [],
+    notifications: data.notifications || [],
+    auditHistory: data.auditHistory || [],
+    emailOutbox: data.emailOutbox || []
+  });
+  const brandingBytes = _utf8ByteLength(profile.branding || {});
+  const totalPayloadBytes = _utf8ByteLength(data) + _utf8ByteLength(profile);
+
+  const byYear = {};
+  txs.forEach(tx => {
+    const y = extractVoucherYear(tx) || "غير محدد";
+    if (!byYear[y]) byYear[y] = [];
+    byYear[y].push(tx);
+  });
+  const yearStats = Object.keys(byYear)
+    .filter(y => /^\d{4}$/.test(y))
+    .sort((a, b) => Number(a) - Number(b))
+    .map(y => ({
+      year: y,
+      count: byYear[y].length,
+      bytes: _utf8ByteLength(byYear[y])
+    }));
+
+  const currentYear = new Date().getFullYear();
+  const archivableYears = yearStats.filter(ys => Number(ys.year) < currentYear && ys.count > 0);
+  const trashCount = Array.isArray(state?.data?.trash) ? state.data.trash.length : 0;
+  const readNotifsCount = (Array.isArray(state?.data?.notifications) ? state.data.notifications : []).filter(n => n && n.read).length;
+  const excessAuditCount = Math.max(0, (Array.isArray(state?.data?.auditHistory) ? state.data.auditHistory.length : 0) - 150);
+  const excessOutboxCount = Math.max(0, (Array.isArray(state?.data?.emailOutbox) ? state.data.emailOutbox.length : 0) - 80);
+
+  return {
+    itemsBytes,
+    txBytes,
+    txCount: txs.length,
+    parkOrdersInvBytes,
+    tempLogsBytes,
+    brandingBytes,
+    totalPayloadBytes,
+    yearStats,
+    archivableYears,
+    trashCount,
+    readNotifsCount,
+    excessAuditCount,
+    excessOutboxCount
+  };
+}
+
+function refreshStorageSustainabilityStudio() {
+  const grid = document.getElementById("storage-breakdown-grid");
+  const select = document.getElementById("archive-year-select");
+  const hygieneEl = document.getElementById("storage-hygiene-summary");
+  const archivedStrip = document.getElementById("archived-years-summary-strip");
+  if (!grid && !select) return;
+
+  const m = computeStorageBreakdownMetrics();
+  const limitBytes = 1048576; // 1 MiB Firestore document cap
+  const pct = Math.min(100, (m.totalPayloadBytes / limitBytes) * 100);
+  const monText = document.getElementById("cloud-doc-size-monitor-text");
+  const monBar = document.getElementById("cloud-doc-size-monitor-bar");
+  if (monText && monBar && (monText.textContent || "").includes("جاري القياس")) {
+    const color = pct >= 85 ? "#ef4444" : pct >= 70 ? "#f59e0b" : "#10b981";
+    monText.textContent = `${_formatBytesKB(m.totalPayloadBytes)} / 1024 KB (${pct.toFixed(1)}%)`;
+    monText.style.color = color;
+    monBar.style.width = `${Math.max(2, pct).toFixed(1)}%`;
+    monBar.style.backgroundColor = color;
+  }
+
+  if (grid) {
+    const cards = [
+      { label: `إشهادات التسليم (${m.txCount})`, bytes: m.txBytes, color: "#3b82f6" },
+      { label: `المواد والمخزون (${(state?.data?.items || []).length})`, bytes: m.itemsBytes, color: "#10b981" },
+      { label: "الأجهزة والطلبيات والجهات", bytes: m.parkOrdersInvBytes, color: "#8b5cf6" },
+      { label: "السجلات المؤقتة والمهملات", bytes: m.tempLogsBytes, color: "#f59e0b" },
+      { label: "الصور والشعارات", bytes: m.brandingBytes, color: "#ec4899" }
+    ];
+    const safeDenom = Math.max(1, m.totalPayloadBytes);
+    grid.innerHTML = cards.map(c => {
+      const share = Math.min(100, (c.bytes / safeDenom) * 100);
+      return `<div style="padding: 9px 11px; border-radius: 9px; background: var(--bg-muted); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 5px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem;">
+          <span style="color: var(--text-muted); font-weight: 600;">${c.label}</span>
+          <span class="tabular-nums" style="font-weight: 800; color: var(--text-main);">${_formatBytesKB(c.bytes)}</span>
+        </div>
+        <div style="width: 100%; height: 5px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden;">
+          <div style="width: ${Math.max(2, share).toFixed(1)}%; height: 100%; border-radius: 999px; background: ${c.color};"></div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  if (hygieneEl) {
+    const totalCleanable = m.trashCount + m.readNotifsCount + m.excessAuditCount + m.excessOutboxCount;
+    hygieneEl.textContent = totalCleanable > 0
+      ? `قابل للتنظيف الآمن: ${m.trashCount} عنصر في سلة المهملات، ${m.readNotifsCount} إشعار مقروء، ${m.excessAuditCount + m.excessOutboxCount} سجل قديم (${_formatBytesKB(m.tempLogsBytes)} إجمالاً).`
+      : `السجلات المؤقتة نظيفة حالياً (${_formatBytesKB(m.tempLogsBytes)}) — لا توجد عناصر زائدة للتنظيف.`;
+  }
+
+  if (select) {
+    const prevVal = select.value;
+    if (m.archivableYears.length === 0) {
+      select.innerHTML = `<option value="">لا توجد سنوات سابقة متاحة للأرشفة حالياً</option>`;
+    } else {
+      select.innerHTML = m.archivableYears.map(ys =>
+        `<option value="${ys.year}">سنة ${ys.year} — ${ys.count} إشهاد (${_formatBytesKB(ys.bytes)})</option>`
+      ).join("");
+      if (prevVal && m.archivableYears.some(ys => ys.year === prevVal)) {
+        select.value = prevVal;
+      }
+    }
+  }
+
+  if (archivedStrip) {
+    const meta = state?.data?.archivedYearsMeta || {};
+    const archivedYears = Object.keys(meta).filter(y => meta[y] && meta[y].voucherCount > 0).sort();
+    if (archivedYears.length > 0) {
+      const badges = archivedYears.map(y => {
+        const info = meta[y];
+        return `<strong>سنة ${y}</strong> (${info.voucherCount} إشهاد — أُرشفت بتاريخ ${String(info.archivedAt || "").slice(0, 10)})`;
+      }).join(" • ");
+      archivedStrip.innerHTML = `السنوات المؤرشفة سابقاً: ${badges}. يمكنك استرجاع أي سنة في أي وقت عبر زر «استرجاع أرشيف سنة (JSON)».`;
+    } else {
+      archivedStrip.textContent = "عند الأرشفة يُنزَّل ملف النسخة الاحتياطية الكاملة للسنة على جهازك أولاً، ويبقى المخزون الحالي دون أي تغيير، ويمكنك استرجاع أي سنة مؤرشفة بنقرة واحدة في أي وقت.";
+    }
+  }
+}
+window.refreshStorageSustainabilityStudio = refreshStorageSustainabilityStudio;
+
+function runSafeTemporaryRecordsCleanup() {
+  if (!state || !state.data) return;
+  const m = computeStorageBreakdownMetrics();
+  const totalCleanable = m.trashCount + m.readNotifsCount + m.excessAuditCount + m.excessOutboxCount;
+  if (totalCleanable === 0) {
+    showToast("السجلات المؤقتة نظيفة بالفعل ولا توجد بيانات زائدة لحذفها.", "info");
+    return;
+  }
+  const doCleanup = () => {
+    const beforeBytes = _utf8ByteLength(state.data);
+    if (Array.isArray(state.data.trash) && state.data.trash.length > 0) {
+      if (!Array.isArray(state.data.purgedIds)) state.data.purgedIds = [];
+      state.data.trash.forEach(tr => {
+        const tid = tr?.trashId ? String(tr.trashId).trim() : "";
+        const pid = tr?.payload?.id ? String(tr.payload.id).trim() : "";
+        if (tid && !state.data.purgedIds.includes(tid)) state.data.purgedIds.push(tid);
+        if (pid && !state.data.purgedIds.includes(pid)) state.data.purgedIds.push(pid);
+      });
+      state.data.trash = [];
+    }
+    if (Array.isArray(state.data.notifications)) {
+      state.data.notifications = state.data.notifications.filter(n => n && !n.read);
+    }
+    if (Array.isArray(state.data.auditHistory) && state.data.auditHistory.length > 150) {
+      state.data.auditHistory = state.data.auditHistory.slice(0, 150);
+    }
+    if (Array.isArray(state.data.emailOutbox) && state.data.emailOutbox.length > 80) {
+      state.data.emailOutbox = state.data.emailOutbox.slice(0, 80);
+    }
+    const afterBytes = _utf8ByteLength(state.data);
+    const saved = Math.max(0, beforeBytes - afterBytes);
+    persistAll(true);
+    if (typeof refreshAllBadges === "function") refreshAllBadges();
+    if (typeof renderTrashView === "function") try { renderTrashView(); } catch (e) {}
+    if (typeof renderNotificationsView === "function") try { renderNotificationsView(); } catch (e) {}
+    refreshStorageSustainabilityStudio();
+    showToast(`تم تنظيف السجلات المؤقتة بأمان وتوفير ${_formatBytesKB(saved)} دون المساس بالمخزون أو الإشهادات ✓`, "success");
+  };
+
+  if (typeof openAppConfirmModal === "function") {
+    openAppConfirmModal(
+      "تنظيف السجلات المؤقتة بأمان",
+      `سيتم تفريغ سلة المهملات (${m.trashCount})، وحذف الإشعارات المقروءة (${m.readNotifsCount})، وتقليص سجلات التدقيق والبريد الزائدة (${m.excessAuditCount + m.excessOutboxCount}).\n\nلن يتأثر المخزون أو الإشهادات أو الطلبيات أو حظيرة الأجهزة بأي شكل.`,
+      doCleanup,
+      "تنفيذ التنظيف الآمن",
+      false
+    );
+  } else {
+    doCleanup();
+  }
+}
+window.runSafeTemporaryRecordsCleanup = runSafeTemporaryRecordsCleanup;
+
+function _downloadYearArchiveFile(year, vouchers) {
+  const payload = {
+    archiveFormat: "ESTOCK_ANNUAL_VOUCHERS_ARCHIVE_V1",
+    year: String(year),
+    exportedAt: new Date().toISOString(),
+    exportedBy: typeof getActiveUserEmail === "function" ? getActiveUserEmail() : "",
+    voucherCount: vouchers.length,
+    totalUnitsIssued: vouchers.reduce((sum, tx) => sum + (Array.isArray(tx.items) ? tx.items.reduce((s, li) => s + (Number(li?.qty) || 0), 0) : 0), 0),
+    transactions: vouchers
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `archive_vouchers_${year}_${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    try { document.body.removeChild(a); } catch (e) {}
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }, 200);
+  return payload;
+}
+
+function exportCompletedYearArchiveJSON() {
+  const select = document.getElementById("archive-year-select");
+  const year = String(select?.value || "").trim();
+  if (!/^\d{4}$/.test(year)) {
+    showToast("اختر سنة منتهية أولاً لتصدير أرشيفها.", "warning");
+    return;
+  }
+  const vouchers = (state?.data?.transactions || []).filter(tx => extractVoucherYear(tx) === year);
+  if (vouchers.length === 0) {
+    showToast(`لا توجد إشهادات مسجلة لسنة ${year}.`, "info");
+    return;
+  }
+  _downloadYearArchiveFile(year, vouchers);
+  showToast(`تم تصدير أرشيف سنة ${year} (${vouchers.length} إشهاد) بنجاح ✓`, "success");
+}
+window.exportCompletedYearArchiveJSON = exportCompletedYearArchiveJSON;
+
+function archiveCompletedYearWithBackup() {
+  const select = document.getElementById("archive-year-select");
+  const year = String(select?.value || "").trim();
+  const currentYear = new Date().getFullYear();
+  if (!/^\d{4}$/.test(year) || Number(year) >= currentYear) {
+    showToast("يمكن أرشفة السنوات المنتهية السابقة للسنة الجارية فقط.", "warning");
+    return;
+  }
+  const vouchers = (state?.data?.transactions || []).filter(tx => extractVoucherYear(tx) === year);
+  if (vouchers.length === 0) {
+    showToast(`لا توجد إشهادات مسجلة لسنة ${year}.`, "info");
+    return;
+  }
+  const estBytes = _utf8ByteLength(vouchers);
+  const doArchive = () => {
+    const exported = _downloadYearArchiveFile(year, vouchers);
+    if (!Array.isArray(state.data._deletedTxIds)) state.data._deletedTxIds = [];
+    const archivedIds = new Set();
+    vouchers.forEach(tx => {
+      const id = String(tx?.id || tx?.operationId || "").trim();
+      if (id) {
+        archivedIds.add(id);
+        if (!state.data._deletedTxIds.includes(id)) state.data._deletedTxIds.push(id);
+      }
+    });
+    state.data.transactions = (state.data.transactions || []).filter(tx => {
+      const id = String(tx?.id || tx?.operationId || "").trim();
+      return !(extractVoucherYear(tx) === year && archivedIds.has(id));
+    });
+    if (!state.data.archivedYearsMeta || typeof state.data.archivedYearsMeta !== "object") {
+      state.data.archivedYearsMeta = {};
+    }
+    state.data.archivedYearsMeta[year] = {
+      year,
+      voucherCount: exported.voucherCount,
+      totalUnitsIssued: exported.totalUnitsIssued,
+      archivedAt: exported.exportedAt
+    };
+    state.data._archivedYearsUpdatedAt = exported.exportedAt;
+    persistAll(true);
+    if (typeof window.flushDebouncedCloudPushNow === "function") window.flushDebouncedCloudPushNow();
+    if (typeof refreshAllViewsAfterAuth === "function") try { refreshAllViewsAfterAuth(); } catch (e) {}
+    refreshStorageSustainabilityStudio();
+    showToast(`تم تنزيل أرشيف سنة ${year} وأرشفة ${vouchers.length} إشهاد وتوفير ${_formatBytesKB(estBytes)} ✓`, "success");
+  };
+
+  if (typeof openAppConfirmModal === "function") {
+    openAppConfirmModal(
+      `أرشفة إشهادات سنة ${year} وتفريغ المساحة`,
+      `سيتم أولاً تنزيل ملف أرشيف كامل لـ (${vouchers.length}) إشهاد من سنة ${year} على جهازك (${_formatBytesKB(estBytes)})، ثم نقلها خارج الوثيقة السحابية النشطة.\n\n• لن يتغير رصيد أي مادة في المخزون.\n• يمكنك استرجاع هذه السنة بالكامل لاحقاً عبر زر «استرجاع أرشيف سنة (JSON)».`,
+      doArchive,
+      `تأكيد أرشفة سنة ${year}`,
+      false
+    );
+  } else {
+    doArchive();
+  }
+}
+window.archiveCompletedYearWithBackup = archiveCompletedYearWithBackup;
+
+function handleRestoreYearArchiveJSON(evt) {
+  const file = evt?.target?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const parsed = JSON.parse(String(e.target?.result || "{}"));
+      const txs = Array.isArray(parsed?.transactions) ? parsed.transactions : null;
+      if (!txs || txs.length === 0) {
+        showToast("الملف المختار لا يحتوي على إشهادات صالحة للاسترجاع.", "error");
+        return;
+      }
+      const existingIds = new Set((state.data.transactions || []).map(t => String(t?.id || t?.operationId || "").trim()).filter(Boolean));
+      const restoredIds = new Set();
+      let addedCount = 0;
+      txs.forEach(tx => {
+        if (!tx || typeof tx !== "object") return;
+        const id = String(tx.id || tx.operationId || "").trim();
+        if (!id || existingIds.has(id)) return;
+        existingIds.add(id);
+        restoredIds.add(id);
+        state.data.transactions.push(tx);
+        addedCount++;
+      });
+      if (addedCount === 0) {
+        showToast("جميع إشهادات هذا الأرشيف موجودة بالفعل في السجل النشط.", "info");
+        return;
+      }
+      if (Array.isArray(state.data._deletedTxIds)) {
+        state.data._deletedTxIds = state.data._deletedTxIds.filter(id => !restoredIds.has(String(id).trim()));
+      }
+      if (Array.isArray(state.data.purgedIds)) {
+        state.data.purgedIds = state.data.purgedIds.filter(id => !restoredIds.has(String(id).trim()));
+      }
+      state.data.transactions.sort((a, b) => String(b?.isoDate || "").localeCompare(String(a?.isoDate || "")));
+      const archYear = String(parsed.year || "").trim();
+      if (archYear && state.data.archivedYearsMeta && state.data.archivedYearsMeta[archYear]) {
+        delete state.data.archivedYearsMeta[archYear];
+        state.data._archivedYearsUpdatedAt = new Date().toISOString();
+      }
+      persistAll(false);
+      const activeEmail = typeof getActiveUserEmail === "function" ? getActiveUserEmail() : "";
+      if (activeEmail && window.__FIREBASE_BRIDGE__ && typeof window.__FIREBASE_BRIDGE__.pushDeviceStateAuthoritative === "function") {
+        try {
+          await window.__FIREBASE_BRIDGE__.pushDeviceStateAuthoritative(activeEmail, state.data, state.profile);
+        } catch (syncErr) {
+          persistAll(true);
+        }
+      } else {
+        persistAll(true);
+      }
+      if (typeof refreshAllViewsAfterAuth === "function") try { refreshAllViewsAfterAuth(); } catch (err) {}
+      refreshStorageSustainabilityStudio();
+      showToast(`تم استرجاع ${addedCount} إشهاد من أرشيف ${archYear || "السنة"} ومزامنتها دون تعديل أرصدة المخزون ✓`, "success");
+    } catch (err) {
+      showToast("تعذر قراءة ملف الأرشيف؛ تأكد أنه ملف JSON صالح ناتج عن المنظومة.", "error");
+    } finally {
+      if (evt && evt.target) evt.target.value = "";
+    }
+  };
+  reader.readAsText(file, "UTF-8");
+}
+window.handleRestoreYearArchiveJSON = handleRestoreYearArchiveJSON;
+
 document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
     try { ensureDeviceParkInitialized(); } catch (e) {}
+    try { refreshStorageSustainabilityStudio(); } catch (e) {}
   }, 450);
 });
 </script>
