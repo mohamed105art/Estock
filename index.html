@@ -7699,6 +7699,57 @@ table.data-table td strong.inventory-item-name {
   border-color: var(--primary, #2563eb);
   color: #ffffff;
 }
+/* === Package 3.2: Mobile, Arabic Line-Height & Print Hardening === */
+.btn,
+.badge,
+.devices-cat-chip,
+.settings-nav-title,
+.settings-nav-desc {
+  line-height: 1.45;
+}
+#storage-sustainability-studio,
+#admin-auth-diagnostic-box,
+#cloud-doc-size-monitor-box {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  #storage-sustainability-studio {
+    padding: 12px !important;
+  }
+  #storage-sustainability-studio select,
+  #storage-sustainability-studio .btn {
+    width: 100%;
+    max-width: 100% !important;
+    min-height: 40px;
+    justify-content: center;
+  }
+  #storage-breakdown-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #admin-auth-diagnostic-box .btn {
+    min-height: 38px;
+  }
+  #admin-auth-diagnostic-box > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  .settings-pane .btn,
+  .history-filters-grid .form-control,
+  .inventory-filter-grid .form-control {
+    min-height: 40px;
+  }
+}
+@media print {
+  #storage-sustainability-studio,
+  #admin-auth-diagnostic-box,
+  #cloud-doc-size-monitor-box,
+  #auth-gate-overlay,
+  .toast-container,
+  #toast-container {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -16193,6 +16244,51 @@ if (authLogoEl) authLogoEl.src = activeAppLogoSrc;
 const faviconEl = document.getElementById('app-favicon-link');
 if (faviconEl) faviconEl.href = activeAppLogoSrc;
 }
+function optimizeBrandingImageDataUrl(rawDataUrl, slot, fileType, callback) {
+try {
+if (!rawDataUrl || fileType === 'image/svg+xml' || rawDataUrl.length <= 45000) {
+callback(rawDataUrl, false);
+return;
+}
+const img = new Image();
+img.onload = function() {
+try {
+const isWide = (slot === 'header' || slot === 'footer');
+const maxW = isWide ? 1400 : 320;
+const maxH = isWide ? 360 : 320;
+let w = img.naturalWidth || img.width || maxW;
+let h = img.naturalHeight || img.height || maxH;
+const ratio = Math.min(1, maxW / w, maxH / h);
+w = Math.max(1, Math.round(w * ratio));
+h = Math.max(1, Math.round(h * ratio));
+const canvas = document.createElement('canvas');
+canvas.width = w;
+canvas.height = h;
+const ctx = canvas.getContext('2d');
+if (!ctx) { callback(rawDataUrl, false); return; }
+ctx.clearRect(0, 0, w, h);
+ctx.drawImage(img, 0, 0, w, h);
+let best = canvas.toDataURL('image/webp', 0.84);
+if (!best || !best.startsWith('data:image/webp')) {
+best = canvas.toDataURL('image/png');
+}
+if (best.length > 90000) {
+const webpMid = canvas.toDataURL('image/webp', 0.72);
+if (webpMid && webpMid.startsWith('data:image/webp') && webpMid.length < best.length) {
+best = webpMid;
+}
+}
+callback(best.length < rawDataUrl.length ? best : rawDataUrl, best.length < rawDataUrl.length);
+} catch (cErr) {
+callback(rawDataUrl, false);
+}
+};
+img.onerror = function() { callback(rawDataUrl, false); };
+img.src = rawDataUrl;
+} catch (e) {
+callback(rawDataUrl, false);
+}
+}
 function handleBrandingUpload(slot, inputEl) {
 const file = inputEl && inputEl.files && inputEl.files[0];
 if (!file) return;
@@ -16200,24 +16296,37 @@ if (!file.type.startsWith('image/')) {
 showToast('يرجى اختيار ملف صورة صالح (PNG, JPG, SVG, WebP)', 'error');
 return;
 }
+if (file.size > 8 * 1024 * 1024) {
+showToast('حجم الصورة كبير جداً (الحد الأقصى 8 ميجابايت). يرجى اختيار صورة أصغر.', 'error');
+if (inputEl) inputEl.value = '';
+return;
+}
 const reader = new FileReader();
 reader.onload = function(evt) {
-const base64Data = evt.target.result;
+const rawBase64 = evt.target.result;
+optimizeBrandingImageDataUrl(rawBase64, slot, file.type, function(finalBase64, wasCompressed) {
 if (!state.profile.branding) state.profile.branding = { appLogo: '', logo: '', header: '', footer: '' };
-state.profile.branding[slot] = base64Data;
-if (slot === 'appLogo') localStorage.setItem(STORAGE_KEYS.BRAND_APP_LOGO, base64Data);
-else if (slot === 'logo') localStorage.setItem(STORAGE_KEYS.BRAND_LOGO, base64Data);
-else if (slot === 'header') localStorage.setItem(STORAGE_KEYS.BRAND_HEADER, base64Data);
-else if (slot === 'footer') localStorage.setItem(STORAGE_KEYS.BRAND_FOOTER, base64Data);
+state.profile.branding[slot] = finalBase64;
+const kb = (finalBase64.length / 1024).toFixed(1);
+try {
+if (slot === 'appLogo') localStorage.setItem(STORAGE_KEYS.BRAND_APP_LOGO, finalBase64);
+else if (slot === 'logo') localStorage.setItem(STORAGE_KEYS.BRAND_LOGO, finalBase64);
+else if (slot === 'header') localStorage.setItem(STORAGE_KEYS.BRAND_HEADER, finalBase64);
+else if (slot === 'footer') localStorage.setItem(STORAGE_KEYS.BRAND_FOOTER, finalBase64);
+} catch (lsErr) {}
 persistAll();
 renderBrandingSettings();
+if (typeof refreshStorageSustainabilityStudio === 'function') refreshStorageSustainabilityStudio();
 const names = {
 appLogo: 'لوغو التطبيق (شعار المنظومة)',
 logo: 'شعار المؤسسة الرسمي',
 header: 'الترويسة العلوية',
 footer: 'التذييل السفلي'
 };
-showToast(`تم رفع وحفظ ${names[slot] || 'الصورة'} بتشفير Base64 وتطبيقه فوراً`, 'success');
+const optNote = wasCompressed ? ` (مع ضغط ذكي إلى ${kb} KB لحماية سعة السحابة)` : ` (${kb} KB)`;
+showToast(`تم رفع وحفظ ${names[slot] || 'الصورة'}${optNote} وتطبيقه فوراً ✓`, 'success');
+if (inputEl) inputEl.value = '';
+});
 };
 reader.onerror = function() {
 showToast('تعذر قراءة ملف الصورة المرفوع', 'error');
@@ -45097,6 +45206,14 @@ style="width:58px;height:28px;text-align:center;font-weight:800;padding:2px 4px;
 `).join("");
 };
 window.renderOrderItemsPreview = renderOrderItemsPreview;
+function removeOrderCartItem(idx) {
+if (!Array.isArray(state.orderFormItems)) return;
+const i = parseInt(idx, 10);
+if (isNaN(i) || i < 0 || i >= state.orderFormItems.length) return;
+state.orderFormItems.splice(i, 1);
+renderOrderItemsPreview();
+}
+window.removeOrderCartItem = removeOrderCartItem;
 let _v10ItemDeliveryCacheSig = "";
 let _v10ItemDeliveryMap = new Map();
 function ensureV10ItemDeliveryIndex() {
