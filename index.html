@@ -10322,6 +10322,66 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
   word-break: normal !important;
   min-width: 0 !important;
   flex: 1 1 auto !important;
+  text-align: right !important;
+}
+#dashboard-view .progress-list {
+  max-height: 360px !important;
+}
+/* 2b. Dashboard Donut Charts (.circular-view): clean mobile stack, zero sliced Latin prefixes & wrapping detail bar */
+#dashboard-view .legend-item {
+  align-items: flex-start !important;
+}
+#dashboard-view .legend-color-dot {
+  margin-top: 4px !important;
+  flex-shrink: 0 !important;
+}
+#dashboard-view .legend-label {
+  min-width: 0 !important;
+  text-align: right !important;
+}
+#dashboard-view .legend-val {
+  flex-shrink: 0 !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+#dashboard-view .donut-bottom-detail-bar {
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  white-space: normal !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 640px) {
+  #dashboard-view .progress-list {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  #dashboard-view .circular-view {
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 8px 0 6px !important;
+  }
+  #dashboard-view .donut-chart-wrapper {
+    width: 158px !important;
+    height: 158px !important;
+  }
+  #dashboard-view .circle-legend {
+    width: 100% !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-left: 0 !important;
+    gap: 6px !important;
+  }
+  #dashboard-view .legend-label {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.38 !important;
+  }
 }
 
 /* 3. Vertical Item Consumption Chart: prevent start-edge bar slicing & wrap detail bar cleanly */
@@ -16016,8 +16076,8 @@ legendHtml += `
 onmouseenter="setDonutChartBottomLabel('${containerId}', '${escapeHtml(e.name)}', '${e.count}', '${escapeHtml(unit)}', '${pctDisplay}', '${e.color}'); highlightChartSlice('${sliceId}', true);"
 onmouseleave="resetDonutChartToDefault('${containerId}');">
 <span class="legend-color-dot" style="background-color: ${e.color}; box-shadow: 0 0 6px ${e.color}66;"></span>
-<span class="legend-label" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</span>
-<span class="legend-val tabular-nums">${e.count} (${pctDisplay}%)</span>
+<span class="legend-label" dir="auto" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</span>
+<span class="legend-val tabular-nums" dir="ltr">${e.count} (${pctDisplay}%)</span>
 </div>
 `;
 });
@@ -16028,7 +16088,8 @@ ${legendHtml}
 </div>
 <div class="donut-chart-wrapper">
 <svg viewBox="0 0 42 42" class="donut-svg">
-${svgSlices || `<circle cx="21" cy="21" r="${r}" fill="transparent" stroke="rgba(255,255,255,0.1)" stroke-width="6"></circle>`}
+<circle cx="21" cy="21" r="${r}" fill="transparent" stroke="rgba(148,163,184,0.16)" stroke-width="6" class="donut-bg-track"></circle>
+${svgSlices}
 </svg>
 <div class="donut-center-text">
 <div class="donut-center-val tabular-nums">${total}</div>
