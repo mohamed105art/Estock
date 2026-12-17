@@ -10660,44 +10660,30 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
   color: var(--primary) !important;
 }
 @media (max-width: 768px) {
-  body:not(.hide-mobile-bottom-nav) #app-header #sidebar-toggle-btn {
-    display: none !important;
-  }
   #app-header #theme-toggle-btn {
     display: none !important;
   }
   #app-header {
     padding: 0 10px !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
-  body:not(.hide-mobile-bottom-nav) #app-header .header-start-box {
-    display: none !important;
-  }
-  body.hide-mobile-bottom-nav #mobile-bottom-nav {
-    display: none !important;
-  }
-  body.hide-mobile-bottom-nav .app-container {
-    padding-bottom: 20px !important;
-  }
-  body.hide-mobile-bottom-nav #app-header .header-start-box {
+  #app-header .header-start-box {
     display: flex !important;
     flex: 0 0 auto !important;
+    align-items: center !important;
     gap: 4px !important;
     min-width: 0 !important;
   }
-  body.hide-mobile-bottom-nav #app-header .header-app-logo-badge,
-  body.hide-mobile-bottom-nav #app-header #page-breadcrumb {
+  #app-header .header-app-logo-badge,
+  #app-header #page-breadcrumb {
     display: none !important;
   }
-  body.hide-mobile-bottom-nav #app-header #sidebar-toggle-btn {
+  #app-header #sidebar-toggle-btn {
     display: inline-flex !important;
   }
-  body.hide-mobile-bottom-nav #app-header .header-end-box {
+  #app-header .header-end-box {
     flex: 1 1 auto !important;
     width: auto !important;
-  }
-  #app-header .header-end-box {
-    width: 100% !important;
     justify-content: space-between !important;
     gap: 6px !important;
   }
@@ -11868,83 +11854,144 @@ textarea:focus-visible,
 .devices-domain-notice.is-visible {
   display: flex;
 }
-/* Mobile Bottom Nav Bar (<= 768px only) */
-#mobile-bottom-nav {
-  display: none;
+/* ============================================================================
+   UNIFIED BOTTOM DOMAIN DOCK (#domain-bottom-dock) — SINGLE DOMAIN GATEWAY
+   ============================================================================ */
+body.auth-locked #domain-bottom-dock,
+body.hide-domain-bottom-dock #domain-bottom-dock {
+  display: none !important;
+}
+#domain-bottom-dock {
+  position: fixed;
+  z-index: 1180;
+  direction: rtl;
+  box-sizing: border-box;
+}
+.domain-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  min-width: 0;
+  position: relative;
+  font-family: inherit;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+.domain-dock-btn svg {
+  flex-shrink: 0;
+}
+.domain-dock-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-muted);
+}
+.domain-dock-btn.active {
+  color: var(--domain-accent, var(--primary));
+  background: color-mix(in srgb, var(--domain-accent, #0ea5e9) 14%, transparent);
+  border-color: color-mix(in srgb, var(--domain-accent, #0ea5e9) 38%, transparent);
+  font-weight: 800;
+}
+.domain-dock-btn.active svg {
+  color: var(--domain-accent, var(--primary));
+}
+@media (min-width: 769px) {
+  #domain-bottom-dock {
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    max-width: calc(100vw - 32px);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-card) 86%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.24), 0 2px 8px rgba(2, 6, 23, 0.1);
+  }
+  .domain-dock-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .domain-dock-label-short {
+    display: none;
+  }
+  .domain-dock-label-full {
+    display: inline;
+  }
+  body:not(.hide-domain-bottom-dock) .app-container {
+    padding-bottom: 84px !important;
+  }
+  body:not(.hide-domain-bottom-dock) #floating-cart-dock {
+    bottom: 78px !important;
+  }
+  body:not(.hide-domain-bottom-dock) #graceful-undo-bar {
+    bottom: 78px !important;
+  }
+  body:not(.hide-domain-bottom-dock) #scroll-to-top-btn,
+  body:not(.hide-domain-bottom-dock) .scroll-to-top-btn,
+  body:not(.hide-domain-bottom-dock) .back-to-top-btn {
+    bottom: 80px !important;
+  }
 }
 @media (max-width: 768px) {
-  body.auth-locked #mobile-bottom-nav {
-    display: none !important;
-  }
-  #mobile-bottom-nav {
-    position: fixed;
+  #domain-bottom-dock {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1180;
-    display: flex;
-    align-items: stretch;
-    justify-content: space-around;
-    gap: 2px;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     background: var(--bg-card);
     border-top: 1px solid var(--border-subtle);
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
-    direction: rtl;
+    box-shadow: 0 -6px 22px rgba(2, 6, 23, 0.2);
   }
-  .mobile-bottom-nav-btn {
-    flex: 1 1 0%;
-    min-width: 0;
-    display: flex;
+  .domain-dock-btn {
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: 3px;
-    min-height: 48px;
-    padding: 4px 2px;
-    border: none;
+    min-height: 50px;
+    padding: 5px 2px;
     border-radius: 10px;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
-    cursor: pointer;
-    position: relative;
-    transition: color 0.15s ease, background 0.15s ease;
+    line-height: 1.15;
   }
-  .mobile-bottom-nav-btn svg {
-    flex-shrink: 0;
+  .domain-dock-label-full {
+    display: none;
   }
-  .mobile-bottom-nav-btn span {
+  .domain-dock-label-short {
+    display: block;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
   }
-  .mobile-bottom-nav-btn.active {
-    color: var(--primary);
-    background: var(--primary-soft, rgba(14, 165, 233, 0.12));
-    font-weight: 800;
+  body:not(.hide-domain-bottom-dock) .app-container {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  .mobile-bottom-nav-btn.is-primary-cta {
-    color: var(--primary);
+  body:not(.hide-domain-bottom-dock) #floating-cart-dock {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  .app-container {
-    padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+  body:not(.hide-domain-bottom-dock) #graceful-undo-bar {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  #floating-cart-dock {
-    bottom: calc(72px + env(safe-area-inset-bottom)) !important;
-  }
-  #graceful-undo-bar {
-    bottom: calc(72px + env(safe-area-inset-bottom)) !important;
-  }
-  #scroll-to-top-btn,
-  .scroll-to-top-btn,
-  .back-to-top-btn {
-    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  body:not(.hide-domain-bottom-dock) #scroll-to-top-btn,
+  body:not(.hide-domain-bottom-dock) .scroll-to-top-btn,
+  body:not(.hide-domain-bottom-dock) .back-to-top-btn {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 @media print {
+  #domain-bottom-dock,
   #mobile-bottom-nav,
   #unified-section-subnav,
   #sync-trust-strip,
@@ -12424,7 +12471,8 @@ textarea:focus-visible,
 }
 
 /* ============================================================================
-   SURGICAL HOTFIX v2027.1 (B): ROYAL SIGNATURE KPI GRADIENTS (LIGHT & DARK)
+   SURGICAL OVERHAUL v2027.2 (B): 4-COLOR DISTINCT ROYAL KPI PALETTE
+   (Royal Blue | Burnt Amber | Crimson or Royal Purple | Deep Emerald)
    ============================================================================ */
 #dashboard-view .metrics-grid .metric-card.kpi-card {
   color: #ffffff !important;
@@ -12432,28 +12480,29 @@ textarea:focus-visible,
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18) !important;
 }
 #dashboard-view .metrics-grid .metric-card.kpi-card:where(#kpi-slot-1),
+#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-royal-blue,
 #dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-teal {
-  background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%) !important;
-  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.24) !important;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%) !important;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.26) !important;
 }
 #dashboard-view .metrics-grid .metric-card.kpi-card:where(#kpi-slot-2),
-#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-emerald {
-  background: linear-gradient(135deg, #047857 0%, #0d9488 100%) !important;
-  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.24) !important;
+#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-amber {
+  background: linear-gradient(135deg, #9a3412 0%, #d97706 100%) !important;
+  box-shadow: 0 10px 24px rgba(154, 52, 18, 0.26) !important;
 }
 #dashboard-view .metrics-grid .metric-card.kpi-card:where(#kpi-slot-3),
 #dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-crimson {
-  background: linear-gradient(135deg, #9f1239 0%, #be123c 100%) !important;
-  box-shadow: 0 10px 24px rgba(159, 18, 57, 0.26) !important;
+  background: linear-gradient(135deg, #881337 0%, #be123c 100%) !important;
+  box-shadow: 0 10px 24px rgba(136, 19, 55, 0.28) !important;
 }
-#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-amber {
-  background: linear-gradient(135deg, #b45309 0%, #d97706 100%) !important;
-  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.24) !important;
+#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-purple {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%) !important;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.28) !important;
 }
 #dashboard-view .metrics-grid .metric-card.kpi-card:where(#kpi-slot-4),
-#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-purple {
-  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%) !important;
-  box-shadow: 0 10px 24px rgba(91, 33, 182, 0.26) !important;
+#dashboard-view .metrics-grid .metric-card.kpi-card.kpi-tone-emerald {
+  background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important;
+  box-shadow: 0 10px 24px rgba(6, 95, 70, 0.26) !important;
 }
 #dashboard-view .metrics-grid .metric-card.kpi-card:hover {
   transform: translateY(-2px);
@@ -12545,36 +12594,8 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 </svg>
 </button>
 </div>
-<div class="sidebar-domain-switcher" id="sidebar-domain-switcher" aria-label="مبدّل المجالات الميزانياتية">
-<div class="sidebar-domain-switcher-label">
-<span>المجال الميزانياتي النشط</span>
-<span id="sidebar-domain-count-chip" class="tabular-nums" style="font-size:0.68rem;"></span>
-</div>
-<div class="sidebar-domain-grid">
-<button type="button" class="sidebar-domain-btn active" data-domain="all" style="--domain-accent:#0ea5e9;" onclick="setActiveWorkspaceDomain('all')">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-<span>الشامل لكل الأعمال</span>
-</button>
-<button type="button" class="sidebar-domain-btn" data-domain="it_supplies" style="--domain-accent:#0284c7;" onclick="setActiveWorkspaceDomain('it_supplies')">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-<span>الأدوات المعلوماتية</span>
-</button>
-<button type="button" class="sidebar-domain-btn" data-domain="copier_printing" style="--domain-accent:#d97706;" onclick="setActiveWorkspaceDomain('copier_printing')">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-<span>مواد الطبع</span>
-</button>
-<button type="button" class="sidebar-domain-btn" data-domain="prints_media" style="--domain-accent:#7c3aed;" onclick="setActiveWorkspaceDomain('prints_media')">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-<span>الطباعة</span>
-</button>
-<button type="button" class="sidebar-domain-btn" data-domain="it_hardware" style="--domain-accent:#10b981;" onclick="setActiveWorkspaceDomain('it_hardware')">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-<span>العتاد المعلوماتي</span>
-</button>
-</div>
-</div>
 <div class="sidebar-action-wrap" style="display: flex; flex-direction: column; gap: 8px;">
-<button type="button" class="sidebar-action-btn" id="sidebar-action-new-issuance" onclick="switchTab('issuance-view'); toggleSidebar(false);" title="إصدار تسليم جديد مباشرة">
+<button type="button" class="sidebar-action-btn" id="sidebar-action-new-issuance" onclick="switchTab('issuance-view'); toggleSidebar(false);" title="إصدار تسليم جديد (فردي أو توزيع جماعي)">
 <div style="display: flex; align-items: center; gap: 8px;">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 <span>تسليم جديد</span>
@@ -12585,18 +12606,18 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <div class="sidebar-mid-scrollable">
 <nav class="sidebar-nav" aria-label="الأقسام الرئيسية">
 <div class="nav-section-title">التدبير اليومي والعمليات</div>
+<div class="nav-item" id="tab-btn-orders" data-nav-group="orders" onclick="switchTab('orders-view'); toggleSidebar(false);">
+<span class="nav-icon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+</span>
+<span class="nav-label">الطلبات</span>
+<span class="order-badge" id="badge-total-orders" style="display:none;" title="عدد طلبات المحاكم المعلقة">0</span>
+</div>
 <div class="nav-item active" id="tab-btn-dashboard" data-nav-group="command" onclick="switchTab('dashboard-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
 </span>
 <span class="nav-label">لوحة القيادة</span>
-</div>
-<div class="nav-item" id="tab-btn-distribution" data-nav-group="distribution" onclick="switchTab('issuance-view'); toggleSidebar(false);">
-<span class="nav-icon">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>
-</span>
-<span class="nav-label">التوزيع والطلبات</span>
-<span class="order-badge" id="badge-total-orders" style="display:none;" title="عدد طلبات المحاكم المعلقة">0</span>
 </div>
 <div class="nav-item" id="tab-btn-inventory" data-nav-group="inventory" onclick="openInventoryUnifiedTab('stock'); toggleSidebar(false);">
 <span class="nav-icon">
@@ -12657,7 +12678,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.1</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.2</span>
 </button>
 </div>
 </aside>
@@ -12687,40 +12708,6 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 </div>
 <div class="header-end-box">
 <div class="topbar-header-group-start">
-<div class="topbar-domain-wrap" id="topbar-domain-wrap">
-<button type="button" class="topbar-domain-badge-btn" id="topbar-domain-badge-btn" style="--domain-accent:#0ea5e9;" onclick="toggleTopbarDomainMenu(event)" title="تبديل المجال الميزانياتي النشط" aria-label="المجال الميزانياتي النشط">
-<span id="topbar-domain-icon" style="display:inline-flex;align-items:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-<span id="topbar-domain-label" class="topbar-domain-label">الشامل</span>
-<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.7;"><polyline points="6 9 12 15 18 9"/></svg>
-</button>
-<div class="topbar-domain-dropdown" id="topbar-domain-dropdown" onclick="event.stopPropagation();" role="dialog" aria-label="اختيار المجال الميزانياتي">
-<div class="topbar-sheet-handle" aria-hidden="true"></div>
-<div class="topbar-sheet-mobile-header">
-<span class="topbar-sheet-title">المجال الميزانياتي النشط</span>
-<button type="button" class="topbar-sheet-close-btn" onclick="closeAllTopbarMenus()" aria-label="إغلاق">&times;</button>
-</div>
-<button type="button" class="topbar-domain-option active" data-domain="all" style="--domain-accent:#0ea5e9;" onclick="setActiveWorkspaceDomain('all'); closeAllTopbarMenus();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>الشامل لكل الأعمال</span></span>
-<span class="tabular-nums" id="dd-domain-count-all" style="font-size:0.74rem;color:var(--text-muted);"></span>
-</button>
-<button type="button" class="topbar-domain-option" data-domain="it_supplies" style="--domain-accent:#0284c7;" onclick="setActiveWorkspaceDomain('it_supplies'); closeAllTopbarMenus();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>الأدوات المعلوماتية</span></span>
-<span class="tabular-nums" id="dd-domain-count-it_supplies" style="font-size:0.74rem;color:var(--text-muted);"></span>
-</button>
-<button type="button" class="topbar-domain-option" data-domain="copier_printing" style="--domain-accent:#d97706;" onclick="setActiveWorkspaceDomain('copier_printing'); closeAllTopbarMenus();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>مواد الطبع</span></span>
-<span class="tabular-nums" id="dd-domain-count-copier_printing" style="font-size:0.74rem;color:var(--text-muted);"></span>
-</button>
-<button type="button" class="topbar-domain-option" data-domain="prints_media" style="--domain-accent:#7c3aed;" onclick="setActiveWorkspaceDomain('prints_media'); closeAllTopbarMenus();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>الطباعة</span></span>
-<span class="tabular-nums" id="dd-domain-count-prints_media" style="font-size:0.74rem;color:var(--text-muted);"></span>
-</button>
-<button type="button" class="topbar-domain-option" data-domain="it_hardware" style="--domain-accent:#10b981;" onclick="setActiveWorkspaceDomain('it_hardware'); closeAllTopbarMenus();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span>العتاد المعلوماتي</span></span>
-<span class="tabular-nums" id="dd-domain-count-it_hardware" style="font-size:0.74rem;color:var(--text-muted);"></span>
-</button>
-</div>
-</div>
 <div class="topbar-fy-wrap no-print" id="topbar-fiscal-year-wrap">
 <button type="button" class="topbar-fy-btn" id="topbar-fiscal-year-btn" onclick="toggleTopbarFiscalYearMenu(event)" title="تبديل السنة المالية أو النطاق الزمني" aria-label="السنة المالية والنطاق الزمني">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -12766,7 +12753,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.1</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.2</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة فورية مع السحابة">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -12821,7 +12808,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.1</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.2</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -12842,7 +12829,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <button type="button" class="sidebar-close-btn" onclick="closeTreasuryDomainGuardModal()" aria-label="إغلاق">&times;</button>
 </div>
 <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.6;margin:0 0 14px;">
-أنت حالياً في وضع <strong>«الشامل لكل الأعمال»</strong>. لمنع خلط صفقات الخزينة، يرجى اختيار <strong>مجال ميزانياتي واحد مفصول</strong> للتصدير، أو المتابعة بالكل للإشراف الداخلي فقط:
+أنت حالياً في وضع <strong>«العرض الشامل»</strong>. لمنع خلط صفقات الخزينة، يرجى اختيار <strong>مجال ميزانياتي واحد مفصول</strong> للتصدير، أو المتابعة بالكل للإشراف الداخلي فقط:
 </p>
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
 <button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('it_supplies')">
@@ -12854,7 +12841,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <span style="font-size:0.74rem;color:#d97706;">صفقة / سند طلب</span>
 </button>
 <button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('prints_media')">
-<span>الطباعة</span>
+<span>الطباعة والتشوير</span>
 <span style="font-size:0.74rem;color:#7c3aed;">سند طلب</span>
 </button>
 <button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('it_hardware')">
@@ -12982,7 +12969,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 <div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span id="kpi-slot-3-footer">متابعة المخزون</span></div>
 </div>
-<div class="metric-card kpi-card card-6" id="kpi-slot-4" onclick="switchTab('devices-park-view')" title="النقر لعرض التفاصيل">
+<div class="metric-card kpi-card card-6" id="kpi-slot-4" onclick="switchTab('devices-view')" title="النقر لعرض التفاصيل">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line></svg>
 <div class="kpi-card-body">
 <div class="card-header"><span class="card-title" id="kpi-slot-4-title">الجهات المستفيدة والحظيرة</span></div>
@@ -17752,29 +17739,21 @@ const VIEW_GROUP_CONFIG = {
     ]
   },
   distribution: {
-    sidebarBtnId: 'tab-btn-distribution',
+    sidebarBtnId: 'sidebar-action-new-issuance',
     mobileNavKey: 'distribution',
     tabs: [
       {
         id: 'issuance-view',
-        label: 'التسليم واللائحة الجماعية',
+        label: 'تسليم عادي (فردي)',
         action: () => switchTab('issuance-view'),
         icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
       },
       {
         id: 'bulk-distribution-view',
-        label: 'التوزيع المرحلي (الدفعات)',
+        label: 'توزيع جماعي / عبر لائحة',
         badgeId: 'subnav-badge-bulk',
         action: () => switchTab('bulk-distribution-view'),
         icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>'
-      },
-      {
-        id: 'orders-view',
-        label: 'طلبات المحاكم والجهات',
-        badgeId: 'subnav-badge-orders',
-        badgeAlert: true,
-        action: () => switchTab('orders-view'),
-        icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>'
       }
     ]
   },
@@ -17832,7 +17811,7 @@ const VIEW_GROUP_CONFIG = {
 };
 function getViewGroupKey(viewId) {
   if (viewId === 'dashboard-view' || viewId === 'notifications-view') return 'command';
-  if (viewId === 'issuance-view' || viewId === 'bulk-distribution-view' || viewId === 'orders-view') return 'distribution';
+  if (viewId === 'issuance-view' || viewId === 'bulk-distribution-view') return 'distribution';
   if (viewId === 'inventory-view') return 'inventory';
   if (viewId === 'history-view' || viewId === 'calendar-view' || viewId === 'trash-view') return 'archive';
   return null;
@@ -17870,9 +17849,20 @@ function renderUnifiedSectionSubNav(viewId) {
 }
 function syncUnifiedSubNavBadges() {
   try {
-    const txs = (state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions.filter(t => t && !t.isDeleted) : [];
-    const domainTxs = typeof filterTransactionsListByDomain === 'function' ? filterTransactionsListByDomain(txs) : txs;
-    const pendingOrders = (state && state.data && Array.isArray(state.data.orders)) ? state.data.orders.filter(o => o && !o.isDeleted && (!o.status || o.status === 'pending')).length : 0;
+    const scopedTxs = typeof getScopedTransactions === 'function'
+      ? getScopedTransactions()
+      : ((state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions.filter(t => t && !t.isDeleted) : []);
+    const pendingOrders = (state && state.data && Array.isArray(state.data.orders))
+      ? state.data.orders.filter(o => {
+          if (!o || o.isDeleted || (o.status && o.status !== 'pending')) return false;
+          if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o)) return false;
+          const actDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+          if (actDom !== 'all' && Array.isArray(o.items) && o.items.length > 0) {
+            return o.items.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li));
+          }
+          return true;
+        }).length
+      : 0;
     const unreadNotifs = (state && state.data && Array.isArray(state.data.notifications)) ? state.data.notifications.filter(n => n && !n.read && (typeof isNotificationVisibleForCurrentUser !== 'function' || isNotificationVisibleForCurrentUser(n))).length : 0;
     const trashCount = (state && state.data && Array.isArray(state.data.trash)) ? state.data.trash.length : 0;
     const bulkCount = (state && state.data && Array.isArray(state.data.bulkRuns)) ? state.data.bulkRuns.length : 0;
@@ -17886,7 +17876,7 @@ function syncUnifiedSubNavBadges() {
     setB('subnav-badge-notifications', unreadNotifs, true);
     setB('subnav-badge-orders', pendingOrders, true);
     setB('subnav-badge-bulk', bulkCount, true);
-    setB('subnav-badge-vouchers', domainTxs.length, false);
+    setB('subnav-badge-vouchers', scopedTxs.length, false);
     setB('subnav-badge-trash', trashCount, true);
 
     const hdrNotif = document.getElementById('header-notif-count-badge');
@@ -17954,9 +17944,9 @@ clearFilters(true);
 const tabMap = {
 'dashboard-view': { btn: 'tab-btn-dashboard', title: 'لوحة القيادة' },
 'notifications-view': { btn: 'tab-btn-dashboard', title: 'مركز التنبيهات' },
-'issuance-view': { btn: 'tab-btn-distribution', title: 'التسليم واللائحة الجماعية' },
-'bulk-distribution-view': { btn: 'tab-btn-distribution', title: 'التوزيع المرحلي (الدفعات)' },
-'orders-view': { btn: 'tab-btn-distribution', title: 'طلبات المحاكم والجهات' },
+'issuance-view': { btn: null, title: 'تسليم عادي (فردي)' },
+'bulk-distribution-view': { btn: null, title: 'توزيع جماعي / عبر لائحة' },
+'orders-view': { btn: 'tab-btn-orders', title: 'الطلبات' },
 'inventory-view': { btn: 'tab-btn-inventory', title: 'المخزون والمواد' },
 'history-view': { btn: 'tab-btn-history', title: 'سجل الإشهادات والأرشيف' },
 'calendar-view': { btn: 'tab-btn-history', title: 'التقويم الإداري' },
@@ -17966,14 +17956,16 @@ const tabMap = {
 'settings-view': { btn: 'tab-btn-settings', title: 'الإعدادات والإدارة' }
 };
 if (tabMap[viewId]) {
+if (tabMap[viewId].btn) {
 const item = document.getElementById(tabMap[viewId].btn);
 if (item) item.classList.add('active');
+}
 const bc = document.getElementById('page-breadcrumb-current');
 if (bc) bc.textContent = tabMap[viewId].title;
 }
 const issuanceActionBtn = document.getElementById('sidebar-action-new-issuance');
 if (issuanceActionBtn) {
-issuanceActionBtn.classList.toggle('active', viewId === 'issuance-view');
+issuanceActionBtn.classList.toggle('active', viewId === 'issuance-view' || viewId === 'bulk-distribution-view');
 }
 state.currentTab = viewId;
 document.body.classList.toggle('dashboard-view-active', viewId === 'dashboard-view');
@@ -18044,38 +18036,38 @@ renderCategoriesChart();
 const DOMAIN_SCHEMAS = {
   all: {
     id: 'all',
-    label: 'الشامل لكل الأعمال',
+    label: 'العرض الشامل',
     shortLabel: 'الشامل',
-    accent: '#0ea5e9',
-    iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'
+    accent: '#2563eb',
+    iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>'
   },
   it_supplies: {
     id: 'it_supplies',
     label: 'الأدوات المعلوماتية',
-    shortLabel: 'الأدوات المعلوماتية',
+    shortLabel: 'المعلوماتية',
     accent: '#0284c7',
-    iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+    iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="5.5" rx="1"/><line x1="10" y1="5" x2="10" y2="5.6"/><line x1="14" y1="5" x2="14" y2="5.6"/><path d="M5.5 8h13a1.5 1.5 0 0 1 1.5 1.5v7.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 17V9.5A1.5 1.5 0 0 1 5.5 8z"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="10.5" y1="16.5" x2="13.5" y2="16.5"/></svg>'
   },
   copier_printing: {
     id: 'copier_printing',
     label: 'مواد الطبع',
     shortLabel: 'مواد الطبع',
     accent: '#d97706',
-    iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+    iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16"/><rect x="5" y="5.5" width="14" height="3.5" rx="0.8"/><rect x="6" y="9" width="12" height="12.5" rx="1"/><line x1="6" y1="13" x2="18" y2="13"/><line x1="6" y1="17.2" x2="18" y2="17.2"/><line x1="10.5" y1="15.1" x2="13.5" y2="15.1"/><line x1="10.5" y1="19.3" x2="13.5" y2="19.3"/><path d="M18 11h2.2a.8.8 0 0 1 .8.8v1.4a.8.8 0 0 1-.8.8H18"/></svg>'
   },
   prints_media: {
     id: 'prints_media',
-    label: 'الطباعة',
+    label: 'الطباعة والتشوير',
     shortLabel: 'الطباعة',
-    accent: '#7c3aed',
-    iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+    accent: '#6d28d9',
+    iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>'
   },
   it_hardware: {
     id: 'it_hardware',
     label: 'العتاد المعلوماتي',
-    shortLabel: 'العتاد المعلوماتي',
-    accent: '#10b981',
-    iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>'
+    shortLabel: 'العتاد',
+    accent: '#059669',
+    iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>'
   }
 };
 const VALID_BUDGET_DOMAIN_IDS = ['it_supplies', 'copier_printing', 'prints_media', 'it_hardware'];
@@ -18257,6 +18249,17 @@ function updateWorkspaceDomainSwitcherUI() {
   allItems.forEach(it => {
     const d = resolveItemDomain(it);
     if (counts[d] !== undefined) counts[d]++;
+  });
+  document.querySelectorAll('.domain-dock-btn').forEach(btn => {
+    const domId = btn.getAttribute('data-domain');
+    const isAct = domId === active;
+    btn.classList.toggle('active', isAct);
+    if (isAct) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+    const domSch = DOMAIN_SCHEMAS[domId];
+    if (domSch) {
+      btn.title = `${domSch.label} (${counts[domId] || 0} مادة)`;
+    }
   });
   document.querySelectorAll('.sidebar-domain-btn').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-domain') === active);
@@ -18538,6 +18541,67 @@ function getActiveFiscalYear() {
   return 'all';
 }
 
+function doesTxMatchActiveFiscalYear(tx, explicitYear) {
+  if (!tx || tx.isDeleted) return false;
+  const activeFy = explicitYear || getActiveFiscalYear();
+  if (activeFy && activeFy !== 'all') {
+    return _extractFiscalYearFromTx(tx) === String(activeFy);
+  }
+  const tf = (typeof state !== 'undefined' && state && state.timeframe) ? state.timeframe : 'all';
+  if (!tf || tf === 'all') return true;
+  const iso = typeof getTxISODate === 'function' ? getTxISODate(tx) : String(tx.isoDate || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  if (tf === 'custom') {
+    if (state.customStartDate && iso < state.customStartDate) return false;
+    if (state.customEndDate && iso > state.customEndDate) return false;
+    return true;
+  }
+  const y = parseInt(iso.slice(0, 4), 10);
+  const m = parseInt(iso.slice(5, 7), 10);
+  const d = parseInt(iso.slice(8, 10), 10);
+  const tDate = new Date(y, (m || 1) - 1, d || 1);
+  const now = new Date();
+  if (tf === 'current-year' || tf === 'smart-current-year') {
+    return y === now.getFullYear();
+  } else if (tf === 'last-year') {
+    return y === (now.getFullYear() - 1);
+  } else if (tf === 'last-month') {
+    const diffDays = (now - tDate) / (1000 * 60 * 60 * 24);
+    return diffDays >= -5 && diffDays <= 35;
+  } else if (tf === 'last-3-months') {
+    const diffDays = (now - tDate) / (1000 * 60 * 60 * 24);
+    return diffDays >= -5 && diffDays <= 95;
+  } else if (tf === 'last-6-months') {
+    const diffDays = (now - tDate) / (1000 * 60 * 60 * 24);
+    return diffDays >= -5 && diffDays <= 185;
+  }
+  return true;
+}
+
+function doesOrderMatchActiveFiscalYear(order, explicitYear) {
+  if (!order || order.isDeleted) return false;
+  const activeFy = explicitYear || getActiveFiscalYear();
+  if (!activeFy || activeFy === 'all') return true;
+  const raw = String(order.isoDate || order.date || order.createdAt || '');
+  const m = raw.match(/\b(20\d{2})\b/);
+  return m ? m[1] === String(activeFy) : false;
+}
+
+function getScopedTransactions(txsList, opts = {}) {
+  const source = Array.isArray(txsList)
+    ? txsList
+    : (typeof state !== 'undefined' && state && state.data && Array.isArray(state.data.transactions) ? state.data.transactions : []);
+  const domId = opts.domainId || (typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all');
+  const fyId = opts.fiscalYear || getActiveFiscalYear();
+  const yearFiltered = source.filter(tx => doesTxMatchActiveFiscalYear(tx, fyId));
+  return typeof filterTransactionsListByDomain === 'function'
+    ? filterTransactionsListByDomain(yearFiltered, domId)
+    : yearFiltered;
+}
+window.doesTxMatchActiveFiscalYear = doesTxMatchActiveFiscalYear;
+window.doesOrderMatchActiveFiscalYear = doesOrderMatchActiveFiscalYear;
+window.getScopedTransactions = getScopedTransactions;
+
 function getAvailableFiscalYearsList() {
   const yearsSet = new Set(['2027', '2026', '2025', '2024']);
   (state?.data?.transactions || []).forEach(tx => {
@@ -18703,11 +18767,16 @@ function setActiveFiscalYear(yearVal, silent = false) {
   if (typeof syncDashboardSmartTimeframeBadgeUI === 'function') try { syncDashboardSmartTimeframeBadgeUI(); } catch (e) {}
   if (typeof renderDashboard === 'function') try { renderDashboard(); } catch (e) {}
   if (typeof renderHistoryTable === 'function') try { renderHistoryTable(); } catch (e) {}
+  if (typeof renderOrdersList === 'function') try { renderOrdersList(); } catch (e) {}
   if (typeof renderInventoryTable === 'function') try { renderInventoryTable(); } catch (e) {}
-  if (typeof renderAiInsightsView === 'function' && state && state.currentTab === 'ai-insights-view') {
+  if (typeof renderAiInsightsView === 'function') {
     try { renderAiInsightsView(); } catch (e) {}
   }
+  if (typeof renderCalendar === 'function' && state && state.currentTab === 'calendar-view') {
+    try { renderCalendar(); } catch (e) {}
+  }
   if (typeof refreshAllBadges === 'function') try { refreshAllBadges(); } catch (e) {}
+  if (typeof syncUnifiedSubNavBadges === 'function') try { syncUnifiedSubNavBadges(); } catch (e) {}
   if (!silent && typeof showToast === 'function') {
     const label = next === 'all' ? 'كافة السنوات المالية' : `السنة المالية ${next}`;
     showToast(`تم تفعيل عرض: ${label}`, 'info');
@@ -19496,7 +19565,6 @@ window.closeArchiveReadonlyPreviewModal = closeArchiveReadonlyPreviewModal;
 window.printReadonlyArchiveVoucher = printReadonlyArchiveVoucher;
 window.printFiscalRolloverReportA4 = printFiscalRolloverReportA4;
 window.refreshAnnualRolloverAdminCard = refreshAnnualRolloverAdminCard;
-document.addEventListener('click', () => { closeTopbarFiscalYearMenu(); });
 
 // ====================================================================
 // PACKAGE 2 — BATCH 2B: TREASURY TENDER PACK 2027 ENGINE (A4 + XLSX)
@@ -19520,10 +19588,10 @@ const TENDER_DOMAIN_CONFIGS = [
   },
   {
     id: 'prints_media',
-    title: 'صفقة الطباعة',
-    shortTitle: 'الطباعة',
-    fileSlug: 'صفقة_الطباعة',
-    accent: '#7c3aed',
+    title: 'صفقة الطباعة والتشوير',
+    shortTitle: 'الطباعة والتشوير',
+    fileSlug: 'صفقة_الطباعة_والتشوير',
+    accent: '#6d28d9',
     defaultUnit: 'نسخة / قطعة'
   },
   {
@@ -19531,7 +19599,7 @@ const TENDER_DOMAIN_CONFIGS = [
     title: 'صفقة العتاد المعلوماتي',
     shortTitle: 'العتاد المعلوماتي',
     fileSlug: 'صفقة_العتاد_المعلوماتي',
-    accent: '#10b981',
+    accent: '#059669',
     defaultUnit: 'وحدة'
   }
 ];
@@ -21871,7 +21939,10 @@ if (!txItems.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesI
 if (destFilter && !doesDestinationMatchFilter(t.destination, destFilter)) return false;
 const activeFiscalYr = typeof getActiveFiscalYear === 'function' ? getActiveFiscalYear() : 'all';
 const effectiveYearFilter = yearFilter || (activeFiscalYr !== 'all' ? activeFiscalYr : '');
-if (effectiveYearFilter && !(t.isoDate || t.date || '').includes(effectiveYearFilter)) return false;
+if (effectiveYearFilter) {
+  const txFy = typeof _extractFiscalYearFromTx === 'function' ? _extractFiscalYearFromTx(t) : '';
+  if (txFy ? txFy !== String(effectiveYearFilter) : !(t.isoDate || t.date || '').includes(effectiveYearFilter)) return false;
+}
 if (search) {
 const sCode = (t.secretCode || generateCertSecretCode(t));
 const vId = (t.id || '');
@@ -22398,7 +22469,23 @@ filtered = filtered.slice(0, numLimit);
 }
 if (countEl) countEl.textContent = `إجمالي المواد المعروضة: ${filtered.length} من أصل ${domainScopedAllItems.length}`;
 if (filtered.length === 0) {
+const actDomInv = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+if (actDomInv === 'it_hardware' && domainScopedAllItems.length === 0) {
+tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 34px 18px;">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:420px;margin:0 auto;">
+<div style="width:48px;height:48px;border-radius:14px;background:rgba(5,150,105,0.12);color:#059669;display:flex;align-items:center;justify-content:center;border:1px solid rgba(5,150,105,0.28);">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
+</div>
+<div style="font-size:0.95rem;font-weight:900;color:var(--text-main);">مجال العتاد المعلوماتي جاهز للإدراج</div>
+<div style="font-size:0.8rem;color:var(--text-muted);line-height:1.55;">لا توجد مراجع عتاد مسجّلة بعد (الحواسيب المكتبية، المحمولة، الطابعات، الماسحات الضوئية). يمكنك البدء بإضافة أول مرجع مباشرة.</div>
+<button type="button" class="btn btn-primary btn-sm" onclick="openNewItemModal('الحواسيب المكتبية')" style="margin-top:4px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
+<span>+ إضافة عتاد معلوماتي</span>
+</button>
+</div>
+</td></tr>`;
+} else {
 tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--text-muted);">لا توجد مواد مطابقة للفلاتر</td></tr>`;
+}
 return;
 }
 const grouped = {};
@@ -22972,11 +23059,20 @@ const bItems = document.getElementById('badge-total-items');
 const bOrders = document.getElementById('badge-total-orders');
 const bNotifs = document.getElementById('badge-total-notifications');
 const bTrash = document.getElementById('badge-total-trash');
-const activeTxs = (state.data.transactions || []).filter(t => t && !t.isDeleted);
-const domainTxs = typeof filterTransactionsListByDomain === 'function' ? filterTransactionsListByDomain(activeTxs) : activeTxs;
+const scopedTxs = typeof getScopedTransactions === 'function'
+  ? getScopedTransactions()
+  : (state.data.transactions || []).filter(t => t && !t.isDeleted);
 const activeItems = (state.data.items || []).filter(i => i && !i.isDeleted && (typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(i)));
-const pendingCount = (state.data.orders || []).filter(o => o && !o.isDeleted && (!o.status || o.status === 'pending')).length;
-if (bVouchers) bVouchers.textContent = domainTxs.length;
+const activeBadgeDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+const pendingCount = (state.data.orders || []).filter(o => {
+  if (!o || o.isDeleted || (o.status && o.status !== 'pending')) return false;
+  if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o)) return false;
+  if (activeBadgeDom !== 'all' && Array.isArray(o.items) && o.items.length > 0) {
+    return o.items.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li));
+  }
+  return true;
+}).length;
+if (bVouchers) bVouchers.textContent = scopedTxs.length;
 if (bItems) bItems.textContent = activeItems.length;
 if (bOrders) {
 bOrders.textContent = pendingCount;
@@ -23265,6 +23361,8 @@ const dest = document.getElementById('orders-dest-filter')?.value || '';
 const statusFilter = document.getElementById('orders-status-filter')?.value || '';
 const activeOrdersDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
 const orders = (state.data.orders || []).filter(o => {
+if (!o || o.isDeleted) return false;
+if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o)) return false;
 if (activeOrdersDom === 'all') return true;
 if (!Array.isArray(o.items) || o.items.length === 0) return true;
 return o.items.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li));
@@ -30598,8 +30696,10 @@ txs = filterTransactionsListByDomain(txs);
 const activeAiFy = typeof getActiveFiscalYear === 'function' ? getActiveFiscalYear() : 'all';
 if (activeAiFy !== 'all') {
 txs = txs.filter(t => {
-const iso = getTxISODate(t);
-return !iso || iso.startsWith(activeAiFy);
+if (!t || t.isDeleted) return false;
+return typeof _extractFiscalYearFromTx === 'function'
+  ? _extractFiscalYearFromTx(t) === activeAiFy
+  : String(getTxISODate(t) || '').startsWith(activeAiFy);
 });
 }
 if (tfVal !== 'all' && activeAiFy === 'all') {
@@ -30672,7 +30772,9 @@ destSelect.appendChild(opt);
 }
 const filteredTxs = getFilteredAiTransactions();
 const timeframeDays = getAiTimeframeDays();
-const items = Array.isArray(state.data.items) ? state.data.items.filter(i => !i.isDeleted) : [];
+const items = Array.isArray(state.data.items)
+  ? state.data.items.filter(i => i && !i.isDeleted && (typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(i)))
+  : [];
 let totalPieces = 0;
 const itemStats = {}; // { itemId: { name, category, stock, units, txCount } }
 const destStats = {}; // { destName: units }
@@ -41008,7 +41110,7 @@ structuredBox.innerHTML = `
 <option value="">تلقائي حسب الصنف (موصى به)</option>
 <option value="it_supplies">الأدوات المعلوماتية (طونير طابعات، دروم، تخزين، كابلات)</option>
 <option value="copier_printing">مواد الطبع (طونير ودروم آلات النسخ والفاكس)</option>
-<option value="prints_media">الطباعة (المطبوعات واللافتات والكتب والسجلات)</option>
+<option value="prints_media">الطباعة والتشوير (المطبوعات واللافتات والكتب والسجلات)</option>
 <option value="it_hardware">العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات الضوئية)</option>
 </select>
 </div>
@@ -41122,7 +41224,7 @@ structuredBox.innerHTML = `
 <option value="">تلقائي حسب الصنف (موصى به)</option>
 <option value="it_supplies">الأدوات المعلوماتية (طونير طابعات، دروم، تخزين، كابلات)</option>
 <option value="copier_printing">مواد الطبع (طونير ودروم آلات النسخ والفاكس)</option>
-<option value="prints_media">الطباعة (المطبوعات واللافتات والكتب والسجلات)</option>
+<option value="prints_media">الطباعة والتشوير (المطبوعات واللافتات والكتب والسجلات)</option>
 <option value="it_hardware">العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات الضوئية)</option>
 </select>
 </div>
@@ -41880,7 +41982,7 @@ return `
 <select class="form-control" style="min-width: 215px; width: 100%; height: 38px; font-size: 0.81rem; padding: 4px 10px; font-weight: 800;${isImplicitFallback ? 'border-color:#f59e0b;' : ''}" onchange="setCategoryDomainAssignment('${cEsc}', this.value)">
 <option value="it_supplies" ${curDom === 'it_supplies' ? 'selected' : ''}>الأدوات المعلوماتية</option>
 <option value="copier_printing" ${curDom === 'copier_printing' ? 'selected' : ''}>مواد الطبع</option>
-<option value="prints_media" ${curDom === 'prints_media' ? 'selected' : ''}>الطباعة</option>
+<option value="prints_media" ${curDom === 'prints_media' ? 'selected' : ''}>الطباعة والتشوير</option>
 <option value="it_hardware" ${curDom === 'it_hardware' ? 'selected' : ''}>العتاد المعلوماتي</option>
 </select>
 </td>
@@ -42013,7 +42115,22 @@ countBadge.textContent = selectedCat
 : `${filtered.length} مادة إجمالاً`;
 }
 if (filtered.length === 0) {
+const actDomSet = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+const hasAnyDomItem = (state.data.items || []).some(it => it && !it.isDeleted && (typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(it)));
+if (actDomSet === 'it_hardware' && !hasAnyDomItem) {
+tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 32px 16px;">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:400px;margin:0 auto;">
+<div style="width:44px;height:44px;border-radius:12px;background:rgba(5,150,105,0.12);color:#059669;display:flex;align-items:center;justify-content:center;border:1px solid rgba(5,150,105,0.28);">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
+</div>
+<div style="font-size:0.92rem;font-weight:900;color:var(--text-main);">دليل العتاد المعلوماتي فارغ حالياً</div>
+<div style="font-size:0.79rem;color:var(--text-muted);">أضف أول جهاز أو مرجع عتاد (حاسوب، طابعة، ماسح ضوئي) للبدء في تتبّع التخصيص والتموين.</div>
+<button type="button" class="btn btn-primary btn-sm" onclick="openNewItemModal('الحواسيب المكتبية')" style="font-weight:800;">+ إضافة عتاد معلوماتي</button>
+</div>
+</td></tr>`;
+} else {
 tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-muted);">لا توجد مواد مسجلة ضمن هذا الصنف أو الجهاز المحدد</td></tr>`;
+}
 return;
 }
 tbody.innerHTML = filtered.map((it, idx) => {
@@ -43231,13 +43348,17 @@ state.timeframe = "all";
 }
 filterTransactionsByTimeframe = function(txs) {
 const rawList = Array.isArray(txs) ? txs : [];
+if (typeof getScopedTransactions === "function") {
+  return getScopedTransactions(rawList);
+}
 const domainList = typeof filterTransactionsListByDomain === "function" ? filterTransactionsListByDomain(rawList) : rawList;
 const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
 const list = activeFy !== "all"
   ? domainList.filter(t => {
       if (!t || t.isDeleted) return false;
-      const sortKey = typeof getTransactionDeliverySortKey === "function" ? getTransactionDeliverySortKey(t) : String(t.isoDate || t.date || "");
-      return String(sortKey).slice(0, 4) === activeFy;
+      return typeof _extractFiscalYearFromTx === "function"
+        ? _extractFiscalYearFromTx(t) === activeFy
+        : String(t.isoDate || t.date || "").slice(0, 4) === activeFy;
     })
   : domainList;
 const tf = state.timeframe || "all";
@@ -63249,7 +63370,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.1",
+      version: "v2027.2",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -63318,7 +63439,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `4) التطابق الرياضي للمجالات الميزانياتية الأربعة: [${statusAr(r.domains.status)}]`,
       `   - الأدوات المعلوماتية: ${r.domains.counts.it_supplies} مادة (الرصيد: ${r.domains.stock.it_supplies})`,
       `   - مواد الطبع: ${r.domains.counts.copier_printing} مادة (الرصيد: ${r.domains.stock.copier_printing})`,
-      `   - الطباعة: ${r.domains.counts.prints_media} مادة (الرصيد: ${r.domains.stock.prints_media})`,
+      `   - الطباعة والتشوير: ${r.domains.counts.prints_media} مادة (الرصيد: ${r.domains.stock.prints_media})`,
       `   - العتاد المعلوماتي: ${r.domains.counts.it_hardware} مادة (الرصيد: ${r.domains.stock.it_hardware})`,
       `   - التطابق: المواد (${r.domains.sumItems} === ${r.domains.allItems}) | الأرصدة (${r.domains.sumStock} === ${r.domains.allStock}) | أصناف بتعيين تلقائي: ${r.domains.unmappedCategories.length}`,
       ``,
@@ -63492,54 +63613,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const getScopedDashboardData = () => {
     const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
     const allItems = (state?.data?.items || []).filter(it => it && !it.isDeleted);
     const domainItems = activeDom === "all"
       ? allItems
       : allItems.filter(it => typeof resolveItemDomain === "function" ? resolveItemDomain(it) === activeDom : true);
 
     const rawTxs = (state?.data?.transactions || []).filter(tx => tx && !tx.isDeleted);
-    const tfTxs = typeof getDashboardTimeframeTransactions === "function"
-      ? getDashboardTimeframeTransactions()
-      : rawTxs;
-    const yearFilteredTxs = tfTxs.filter(tx => {
-      if (!tx || tx.isDeleted) return false;
-      if (typeof doesTxMatchActiveFiscalYear === "function" && !doesTxMatchActiveFiscalYear(tx)) return false;
-      return true;
-    });
+    const yearFilteredTxs = rawTxs.filter(tx => typeof doesTxMatchActiveFiscalYear === "function" ? doesTxMatchActiveFiscalYear(tx, activeFy) : true);
+    const scopedTxs = typeof getScopedTransactions === "function"
+      ? getScopedTransactions(rawTxs, { domainId: activeDom, fiscalYear: activeFy })
+      : yearFilteredTxs;
 
     const domainTxs = [];
     let totalUnits = 0;
     let totalLines = 0;
     const itemById = new Map(allItems.map(it => [it.id, it]));
 
-    yearFilteredTxs.forEach(tx => {
-      const lines = Array.isArray(tx.items) ? tx.items : [];
-      const matchedLines = activeDom === "all"
-        ? lines
-        : lines.filter(li => {
-            if (!li) return false;
-            const refIt = itemById.get(li.id) || li;
-            const d = typeof resolveItemDomain === "function" ? resolveItemDomain(refIt) : "it_supplies";
-            return d === activeDom;
-          });
-      if (activeDom === "all" || matchedLines.length > 0) {
-        let txUnits = 0;
-        matchedLines.forEach(li => {
-          const q = Math.max(0, Number(li?.qty) || 0);
-          txUnits += q;
-        });
-        totalUnits += txUnits;
-        totalLines += matchedLines.length;
-        domainTxs.push({ tx, lines: matchedLines, units: txUnits });
-      }
+    scopedTxs.forEach(tx => {
+      const matchedLines = Array.isArray(tx.items) ? tx.items : [];
+      let txUnits = 0;
+      matchedLines.forEach(li => {
+        const q = Math.max(0, Number(li?.qty) || 0);
+        txUnits += q;
+      });
+      totalUnits += txUnits;
+      totalLines += matchedLines.length;
+      domainTxs.push({ tx, lines: matchedLines, units: txUnits });
     });
 
-    const openOrders = (state?.data?.orders || []).filter(o => o && !o.isDeleted && o.status !== "converted");
+    const openOrders = (state?.data?.orders || []).filter(o => {
+      if (!o || o.isDeleted || o.status === "converted") return false;
+      if (typeof doesOrderMatchActiveFiscalYear === "function" && !doesOrderMatchActiveFiscalYear(o, activeFy)) return false;
+      if (activeDom !== "all" && Array.isArray(o.items) && o.items.length > 0) {
+        return o.items.some(li => typeof doesItemMatchActiveDomain !== "function" || doesItemMatchActiveDomain(li));
+      }
+      return true;
+    });
     const devices = Array.isArray(state?.data?.devicePark?.devices) ? state.data.devicePark.devices : [];
     const allocs = Array.isArray(state?.data?.devicePark?.allocations) ? state.data.devicePark.allocations : [];
 
     return {
       activeDom,
+      activeFy,
       allItems,
       domainItems,
       itemById,
@@ -63555,7 +63671,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   };
 
-  const KPI_TONE_CLASSES = ["kpi-tone-teal", "kpi-tone-emerald", "kpi-tone-crimson", "kpi-tone-amber", "kpi-tone-purple"];
+  const KPI_TONE_CLASSES = ["kpi-tone-royal-blue", "kpi-tone-teal", "kpi-tone-amber", "kpi-tone-crimson", "kpi-tone-purple", "kpi-tone-emerald"];
   const setKpiSlot = (idx, cfg) => {
     const card = document.getElementById(`kpi-slot-${idx}`);
     const titleEl = document.getElementById(`kpi-slot-${idx}-title`);
@@ -63569,18 +63685,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (card) {
       card.title = cfg.tooltip || cfg.title || "";
       card.onclick = typeof cfg.onClick === "function" ? cfg.onClick : null;
-      const defaultTones = { 1: "teal", 2: "emerald", 3: "crimson", 4: "purple" };
-      const tone = cfg.tone || defaultTones[idx] || "teal";
+      const defaultTones = { 1: "royal-blue", 2: "amber", 3: "crimson", 4: "emerald" };
+      const tone = cfg.tone || defaultTones[idx] || "royal-blue";
       KPI_TONE_CLASSES.forEach(cls => card.classList.remove(cls));
       card.classList.add(`kpi-tone-${tone}`);
     }
   };
 
   const estimateActiveMonths = (domainTxs) => {
+    if (!Array.isArray(domainTxs) || domainTxs.length === 0) return 0;
     const ym = new Set();
     domainTxs.forEach(entry => {
-      const iso = String(entry.tx?.isoDate || "").slice(0, 7);
-      if (/^\d{4}-\d{2}$/.test(iso)) ym.add(iso);
+      const iso = typeof getTxISODate === "function" ? getTxISODate(entry.tx) : String(entry.tx?.isoDate || "");
+      const mKey = String(iso || "").slice(0, 7);
+      if (/^\d{4}-\d{2}$/.test(mKey)) ym.add(mKey);
     });
     return Math.max(1, ym.size);
   };
@@ -63610,35 +63728,35 @@ document.addEventListener("DOMContentLoaded", () => {
       destCounts.set(d, (destCounts.get(d) || 0) + 1);
     });
     const uniqueDests = destCounts.size;
-    let topDestName = "لا توجد عمليات";
+    let topDestName = "لا توجد عمليات في هذه الفترة";
     let topDestCount = 0;
     destCounts.forEach((cnt, name) => {
       if (cnt > topDestCount) { topDestCount = cnt; topDestName = name; }
     });
 
     const monthsSpan = estimateActiveMonths(sc.domainTxs);
-    const monthlyRate = Math.round((sc.totalUnits / monthsSpan) * 10) / 10;
+    const monthlyRate = monthsSpan > 0 ? Math.round((sc.totalUnits / monthsSpan) * 10) / 10 : 0;
     const avgPerVoucher = sc.totalVouchers > 0 ? Math.round((sc.totalUnits / sc.totalVouchers) * 10) / 10 : 0;
     const totalParkUnits = sc.allocs.reduce((s, a) => s + Math.max(0, Number(a?.qty) || 0), 0);
-    const shortageTone = (criticalCount > 0 || zeroCount > 0) ? "crimson" : "amber";
+    const shortageTone = (criticalCount > 0 || zeroCount > 0) ? "crimson" : "purple";
 
     let cards = [];
     if (activeDom === "all") {
       cards = [
         {
-          tone: "teal",
+          tone: "royal-blue",
           title: "إجمالي الإشهادات",
           value: sc.totalVouchers.toLocaleString("en-US"),
           meta: `النطاق: ${sc.timeframeLabel}`,
-          footer: `من أصل ${sc.allTxsCount} إشهاد مسجّل • ${sc.openOrders.length} طلب مفتوح`,
+          footer: `من أصل ${sc.allTxsCount} إشهاد • ${sc.openOrders.length} طلب مفتوح`,
           onClick: () => switchTab("history-view")
         },
         {
-          tone: "emerald",
+          tone: "amber",
           title: "إجمالي الوحدات المسلّمة",
           value: sc.totalUnits.toLocaleString("en-US"),
           meta: `بمتوسط ${avgPerVoucher} وحدة / إشهاد`,
-          footer: `${sc.totalLines} بند توزيع عبر المجالات الأربعة`,
+          footer: `${sc.totalLines} بند توزيع • ${sc.timeframeLabel}`,
           onClick: () => switchTab("history-view")
         },
         {
@@ -63646,23 +63764,23 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "حالة المخزون (متوفر / حرج / نافد)",
           value: `${goodCount} / ${criticalCount} / ${zeroCount}`,
           meta: `إجمالي المواد النشطة: ${activeNonObsolete.length} مادة`,
-          footer: `الرصيد المتاح: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
           onClick: () => openInventoryFilteredByStatus(criticalCount > 0 ? "critical" : "")
         },
         {
-          tone: "purple",
+          tone: "emerald",
           title: "الجهات المستفيدة وحظيرة الأجهزة",
           value: `${uniqueDests} جهة`,
           meta: `حظيرة الأجهزة: ${totalParkUnits} جهاز مخصّص`,
           footer: `${sc.devices.length} موديل مسجّل بالحظيرة`,
-          onClick: () => switchTab("devices-park-view")
+          onClick: () => switchTab("devices-view")
         }
       ];
     } else if (activeDom === "it_supplies") {
       const topPct = sc.totalVouchers > 0 ? Math.round((topDestCount / sc.totalVouchers) * 100) : 0;
       cards = [
         {
-          tone: "teal",
+          tone: "royal-blue",
           title: "إشهادات الأدوات المعلوماتية",
           value: sc.totalVouchers.toLocaleString("en-US"),
           meta: `من أصل ${sc.allTxsCount} إشهاد (${sc.timeframeLabel})`,
@@ -63670,11 +63788,11 @@ document.addEventListener("DOMContentLoaded", () => {
           onClick: () => switchTab("history-view")
         },
         {
-          tone: "emerald",
+          tone: "amber",
           title: "الوحدات المسلّمة ومعدل التوزيع",
           value: sc.totalUnits.toLocaleString("en-US"),
           meta: `معدل السحب: ${monthlyRate} وحدة / شهر`,
-          footer: `عبر ${monthsSpan} شهر نشاط مسجّل`,
+          footer: monthsSpan > 0 ? `عبر ${monthsSpan} شهر نشاط مسجّل` : `لا توجد حركات مسجّلة في ${sc.timeframeLabel}`,
           onClick: () => switchTab("ai-insights-view")
         },
         {
@@ -63682,15 +63800,15 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "المواد الحرجة أو النافدة بالمخزن",
           value: `${criticalCount} مادة`,
           meta: `منها ${zeroCount} نافدة • من أصل ${activeNonObsolete.length} مادة`,
-          footer: `الرصيد المتوفر بالمجال: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
           onClick: () => openInventoryFilteredByStatus("critical")
         },
         {
-          tone: "purple",
+          tone: "emerald",
           title: "أعلى الجهات طلباً بالمجال",
           value: topDestCount > 0 ? `${topDestCount} إشهاد (${topPct}%)` : "0 إشهاد",
           meta: topDestName,
-          footer: `إجمالي الجهات المستفيدة: ${uniqueDests} جهة`,
+          footer: `الجهات المستفيدة (${sc.timeframeLabel}): ${uniqueDests} جهة`,
           onClick: () => switchTab("history-view")
         }
       ];
@@ -63704,15 +63822,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const copierDests = new Set(copierAllocs.map(a => a.destination).filter(Boolean)).size;
       cards = [
         {
-          tone: "teal",
+          tone: "royal-blue",
           title: "إشهادات مواد الطبع وآلات النسخ",
           value: sc.totalVouchers.toLocaleString("en-US"),
           meta: `من أصل ${sc.allTxsCount} إشهاد (${sc.timeframeLabel})`,
-          footer: `عبر ${uniqueDests} جهة مستفيدة`,
+          footer: `عبر ${uniqueDests} جهة مستفيدة خلال الفترة`,
           onClick: () => switchTab("history-view")
         },
         {
-          tone: "emerald",
+          tone: "amber",
           title: "الوحدات المستهلكة ومعدل السحب",
           value: sc.totalUnits.toLocaleString("en-US"),
           meta: `معدل السحب: ${monthlyRate} وحدة / شهر`,
@@ -63724,16 +63842,16 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "نواقص طونير ومواد النسخ الحرجة",
           value: `${criticalCount} مادة`,
           meta: `منها ${zeroCount} نافدة • من أصل ${activeNonObsolete.length} مادة`,
-          footer: `الرصيد المتبقي: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
           onClick: () => openInventoryFilteredByStatus("critical")
         },
         {
-          tone: "purple",
+          tone: "emerald",
           title: "آلات النسخ بحظيرة الأجهزة",
           value: `${copierUnits} آلة`,
           meta: `موزّعة على ${copierDests} جهة / مصلحة`,
-          footer: `متابعة آلات النسخ المرتبطة بالمجال`,
-          onClick: () => switchTab("devices-park-view")
+          footer: `الحظيرة الحالية المسجّلة بالمجال`,
+          onClick: () => switchTab("devices-view")
         }
       ];
     } else if (activeDom === "prints_media") {
@@ -63741,15 +63859,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const poVouchers = sc.domainTxs.filter(e => normalizeProcurementMode(e.tx?.procurementMode, "prints_media") === "purchase_order").length;
       cards = [
         {
-          tone: "teal",
-          title: "عمليات تسليم المطبوعات واللافتات",
+          tone: "royal-blue",
+          title: "عمليات تسليم الطباعة والتشوير",
           value: sc.totalVouchers.toLocaleString("en-US"),
           meta: `النطاق: ${sc.timeframeLabel}`,
-          footer: `${sc.totalLines} بند مطبوعات وكتب وسجلات`,
+          footer: `${sc.totalLines} بند مطبوعات وكتب ولافتات`,
           onClick: () => switchTab("history-view")
         },
         {
-          tone: "emerald",
+          tone: "amber",
           title: "إجمالي النسخ والقطع المسلّمة",
           value: sc.totalUnits.toLocaleString("en-US"),
           meta: `بمتوسط ${avgPerVoucher} نسخة / عملية`,
@@ -63757,15 +63875,15 @@ document.addEventListener("DOMContentLoaded", () => {
           onClick: () => switchTab("history-view")
         },
         {
-          tone: "amber",
-          title: "أصناف المطبوعات والكتب النشطة",
+          tone: "purple",
+          title: "أصناف الطباعة والتشوير النشطة",
           value: `${activePrintCats} صنف`,
-          meta: `${activeNonObsolete.length} مطبوع مسجّل • رصيد ${totalStockUnits} نسخة`,
-          footer: `بدون مؤشر نضوب آلي (حسب الحاجة والأنشطة)`,
+          meta: `${activeNonObsolete.length} مطبوع مسجّل`,
+          footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} نسخة`,
           onClick: () => openInventoryUnifiedTab("stock")
         },
         {
-          tone: "purple",
+          tone: "emerald",
           title: "الجهات المستفيدة وسندات الطلب",
           value: `${uniqueDests} جهة`,
           meta: `مسطرة سند الطلب: ${poVouchers} من ${sc.totalVouchers} عملية`,
@@ -63787,7 +63905,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const hwCats = new Set(activeNonObsolete.map(it => it.category).filter(Boolean)).size;
       cards = [
         {
-          tone: "teal",
+          tone: "royal-blue",
           title: "إجمالي العتاد المسلّم",
           value: `${sc.totalUnits.toLocaleString("en-US")} وحدة`,
           meta: `عبر ${sc.totalVouchers} إشهاد (${sc.timeframeLabel})`,
@@ -63795,28 +63913,28 @@ document.addEventListener("DOMContentLoaded", () => {
           onClick: () => switchTab("history-view")
         },
         {
-          tone: "emerald",
+          tone: "amber",
           title: "العتاد الجاهز بالمخزن",
           value: `${totalStockUnits.toLocaleString("en-US")} وحدة`,
           meta: `${activeNonObsolete.length} مرجع عتاد ضمن ${hwCats} أصناف`,
-          footer: `جاهز للتخصيص والتسليم للمحاكم`,
-          onClick: () => openInventoryUnifiedTab("stock")
-        },
-        {
-          tone: "amber",
-          title: "التوزيع حسب مسطرة التموين",
-          value: `${tenderItems} صفقة / ${poItems} سند`,
-          meta: `من أصل ${activeNonObsolete.length} مرجع عتاد`,
-          footer: `مرونة كاملة بين الصفقة وسند الطلب`,
+          footer: `الرصيد الحالي بالمخزن (جاهز للتخصيص)`,
           onClick: () => openInventoryUnifiedTab("stock")
         },
         {
           tone: "purple",
+          title: "التوزيع حسب مسطرة التموين",
+          value: `${tenderItems} صفقة / ${poItems} سند`,
+          meta: `من أصل ${activeNonObsolete.length} مرجع عتاد`,
+          footer: `الرصيد الحالي بالمخزن • صفقة / سند طلب`,
+          onClick: () => openInventoryUnifiedTab("stock")
+        },
+        {
+          tone: "emerald",
           title: "العتاد المربوط بحظيرة الأجهزة",
           value: `${hwLinkedAllocs.length} تخصيص`,
           meta: `موثق برقم تسلسلي (S/N) أو جرد: ${hwSerialCount}`,
           footer: `إجمالي حظيرة الأجهزة: ${totalParkUnits} وحدة`,
-          onClick: () => switchTab("devices-park-view")
+          onClick: () => switchTab("devices-view")
         }
       ];
     }
@@ -63884,7 +64002,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!bodyEl) return;
 
     const sc = getScopedDashboardData();
-    const palette = ["#2563eb", "#0891b2", "#7c3aed", "#10b981", "#d97706", "#e11d48"];
+    const palette = ["#2563eb", "#d97706", "#6d28d9", "#059669", "#be123c", "#0284c7"];
     let rows = [];
     let totalDenom = 0;
     let unitWord = "إشهاد";
@@ -63925,7 +64043,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // categories_procurement
       const map = new Map();
       if (sc.activeDom === "it_hardware") {
-        // Show procurement mode + hardware categories clearly
         let tenderCnt = 0;
         let poCnt = 0;
         let flexCnt = 0;
@@ -63972,11 +64089,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (rows.length === 0) {
-      bodyEl.innerHTML = `
-        <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.83rem;background:var(--bg-muted);border-radius:10px;border:1px dashed var(--border-subtle);">
-          لا توجد معطيات مسجّلة لهذا البُعد ضمن النطاق الزمني والمجال المختار حالياً.
-        </div>
-      `;
+      if (sc.activeDom === "it_hardware" && sc.domainItems.length === 0) {
+        bodyEl.innerHTML = `
+          <div style="padding:22px 16px;text-align:center;background:var(--bg-muted);border-radius:12px;border:1px dashed var(--border-subtle);display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:42px;height:42px;border-radius:12px;background:rgba(5,150,105,0.12);color:#059669;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
+            </div>
+            <div style="font-size:0.86rem;font-weight:800;color:var(--text-main);">لا توجد مراجع عتاد معلوماتي مسجّلة بعد</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">أضف أول جهاز ضمن مجال العتاد المعلوماتي لتبدأ مؤشرات التوزيع والتموين في الظهور هنا.</div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openNewItemModal('الحواسيب المكتبية')" style="font-weight:800;">+ إضافة عتاد معلوماتي</button>
+          </div>
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.83rem;background:var(--bg-muted);border-radius:10px;border:1px dashed var(--border-subtle);">
+            لا توجد عمليات مسجّلة لهذا البُعد ضمن «${escapeHtml(sc.timeframeLabel)}» في المجال المختار (0 عمليات).
+          </div>
+        `;
+      }
     } else {
       bodyEl.innerHTML = rows.map((r, i) => {
         const pct = totalDenom > 0 ? Math.round((r.val / totalDenom) * 100) : 0;
@@ -64008,7 +64138,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const shownPct = totalDenom > 0 ? Math.round((shownSum / totalDenom) * 100) : 0;
       sumEl.textContent = totalDenom > 0
         ? `تمثّل هذه النتائج ${shownSum.toLocaleString("en-US")} من أصل ${totalDenom.toLocaleString("en-US")} ${unitWord} (${shownPct}%)`
-        : "لا توجد عمليات في هذا النطاق";
+        : `0 عمليات في ${sc.timeframeLabel}`;
     }
   };
   window.renderUnifiedSegmentedInsights = renderUnifiedSegmentedInsights;
@@ -64016,7 +64146,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const applyUiPersonalizationPrefs = (isInitialBoot = false) => {
     const prefs = getUiPrefs();
     document.body.classList.toggle("density-compact", prefs.density === "compact");
-    document.body.classList.toggle("hide-mobile-bottom-nav", prefs.showMobileBottomNav === false);
+    const hideDock = prefs.showMobileBottomNav === false;
+    document.body.classList.toggle("hide-mobile-bottom-nav", hideDock);
+    document.body.classList.toggle("hide-domain-bottom-dock", hideDock);
 
     const kpiGrid = document.getElementById("dashboard-kpi-grid");
     const alertsStrip = document.getElementById("dashboard-quick-alerts-strip");
@@ -64033,7 +64165,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (prefs.defaultDomain && typeof setActiveWorkspaceDomain === "function") {
         const curDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
         if (curDom !== prefs.defaultDomain) {
-          setActiveWorkspaceDomain(prefs.defaultDomain, { silent: true });
+          setActiveWorkspaceDomain(prefs.defaultDomain, true);
         }
       }
     }
@@ -64093,7 +64225,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <label class="pref-toggle-row">
             <span>
               بطاقات المؤشرات الذكية (4 بطاقات)
-              <span class="pref-toggle-desc">المؤشرات المتكيفة مع المجال الميزانياتي النشط</span>
+              <span class="pref-toggle-desc">المؤشرات المتكيفة مع المجال الميزانياتي النشط والسنة المالية</span>
             </span>
             <input type="checkbox" ${p.showKpis !== false ? "checked" : ""} onchange="updateUiPref('showKpis', this.checked)" />
           </label>
@@ -64121,7 +64253,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="personalization-card">
-          <h4 class="personalization-card-title">2. كثافة العرض، المجال الافتراضي والهاتف</h4>
+          <h4 class="personalization-card-title">2. كثافة العرض، المجال الافتراضي وشريط المجالات</h4>
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">كثافة العرض (Display Density)</label>
             <select class="form-control" onchange="updateUiPref('density', this.value)">
@@ -64132,17 +64264,17 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">المجال الميزانياتي الافتراضي عند فتح التطبيق</label>
             <select class="form-control" onchange="updateUiPref('defaultDomain', this.value)">
-              <option value="all" ${p.defaultDomain === "all" ? "selected" : ""}>الشامل لكل الأعمال</option>
+              <option value="all" ${p.defaultDomain === "all" ? "selected" : ""}>العرض الشامل</option>
               <option value="it_supplies" ${p.defaultDomain === "it_supplies" ? "selected" : ""}>الأدوات المعلوماتية</option>
               <option value="copier_printing" ${p.defaultDomain === "copier_printing" ? "selected" : ""}>مواد الطبع</option>
-              <option value="prints_media" ${p.defaultDomain === "prints_media" ? "selected" : ""}>الطباعة (المطبوعات والكتب واللافتات)</option>
+              <option value="prints_media" ${p.defaultDomain === "prints_media" ? "selected" : ""}>الطباعة والتشوير</option>
               <option value="it_hardware" ${p.defaultDomain === "it_hardware" ? "selected" : ""}>العتاد المعلوماتي</option>
             </select>
           </div>
           <label class="pref-toggle-row">
             <span>
-              إظهار الشريط السفلي السريع على الهاتف
-              <span class="pref-toggle-desc">عند إيقافه يظهر زر القائمة (☰) تلقائياً في الشريط العلوي</span>
+              إظهار شريط المجالات السفلي الدائم
+              <span class="pref-toggle-desc">الشريط العائم الموحد للتبديل الفوري بين المجالات الخمسة (حاسوب وهاتف)</span>
             </span>
             <input type="checkbox" ${p.showMobileBottomNav !== false ? "checked" : ""} onchange="updateUiPref('showMobileBottomNav', this.checked)" />
           </label>
@@ -64232,26 +64364,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 })();
 </script>
-<nav id="mobile-bottom-nav" class="no-print" aria-label="شريط التنقل السريع للهاتف">
-<button type="button" class="mobile-bottom-nav-btn active" data-mbnav="command" onclick="switchTab('dashboard-view')">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-<span>القيادة</span>
+<nav id="domain-bottom-dock" class="no-print" aria-label="شريط المجالات الميزانياتية">
+<button type="button" class="domain-dock-btn active" data-domain="all" style="--domain-accent:#2563eb;" onclick="setActiveWorkspaceDomain('all')" title="العرض الشامل">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+<span class="domain-dock-label-full">العرض الشامل</span>
+<span class="domain-dock-label-short">الشامل</span>
 </button>
-<button type="button" class="mobile-bottom-nav-btn is-primary-cta" data-mbnav="distribution" onclick="switchTab('issuance-view')">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-<span>تسليم</span>
+<button type="button" class="domain-dock-btn" data-domain="it_supplies" style="--domain-accent:#0284c7;" onclick="setActiveWorkspaceDomain('it_supplies')" title="الأدوات المعلوماتية">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="5.5" rx="1"/><line x1="10" y1="5" x2="10" y2="5.6"/><line x1="14" y1="5" x2="14" y2="5.6"/><path d="M5.5 8h13a1.5 1.5 0 0 1 1.5 1.5v7.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 17V9.5A1.5 1.5 0 0 1 5.5 8z"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="10.5" y1="16.5" x2="13.5" y2="16.5"/></svg>
+<span class="domain-dock-label-full">الأدوات المعلوماتية</span>
+<span class="domain-dock-label-short">المعلوماتية</span>
 </button>
-<button type="button" class="mobile-bottom-nav-btn" data-mbnav="inventory" onclick="openInventoryUnifiedTab('stock')">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-<span>المخزون</span>
+<button type="button" class="domain-dock-btn" data-domain="copier_printing" style="--domain-accent:#d97706;" onclick="setActiveWorkspaceDomain('copier_printing')" title="مواد الطبع">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16"/><rect x="5" y="5.5" width="14" height="3.5" rx="0.8"/><rect x="6" y="9" width="12" height="12.5" rx="1"/><line x1="6" y1="13" x2="18" y2="13"/><line x1="6" y1="17.2" x2="18" y2="17.2"/><line x1="10.5" y1="15.1" x2="13.5" y2="15.1"/><line x1="10.5" y1="19.3" x2="13.5" y2="19.3"/><path d="M18 11h2.2a.8.8 0 0 1 .8.8v1.4a.8.8 0 0 1-.8.8H18"/></svg>
+<span class="domain-dock-label-full">مواد الطبع</span>
+<span class="domain-dock-label-short">مواد الطبع</span>
 </button>
-<button type="button" class="mobile-bottom-nav-btn" data-mbnav="archive" onclick="switchTab('history-view')">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-<span>الأرشيف</span>
+<button type="button" class="domain-dock-btn" data-domain="prints_media" style="--domain-accent:#6d28d9;" onclick="setActiveWorkspaceDomain('prints_media')" title="الطباعة والتشوير">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
+<span class="domain-dock-label-full">الطباعة والتشوير</span>
+<span class="domain-dock-label-short">الطباعة</span>
 </button>
-<button type="button" class="mobile-bottom-nav-btn" data-mbnav="menu" onclick="toggleSidebar()">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-<span>القائمة</span>
+<button type="button" class="domain-dock-btn" data-domain="it_hardware" style="--domain-accent:#059669;" onclick="setActiveWorkspaceDomain('it_hardware')" title="العتاد المعلوماتي">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
+<span class="domain-dock-label-full">العتاد المعلوماتي</span>
+<span class="domain-dock-label-short">العتاد</span>
 </button>
 </nav>
 </body>
