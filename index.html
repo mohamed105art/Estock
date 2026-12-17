@@ -153,10 +153,10 @@ overflow-x: hidden;
 #sidebar-backdrop {
 position: fixed;
 inset: 0;
-background: rgba(0, 0, 0, 0.5);
+background: rgba(0, 0, 0, 0.55);
 backdrop-filter: blur(2px);
 -webkit-backdrop-filter: blur(2px);
-z-index: 1040;
+z-index: 1250;
 opacity: 0;
 pointer-events: none;
 transition: opacity var(--transition-smooth);
@@ -175,7 +175,7 @@ max-width: 85vw;
 height: 100vh;
 background: var(--bg-sidebar);
 border-inline-end: 1px solid var(--border-sidebar);
-z-index: 1050;
+z-index: 1260;
 display: flex;
 flex-direction: column;
 box-shadow: -4px 0 25px rgba(0, 0, 0, 0.25);
@@ -2429,21 +2429,36 @@ box-shadow: 0 0 5px rgba(239, 68, 68, 0.8) !important;
 position: absolute;
 top: calc(100% + 10px);
 left: 0;
-min-width: 265px;
+right: auto;
+width: min(295px, calc(100vw - 24px));
+max-width: calc(100vw - 24px);
 background: var(--bg-card);
 border: 1px solid var(--border-subtle);
-border-radius: var(--radius-md);
-box-shadow: var(--shadow-lg);
-padding: 10px;
-z-index: 9999;
+border-radius: 14px;
+box-shadow: 0 16px 36px rgba(2, 6, 23, 0.36);
+padding: 12px;
+z-index: 1320;
 display: none;
 flex-direction: column;
 gap: 8px;
 direction: rtl;
 text-align: right;
+box-sizing: border-box;
 }
 .header-user-dropdown-menu.open {
 display: flex;
+}
+@media (max-width: 640px) {
+.header-user-dropdown-menu {
+position: fixed;
+top: 62px;
+left: 12px;
+right: 12px;
+width: auto;
+max-width: 340px;
+margin-inline-start: auto;
+z-index: 1320;
+}
 }
 .header-dropdown-status-box {
 display: flex;
@@ -10521,7 +10536,7 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 }
 #app-header .header-sidebar-toggle-btn,
 #app-header .header-app-logo-badge,
-#app-header #header-timeframe-icon-btn,
+#app-header #header-notifications-btn,
 #app-header #header-search-icon-btn,
 #app-header #header-user-avatar-btn,
 #app-header #theme-toggle-btn {
@@ -10532,6 +10547,13 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
   border-radius: 10px !important;
   padding: 0 !important;
   box-sizing: border-box !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#app-header #header-timeframe-icon-btn,
+#btn-dashboard-timeframe {
+  display: none !important;
 }
 /* Soften glaring pure-white border on theme toggle button to harmonize with other header controls */
 [data-theme="dark"] #theme-toggle-btn {
@@ -10554,17 +10576,28 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
   border-color: var(--primary) !important;
   color: var(--primary) !important;
 }
-@media (max-width: 640px) {
-  #app-header {
-    padding: 0 12px !important;
+@media (max-width: 768px) {
+  body:not(.hide-mobile-bottom-nav) #app-header #sidebar-toggle-btn {
+    display: none !important;
   }
-  #app-header .header-start-box,
+  #app-header #theme-toggle-btn {
+    display: none !important;
+  }
+  #app-header {
+    padding: 0 10px !important;
+    gap: 6px !important;
+  }
+  #app-header .header-start-box {
+    display: none !important;
+  }
   #app-header .header-end-box {
+    width: 100% !important;
+    justify-content: space-between !important;
     gap: 6px !important;
   }
   #app-header .header-sidebar-toggle-btn,
   #app-header .header-app-logo-badge,
-  #app-header #header-timeframe-icon-btn,
+  #app-header #header-notifications-btn,
   #app-header #header-search-icon-btn,
   #app-header #header-user-avatar-btn,
   #app-header #theme-toggle-btn {
@@ -10574,7 +10607,7 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
     min-height: 36px !important;
   }
   #app-header #page-breadcrumb-current {
-    font-size: 0.94rem !important;
+    font-size: 0.92rem !important;
   }
 }
 
@@ -10854,29 +10887,36 @@ textarea:focus-visible,
   padding: 6px 8px !important;
   line-height: 1.3 !important;
 }
-/* 3. Package 0A: Compact Sync & Session Trust Strip (Desktop + Mobile, Zero Topbar Clutter) */
+/* 3. Conditional Sync Alert Strip — hidden when healthy; shown ONLY on offline / auth-required / pending > 0 */
 .sync-trust-strip {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 6px 10px;
   padding: 7px 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   border-radius: 10px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.76rem;
-  color: var(--text-muted);
+  background: rgba(245, 158, 11, 0.11);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  font-size: 0.75rem;
+  color: var(--text-main);
   line-height: 1.35;
   max-width: 100%;
   box-sizing: border-box;
+}
+.sync-trust-strip.is-alert-visible {
+  display: flex;
+}
+.sync-trust-strip.is-offline {
+  background: rgba(239, 68, 68, 0.11);
+  border-color: rgba(239, 68, 68, 0.38);
 }
 .sync-trust-strip-items {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 6px 10px;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -10935,7 +10975,7 @@ textarea:focus-visible,
   padding: 4px 10px;
   border-radius: 7px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-muted);
+  background: var(--bg-card);
   color: var(--text-main);
   font-size: 0.74rem;
   font-weight: 700;
@@ -10950,12 +10990,12 @@ textarea:focus-visible,
 .header-dropdown-sync-meta {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 9px;
   background: var(--bg-muted);
   border: 1px solid var(--border-subtle);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 .header-dropdown-sync-meta-row {
@@ -10970,18 +11010,73 @@ textarea:focus-visible,
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-main);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
 }
 .header-dropdown-sync-now-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
+}
+.topbar-header-group-start,
+.topbar-header-group-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.topbar-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.56);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 1300;
+  display: none;
+}
+.topbar-sheet-backdrop.open {
+  display: block;
+}
+.topbar-sheet-mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.topbar-sheet-handle {
+  display: none;
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  margin: 0 auto 10px;
+}
+.topbar-sheet-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.topbar-sheet-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
 }
 @media (max-width: 640px) {
   .sync-trust-strip {
@@ -10993,13 +11088,13 @@ textarea:focus-visible,
     display: none;
   }
   .sync-trust-strip-items {
-    gap: 4px 10px;
+    gap: 4px 8px;
   }
   .sync-trust-account-val {
-    max-width: 165px;
+    max-width: 145px;
   }
 }
-/* 4. Package 1A: Logical Budget Domains Switcher & Topbar Context Badge (Zero Glow, Crisp Linear SVG) */
+/* 4. Logical Budget Domains Switcher & Topbar Context Badge (4 Official Domains + All) */
 .sidebar-domain-switcher {
   padding: 8px 12px 6px;
   border-bottom: 1px solid var(--border-subtle);
@@ -11020,11 +11115,14 @@ textarea:focus-visible,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5px;
 }
+.sidebar-domain-btn[data-domain="all"] {
+  grid-column: 1 / -1;
+}
 .sidebar-domain-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 7px;
+  padding: 6px 8px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-muted);
@@ -11061,6 +11159,7 @@ textarea:focus-visible,
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-width: 0;
 }
 .topbar-domain-badge-btn {
   display: inline-flex;
@@ -11068,18 +11167,23 @@ textarea:focus-visible,
   gap: 6px;
   height: 36px;
   padding: 0 10px;
-  border-radius: 9px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-muted);
+  background: var(--bg-surface);
   color: var(--text-main);
   font-size: 0.76rem;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
   max-width: 195px;
+  min-width: 0;
+  box-shadow: none;
+  outline: none;
+  overflow: hidden;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-.topbar-domain-badge-btn:hover {
+.topbar-domain-badge-btn:hover,
+.topbar-domain-badge-btn:focus-visible {
   border-color: var(--domain-accent, var(--primary));
 }
 .topbar-domain-badge-btn svg {
@@ -11090,18 +11194,21 @@ textarea:focus-visible,
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
 }
 .topbar-domain-dropdown {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
-  min-width: 235px;
+  right: 0;
+  left: auto;
+  min-width: 260px;
+  max-width: min(320px, calc(100vw - 24px));
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 6px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  z-index: 1250;
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.34);
+  z-index: 1310;
   display: none;
   flex-direction: column;
   gap: 4px;
@@ -11115,12 +11222,12 @@ textarea:focus-visible,
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-main);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   text-align: right;
@@ -11136,7 +11243,7 @@ textarea:focus-visible,
 .topbar-domain-option-start {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
 }
 .domain-mixed-toggle-bar {
@@ -11173,43 +11280,84 @@ textarea:focus-visible,
   color: var(--text-main);
   white-space: nowrap;
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .topbar-domain-badge-btn {
-    height: 34px;
-    padding: 0 7px;
-    max-width: 118px;
-    font-size: 0.7rem;
-    gap: 4px;
+    height: 36px;
+    padding: 0 8px;
+    max-width: 132px;
+    font-size: 0.74rem;
+    gap: 5px;
   }
-  .topbar-domain-dropdown {
-    min-width: 215px;
-    left: -20px;
+  .topbar-fy-btn {
+    height: 36px !important;
+    padding: 0 8px !important;
+    font-size: 0.74rem !important;
+    gap: 4px !important;
+  }
+  .topbar-fy-prefix {
+    display: none;
+  }
+  .topbar-domain-dropdown,
+  .topbar-fy-dropdown {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+    max-height: 78dvh !important;
+    overflow-y: auto !important;
+    border-radius: 18px 18px 0 0 !important;
+    border-bottom: none !important;
+    padding: 10px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -14px 40px rgba(2, 6, 23, 0.45) !important;
+    z-index: 1310 !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+  }
+  .topbar-domain-dropdown .topbar-sheet-handle,
+  .topbar-fy-dropdown .topbar-sheet-handle {
+    display: block;
+  }
+  .topbar-domain-dropdown .topbar-sheet-mobile-header,
+  .topbar-fy-dropdown .topbar-sheet-mobile-header {
+    display: flex;
+  }
+  .topbar-domain-option,
+  .topbar-fy-option {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
   }
 }
 /* ============================================================================
-   PACKAGE 1B: UNIFIED SECTION SUB-NAV, TOPBAR BELL & MOBILE BOTTOM NAV
+   UNIFIED SECTION SUB-NAV, TOPBAR BELL & MOBILE BOTTOM NAV
    ============================================================================ */
 .header-notif-btn {
   position: relative;
+  overflow: visible !important;
 }
 .header-notif-badge {
   position: absolute;
-  top: -3px;
-  left: -3px;
-  min-width: 17px;
-  height: 17px;
+  top: -5px;
+  left: -5px;
+  min-width: 18px;
+  height: 18px;
   padding: 0 4px;
   border-radius: 999px;
   background: #ef4444;
   color: #ffffff;
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 900;
   display: none;
   align-items: center;
   justify-content: center;
   line-height: 1;
-  border: 1.5px solid var(--bg-card);
+  border: 2px solid var(--bg-surface);
   pointer-events: none;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
 }
 .header-notif-badge.has-count {
   display: inline-flex;
@@ -11479,10 +11627,11 @@ textarea:focus-visible,
 .topbar-fy-dropdown {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
-  min-width: 245px;
-  max-width: min(300px, calc(100vw - 24px));
-  background: var(--bg-surface);
+  right: 0;
+  left: auto;
+  min-width: 260px;
+  max-width: min(320px, calc(100vw - 24px));
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   box-shadow: 0 14px 32px rgba(2, 6, 23, 0.34);
@@ -11490,7 +11639,7 @@ textarea:focus-visible,
   display: none;
   flex-direction: column;
   gap: 4px;
-  z-index: 1250;
+  z-index: 1310;
 }
 .topbar-fy-dropdown.open {
   display: flex;
@@ -11784,6 +11933,7 @@ textarea:focus-visible,
 <body>
 <div id="toast-container" class="toast-container" aria-live="polite"></div>
 <div id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+<div id="topbar-sheet-backdrop" class="topbar-sheet-backdrop no-print" onclick="closeAllTopbarMenus()"></div>
 <div class="app-layout">
 <!-- ====================================================================
 القائمة الجانبية (Sidebar) - مخفية تماماً افتراضياً
@@ -11791,8 +11941,13 @@ textarea:focus-visible,
 <aside id="app-sidebar" class="no-print" aria-label="شريط التنقل الجانبي">
 <div class="sidebar-header">
 <div class="brand-box" onclick="switchTab('dashboard-view'); toggleSidebar(false);" title="المنظومة الرقمية لتدبير المخزون — سطات">
-<div class="sidebar-brand-logo" id="sidebar-app-logo-box" style="padding: 3px; overflow: hidden;">
-<img id="sidebar-app-logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAHYgAAB2IBOHqZ2wAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAABc2SURBVHic7d17eBTl2Qbw+5ndJEA4aESqVfFUT60iVP1Ezge1ilq1Cory9fNQC9aWmg2okN1kyG4QlSSYav2CirVVWwEtingqAlIBRTzUarWtR0QU5CDEQA6z83x/gH6UQ3Z2M7uzm7l/1+UfXnnn2QfC3Ds7+877AkRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERElC7idQNE7YGOHBn4er/GAaI4B0BPQHsAsh7AahU82/mrDi/JnDlxr/vcHQOAqA3UNI2GNavGABIF0LOVoZ9AESk87JSHxTTtTPWXCAOAKEXrfzGyc8fmxocEuNDxQYpnmgMdRhfNnLMlja05xgAgSoH+/IJODTZeBHBqCoe/Wtilw2CpmbPd7b6SZXjdAFEuarBxH1I7+QHgtIb6xplu9pMqXgEQJan+ugsGi2JJW+soMLzLffMXudBSyngFQJQkUZiu1AFK3ajTxh6IyKn6cRf3EMtaCyDgQrm4xq2DuzzwzJcu1EoJrwCIkmHFB8Cdkx8AAoYR7O9SrZQwAIiSooe6Wc2GuFovWQwAoiQI0MnVeoYWulkvWQwAomQIvnC1nurnrtZLEgOAKAmG4r1srpf063v54kS5puOhp6wEXLsKWNfxsFNXuVQrJQwAoiRMQVHndwoP2uxGLVW51+sHgxgARA5Fo3ceEzSsl1/c/9gTtgfy21pufXNjyx1u9NUWbn2fSdSuVU6Z8SNAnwVwWFwMfJnfBcc1rEt1Jp2lwEX7PbjA08//AAOAKKFYRc0EiD6AXb4C3BLsiC3BjjiycSMMaDLlmiB6TZf7nnrS9UZTwKnARPtgmmaHgNH1XgHG7GvMwU1bcfbGd7G/tc1JyXcNW6/tNOupFe512TYMAKK9MM3aQ/OMlscVclqisQYUp25Z/Ua/LR9uAjAYQHCXH7cAWCoqj3Q6bOvvxVxipavnVDAAPFTzRu/94s1yLkT6q8qhgJ0nKusheMuIY36o3+vve92jH8ViVf1gy2MADnJ4yHzLLrzcNMdu0+KRHeu3NPUMwi6yYGzq0q1gdTYs/LEvDAAPVC8/o8gyGieLyA0AOrQy9HkV++ab/uvNNzPVm9/FptRcCdF7AXR0MFxV5fa4bplsZtE6f8lgAGRY1St9TrYhTwA43OEhcUBLJ57+xm3p7MvvTNMMBqRbTERvdnhIo0CvKy0reSitjaUZAyCDpq/sfZqqsQQpPFAiKuUT+r5W4X5XZJrVRUEDswEMdzJegDVq4OJwOOTpLD43MAAy5I5lvXogL/gGFN9NsYQK5CcTTn9tnquN+VxFRfVJBjAPwFGODlB5SYJyaWnpjevS21lmcCZghmgwb0obTn4AEIXeVb38DCefTcmBaLTqfAN4CU5PfmCmpVuGt5eTH+BEoIyoWXXKwar6e7T977srDGvN8/d9kfOXnl5SVckPdr0ZKveh9Zuw37BU5MZIWSiyZMmSrNvdpy14BZABLTYuApDnRi1VucSNOn5lmnd3nhqtmasq0+Ds3/8GUT07Ein+Tbp78wIDIAMEOsjFcoPNarPIxXq+EY3efnQw0LhCgZ84PORvAVtOKy0vWZzWxjzEAMgExSGu1RLk5TXnfxmrqH56akX1YNfqtnOx2IxBosEVUDnR0QEij1p2Yb9JZvHH6e3MW/wWIAPueOWHqwCc4la95r9eBN3Wecf/KJYDmFZaVvyUiCT1VIpfVFbU/Fyhd8HZxzBV1YpwWWiKH/4+GQAZcMcrfRYAMsKtek1/GQ3Yu91PFLwlqlXHHH/Yw6NGjWpXN6pSVVtbW7D1q5bfAnKNw0PqofjvcHnoibQ2lkX4ESAjDNee+9bGwj1PfgBQ9FLIg/96b83blRVVP62rq3PlpmOuqqysOXjrZmtJEif/+4Zt9/XTyQ/wCiAjbl/ZZ7CoLHGjVnz18bDedbQn5ccqens8Xv+AaZqNbrx2rqioqOojkHkC9HR4yLOWLaNNs/irtDaWhXgFkAHNz17RRxu6tb2QCuKfOZ2zgiNE5bdBo+uHldHqEtO8u3PbG8h+sSk1ow3IsiRO/tpjjz/0fD+e/ACvANKusqLqKoXMChy4RoI/XNKmWvHPj1Trrf6p/s42isidRrDxrkmTJrmyqGU2mT17duCf735WmczDPFCMC5eHHkxrY1mOMwHTqHJKzbkqeARAQLd1heQ3wui2MdVy/7Q//sHZWr+/AOiF5H93nQAMVTt4w7ChPzpo0OBhby1ZsrA+1WayiWlWF23eWD9PRH/q8JDPbBjnRMqLn05rYzmAVwBpUlEx4zQD9mIA/7/1kyiCJy1H4OCPki3370AcI75ZICQWm344bCME4Do4e259b5ogmK2wpkQiN32QYg3PTTWrjrUNeQLA8Y4OUCy31LrENG9yd4efHMUASINbzervxQ0sA9Bjz58qAke8h8D33oIEWhKVUgBzrOaWcZMG/n2Py3bTvKNHQIxfiMiNAFK9ydACwZ+MuD11sjnB81VqkxGNVo0QlUfg9M8uuNeKb/2laZrN6e0sdzAAXFZZOeM7GtdlgB7d2jjJb9yS13/BQ5K3fThkj3evjYAsMFTvKen7+suJXnPq1LsOiLc0/UpEfgUg1WnCNoCnbdhmWdmE11KskRGqKlNj1TepylQ4u5FtiWi4NFLCRVV2wwBwkWnWdQpKwwsQ9E0wtFlUR5SWl7wAANNXndLdaMbBamihBWvN9u1FX5hDk1880jTv7hwINF1rqNyk0LY8erwQhkbC4ZKE4ZNpTlbq3c1GFRkViRQvSmtjOYoB4JK6urq8L9c1PAngnARDbaheHi4vmZOuXmprawvqv2q5TGGUJboSaY0Cy0RxW7g8NN/N/lK1Y6Xe+DyFOptWLXhLEb8oEpmY9E0Xv2AAuEBVpTI6YxagVyUcK7gxEgndmYG2UFdXl7dh3dejFTIJTm+S7d0bUL21tCw016v58bHY9AGwjbkAvuPoAJE5BR2sqydOnNiQ3s5yGwPABdEpNdMcfv88LVwWmpT2hnZjmqYRlK7niUi543fPvfu7QKdn+nmD5B/mye2VejOJAdBGsYrqcQDuSTROgUfCkeIxXj9hFo3WnCm2Rh3cp2jNhyqo7dYt+L/jx49vcq253ZimGcyTLtW64+amE19D8dNweejP6eqpvWEAtEE0WvVjUXkciSflLLLsredm09dPOy+pbwZwfqo1FFgNQXVhIWaGQqF9bn6hy4d8Dxr4MRQnAdID0BYAayB4CQXyjJy6cMvux5jm9O5Bw5gDYIizbuQDG3phWVnonRT/OL7EAEhRLDZjEGz7OSRYU04gr7XY+UNM84avM9RaUioqqvoYYkyC6qVI/d/DelW9J6+gpeaWW2759mTWpcN+CEOmATirlWMbAbkL2jhVBr60GQAqzZreaug8ONw7QYEXA8HgyMmTx3+ZYv++xQBIQUVF9Q8MyF8B3T/B0A8t2+qfC7POKs2a3rahkwS4FKk/JLZJRGpb4rizfPiCURDHn9sB4DMILq5cOOIoiMyC870TZh74ncJfjh07NuGsKtoTAyBJsVj1IWpjuYOnzTaoGAMikRv/mZHGXBKNzjhOVG8B9EqkuJDp0KPeq+93xAddkj3OhtH8u1f75X9e72hiX6NAx5aWlfw++Q7pGwyAJEybNq2b1ZK/FIpeCYZuMyBnTi4rzpptoJMVi00/XOIyUUWuhbOlswEAxx/4BS456XXsmMWcvK2NHXH/qwOwrSV/n2MEslYNvTgcDq1M6UXoW3wa0CHTNPNhd3oSwBkJhsahuKy0PLQwE32ly6JFz29ZtOT5pwcNHn6/wFAR9AJQ0NoxQcPGZb1XoiCY+g7YBUELeQEbH2zcy2MUAKB4WYIyPBwO5dSVVbbiFYADpmkaeUbXR3XH5+PWqEB+VlpWPCsjjWWQadZ2zQu0XK8qN2EfzxuccsgnOOe4t9v8WrYa+M2yYfi6efe8kd913S8wLp1fPfpN0OsGckGedK12cPIDQLg9nvwAYJrjtwK47bbbbvut1Zw3ThUhAAftOuaEHp+78lqG2Dim+zq8sfbb2yyWCiZEIsUZmUHpJ7wCSKAyWjVp51NnrRKVutLy4nGZ6CkbVFdXd2xokGtEdSKAwwWKW4Y+C0PcmXz3zrrvYt47fQBgo6he9s2DU+QuXgG0orKi+gpVVDoYOv+YEw65Ie0NZZGdE3/urqurm7n+i4Yx3To0/doQ+2S36nftuL1FgUfz7EDpLeavV7tVd182jB4+VeMt18fj1n57+3nn/Q9Idwv70gDgVVGtLrz/KdcfyuIVwD5EozXDRPUZAPu+HQ1AgFda7MJhpjl2W4Zay0q6bNjRUHnfvYrymgxY6Gj547baePmQFS0tza1OjfYwAL6lwNQu980vdbMmVwXei4qK6aeI6hNIcPID+EeLjRF+P/kBAAWF7twA+Jaudbfe3m0YPXxqopM/WwgwueG6C1Keur03DIDd3GrWHGXAWACg1WW0BbIWhj3CNEObMtRaVpNT528D8KmLFTPyNZ/GW67PxOu4RYGQm/UYALswzend44Y+g8TPnG+FjfPC4QmfZKKvnCFw8zNqRnboseOWCxs2ZJDC1Y9FDICdTLOuU8AwngRwbIKhzSpySalZ/GYm+sopcb0fO9YWbKt/YO3+GZlFqbl3HyzpKdatYQBgx8o5QaNhriSe5WdDdUwkUpzTs/zSRQYteh3AH9tcSHGzjJrDDU4zwPcBoKry5fqGOgDnOhhdks61/NoFbfoVgH+lfjxqZeALT7nXELXG9wEQq5hRCcXViUfq7eGykhnp7yi3ycCXNiNunA+k8pWgPgIrXuJ+V7Qvvg6AaLRqrIgmXqNP9I+WXZ/xtfxylQz+y79hBE6HYi6cPRZYD0gI/ReNkRSWQ6fU+XYm4M7lvO52MHRx1255V48fzwUmkyH9ntsEYKQuG34GINdD9Tzs/hCR4l0I/gwJ3Cn9n1/vSaM+58sAiMWq+sKWPyLx49B/D+Y3Xzx+fIhPn6VI+r+wAsAKXTwkiI44CFbwUBhoQJP1uQxdssHr/vzOdwEw1Zz+fduWBUi85NRHlm2dHd5ljTtK3c5L+zU7/6Ms4at7AKZ523dtw3gaiffP26BinJsLa/kRtYVvrgBMs7Zr0LCeRuKVZrfD0Asj4dxay48oFb64AjBNMz9oWI8DSPS4alxFrgiHS5Znoi8ir7X7ADBN0wgGuj0EYHiCoaqKsZFI8bxM9EWUDdp9AASNblVQHelgaFmkPHR/2hsiyiLtOgAqo1U3A3qjg6Ezw2WhWNobIsoy7TYAYlNqRqvKrQ6GPmXZW321nBfRN9rltwDRaM0wqD6ARI96KlYWdIpfHp5oJj391Fx8bPegFfhT3LIGqq17rBwULMhDQZeOyZZ1yxeAPheISyzU73UXl+mi9qbdXQHsXM5rHhJsYgHgfSMveP7EiRMbkn2N2AsnHG40yydWc8vwvZ38WeAgQP4nHsDr01f2GeR1M5S92lUARKN3HGnAeAoJFk0QyNqALWelupusHbeX2Fbc6eaVXuqiKnNqXz69q9eNUHZqNwFgmtO7iwaewW6bVezFVtg4b5JZ/HEqr1O58MRethU/IpVjPdKj0bCu9LoJyk7tIgB2Wc7ruARDm0XtS9uynJca1kUp7nvpGUM1I8trU+7J+QCYPXt2IGg0POJgOS+Fys9Kyyf8pS2vpyp73Tgiy7m6jhy1HzkdAKoq/3rv05kALkw4VlASLi/+QwbaIsoZOR0AsYoZUUCuSTxSp0cioZr0d0SUW3J2HkBlRc3PFZpwmyQF/hS362/ORE9EuSYnAyA2pfoChTpazqvbfsGruJwX0d7l3EeAWKyqLwSPIlF4Cd607OBF48eP53JeRPuQlVcAI2drAAd9NcDW+DkAehoiPWzV9aK6pv7tRWM6b1rbUVr/Lu5jMWSEGRm/NUMtE+WkrAoAU9V4e+nGMYpNUSh6ys6p/KqAQAARfHDSmchv+hoHf/QG9l//0Y4f/qcNKsY54dIbXd6tlqj9yZqPACMXr+/89tLNjwPyIICerY1tLuiMT44fiA9PHI544D+m4m+DoRdEIlzOi8iJrAiAC1at7aRGYDGgCb/P39XWokPwwclnwzYCAGBBcXk4XPJyerokan+yIgAKthXcB6S27fG2Lgfg0+P6qSrGhctDbm5PTdTueX4PYOTSzYNV7dFtqbG5x1HyVY8jPwJCbrVF5AueXwEo1HSnjiScFERE/8nTALh42Rc9oDrQpXKDRy6tP9ClWkS+4GkABKzgACTen89xORtN/V2qReQLngaAKg51s54Bd+sRtXeeBoAhhqvLaqkahW7WI2rvvL0JKLbLm2/anP1HlARPAyAel/fcrCcCV+sRtXeeBkCvIUUrAbh1FbDuBwMPWOVSLSJf8HQikCliX7p00yyoTnah3L2mCJ/7d5ku7H+WjaZ7NB4/Eqp7vGEYHTpDgom2YEiLZkA/BOQPMLbVSL8V271oItd5PhFImnA7oCmtz7+L9QUFuMOVhuhb8YVn/Doe3/acWtbRezv5PZYPyPEAKmF3WqqrzuzmdUO5yPNf6pyziraojSsAJL09106WQEc/3PcAPvvvIn1x0GEab6yGauvbq2WHU9GotV43kYs8DwAAeGxo94UqcjWgSa7eo02AXDVncPdF6enMv+zmxulZ+K7fmit12dk9vG4i12TNL/ixQUUPATIMcHYnX4F3RWXo3MFFD6e5Nb/q43UDSQpA7Fzr2XNZEwAAMHfwAcs32EUnKXAtgBew58eCFgAvKHDtRruo15whB6zIfJd+oR287iBpcZt7ICbJ88eBd7dkqFgAZgGYNXL5px1hd+gJyyhC0N4Eo3H1nH6H8W4vkUuyLgB2tfNk5/JeRGmSVR8BiCizGABEPsYAIPIxBgCRjzEAiHyMAUDkYwwAIh9jABD5GAOAyMcYAEQ+xgAg8jEGAJGPMQCIfIwBQORjDAAiH2MAEPkYA4DIxxgARD7GACDyMQYAkY8xAIh8jAFA5GMMACIfYwAQ+RgDgMjHGABEPsYAIPIxBgCRjzEAiHyMAUDkYwwAIh9jABD5WDAdRXsvWD213tbrt1nx/WyHxwws6paOVnbXAJFX1Ub1Y0OK5mfiBYmymetXAN9f8OmKz5utSV8ncfJnUCFUh4jok5cu3VTpdTNEXnM1AHovWD11Y3NLXzdrpo3q5Ev/uul8r9sg8pKrAVBv6/Vu1ks3sRHyugciL7kaANttzcgHebco9FSveyDykqsBELdtcbNeBnTxugEiL/FrQCIfYwAQ+RgDgMjHGABEPsYAIPIxBgCRjzEAiHyMAUDkYwwAIh9jABD5GAOAyMcYAEQ+xgAg8jEGAJGPMQCIfIwBQORjDAAiH2MAEPkYA4DIxxgARD7GACDyMQYAkY8xAIh8jAFA5GMMACIfYwAQ+RgDgMjHGABEPsYAIPIxBgCRjzEAiHyMAUDkYwwAIh9jABD5GAOAyMcYAEQ+xgAg8jEGAJGPMQCIfIwBQORjDAAiH2MAEPkYA4DIxxgARD7GACDyMQYAkY8xAIh8jAFA5GMMACIfYwAQ+RgDgMjHGABEPsYAIPIxBgCRjzEAiHyMAUDkYwwAIh9jABD5GAOAyMfE6cDYlOoLRKRcoScCKEhjT0SUmiaBvK2qU8LloflODnAUAJVTqoaqyELwioEoF9iiemZpecniRAMdndAKmE7HEpHnjJ3nbOKBjsqJ9G5LN0SUYQ7PWafv6pva0AoRZd5GJ4McBoDObUsnRJRp+piTUY4CwLLzolC83LaGiCgjFC9bdl7UyVDHXwPOnj078O93PztHRU9Wla6pd0dE6SCiW0Xlb8eccMizo0aNinvdDxEREREREREREREREREREREREREREREREREREREREREREREREREREe3b/wHzZUtp9TfEcAAAAABJRU5ErkJggg==" alt="لوغو التطبيق" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;" />
+<div class="sidebar-brand-logo" id="sidebar-app-logo-box" style="background: rgba(14, 165, 233, 0.12) !important; border: 1px solid rgba(14, 165, 233, 0.32); color: var(--primary);">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+<line x1="12" y1="22.08" x2="12" y2="12"/>
+</svg>
+<img id="sidebar-app-logo-img" src="" alt="" style="display:none !important;" />
 </div>
 <div class="brand-titles">
 <h1>تدبير المخزون والمواد</h1>
@@ -11814,19 +11969,23 @@ textarea:focus-visible,
 <div class="sidebar-domain-grid">
 <button type="button" class="sidebar-domain-btn active" data-domain="all" style="--domain-accent:#0ea5e9;" onclick="setActiveWorkspaceDomain('all')">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-<span>الكل (شاملة)</span>
+<span>الشامل لكل الأعمال</span>
 </button>
 <button type="button" class="sidebar-domain-btn" data-domain="it_supplies" style="--domain-accent:#0284c7;" onclick="setActiveWorkspaceDomain('it_supplies')">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-<span>المعلوماتية</span>
+<span>الأدوات المعلوماتية</span>
 </button>
 <button type="button" class="sidebar-domain-btn" data-domain="copier_printing" style="--domain-accent:#d97706;" onclick="setActiveWorkspaceDomain('copier_printing')">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-<span>الطباعة والنسخ</span>
+<span>مواد الطبع</span>
 </button>
 <button type="button" class="sidebar-domain-btn" data-domain="prints_media" style="--domain-accent:#7c3aed;" onclick="setActiveWorkspaceDomain('prints_media')">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-<span>المطبوعات</span>
+<span>الطباعة</span>
+</button>
+<button type="button" class="sidebar-domain-btn" data-domain="it_hardware" style="--domain-accent:#10b981;" onclick="setActiveWorkspaceDomain('it_hardware')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+<span>العتاد المعلوماتي</span>
 </button>
 </div>
 </div>
@@ -11834,7 +11993,7 @@ textarea:focus-visible,
 <button type="button" class="sidebar-action-btn" id="sidebar-action-new-issuance" onclick="switchTab('issuance-view'); toggleSidebar(false);" title="إصدار تسليم جديد مباشرة">
 <div style="display: flex; align-items: center; gap: 8px;">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-<span>+ تسليم جديد</span>
+<span>تسليم جديد</span>
 </div>
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
 </button>
@@ -11846,15 +12005,14 @@ textarea:focus-visible,
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
 </span>
-<span class="nav-label">لوحة القيادة والتنبيهات</span>
-<span class="order-badge" id="badge-total-notifications" style="display:none;">0</span>
+<span class="nav-label">لوحة القيادة</span>
 </div>
 <div class="nav-item" id="tab-btn-distribution" data-nav-group="distribution" onclick="switchTab('issuance-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>
 </span>
 <span class="nav-label">التوزيع والطلبات</span>
-<span class="order-badge" id="badge-total-orders" title="عدد طلبات المحاكم المعلقة">0</span>
+<span class="order-badge" id="badge-total-orders" style="display:none;" title="عدد طلبات المحاكم المعلقة">0</span>
 </div>
 <div class="nav-item" id="tab-btn-inventory" data-nav-group="inventory" onclick="openInventoryUnifiedTab('stock'); toggleSidebar(false);">
 <span class="nav-icon">
@@ -11934,7 +12092,7 @@ textarea:focus-visible,
 </button>
 <div class="header-app-logo-badge" id="header-section-icon-badge" onclick="switchTab('dashboard-view')" title="لوحة القيادة">
 <svg class="header-linear-brand-icon" id="header-section-icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
-<img id="header-app-logo-img" src="data:image/png;base64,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" alt="لوغو التطبيق" />
+<img id="header-app-logo-img" src="" alt="" style="display:none !important;" />
 </div>
 <div class="breadcrumb" id="page-breadcrumb">
 <span class="bc-current" id="page-breadcrumb-current" style="font-size: 1.02rem; font-weight: 900; color: var(--text-main);">لوحة القيادة</span>
@@ -11944,60 +12102,65 @@ textarea:focus-visible,
 <span id="top-welcome-toast-text">مرحباً بك مدير النظام</span>
 </div>
 <div class="header-end-box">
+<div class="topbar-header-group-start">
 <div class="topbar-domain-wrap" id="topbar-domain-wrap">
 <button type="button" class="topbar-domain-badge-btn" id="topbar-domain-badge-btn" style="--domain-accent:#0ea5e9;" onclick="toggleTopbarDomainMenu(event)" title="تبديل المجال الميزانياتي النشط" aria-label="المجال الميزانياتي النشط">
 <span id="topbar-domain-icon" style="display:inline-flex;align-items:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-<span id="topbar-domain-label" class="topbar-domain-label">الكل</span>
+<span id="topbar-domain-label" class="topbar-domain-label">الشامل</span>
 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.7;"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
-<div class="topbar-domain-dropdown" id="topbar-domain-dropdown" onclick="event.stopPropagation();">
-<button type="button" class="topbar-domain-option active" data-domain="all" style="--domain-accent:#0ea5e9;" onclick="setActiveWorkspaceDomain('all'); closeTopbarDomainMenu();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>الرؤية الشاملة (الكل)</span></span>
-<span class="tabular-nums" id="dd-domain-count-all" style="font-size:0.72rem;color:var(--text-muted);"></span>
+<div class="topbar-domain-dropdown" id="topbar-domain-dropdown" onclick="event.stopPropagation();" role="dialog" aria-label="اختيار المجال الميزانياتي">
+<div class="topbar-sheet-handle" aria-hidden="true"></div>
+<div class="topbar-sheet-mobile-header">
+<span class="topbar-sheet-title">المجال الميزانياتي النشط</span>
+<button type="button" class="topbar-sheet-close-btn" onclick="closeAllTopbarMenus()" aria-label="إغلاق">&times;</button>
+</div>
+<button type="button" class="topbar-domain-option active" data-domain="all" style="--domain-accent:#0ea5e9;" onclick="setActiveWorkspaceDomain('all'); closeAllTopbarMenus();">
+<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>الشامل لكل الأعمال</span></span>
+<span class="tabular-nums" id="dd-domain-count-all" style="font-size:0.74rem;color:var(--text-muted);"></span>
 </button>
-<button type="button" class="topbar-domain-option" data-domain="it_supplies" style="--domain-accent:#0284c7;" onclick="setActiveWorkspaceDomain('it_supplies'); closeTopbarDomainMenu();">
+<button type="button" class="topbar-domain-option" data-domain="it_supplies" style="--domain-accent:#0284c7;" onclick="setActiveWorkspaceDomain('it_supplies'); closeAllTopbarMenus();">
 <span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>الأدوات المعلوماتية</span></span>
-<span class="tabular-nums" id="dd-domain-count-it_supplies" style="font-size:0.72rem;color:var(--text-muted);"></span>
+<span class="tabular-nums" id="dd-domain-count-it_supplies" style="font-size:0.74rem;color:var(--text-muted);"></span>
 </button>
-<button type="button" class="topbar-domain-option" data-domain="copier_printing" style="--domain-accent:#d97706;" onclick="setActiveWorkspaceDomain('copier_printing'); closeTopbarDomainMenu();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>مواد الطباعة وآلات النسخ</span></span>
-<span class="tabular-nums" id="dd-domain-count-copier_printing" style="font-size:0.72rem;color:var(--text-muted);"></span>
+<button type="button" class="topbar-domain-option" data-domain="copier_printing" style="--domain-accent:#d97706;" onclick="setActiveWorkspaceDomain('copier_printing'); closeAllTopbarMenus();">
+<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>مواد الطبع</span></span>
+<span class="tabular-nums" id="dd-domain-count-copier_printing" style="font-size:0.74rem;color:var(--text-muted);"></span>
 </button>
-<button type="button" class="topbar-domain-option" data-domain="prints_media" style="--domain-accent:#7c3aed;" onclick="setActiveWorkspaceDomain('prints_media'); closeTopbarDomainMenu();">
-<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>المطبوعات واللافتات والكتب</span></span>
-<span class="tabular-nums" id="dd-domain-count-prints_media" style="font-size:0.72rem;color:var(--text-muted);"></span>
+<button type="button" class="topbar-domain-option" data-domain="prints_media" style="--domain-accent:#7c3aed;" onclick="setActiveWorkspaceDomain('prints_media'); closeAllTopbarMenus();">
+<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>الطباعة</span></span>
+<span class="tabular-nums" id="dd-domain-count-prints_media" style="font-size:0.74rem;color:var(--text-muted);"></span>
+</button>
+<button type="button" class="topbar-domain-option" data-domain="it_hardware" style="--domain-accent:#10b981;" onclick="setActiveWorkspaceDomain('it_hardware'); closeAllTopbarMenus();">
+<span class="topbar-domain-option-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span>العتاد المعلوماتي</span></span>
+<span class="tabular-nums" id="dd-domain-count-it_hardware" style="font-size:0.74rem;color:var(--text-muted);"></span>
 </button>
 </div>
 </div>
 <div class="topbar-fy-wrap no-print" id="topbar-fiscal-year-wrap">
-<button type="button" class="topbar-fy-btn" id="topbar-fiscal-year-btn" onclick="toggleTopbarFiscalYearMenu(event)" title="تبديل السنة المالية المعروضة" aria-label="السنة المالية">
+<button type="button" class="topbar-fy-btn" id="topbar-fiscal-year-btn" onclick="toggleTopbarFiscalYearMenu(event)" title="تبديل السنة المالية أو النطاق الزمني" aria-label="السنة المالية والنطاق الزمني">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
 <span class="topbar-fy-prefix">السنة:</span>
 <span id="topbar-fiscal-year-label" class="tabular-nums">الكل</span>
 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.7;"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
-<div class="topbar-fy-dropdown" id="topbar-fiscal-year-dropdown" onclick="event.stopPropagation();"></div>
+<div class="topbar-fy-dropdown" id="topbar-fiscal-year-dropdown" onclick="event.stopPropagation();" role="dialog" aria-label="اختيار السنة المالية والنطاق الزمني"></div>
 </div>
-<button type="button" class="theme-toggle-btn header-icon-only-btn" id="header-timeframe-icon-btn" onclick="openTimeframeModal()" title="تخصيص النطاق الزمني للإحصائيات (كامل البيانات)" aria-label="تخصيص النطاق الزمني للإحصائيات">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="9"></circle>
-<line x1="12" y1="4.8" x2="12" y2="6"></line>
-<line x1="12" y1="18" x2="12" y2="19.2"></line>
-<line x1="4.8" y1="12" x2="6" y2="12"></line>
-<line x1="18" y1="12" x2="19.2" y2="12"></line>
-<polyline points="12 7.5 12 12 15.2 13.8"></polyline>
-</svg>
-</button>
-<button type="button" class="theme-toggle-btn header-icon-only-btn header-notif-btn" id="header-notifications-btn" onclick="switchTab('notifications-view')" title="مركز التنبيهات" aria-label="مركز التنبيهات">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-<span id="header-notif-count-badge" class="header-notif-badge tabular-nums">0</span>
+</div>
+<div class="topbar-header-group-end">
+<button type="button" class="theme-toggle-btn header-icon-only-btn" id="header-timeframe-icon-btn" onclick="openTimeframeModal()" title="تخصيص النطاق الزمني للإحصائيات" aria-label="تخصيص النطاق الزمني" style="display:none !important;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"></circle></svg>
 </button>
 <button type="button" class="theme-toggle-btn header-icon-only-btn" id="header-search-icon-btn" onclick="openCommandPalette()" title="البحث السريع (Ctrl + K)" aria-label="البحث السريع">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
 <span class="btn-text" style="display: none !important;">بحث</span>
 </button>
+<button type="button" class="theme-toggle-btn header-icon-only-btn header-notif-btn" id="header-notifications-btn" onclick="switchTab('notifications-view')" title="مركز التنبيهات" aria-label="مركز التنبيهات">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<span id="header-notif-count-badge" class="header-notif-badge tabular-nums">0</span>
+</button>
 <div class="header-user-avatar-wrap" id="header-user-avatar-wrap">
-<button type="button" class="header-user-avatar-btn online" id="header-user-avatar-btn" onclick="toggleHeaderUserDropdown(event)" title="حساب المستخدم وحالة الاتصال بقاعدة البيانات" aria-label="حساب المستخدم">
+<button type="button" class="header-user-avatar-btn online" id="header-user-avatar-btn" onclick="toggleHeaderUserDropdown(event)" title="حساب المستخدم وحالة المزامنة السحابية" aria-label="حساب المستخدم والمزامنة">
 <img id="header-user-avatar-img" class="header-user-avatar-img" src="" alt="صورة المستخدم" />
 <svg id="header-user-avatar-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -12005,19 +12168,24 @@ textarea:focus-visible,
 </svg>
 <span id="header-avatar-status-dot" class="header-avatar-status-dot"></span>
 </button>
-<div class="header-user-dropdown-menu" id="header-user-dropdown-menu" onclick="event.stopPropagation();">
+<div class="header-user-dropdown-menu" id="header-user-dropdown-menu" onclick="event.stopPropagation();" role="dialog" aria-label="بطاقة الحساب والمزامنة">
 <div id="cloud-sync-status-badge" class="header-dropdown-status-box" onclick="openUserProfileSettingsDirectly(); closeHeaderUserDropdown();" title="اضغط لفتح إعدادات المستخدم والملف الشخصي">
 <span id="cloud-sync-dot" style="width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 6px #10b981; flex-shrink: 0;"></span>
-<span id="cloud-sync-text">متصل بقاعدة البيانات</span>
+<span id="cloud-sync-text">متصل ومتزامن</span>
 </div>
-<div id="header-dropdown-user-meta" style="font-size: 0.74rem; color: var(--text-muted); padding: 2px 6px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">mohamed105@gmail.com</div>
+<div id="header-dropdown-user-meta" style="font-size: 0.76rem; color: var(--text-muted); padding: 2px 6px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; text-align: right;">mohamed105@gmail.com</div>
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.1</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة فورية مع السحابة">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-<span>مزامنة فورية الآن</span>
+<span>مزامنة الآن</span>
+</button>
+<button type="button" class="header-dropdown-sync-now-btn" id="header-dropdown-theme-btn" onclick="toggleTheme(); updateHeaderDropdownThemeLabel();" title="تبديل المظهر بين الوضع الليلي والنهاري">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+<span id="header-dropdown-theme-label">التبديل إلى الوضع النهاري</span>
 </button>
 <button type="button" class="header-dropdown-logout-btn" id="header-logout-btn" onclick="closeHeaderUserDropdown(); logoutCurrentUser();" title="تسجيل الخروج من المنظومة">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -12031,9 +12199,10 @@ textarea:focus-visible,
 <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 </button>
 </div>
+</div>
 </header>
 <div class="app-container">
-<div id="sync-trust-strip" class="sync-trust-strip no-print" role="status" aria-live="polite" title="شريط الثقة والمزامنة السحابية">
+<div id="sync-trust-strip" class="sync-trust-strip no-print" role="status" aria-live="polite" title="تنبيه حالة المزامنة والاتصال">
 <div class="sync-trust-strip-items">
 <span class="sync-trust-chip">
 <span id="sync-trust-dot" class="sync-trust-dot"></span>
@@ -12041,7 +12210,6 @@ textarea:focus-visible,
 </span>
 <span class="sync-trust-sep" aria-hidden="true">|</span>
 <span class="sync-trust-chip">
-<span>الحساب:</span>
 <strong id="sync-trust-account" class="sync-trust-account-val">—</strong>
 </span>
 <span class="sync-trust-sep" aria-hidden="true">|</span>
@@ -12051,17 +12219,12 @@ textarea:focus-visible,
 </span>
 <span class="sync-trust-sep" aria-hidden="true">|</span>
 <span class="sync-trust-chip">
-<span>المعلق:</span>
 <strong id="sync-trust-pending" class="tabular-nums sync-trust-pending-ok">0 معلق</strong>
 </span>
-<span class="sync-trust-sep" aria-hidden="true">|</span>
-<span class="sync-trust-chip" title="إصدار التطبيق المعتمد">
-<span id="sync-strip-version-badge" class="app-version-pill">v2027.1</span>
-</span>
 </div>
-<button type="button" class="sync-trust-action-btn" id="sync-trust-now-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow();" title="تحديث ومزامنة فورية مع السحابة">
+<button type="button" class="sync-trust-action-btn" id="sync-trust-now-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow();" title="إعادة محاولة المزامنة الفورية مع السحابة">
 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-<span>مزامنة</span>
+<span>إعادة المحاولة</span>
 </button>
 </div>
 <div id="pre-release-audit-modal" class="modal-overlay no-print" style="display:none;" onclick="if(event.target===this) closePreReleaseAuditModal()">
@@ -12090,20 +12253,24 @@ textarea:focus-visible,
 <button type="button" class="sidebar-close-btn" onclick="closeTreasuryDomainGuardModal()" aria-label="إغلاق">&times;</button>
 </div>
 <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.6;margin:0 0 14px;">
-أنت حالياً في وضع <strong>«الرؤية الشاملة (الكل)»</strong>. لمنع خلط صفقات الخزينة، يرجى اختيار <strong>مجال ميزانياتي واحد مفصول</strong> للتصدير، أو المتابعة بالكل للإشراف الداخلي فقط:
+أنت حالياً في وضع <strong>«الشامل لكل الأعمال»</strong>. لمنع خلط صفقات الخزينة، يرجى اختيار <strong>مجال ميزانياتي واحد مفصول</strong> للتصدير، أو المتابعة بالكل للإشراف الداخلي فقط:
 </p>
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
 <button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('it_supplies')">
-<span>الأدوات المعلوماتية (طونير الطابعات والملحقات)</span>
-<span style="font-size:0.74rem;color:#0284c7;">صفقة مستقلة</span>
+<span>الأدوات المعلوماتية</span>
+<span style="font-size:0.74rem;color:#0284c7;">صفقة / سند طلب</span>
 </button>
 <button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('copier_printing')">
-<span>مواد الطباعة وآلات النسخ</span>
-<span style="font-size:0.74rem;color:#d97706;">صفقة مستقلة</span>
+<span>مواد الطبع</span>
+<span style="font-size:0.74rem;color:#d97706;">صفقة / سند طلب</span>
 </button>
 <button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('prints_media')">
-<span>المطبوعات واللافتات والكتب</span>
-<span style="font-size:0.74rem;color:#7c3aed;">صفقة مستقلة</span>
+<span>الطباعة</span>
+<span style="font-size:0.74rem;color:#7c3aed;">سند طلب</span>
+</button>
+<button type="button" class="btn btn-outline" style="justify-content:space-between;font-weight:800;" onclick="confirmTreasuryExportWithDomain('it_hardware')">
+<span>العتاد المعلوماتي</span>
+<span style="font-size:0.74rem;color:#10b981;">صفقة / سند طلب</span>
 </button>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-subtle);">
@@ -12848,6 +13015,13 @@ title="مسح البحث">&times;</button>
 </div>
 </div>
 </div>
+</div>
+<div id="issuance-hardware-park-link-wrap" class="domain-mixed-toggle-bar no-print" style="display:none;margin-top:8px;border-color:rgba(16,185,129,0.42);background:rgba(16,185,129,0.08);">
+<label class="domain-mixed-toggle-label" style="font-size:0.8rem;">
+<input type="checkbox" id="issuance-enroll-device-park-cb" style="width:16px;height:16px;accent-color:#10b981;" />
+<span>إدراج العتاد المسلّم تلقائياً في حظيرة أجهزة الجهة المستفيدة (اختياري)</span>
+</label>
+<span style="font-size:0.72rem;color:var(--text-muted);">عند التفعيل، تُضاف بنود العتاد المعلوماتي مع الرقم التسلسلي/الجرد تلقائياً إلى سجل الحظيرة</span>
 </div>
 </div>
 <!-- بطاقة أزرار الإجراءات السفلية كصف أفقي من أزرار مربعة صغيرة بالأيقونات فقط -->
@@ -16538,8 +16712,12 @@ dataObj.categories = isNonAdmin ? [] : [...DEFAULT_DATA.categories];
 }
 dataObj.categories = dataObj.categories.map(c => safeText(c, '')).filter(Boolean);
 if (!isNonAdmin && !dataObj._intentionallyClearedInventory) {
+const deletedCatsSet = new Set(Array.isArray(dataObj._deletedCategories) ? dataObj._deletedCategories : []);
 DEFAULT_DATA.categories.forEach(c => {
-if (!dataObj.categories.includes(c)) dataObj.categories.push(c);
+if (!deletedCatsSet.has(c) && !dataObj.categories.includes(c)) dataObj.categories.push(c);
+});
+['الحواسيب المكتبية', 'الحواسيب المحمولة', 'الطابعات', 'الماسحات الضوئية'].forEach(hwCat => {
+if (!deletedCatsSet.has(hwCat) && !dataObj.categories.includes(hwCat)) dataObj.categories.push(hwCat);
 });
 }
 if (!dataObj.destinations || typeof dataObj.destinations !== 'object') {
@@ -16889,6 +17067,7 @@ if (sunEl) sunEl.style.display = 'none';
 if (moonEl) moonEl.style.display = 'block';
 }
 localStorage.setItem(STORAGE_KEYS.THEME, target);
+if (typeof updateHeaderDropdownThemeLabel === 'function') updateHeaderDropdownThemeLabel();
 }
 window._activeInventorySubTab = 'stock';
 const VIEW_GROUP_CONFIG = {
@@ -17002,7 +17181,7 @@ function renderUnifiedSectionSubNav(viewId) {
   const nav = document.getElementById('unified-section-subnav');
   if (!nav) return;
   const grpKey = getViewGroupKey(viewId);
-  if (!grpKey || !VIEW_GROUP_CONFIG[grpKey]) {
+  if (!grpKey || grpKey === 'command' || !VIEW_GROUP_CONFIG[grpKey]) {
     nav.classList.remove('is-visible');
     nav.innerHTML = '';
     return;
@@ -17113,7 +17292,7 @@ if (state.currentTab === 'history-view' && viewId !== 'history-view' && typeof c
 clearFilters(true);
 }
 const tabMap = {
-'dashboard-view': { btn: 'tab-btn-dashboard', title: 'لوحة القيادة والتنبيهات' },
+'dashboard-view': { btn: 'tab-btn-dashboard', title: 'لوحة القيادة' },
 'notifications-view': { btn: 'tab-btn-dashboard', title: 'مركز التنبيهات' },
 'issuance-view': { btn: 'tab-btn-distribution', title: 'التسليم واللائحة الجماعية' },
 'bulk-distribution-view': { btn: 'tab-btn-distribution', title: 'التوزيع المرحلي (الدفعات)' },
@@ -17144,8 +17323,9 @@ appCont.classList.toggle('dashboard-view-active', viewId === 'dashboard-view');
 }
 const headerTfBtn = document.getElementById('header-timeframe-icon-btn');
 if (headerTfBtn) {
-headerTfBtn.style.display = (viewId === 'dashboard-view') ? 'inline-flex' : 'none';
+headerTfBtn.style.display = 'none';
 }
+if (typeof closeAllTopbarMenus === 'function') closeAllTopbarMenus();
 renderUnifiedSectionSubNav(viewId);
 updateMobileBottomNavUI(viewId);
 if (viewId === 'dashboard-view') renderDashboard();
@@ -17204,34 +17384,41 @@ renderCategoriesChart();
 const DOMAIN_SCHEMAS = {
   all: {
     id: 'all',
-    label: 'الرؤية الشاملة (الكل)',
-    shortLabel: 'الكل',
+    label: 'الشامل لكل الأعمال',
+    shortLabel: 'الشامل',
     accent: '#0ea5e9',
     iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'
   },
   it_supplies: {
     id: 'it_supplies',
     label: 'الأدوات المعلوماتية',
-    shortLabel: 'المعلوماتية',
+    shortLabel: 'الأدوات المعلوماتية',
     accent: '#0284c7',
     iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
   },
   copier_printing: {
     id: 'copier_printing',
-    label: 'مواد الطباعة وآلات النسخ',
-    shortLabel: 'الطباعة والنسخ',
+    label: 'مواد الطبع',
+    shortLabel: 'مواد الطبع',
     accent: '#d97706',
     iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
   },
   prints_media: {
     id: 'prints_media',
-    label: 'المطبوعات واللافتات والكتب',
-    shortLabel: 'المطبوعات',
+    label: 'الطباعة',
+    shortLabel: 'الطباعة',
     accent: '#7c3aed',
     iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+  },
+  it_hardware: {
+    id: 'it_hardware',
+    label: 'العتاد المعلوماتي',
+    shortLabel: 'العتاد المعلوماتي',
+    accent: '#10b981',
+    iconSvg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>'
   }
 };
-const VALID_BUDGET_DOMAIN_IDS = ['it_supplies', 'copier_printing', 'prints_media'];
+const VALID_BUDGET_DOMAIN_IDS = ['it_supplies', 'copier_printing', 'prints_media', 'it_hardware'];
 const DEFAULT_CATEGORY_DOMAIN_MAP = {
   'طونير طابعات': 'it_supplies',
   'طونير طابعات بالألوان': 'it_supplies',
@@ -17244,7 +17431,11 @@ const DEFAULT_CATEGORY_DOMAIN_MAP = {
   'دروم آلات النسخ': 'copier_printing',
   'طونير فاكس': 'copier_printing',
   'دروم فاكس': 'copier_printing',
-  'المطبوعات، الكتب واللافتات': 'prints_media'
+  'المطبوعات، الكتب واللافتات': 'prints_media',
+  'الحواسيب المكتبية': 'it_hardware',
+  'الحواسيب المحمولة': 'it_hardware',
+  'الطابعات': 'it_hardware',
+  'الماسحات الضوئية': 'it_hardware'
 };
 window.DOMAIN_SCHEMAS = DOMAIN_SCHEMAS;
 window._activeWorkspaceDomain = 'all';
@@ -17258,6 +17449,7 @@ function inferDefaultDomainForCategory(catName) {
   if (DEFAULT_CATEGORY_DOMAIN_MAP[clean]) return DEFAULT_CATEGORY_DOMAIN_MAP[clean];
   if (/مطبوع|لافت|كتب|سجل|دلائل|مطوي|شارات|أظرف/i.test(clean)) return 'prints_media';
   if (/نسخ|فاكس|photocop|copier|fax/i.test(clean)) return 'copier_printing';
+  if (!/طونير|دروم|toner|drum|حبر|كابل|تخزين/i.test(clean) && /حاسوب|حواسيب|كمبيوتر|ماسح|سكانير|عتاد|شاش|خادم|سيرفر|laptop|desktop|scanner|server|monitor|طابعات/i.test(clean)) return 'it_hardware';
   return 'it_supplies';
 }
 function ensureCategoryDomainMapInitialized(dataObj) {
@@ -17364,8 +17556,11 @@ function doesDeviceTypeMatchActiveDomain(rawType) {
   const active = getActiveWorkspaceDomain();
   if (active === 'all') return true;
   if (active === 'prints_media') return false;
-  const grp = typeof getDeviceCategoryGroup === 'function' ? getDeviceCategoryGroup(rawType) : (/نسخ|فاكس|photocop|fax/i.test(String(rawType || '')) ? 'copiers_fax' : 'printers');
+  const grp = typeof getDeviceCategoryGroup === 'function'
+    ? getDeviceCategoryGroup(rawType)
+    : (/نسخ|فاكس|photocop|fax/i.test(String(rawType || '')) ? 'copiers_fax' : (/حاسوب|كمبيوتر|ماسح|سكانير|شاش|laptop|desktop|scanner/i.test(String(rawType || '')) ? 'it_hardware' : 'printers'));
   if (active === 'copier_printing') return grp === 'copiers_fax';
+  if (active === 'it_hardware') return grp === 'it_hardware' || grp === 'printers';
   return grp === 'printers' || grp === 'it_hardware';
 }
 function filterTransactionByDomain(tx, domainId) {
@@ -17398,7 +17593,7 @@ function updateWorkspaceDomainSwitcherUI() {
   const allItems = (typeof state !== 'undefined' && state && state.data && Array.isArray(state.data.items))
     ? state.data.items.filter(i => i && !i.isDeleted)
     : [];
-  const counts = { all: allItems.length, it_supplies: 0, copier_printing: 0, prints_media: 0 };
+  const counts = { all: allItems.length, it_supplies: 0, copier_printing: 0, prints_media: 0, it_hardware: 0 };
   allItems.forEach(it => {
     const d = resolveItemDomain(it);
     if (counts[d] !== undefined) counts[d]++;
@@ -17445,15 +17640,34 @@ function updateWorkspaceDomainSwitcherUI() {
         : `الوضع النقي: مواد «${sch.label}» فقط للتوزيع المجمع`;
     }
   }
+  if (typeof syncIssuanceHardwareParkVisibility === 'function') syncIssuanceHardwareParkVisibility();
 }
+function _syncTopbarSheetBackdropState() {
+  const backdrop = document.getElementById('topbar-sheet-backdrop');
+  if (!backdrop) return;
+  const domOpen = document.getElementById('topbar-domain-dropdown')?.classList.contains('open');
+  const fyOpen = document.getElementById('topbar-fiscal-year-dropdown')?.classList.contains('open');
+  backdrop.classList.toggle('open', Boolean(domOpen || fyOpen));
+}
+function closeAllTopbarMenus() {
+  const domDd = document.getElementById('topbar-domain-dropdown');
+  const fyDd = document.getElementById('topbar-fiscal-year-dropdown');
+  if (domDd) domDd.classList.remove('open');
+  if (fyDd) fyDd.classList.remove('open');
+  if (typeof closeHeaderUserDropdown === 'function') closeHeaderUserDropdown();
+  _syncTopbarSheetBackdropState();
+}
+window.closeAllTopbarMenus = closeAllTopbarMenus;
 function toggleTopbarDomainMenu(ev) {
   if (ev) ev.stopPropagation();
   const dd = document.getElementById('topbar-domain-dropdown');
   if (!dd) return;
   const willOpen = !dd.classList.contains('open');
-  dd.classList.toggle('open', willOpen);
+  closeAllTopbarMenus();
   if (willOpen) {
     updateWorkspaceDomainSwitcherUI();
+    dd.classList.add('open');
+    _syncTopbarSheetBackdropState();
     setTimeout(() => {
       document.addEventListener('click', closeTopbarDomainMenu, { once: true });
     }, 0);
@@ -17462,6 +17676,7 @@ function toggleTopbarDomainMenu(ev) {
 function closeTopbarDomainMenu() {
   const dd = document.getElementById('topbar-domain-dropdown');
   if (dd) dd.classList.remove('open');
+  _syncTopbarSheetBackdropState();
 }
 function toggleIssuanceMixedDomains(isAllowed) {
   window._issuanceAllowMixedDomains = Boolean(isAllowed);
@@ -17661,15 +17876,34 @@ function updateFiscalYearSwitcherUI() {
   const btn = document.getElementById('topbar-fiscal-year-btn');
   const lbl = document.getElementById('topbar-fiscal-year-label');
   const dd = document.getElementById('topbar-fiscal-year-dropdown');
-  if (lbl) lbl.textContent = active === 'all' ? 'الكل' : active;
-  if (btn) btn.classList.toggle('is-scoped', active !== 'all');
+  const activeTf = (typeof state !== 'undefined' && state && state.timeframe) ? state.timeframe : 'all';
+  const tfShortLabels = {
+    'last-month': 'آخر شهر',
+    'last-3-months': '3 أشهر',
+    'last-6-months': '6 أشهر',
+    'last-year': 'العام الماضي',
+    'custom': 'مخصص'
+  };
+  let displayLabel = active === 'all' ? 'الكل' : active;
+  let isScoped = active !== 'all';
+  if (active === 'all' && activeTf && activeTf !== 'all' && activeTf !== 'current-year' && activeTf !== 'smart-current-year') {
+    displayLabel = tfShortLabels[activeTf] || 'مخصص';
+    isScoped = true;
+  }
+  if (lbl) lbl.textContent = displayLabel;
+  if (btn) btn.classList.toggle('is-scoped', isScoped);
   const years = getAvailableFiscalYearsList();
   const txs = (state?.data?.transactions || []).filter(t => t && !t.isDeleted);
   const fyMap = state?.data?.fiscalYears || {};
   const archMap = state?.data?.archivedYearsMeta || {};
   if (dd) {
     let html = `
-      <button type="button" class="topbar-fy-option ${active === 'all' ? 'active' : ''}" onclick="setActiveFiscalYear('all'); closeTopbarFiscalYearMenu();">
+      <div class="topbar-sheet-handle" aria-hidden="true"></div>
+      <div class="topbar-sheet-mobile-header">
+        <span class="topbar-sheet-title">السنة المالية والنطاق الزمني</span>
+        <button type="button" class="topbar-sheet-close-btn" onclick="closeAllTopbarMenus()" aria-label="إغلاق">&times;</button>
+      </div>
+      <button type="button" class="topbar-fy-option ${(active === 'all' && (!activeTf || activeTf === 'all')) ? 'active' : ''}" onclick="setActiveFiscalYear('all'); closeAllTopbarMenus();">
         <span>كل السنوات المالية</span>
         <span class="tabular-nums" style="font-size:0.72rem;color:var(--text-muted);">${txs.length} إشهاد</span>
       </button>
@@ -17689,7 +17923,7 @@ function updateFiscalYearSwitcherUI() {
       }
       const displayCount = liveCount > 0 ? `${liveCount} إشهاد` : (archivedCount > 0 ? `${archivedCount} مؤرشف` : '0 إشهاد');
       html += `
-        <button type="button" class="topbar-fy-option ${active === yr ? 'active' : ''}" onclick="setActiveFiscalYear('${yr}'); closeTopbarFiscalYearMenu();">
+        <button type="button" class="topbar-fy-option ${active === yr ? 'active' : ''}" onclick="setActiveFiscalYear('${yr}'); closeAllTopbarMenus();">
           <span style="display:inline-flex;align-items:center;gap:6px;">
             <strong class="tabular-nums">${yr}</strong>
             ${statusTag}
@@ -17698,6 +17932,16 @@ function updateFiscalYearSwitcherUI() {
         </button>
       `;
     });
+    html += `
+      <div style="height:1px;background:var(--border-subtle);margin:4px 2px;"></div>
+      <button type="button" class="topbar-fy-option ${(active === 'all' && activeTf && activeTf !== 'all' && activeTf !== 'current-year') ? 'active' : ''}" onclick="closeAllTopbarMenus(); if(typeof openTimeframeModal==='function') openTimeframeModal();" style="color:var(--primary);">
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          <span>نطاق زمني مخصص...</span>
+        </span>
+        <span style="font-size:0.7rem;color:var(--text-muted);">تاريخ من/إلى</span>
+      </button>
+    `;
     dd.innerHTML = html;
   }
   const histYearSel = document.getElementById('history-year-filter');
@@ -17715,20 +17959,33 @@ function updateFiscalYearSwitcherUI() {
 
 function toggleTopbarFiscalYearMenu(evt) {
   if (evt) evt.stopPropagation();
-  if (typeof closeTopbarDomainMenu === 'function') closeTopbarDomainMenu();
-  updateFiscalYearSwitcherUI();
   const dd = document.getElementById('topbar-fiscal-year-dropdown');
-  if (dd) dd.classList.toggle('open');
+  if (!dd) return;
+  const willOpen = !dd.classList.contains('open');
+  closeAllTopbarMenus();
+  if (willOpen) {
+    updateFiscalYearSwitcherUI();
+    dd.classList.add('open');
+    _syncTopbarSheetBackdropState();
+    setTimeout(() => {
+      document.addEventListener('click', closeTopbarFiscalYearMenu, { once: true });
+    }, 0);
+  }
 }
 
 function closeTopbarFiscalYearMenu() {
   const dd = document.getElementById('topbar-fiscal-year-dropdown');
   if (dd) dd.classList.remove('open');
+  _syncTopbarSheetBackdropState();
 }
 
 function setActiveFiscalYear(yearVal, silent = false) {
   const next = /^(all|\d{4})$/.test(String(yearVal || '').trim()) ? String(yearVal).trim() : 'all';
   if (state && state.data) state.data.activeFiscalYear = next;
+  if (typeof state !== 'undefined' && state) {
+    state.timeframe = 'all';
+    state._userExplicitlyChangedDashboardTimeframe = false;
+  }
   try { localStorage.setItem(FISCAL_YEAR_STORAGE_KEY, next); } catch (e) {}
   const histYearSel = document.getElementById('history-year-filter');
   if (histYearSel) {
@@ -17741,6 +17998,7 @@ function setActiveFiscalYear(yearVal, silent = false) {
     histYearSel.value = next === 'all' ? '' : next;
   }
   updateFiscalYearSwitcherUI();
+  if (typeof syncDashboardSmartTimeframeBadgeUI === 'function') try { syncDashboardSmartTimeframeBadgeUI(); } catch (e) {}
   if (typeof renderDashboard === 'function') try { renderDashboard(); } catch (e) {}
   if (typeof renderHistoryTable === 'function') try { renderHistoryTable(); } catch (e) {}
   if (typeof renderInventoryTable === 'function') try { renderInventoryTable(); } catch (e) {}
@@ -17759,7 +18017,7 @@ function buildYearStatisticalSummary(targetYear, txsList, itemsList) {
   const items = Array.isArray(itemsList) ? itemsList.filter(i => i && !i.isDeleted) : [];
   const itemById = new Map(items.map(i => [String(i.id || ''), i]));
   const yearTxs = (Array.isArray(txsList) ? txsList : []).filter(t => t && !t.isDeleted && _extractFiscalYearFromTx(t) === yStr);
-  const domains = ['it_supplies', 'copier_printing', 'prints_media'];
+  const domains = ['it_supplies', 'copier_printing', 'prints_media', 'it_hardware'];
   const summaryByDomain = {};
   domains.forEach(d => {
     summaryByDomain[d] = { itemsCount: 0, totalStock: 0, vouchersCount: 0, unitsIssued: 0 };
@@ -18544,7 +18802,7 @@ document.addEventListener('click', () => { closeTopbarFiscalYearMenu(); });
 const TENDER_DOMAIN_CONFIGS = [
   {
     id: 'it_supplies',
-    title: 'صفقة الأدوات والمستهلكات المعلوماتية',
+    title: 'صفقة الأدوات المعلوماتية',
     shortTitle: 'الأدوات المعلوماتية',
     fileSlug: 'صفقة_الأدوات_المعلوماتية',
     accent: '#0284c7',
@@ -18552,19 +18810,27 @@ const TENDER_DOMAIN_CONFIGS = [
   },
   {
     id: 'copier_printing',
-    title: 'صفقة مواد الطباعة وآلات النسخ',
-    shortTitle: 'مواد الطباعة وآلات النسخ',
-    fileSlug: 'صفقة_مواد_الطباعة_وآلات_النسخ',
+    title: 'صفقة مواد الطبع',
+    shortTitle: 'مواد الطبع',
+    fileSlug: 'صفقة_مواد_الطبع',
     accent: '#d97706',
     defaultUnit: 'وحدة'
   },
   {
     id: 'prints_media',
-    title: 'صفقة المطبوعات واللافتات والكتب',
-    shortTitle: 'المطبوعات واللافتات والكتب',
-    fileSlug: 'صفقة_المطبوعات_واللافتات_والكتب',
+    title: 'صفقة الطباعة',
+    shortTitle: 'الطباعة',
+    fileSlug: 'صفقة_الطباعة',
     accent: '#7c3aed',
     defaultUnit: 'نسخة / قطعة'
+  },
+  {
+    id: 'it_hardware',
+    title: 'صفقة العتاد المعلوماتي',
+    shortTitle: 'العتاد المعلوماتي',
+    fileSlug: 'صفقة_العتاد_المعلوماتي',
+    accent: '#10b981',
+    defaultUnit: 'وحدة'
   }
 ];
 
@@ -20282,6 +20548,7 @@ tbody.innerHTML = `
 </td>
 </tr>
 `;
+syncIssuanceHardwareParkVisibility();
 return;
 }
 tbody.innerHTML = state.cart.map((it, idx) => `
@@ -20298,6 +20565,74 @@ tbody.innerHTML = state.cart.map((it, idx) => `
 </td>
 </tr>
 `).join('');
+syncIssuanceHardwareParkVisibility();
+}
+function syncIssuanceHardwareParkVisibility() {
+  const wrap = document.getElementById('issuance-hardware-park-link-wrap');
+  if (!wrap) return;
+  const activeDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+  const hasHardwareInCart = Array.isArray(state?.cart) && state.cart.some(li => typeof resolveItemDomain === 'function' && resolveItemDomain(li) === 'it_hardware');
+  wrap.style.display = (activeDom === 'it_hardware' || hasHardwareInCart) ? 'flex' : 'none';
+}
+window.syncIssuanceHardwareParkVisibility = syncIssuanceHardwareParkVisibility;
+function enrollHardwareItemsToDevicePark(voucherObj) {
+  try {
+    if (!voucherObj || !Array.isArray(voucherObj.items) || typeof ensureDeviceParkInitialized !== 'function') return 0;
+    const hwLines = voucherObj.items.filter(li => typeof resolveItemDomain === 'function' && resolveItemDomain(li) === 'it_hardware');
+    if (hwLines.length === 0) return 0;
+    ensureDeviceParkInitialized();
+    const devices = state.data.devicePark.devices;
+    const allocs = state.data.devicePark.allocations;
+    const nowIso = new Date().toISOString();
+    const dateStr = voucherObj.isoDate || nowIso.slice(0, 10);
+    let enrolledCount = 0;
+    hwLines.forEach(li => {
+      const stockItem = (state.data.items || []).find(i => i && (i.id === li.id || i.name === li.name));
+      const modelName = String(stockItem?.brandModel || stockItem?.name || li.name || '').trim();
+      if (!modelName) return;
+      const catStr = String(stockItem?.category || li.category || '');
+      let devType = 'عتاد معلوماتي';
+      if (/مكتب/i.test(catStr)) devType = 'حاسوب مكتبي';
+      else if (/محمول/i.test(catStr)) devType = 'حاسوب محمول';
+      else if (/ماسح/i.test(catStr)) devType = 'ماسح ضوئي (Scanner)';
+      else if (/طابع/i.test(catStr)) devType = 'طابعة أحادية اللون (Noir)';
+      let devObj = devices.find(d => String(d.model || '').trim().toLowerCase() === modelName.toLowerCase());
+      if (!devObj) {
+        devObj = {
+          id: 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          model: modelName,
+          deviceFull: modelName,
+          type: devType,
+          notes: stockItem?.procurementRef ? `مرجع الاقتناء: ${stockItem.procurementRef}` : '',
+          autoImported: false,
+          createdAt: nowIso,
+          updatedAt: nowIso
+        };
+        devices.push(devObj);
+      }
+      allocs.push({
+        id: 'alloc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        destination: voucherObj.destination || 'غير محدد',
+        recipient: voucherObj.recipient || 'كامل الجهة',
+        deviceId: devObj.id,
+        deviceModelFallback: devObj.model,
+        qty: Math.max(1, sanitize(li.qty)),
+        status: 'working',
+        lastCensusDate: dateStr,
+        serialNumber: String(stockItem?.serialNumber || '').trim(),
+        inventoryTag: String(stockItem?.inventoryNumber || '').trim(),
+        notes: `إدراج تلقائي عبر إشهاد التسليم ${voucherObj.id}${li.notes ? ' — ' + li.notes : ''}`,
+        updatedAt: nowIso
+      });
+      enrolledCount++;
+    });
+    if (enrolledCount > 0 && typeof updateDevicesSidebarBadge === 'function') {
+      updateDevicesSidebarBadge();
+    }
+    return enrolledCount;
+  } catch (e) {
+    return 0;
+  }
 }
 function _doResetIssuanceForm() {
 state.cart = [];
@@ -20441,6 +20776,12 @@ logSystemNotification(
 }
 if (typeof scanLowStockNotifications === 'function') {
 scanLowStockNotifications(false);
+}
+if (document.getElementById('issuance-enroll-device-park-cb')?.checked) {
+const enrolledHw = enrollHardwareItemsToDevicePark(newVoucher);
+if (enrolledHw > 0) {
+showToast(`تم إدراج ${enrolledHw} بند(بنود) من العتاد المعلوماتي في حظيرة أجهزة الجهة المستفيدة ✓`, 'info');
+}
 }
 persistAll();
 showToast('تم حفظ إشهاد التسليم وخصم المواد من المخزون بنجاح', 'success');
@@ -21889,6 +22230,7 @@ if (bVouchers) bVouchers.textContent = domainTxs.length;
 if (bItems) bItems.textContent = activeItems.length;
 if (bOrders) {
 bOrders.textContent = pendingCount;
+bOrders.style.display = pendingCount > 0 ? 'inline-flex' : 'none';
 bOrders.classList.toggle('has-orders', pendingCount > 0);
 }
 if (bNotifs) {
@@ -21900,7 +22242,11 @@ bNotifs.classList.toggle('has-orders', unreadCount > 0);
 if (bTrash) {
 const trashCount = (state.data.trash || []).length;
 bTrash.textContent = trashCount;
+bTrash.style.display = trashCount > 0 ? 'inline-flex' : 'none';
 bTrash.classList.toggle('has-orders', trashCount > 0);
+}
+if (typeof updateDevicesSidebarBadge === 'function') {
+updateDevicesSidebarBadge();
 }
 if (typeof syncUnifiedSubNavBadges === 'function') {
 syncUnifiedSubNavBadges();
@@ -24487,11 +24833,25 @@ _topWelcomeToastTimer = setTimeout(() => {
 toastEl.classList.remove('visible');
 }, 3000);
 }
+function updateHeaderDropdownThemeLabel() {
+const lbl = document.getElementById('header-dropdown-theme-label');
+if (!lbl) return;
+const isDark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
+lbl.textContent = isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+}
+window.updateHeaderDropdownThemeLabel = updateHeaderDropdownThemeLabel;
 function toggleHeaderUserDropdown(event) {
 if (event) event.stopPropagation();
 const menu = document.getElementById('header-user-dropdown-menu');
 if (!menu) return;
-menu.classList.toggle('open');
+const willOpen = !menu.classList.contains('open');
+if (typeof closeTopbarDomainMenu === 'function') closeTopbarDomainMenu();
+if (typeof closeTopbarFiscalYearMenu === 'function') closeTopbarFiscalYearMenu();
+menu.classList.toggle('open', willOpen);
+if (willOpen) {
+updateHeaderDropdownThemeLabel();
+if (typeof updateSyncTrustStripUI === 'function') updateSyncTrustStripUI();
+}
 }
 function closeHeaderUserDropdown() {
 const menu = document.getElementById('header-user-dropdown-menu');
@@ -24501,6 +24861,14 @@ document.addEventListener('click', (e) => {
 const wrap = document.getElementById('header-user-avatar-wrap');
 if (wrap && !wrap.contains(e.target)) {
 closeHeaderUserDropdown();
+}
+});
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') {
+if (typeof closeAllTopbarMenus === 'function') closeAllTopbarMenus();
+if (typeof toggleSidebar === 'function' && document.getElementById('app-sidebar')?.classList.contains('open')) {
+toggleSidebar(false);
+}
 }
 });
 function updateLogoTooltipsFromSettings() {
@@ -26435,14 +26803,17 @@ if (auditMeta.lastBackupIso) {
 const diffMs = Date.now() - new Date(auditMeta.lastBackupIso).getTime();
 daysSinceBackup = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
 }
-const opsCount = (state.data.transactions || []).length + (state.data.orders || []).length + (parseInt(auditMeta.opsSinceLastBackup, 10) || 0);
-const needsBackupWarning = (!auditMeta.lastBackupIso) || (daysSinceBackup !== null && daysSinceBackup >= 2) || (auditMeta.opsSinceLastBackup > 0);
+const activeVouchersCount = (state.data.transactions || []).filter(t => t && !t.isDeleted).length;
+const activeOrdersCount = (state.data.orders || []).filter(o => o && !o.isDeleted).length;
+const opsCount = activeVouchersCount + activeOrdersCount;
+const pendingOpsSinceBackup = parseInt(auditMeta.opsSinceLastBackup, 10) || 0;
+const needsBackupWarning = (!auditMeta.lastBackupIso && pendingOpsSinceBackup >= 5) || (daysSinceBackup !== null && daysSinceBackup >= 7);
 const advisoryStatusBadge = needsBackupWarning
-? `<span class="badge badge-warning" style="font-size:0.76rem;">⚠️ يوصى بنسخة احتياطية الآن</span>`
+? `<span class="badge badge-warning" style="font-size:0.76rem;">يوصى بنسخة احتياطية الآن</span>`
 : `<span class="badge badge-success" style="font-size:0.76rem;">✓ النسخة الاحتياطية محدّثة</span>`;
 const backupAgeText = auditMeta.lastBackupIso
 ? `منذ ${daysSinceBackup === 0 ? 'اليوم (أقل من 24 ساعة)' : (daysSinceBackup === 1 ? 'يوم واحد' : `${daysSinceBackup} أيام`)}`
-: 'لم يتم أخذ نسخة احتياطية بعد العمليات الأخيرة';
+: 'البيانات متزامنة سحابياً — يمكنك أخذ نسخة محلية عند الحاجة';
 const connectedRowsHtml = connectedUsers.map((u, idx) => {
 const statusDot = u.isOnline
 ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;margin-left:5px;"></span><span class="badge badge-success" style="font-size:0.72rem;">متصل بقاعدة البيانات</span>'
@@ -26460,9 +26831,16 @@ return `
 </tr>
 `;
 }).join('');
+const advisoryNoteHtml = needsBackupWarning
+? `<div style="margin-top:4px; padding:8px 10px; border-radius:8px; background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.45); color:var(--text-main); line-height:1.55;">
+<strong>نصيحة وقائية:</strong> مضى أكثر من 7 أيام أو ${pendingOpsSinceBackup} عملية جديدة دون تصدير نسخة احتياطية محلية (إجمالي السجل النشط: ${opsCount} عملية: ${activeVouchersCount} إشهاد و${activeOrdersCount} طلب).
+</div>`
+: `<div style="margin-top:4px; padding:8px 10px; border-radius:8px; background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.3); color:var(--text-secondary); line-height:1.55;">
+إجمالي السجل النشط الموحد: <strong class="tabular-nums" style="color:var(--text-main);">${opsCount}</strong> عملية (<span class="tabular-nums">${activeVouchersCount}</span> إشهاد${activeOrdersCount > 0 ? ` + <span class="tabular-nums">${activeOrdersCount}</span> طلب` : ''}).
+</div>`;
 adminHub.innerHTML = `
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; margin-bottom: 12px;">
-<div style="background: var(--bg-muted); border: 1.5px solid var(--border-subtle); border-right: 4px solid #f59e0b; border-radius: var(--radius-md); padding: 14px;">
+<div style="background: var(--bg-muted); border: 1.5px solid var(--border-subtle); border-right: 4px solid ${needsBackupWarning ? '#f59e0b' : '#10b981'}; border-radius: var(--radius-md); padding: 14px;">
 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
 <strong style="font-size:0.92rem; color:var(--text-main);">تقرير الحفظ الآلي والنسخ الاحتياطي</strong>
 ${advisoryStatusBadge}
@@ -26470,9 +26848,7 @@ ${advisoryStatusBadge}
 <div style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem; color:var(--text-secondary);">
 <div><strong>آخر عملية حفظ قام بها النظام:</strong> <span class="tabular-nums" style="color:var(--text-main);font-weight:700;">${escapeHtml(auditMeta.lastSystemSaveStr)}</span> (${escapeHtml(auditMeta.lastSystemSaveSummary || 'حفظ تلقائي متزامن')})</div>
 <div><strong>آخر نسخة احتياطية تم نسخها أو تحميلها:</strong> <span class="tabular-nums" style="color:var(--text-main);font-weight:700;">${escapeHtml(auditMeta.lastBackupStr)}</span> ${auditMeta.lastBackupIso ? `<span class="badge badge-subtle" style="font-size:0.7rem;">${escapeHtml(auditMeta.lastBackupType)} — ${backupAgeText}</span>` : ''}</div>
-<div style="margin-top:4px; padding:8px 10px; border-radius:8px; background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.45); color:var(--text-main); line-height:1.55;">
-<strong>تنبيه ونصيحة وقائية:</strong> من الأحسن أن لا تتجاوز مدة <strong>يومين أو ثلاثة أيام (2 - 3 أيام)</strong> بدون عمل نسخة احتياطية بعد العمليات الأخيرة (${opsCount} عملية مسجلة)، وذلك لحماية أرشيف الإشهادات والطلبيات وأرصدة المخزون.
-</div>
+${advisoryNoteHtml}
 </div>
 <div style="display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
 <button type="button" class="btn btn-primary btn-sm" onclick="exportDataJSON()" style="font-size:0.76rem; padding:4px 10px;">
@@ -39810,14 +40186,15 @@ structuredBox.innerHTML = `
 <select id="modal-item-domain" class="form-control" onchange="onStructuredItemModalCatChange('new')" style="font-size:0.8rem;">
 <option value="">تلقائي حسب الصنف (موصى به)</option>
 <option value="it_supplies">الأدوات المعلوماتية (طونير طابعات، دروم، تخزين، كابلات)</option>
-<option value="copier_printing">مواد الطباعة وآلات النسخ (طونير ودروم الناسخات والفاكس)</option>
-<option value="prints_media">المطبوعات واللافتات والكتب</option>
+<option value="copier_printing">مواد الطبع (طونير ودروم آلات النسخ والفاكس)</option>
+<option value="prints_media">الطباعة (المطبوعات واللافتات والكتب والسجلات)</option>
+<option value="it_hardware">العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات الضوئية)</option>
 </select>
 </div>
 <div class="grid-2" style="gap:10px;margin-bottom:8px;">
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" id="lbl-new-primary-field" style="font-size:0.78rem;">1. المرجع أو الاسم الأساسي <span style="color:var(--danger);">*</span></label>
-<input type="text" id="modal-item-short-ref" class="form-control" placeholder="مثال: CANON 057H أو Banderoles (4m x 1m)" oninput="syncStructuredModalFullName('new')" />
+<input type="text" id="modal-item-short-ref" class="form-control" placeholder="مثال: CANON 057H أو HP ProDesk 400 G9" oninput="syncStructuredModalFullName('new')" />
 </div>
 <div class="form-group" style="margin-bottom:0;" id="wrap-new-device-type">
 <label class="form-label" style="font-size:0.78rem;">نوع الجهاز المرتبط</label>
@@ -39833,7 +40210,7 @@ structuredBox.innerHTML = `
 <div class="grid-2" style="gap:10px;">
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" id="lbl-new-secondary-field" style="font-size:0.78rem;">2. موديل الجهاز المرتبط / المواصفة</label>
-<input type="text" id="modal-item-secondary" class="form-control" list="structured-devices-datalist" placeholder="مثال: CANON LBP 226DW أو pour les fêtes..." oninput="syncStructuredModalFullName('new')" />
+<input type="text" id="modal-item-secondary" class="form-control" list="structured-devices-datalist" placeholder="مثال: CANON LBP 226DW أو Core i5 / 16GB..." oninput="syncStructuredModalFullName('new')" />
 </div>
 <div class="form-group" style="margin-bottom:0;" id="wrap-new-color-tag">
 <label class="form-label" style="font-size:0.78rem;">3. اللون (لطونيرات الطابعات والناسخات)</label>
@@ -39847,11 +40224,11 @@ structuredBox.innerHTML = `
 </div>
 </div>
 <div id="wrap-new-prints-meta" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-subtle);">
-<div style="font-size:0.74rem;font-weight:800;color:#7c3aed;margin-bottom:6px;">حقول اختيارية خاصة بمجال المطبوعات واللافتات والكتب:</div>
+<div style="font-size:0.74rem;font-weight:800;color:#7c3aed;margin-bottom:6px;">حقول اختيارية خاصة بمجال الطباعة (المطبوعات والكتب واللافتات):</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">نوع المطبوع</label>
-<input type="text" id="modal-item-print-type" class="form-control" placeholder="كتاب، لافتة، مطبوع..." />
+<input type="text" id="modal-item-print-type" class="form-control" placeholder="كتاب، لافتة، سجل..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">المقاس / الأبعاد</label>
@@ -39860,6 +40237,44 @@ structuredBox.innerHTML = `
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">الطبعة / المناسبة</label>
 <input type="text" id="modal-item-print-edition" class="form-control" placeholder="طبعة 2026 / الأعياد..." />
+</div>
+</div>
+</div>
+<div id="wrap-new-hardware-meta" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(16,185,129,0.4);">
+<div style="font-size:0.74rem;font-weight:800;color:#10b981;margin-bottom:6px;">حقول اختيارية خاصة بمجال العتاد المعلوماتي:</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;">
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">الماركة والموديل</label>
+<input type="text" id="modal-item-hw-brand" class="form-control" placeholder="HP ProDesk / Dell Latitude..." />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">الرقم التسلسلي (S/N)</label>
+<input type="text" id="modal-item-hw-serial" class="form-control" dir="ltr" placeholder="S/N اختياري" />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">رقم الجرد (N° Inventaire)</label>
+<input type="text" id="modal-item-hw-inventory" class="form-control" dir="ltr" placeholder="INV-2026-..." />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">مسطرة الاقتناء</label>
+<select id="modal-item-hw-proc-mode" class="form-control">
+<option value="">غير محدد</option>
+<option value="صفقة">صفقة (Marché)</option>
+<option value="سند طلب">سند طلب (Bon de commande)</option>
+</select>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">مرجع الصفقة / سند الطلب</label>
+<input type="text" id="modal-item-hw-proc-ref" class="form-control" dir="ltr" placeholder="N° 12/2026..." />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">وضعية العتاد</label>
+<select id="modal-item-hw-status" class="form-control">
+<option value="جديد بالمخزن">جديد بالمخزن</option>
+<option value="مسلّم">مسلّم</option>
+<option value="في الصيانة">في الصيانة</option>
+<option value="خارج الخدمة">خارج الخدمة</option>
+</select>
 </div>
 </div>
 </div>
@@ -39883,8 +40298,9 @@ structuredBox.innerHTML = `
 <select id="edit-item-domain" class="form-control" onchange="onStructuredItemModalCatChange('edit')" style="font-size:0.8rem;">
 <option value="">تلقائي حسب الصنف (موصى به)</option>
 <option value="it_supplies">الأدوات المعلوماتية (طونير طابعات، دروم، تخزين، كابلات)</option>
-<option value="copier_printing">مواد الطباعة وآلات النسخ (طونير ودروم الناسخات والفاكس)</option>
-<option value="prints_media">المطبوعات واللافتات والكتب</option>
+<option value="copier_printing">مواد الطبع (طونير ودروم آلات النسخ والفاكس)</option>
+<option value="prints_media">الطباعة (المطبوعات واللافتات والكتب والسجلات)</option>
+<option value="it_hardware">العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات الضوئية)</option>
 </select>
 </div>
 <div class="grid-2" style="gap:10px;margin-bottom:8px;">
@@ -39920,11 +40336,11 @@ structuredBox.innerHTML = `
 </div>
 </div>
 <div id="wrap-edit-prints-meta" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-subtle);">
-<div style="font-size:0.74rem;font-weight:800;color:#7c3aed;margin-bottom:6px;">حقول اختيارية خاصة بمجال المطبوعات واللافتات والكتب:</div>
+<div style="font-size:0.74rem;font-weight:800;color:#7c3aed;margin-bottom:6px;">حقول اختيارية خاصة بمجال الطباعة (المطبوعات والكتب واللافتات):</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">نوع المطبوع</label>
-<input type="text" id="edit-item-print-type" class="form-control" placeholder="كتاب، لافتة، مطبوع..." />
+<input type="text" id="edit-item-print-type" class="form-control" placeholder="كتاب، لافتة، سجل..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">المقاس / الأبعاد</label>
@@ -39933,6 +40349,44 @@ structuredBox.innerHTML = `
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">الطبعة / المناسبة</label>
 <input type="text" id="edit-item-print-edition" class="form-control" placeholder="طبعة 2026 / الأعياد..." />
+</div>
+</div>
+</div>
+<div id="wrap-edit-hardware-meta" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(16,185,129,0.4);">
+<div style="font-size:0.74rem;font-weight:800;color:#10b981;margin-bottom:6px;">حقول اختيارية خاصة بمجال العتاد المعلوماتي:</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;">
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">الماركة والموديل</label>
+<input type="text" id="edit-item-hw-brand" class="form-control" placeholder="HP ProDesk / Dell Latitude..." />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">الرقم التسلسلي (S/N)</label>
+<input type="text" id="edit-item-hw-serial" class="form-control" dir="ltr" placeholder="S/N اختياري" />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">رقم الجرد (N° Inventaire)</label>
+<input type="text" id="edit-item-hw-inventory" class="form-control" dir="ltr" placeholder="INV-2026-..." />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">مسطرة الاقتناء</label>
+<select id="edit-item-hw-proc-mode" class="form-control">
+<option value="">غير محدد</option>
+<option value="صفقة">صفقة (Marché)</option>
+<option value="سند طلب">سند طلب (Bon de commande)</option>
+</select>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">مرجع الصفقة / سند الطلب</label>
+<input type="text" id="edit-item-hw-proc-ref" class="form-control" dir="ltr" placeholder="N° 12/2026..." />
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.74rem;">وضعية العتاد</label>
+<select id="edit-item-hw-status" class="form-control">
+<option value="جديد بالمخزن">جديد بالمخزن</option>
+<option value="مسلّم">مسلّم</option>
+<option value="في الصيانة">في الصيانة</option>
+<option value="خارج الخدمة">خارج الخدمة</option>
+</select>
 </div>
 </div>
 </div>
@@ -39952,27 +40406,32 @@ const catVal = document.getElementById(isNew ? "modal-item-cat" : "edit-item-cat
 const domainSelVal = document.getElementById(isNew ? "modal-item-domain" : "edit-item-domain")?.value || "";
 const effectiveDomain = domainSelVal || (typeof resolveCategoryDomain === "function" ? resolveCategoryDomain(catVal) : "it_supplies");
 const isPrintsDomain = effectiveDomain === "prints_media";
+const isHardwareDomain = effectiveDomain === "it_hardware";
 const schema = getCategorySchemaV2(catVal);
-const isDev = !isPrintsDomain && schema.mode === "device";
+const isDev = !isPrintsDomain && !isHardwareDomain && schema.mode === "device";
 const lblPrimary = document.getElementById(`lbl-${modePrefix}-primary-field`);
 const lblSecondary = document.getElementById(`lbl-${modePrefix}-secondary-field`);
 const wrapDevType = document.getElementById(`wrap-${modePrefix}-device-type`);
 const wrapColor = document.getElementById(`wrap-${modePrefix}-color-tag`);
 const wrapPrints = document.getElementById(`wrap-${modePrefix}-prints-meta`);
+const wrapHardware = document.getElementById(`wrap-${modePrefix}-hardware-meta`);
 const devTypeSel = document.getElementById(isNew ? "modal-item-device-type" : "edit-item-device-type");
 const colorSel = document.getElementById(isNew ? "modal-item-color-tag" : "edit-item-color-tag");
 if (lblPrimary) {
-const primLabel = isPrintsDomain ? "عنوان المطبوع / الكتاب / اللافتة" : (schema.primaryLabel || "المرجع / الاسم الأساسي");
+const primLabel = isPrintsDomain
+? "عنوان المطبوع / الكتاب / اللافتة"
+: (isHardwareDomain ? "تسمية العتاد أو النوع" : (schema.primaryLabel || "المرجع / الاسم الأساسي"));
 lblPrimary.innerHTML = `1. ${escapeHtml(primLabel)} <span style="color:var(--danger);">*</span>`;
 }
 if (lblSecondary) {
 lblSecondary.textContent = isPrintsDomain
 ? "2. الوصف المختصر / الموضوع"
-: `2. ${schema.secondaryLabel || "الجهاز المرتبط / المواصفة"}`;
+: (isHardwareDomain ? "2. المواصفة التقنية / الموديل" : `2. ${schema.secondaryLabel || "الجهاز المرتبط / المواصفة"}`);
 }
 if (wrapDevType) wrapDevType.style.display = isDev ? "block" : "none";
 if (wrapColor) wrapColor.style.display = isDev ? "block" : "none";
 if (wrapPrints) wrapPrints.style.display = isPrintsDomain ? "block" : "none";
+if (wrapHardware) wrapHardware.style.display = isHardwareDomain ? "block" : "none";
 if (isNew && isDev) {
 if (devTypeSel) {
 if (/فاكس/.test(catVal)) devTypeSel.value = "FAX";
@@ -40001,7 +40460,7 @@ const secondary = (document.getElementById(isNew ? "modal-item-secondary" : "edi
 const colorTag = (document.getElementById(isNew ? "modal-item-color-tag" : "edit-item-color-tag")?.value || "").trim();
 const fullNameInput = document.getElementById(isNew ? "modal-item-name" : "edit-item-name");
 if (!fullNameInput || !shortRef) return;
-if (effectiveDomain !== "prints_media" && schema.mode === "device") {
+if (effectiveDomain !== "prints_media" && effectiveDomain !== "it_hardware" && schema.mode === "device") {
 let devFull = secondary;
 if (secondary && devType && !secondary.toLowerCase().startsWith(devType.toLowerCase())) {
 devFull = `${devType} ${secondary}`;
@@ -40034,12 +40493,24 @@ const domSel = document.getElementById("modal-item-domain");
 const pt = document.getElementById("modal-item-print-type");
 const pd = document.getElementById("modal-item-print-dimensions");
 const pe = document.getElementById("modal-item-print-edition");
+const hwBrand = document.getElementById("modal-item-hw-brand");
+const hwSerial = document.getElementById("modal-item-hw-serial");
+const hwInv = document.getElementById("modal-item-hw-inventory");
+const hwProcMode = document.getElementById("modal-item-hw-proc-mode");
+const hwProcRef = document.getElementById("modal-item-hw-proc-ref");
+const hwStatus = document.getElementById("modal-item-hw-status");
 if (sr) sr.value = "";
 if (sec) sec.value = "";
 if (domSel) domSel.value = "";
 if (pt) pt.value = "";
 if (pd) pd.value = "";
 if (pe) pe.value = "";
+if (hwBrand) hwBrand.value = "";
+if (hwSerial) hwSerial.value = "";
+if (hwInv) hwInv.value = "";
+if (hwProcMode) hwProcMode.value = "";
+if (hwProcRef) hwProcRef.value = "";
+if (hwStatus) hwStatus.value = "جديد بالمخزن";
 onStructuredItemModalCatChange("new");
 };
 window.openNewItemModal = openNewItemModal;
@@ -40068,6 +40539,12 @@ const colorTag = (document.getElementById("modal-item-color-tag")?.value || "").
 const printType = (document.getElementById("modal-item-print-type")?.value || "").trim();
 const printDimensions = (document.getElementById("modal-item-print-dimensions")?.value || "").trim();
 const printEdition = (document.getElementById("modal-item-print-edition")?.value || "").trim();
+const brandModel = (document.getElementById("modal-item-hw-brand")?.value || "").trim();
+const serialNumber = (document.getElementById("modal-item-hw-serial")?.value || "").trim();
+const inventoryNumber = (document.getElementById("modal-item-hw-inventory")?.value || "").trim();
+const procurementMode = (document.getElementById("modal-item-hw-proc-mode")?.value || "").trim();
+const procurementRef = (document.getElementById("modal-item-hw-proc-ref")?.value || "").trim();
+const hardwareStatus = (document.getElementById("modal-item-hw-status")?.value || "").trim();
 let baseObj = {
 id: Math.random().toString(16).slice(2, 10),
 name: name,
@@ -40083,9 +40560,17 @@ if (printType) baseObj.printType = printType;
 if (printDimensions) baseObj.printDimensions = printDimensions;
 if (printEdition) baseObj.printEdition = printEdition;
 }
+if (resolvedDom === "it_hardware") {
+if (brandModel) baseObj.brandModel = brandModel;
+if (serialNumber) baseObj.serialNumber = serialNumber;
+if (inventoryNumber) baseObj.inventoryNumber = inventoryNumber;
+if (procurementMode) baseObj.procurementMode = procurementMode;
+if (procurementRef) baseObj.procurementRef = procurementRef;
+if (hardwareStatus) baseObj.hardwareStatus = hardwareStatus;
+}
 if (shortRef) {
 baseObj.shortRef = shortRef;
-if (resolvedDom !== "prints_media" && schema.mode === "device") {
+if (resolvedDom !== "prints_media" && resolvedDom !== "it_hardware" && schema.mode === "device") {
 baseObj.deviceType = secondary ? devType : "";
 baseObj.deviceModel = secondary.replace(/^(Photocopieur\s+multifonction|Photocopieur|Imprimante|FAX)\s+/i, "").trim();
 baseObj.deviceFull = secondary ? (devType && !secondary.toLowerCase().startsWith(devType.toLowerCase()) ? `${devType} ${baseObj.deviceModel}` : secondary) : "";
@@ -40137,13 +40622,25 @@ const ct = document.getElementById("edit-item-color-tag");
 const pt = document.getElementById("edit-item-print-type");
 const pd = document.getElementById("edit-item-print-dimensions");
 const pe = document.getElementById("edit-item-print-edition");
+const hwBrand = document.getElementById("edit-item-hw-brand");
+const hwSerial = document.getElementById("edit-item-hw-serial");
+const hwInv = document.getElementById("edit-item-hw-inventory");
+const hwProcMode = document.getElementById("edit-item-hw-proc-mode");
+const hwProcRef = document.getElementById("edit-item-hw-proc-ref");
+const hwStatus = document.getElementById("edit-item-hw-status");
 const resolvedDom = typeof resolveItemDomain === "function" ? resolveItemDomain(rawIt) : "it_supplies";
 const schema = getCategorySchemaV2(it.category);
 if (sr) sr.value = it.shortRef || it.name || "";
 if (pt) pt.value = rawIt.printType || "";
 if (pd) pd.value = rawIt.printDimensions || "";
 if (pe) pe.value = rawIt.printEdition || "";
-if (resolvedDom !== "prints_media" && schema.mode === "device") {
+if (hwBrand) hwBrand.value = rawIt.brandModel || "";
+if (hwSerial) hwSerial.value = rawIt.serialNumber || "";
+if (hwInv) hwInv.value = rawIt.inventoryNumber || "";
+if (hwProcMode) hwProcMode.value = rawIt.procurementMode || "";
+if (hwProcRef) hwProcRef.value = rawIt.procurementRef || "";
+if (hwStatus) hwStatus.value = rawIt.hardwareStatus || "جديد بالمخزن";
+if (resolvedDom !== "prints_media" && resolvedDom !== "it_hardware" && schema.mode === "device") {
 if (dt) dt.value = it.deviceType || (resolvedDom === "copier_printing" ? "Photocopieur" : "Imprimante");
 if (sec) sec.value = it.deviceModel || it.deviceFull || "";
 if (ct) ct.value = it.colorTag || "";
@@ -40177,6 +40674,12 @@ const colorTag = (document.getElementById("edit-item-color-tag")?.value || "").t
 const printType = (document.getElementById("edit-item-print-type")?.value || "").trim();
 const printDimensions = (document.getElementById("edit-item-print-dimensions")?.value || "").trim();
 const printEdition = (document.getElementById("edit-item-print-edition")?.value || "").trim();
+const brandModel = (document.getElementById("edit-item-hw-brand")?.value || "").trim();
+const serialNumber = (document.getElementById("edit-item-hw-serial")?.value || "").trim();
+const inventoryNumber = (document.getElementById("edit-item-hw-inventory")?.value || "").trim();
+const procurementMode = (document.getElementById("edit-item-hw-proc-mode")?.value || "").trim();
+const procurementRef = (document.getElementById("edit-item-hw-proc-ref")?.value || "").trim();
+const hardwareStatus = (document.getElementById("edit-item-hw-status")?.value || "").trim();
 it.name = newName;
 it.category = newCat;
 it.domainId = resolvedDom;
@@ -40190,12 +40693,20 @@ it.printType = printType;
 it.printDimensions = printDimensions;
 it.printEdition = printEdition;
 }
+if (resolvedDom === "it_hardware") {
+it.brandModel = brandModel;
+it.serialNumber = serialNumber;
+it.inventoryNumber = inventoryNumber;
+it.procurementMode = procurementMode;
+it.procurementRef = procurementRef;
+it.hardwareStatus = hardwareStatus;
+}
 it.stock = Math.max(0, safeNum(document.getElementById("edit-item-stock")?.value, 0, false));
 it.criticalThreshold = critMin;
 it.abundantThreshold = abundMin;
 if (shortRef) {
 it.shortRef = shortRef;
-if (resolvedDom !== "prints_media" && schema.mode === "device") {
+if (resolvedDom !== "prints_media" && resolvedDom !== "it_hardware" && schema.mode === "device") {
 it.deviceType = secondary ? devType : "";
 it.deviceModel = secondary.replace(/^(Photocopieur\s+multifonction|Photocopieur|Imprimante|FAX)\s+/i, "").trim();
 it.deviceFull = secondary ? (devType && !secondary.toLowerCase().startsWith(devType.toLowerCase()) ? `${devType} ${it.deviceModel}` : secondary) : "";
@@ -40524,8 +41035,9 @@ return `
 <td style="min-width: 230px; text-align: center; white-space: nowrap;">
 <select class="form-control" style="min-width: 215px; width: 100%; height: 38px; font-size: 0.81rem; padding: 4px 10px; font-weight: 800;${isImplicitFallback ? 'border-color:#f59e0b;' : ''}" onchange="setCategoryDomainAssignment('${cEsc}', this.value)">
 <option value="it_supplies" ${curDom === 'it_supplies' ? 'selected' : ''}>الأدوات المعلوماتية</option>
-<option value="copier_printing" ${curDom === 'copier_printing' ? 'selected' : ''}>مواد الطباعة وآلات النسخ</option>
-<option value="prints_media" ${curDom === 'prints_media' ? 'selected' : ''}>المطبوعات واللافتات والكتب</option>
+<option value="copier_printing" ${curDom === 'copier_printing' ? 'selected' : ''}>مواد الطبع</option>
+<option value="prints_media" ${curDom === 'prints_media' ? 'selected' : ''}>الطباعة</option>
+<option value="it_hardware" ${curDom === 'it_hardware' ? 'selected' : ''}>العتاد المعلوماتي</option>
 </select>
 </td>
 <td style="min-width: 300px; text-align: center; white-space: nowrap;">
@@ -41869,7 +42381,7 @@ shortLabel: `${currentYear}`
 }
 window.computeSmartDashboardTimeframeWindow = computeSmartDashboardTimeframeWindow;
 if (!state._userExplicitlyChangedDashboardTimeframe) {
-state.timeframe = "current-year";
+state.timeframe = "all";
 }
 filterTransactionsByTimeframe = function(txs) {
 const rawList = Array.isArray(txs) ? txs : [];
@@ -41882,7 +42394,7 @@ const list = activeFy !== "all"
       return String(sortKey).slice(0, 4) === activeFy;
     })
   : domainList;
-const tf = state.timeframe || "current-year";
+const tf = state.timeframe || "all";
 if (tf === "all" || activeFy !== "all") return list;
 const smartWin = computeSmartDashboardTimeframeWindow(list);
 const now = new Date();
@@ -41922,7 +42434,12 @@ window.filterTransactionsByTimeframe = filterTransactionsByTimeframe;
 const _origApplyTimeframeModal = applyTimeframeModal;
 applyTimeframeModal = function() {
 state._userExplicitlyChangedDashboardTimeframe = true;
+if (state && state.data) {
+state.data.activeFiscalYear = "all";
+try { localStorage.setItem(FISCAL_YEAR_STORAGE_KEY, "all"); } catch (e) {}
+}
 _origApplyTimeframeModal();
+if (typeof updateFiscalYearSwitcherUI === "function") updateFiscalYearSwitcherUI();
 syncDashboardSmartTimeframeBadgeUI();
 };
 window.applyTimeframeModal = applyTimeframeModal;
@@ -41936,14 +42453,15 @@ const labels = {
 "last-3-months": "آخر 3 أشهر",
 "last-6-months": "آخر 6 أشهر"
 };
-const tf = state.timeframe || "current-year";
+const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
+const tf = state.timeframe || "all";
 const badge = document.getElementById("dashboard-period-badge");
 if (badge && tf !== "custom") {
-badge.textContent = labels[tf] || smartWin.label;
+badge.textContent = activeFy !== "all" ? `السنة المالية ${activeFy}` : (labels[tf] || labels.all);
 }
 const headerBtn = document.getElementById("header-timeframe-icon-btn");
 if (headerBtn) {
-headerBtn.title = `تخصيص النطاق الزمني للإحصائيات (${labels[tf] || smartWin.label})`;
+headerBtn.title = `تخصيص النطاق الزمني للإحصائيات (${labels[tf] || labels.all})`;
 }
 const btnAll = document.getElementById("modal-tf-all");
 const btnCur = document.getElementById("modal-tf-current-year");
@@ -47857,6 +48375,15 @@ if (secU > curU) {
 cur.stock = it.stock;
 cur._stockUpdatedAt = secU;
 }
+["brandModel", "serialNumber", "inventoryNumber", "procurementMode", "procurementRef", "hardwareStatus", "printType", "printDimensions", "printEdition", "domainId"].forEach(metaKey => {
+if ((!cur[metaKey] || String(cur[metaKey]).trim() === "") && it[metaKey] && String(it[metaKey]).trim() !== "") {
+cur[metaKey] = it[metaKey];
+}
+});
+if (!cur._manualDomainOverride && it._manualDomainOverride && it.domainId) {
+cur.domainId = it.domainId;
+cur._manualDomainOverride = true;
+}
 }
 });
 merged.items = Array.from(itemById.values());
@@ -48450,6 +48977,7 @@ const accountText = activeEmail
 : "غير مسجل";
 const pendingText = pendingCount > 0 ? `${pendingCount} معلق` : "0 معلق";
 
+const stripEl = document.getElementById("sync-trust-strip");
 const dotEl = document.getElementById("sync-trust-dot");
 const stateEl = document.getElementById("sync-trust-state");
 const accEl = document.getElementById("sync-trust-account");
@@ -48457,12 +48985,33 @@ const lastEl = document.getElementById("sync-trust-last-sync");
 const pendEl = document.getElementById("sync-trust-pending");
 const ddLastEl = document.getElementById("header-dropdown-last-sync");
 const ddPendEl = document.getElementById("header-dropdown-pending-count");
+const ddUserMeta = document.getElementById("header-dropdown-user-meta");
+const cloudTextEl = document.getElementById("cloud-sync-text");
+const cloudDotEl = document.getElementById("cloud-sync-dot");
+const avatarDotEl = document.getElementById("header-avatar-status-dot");
+
+const needsEmergencyBanner = Boolean(isOffline || (diag && !diag.hasFirebaseUser) || pendingCount > 0);
+if (stripEl) {
+stripEl.classList.toggle("is-alert-visible", needsEmergencyBanner);
+stripEl.classList.toggle("is-offline", isOffline);
+}
 
 if (dotEl) {
 dotEl.className = `sync-trust-dot ${effectiveState}`;
 }
-if (stateEl) stateEl.textContent = customMsg && effectiveState === "syncing" ? "جاري المزامنة..." : stateLabel;
+const finalStateLabel = customMsg && effectiveState === "syncing" ? "جاري المزامنة..." : stateLabel;
+if (stateEl) stateEl.textContent = finalStateLabel;
+if (cloudTextEl) cloudTextEl.textContent = finalStateLabel;
+const dotColor = effectiveState === "offline" ? "#ef4444" : (effectiveState === "pending" || effectiveState === "syncing" ? "#f59e0b" : "#10b981");
+if (cloudDotEl) {
+cloudDotEl.style.background = dotColor;
+cloudDotEl.style.boxShadow = `0 0 6px ${dotColor}`;
+}
+if (avatarDotEl) {
+avatarDotEl.style.background = dotColor;
+}
 if (accEl) accEl.textContent = accountText;
+if (ddUserMeta && activeEmail) ddUserMeta.textContent = activeEmail;
 if (lastEl) lastEl.textContent = lastSyncText;
 if (ddLastEl) ddLastEl.textContent = lastSyncText;
 if (pendEl) {
@@ -56950,10 +57499,21 @@ window.syncDevicesFromInventoryItems = syncDevicesFromInventoryItems;
 function updateDevicesSidebarBadge() {
   const badge = document.getElementById("badge-total-devices");
   if (!badge) return;
-  const allocs = state?.data?.devicePark?.allocations || [];
+  const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+  if (activeDom === "prints_media") {
+    badge.textContent = "0";
+    badge.style.display = "none";
+    return;
+  }
+  const allDevices = state?.data?.devicePark?.devices || [];
+  const matchFn = typeof doesDeviceTypeMatchActiveDomain === "function" ? doesDeviceTypeMatchActiveDomain : () => true;
+  const matchedDevices = allDevices.filter(d => d && matchFn(d.type));
+  const matchedIds = new Set(matchedDevices.map(d => d.id));
+  const allocs = (state?.data?.devicePark?.allocations || []).filter(a => a && matchedIds.has(a.deviceId));
   const totalUnits = allocs.reduce((s, a) => s + Math.max(0, sanitize(a.qty)), 0);
-  const modelsCount = (state?.data?.devicePark?.devices || []).length;
-  badge.textContent = String(totalUnits > 0 ? totalUnits : modelsCount);
+  const displayVal = totalUnits > 0 ? totalUnits : matchedDevices.length;
+  badge.textContent = String(displayVal);
+  badge.style.display = displayVal > 0 ? "inline-flex" : "none";
 }
 window.updateDevicesSidebarBadge = updateDevicesSidebarBadge;
 
@@ -61743,9 +62303,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const orphanStatus = orphanRefs.length === 0 ? "ok" : "warn";
 
-    // 4. Mathematical 3-domain parity check (sum(3 domains) === All for items count & total stock)
-    const domainCounts = { it_supplies: 0, copier_printing: 0, prints_media: 0 };
-    const domainStock = { it_supplies: 0, copier_printing: 0, prints_media: 0 };
+    // 4. Mathematical 4-domain parity check (sum(4 domains) === All for items count & total stock)
+    const domainCounts = { it_supplies: 0, copier_printing: 0, prints_media: 0, it_hardware: 0 };
+    const domainStock = { it_supplies: 0, copier_printing: 0, prints_media: 0, it_hardware: 0 };
     let invalidDomainItems = 0;
     let totalStockAll = 0;
     items.forEach(it => {
@@ -61759,8 +62319,8 @@ document.addEventListener("DOMContentLoaded", () => {
         invalidDomainItems += 1;
       }
     });
-    const sumDomainItems = domainCounts.it_supplies + domainCounts.copier_printing + domainCounts.prints_media;
-    const sumDomainStock = domainStock.it_supplies + domainStock.copier_printing + domainStock.prints_media;
+    const sumDomainItems = domainCounts.it_supplies + domainCounts.copier_printing + domainCounts.prints_media + domainCounts.it_hardware;
+    const sumDomainStock = domainStock.it_supplies + domainStock.copier_printing + domainStock.prints_media + domainStock.it_hardware;
     const domainParityOk = (invalidDomainItems === 0 && sumDomainItems === items.length && sumDomainStock === totalStockAll);
     const unmappedCategories = typeof getUnmappedOrFallbackCategories === "function" ? getUnmappedOrFallbackCategories(data) : [];
     const domainStatus = !domainParityOk ? "fail" : (unmappedCategories.length > 0 ? "warn" : "ok");
@@ -61859,10 +62419,11 @@ document.addEventListener("DOMContentLoaded", () => {
       `3) مراجع الإشهادات اليتيمة (Orphaned Line-Items): [${statusAr(r.orphans.status)}]`,
       `   - عدد الأسطر غير المرتبطة بمادة حالية: ${r.orphans.count}`,
       ``,
-      `4) التطابق الرياضي للمجالات الميزانياتية الثلاثة: [${statusAr(r.domains.status)}]`,
+      `4) التطابق الرياضي للمجالات الميزانياتية الأربعة: [${statusAr(r.domains.status)}]`,
       `   - الأدوات المعلوماتية: ${r.domains.counts.it_supplies} مادة (الرصيد: ${r.domains.stock.it_supplies})`,
-      `   - مواد الطباعة وآلات النسخ: ${r.domains.counts.copier_printing} مادة (الرصيد: ${r.domains.stock.copier_printing})`,
-      `   - المطبوعات واللافتات والكتب: ${r.domains.counts.prints_media} مادة (الرصيد: ${r.domains.stock.prints_media})`,
+      `   - مواد الطبع: ${r.domains.counts.copier_printing} مادة (الرصيد: ${r.domains.stock.copier_printing})`,
+      `   - الطباعة: ${r.domains.counts.prints_media} مادة (الرصيد: ${r.domains.stock.prints_media})`,
+      `   - العتاد المعلوماتي: ${r.domains.counts.it_hardware} مادة (الرصيد: ${r.domains.stock.it_hardware})`,
       `   - التطابق: المواد (${r.domains.sumItems} === ${r.domains.allItems}) | الأرصدة (${r.domains.sumStock} === ${r.domains.allStock}) | أصناف بتعيين تلقائي: ${r.domains.unmappedCategories.length}`,
       ``,
       `5) فحص الأرصدة السالبة وتنسيق تواريخ الإشهادات: [${statusAr(r.stockAndDates.status)}]`,
@@ -61919,8 +62480,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ),
       rowHtml(
         r.domains.status,
-        "4. التطابق الرياضي للمجالات الميزانياتية الثلاثة",
-        `المعلوماتية: <strong class="tabular-nums">${r.domains.counts.it_supplies}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.it_supplies}</strong>) | الطباعة والنسخ: <strong class="tabular-nums">${r.domains.counts.copier_printing}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.copier_printing}</strong>) | المطبوعات: <strong class="tabular-nums">${r.domains.counts.prints_media}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.prints_media}</strong>).<br>التطابق: المواد (<strong class="tabular-nums">${r.domains.sumItems} = ${r.domains.allItems}</strong>) والأرصدة (<strong class="tabular-nums">${r.domains.sumStock} = ${r.domains.allStock}</strong>).${unmappedNote}`
+        "4. التطابق الرياضي للمجالات الميزانياتية الأربعة",
+        `الأدوات المعلوماتية: <strong class="tabular-nums">${r.domains.counts.it_supplies}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.it_supplies}</strong>) | مواد الطبع: <strong class="tabular-nums">${r.domains.counts.copier_printing}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.copier_printing}</strong>) | الطباعة: <strong class="tabular-nums">${r.domains.counts.prints_media}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.prints_media}</strong>) | العتاد المعلوماتي: <strong class="tabular-nums">${r.domains.counts.it_hardware}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.it_hardware}</strong>).<br>التطابق: المواد (<strong class="tabular-nums">${r.domains.sumItems} = ${r.domains.allItems}</strong>) والأرصدة (<strong class="tabular-nums">${r.domains.sumStock} = ${r.domains.allStock}</strong>).${unmappedNote}`
       ),
       rowHtml(
         r.stockAndDates.status,
