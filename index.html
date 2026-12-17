@@ -1869,44 +1869,108 @@ background: var(--bg-muted);
 }
 .toast-container {
 position: fixed;
-bottom: 24px;
-left: 24px;
-z-index: 3000;
+top: 66px;
+left: 50%;
+transform: translateX(-50%);
+bottom: auto;
+z-index: 3150;
 display: flex;
 flex-direction: column;
+align-items: center;
 gap: 8px;
+width: min(92vw, 440px);
 pointer-events: none;
 }
 .toast {
-background: var(--bg-surface);
+background: var(--bg-card, var(--bg-surface));
 color: var(--text-main);
 border: 1px solid var(--border-strong);
-padding: 12px 18px;
-border-radius: var(--radius-md);
-box-shadow: var(--shadow-lg);
-font-size: 0.88rem;
-font-weight: 700;
+padding: 10px 16px;
+border-radius: 12px;
+box-shadow: 0 12px 30px rgba(2, 6, 23, 0.28);
+font-size: 0.84rem;
+font-weight: 800;
 display: flex;
 align-items: center;
+justify-content: space-between;
 gap: 10px;
+width: 100%;
+box-sizing: border-box;
 pointer-events: auto;
-animation: toastSlide 0.25s ease-out;
+cursor: pointer;
+animation: toastTopDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .toast.success {
 border-color: var(--success);
 color: var(--success);
 }
 .toast.error {
-border-color: var(--danger);
+border-color: rgba(239, 68, 68, 0.55);
+background: color-mix(in srgb, var(--bg-card, var(--bg-surface)) 92%, #ef4444 8%);
 color: var(--danger);
 }
 .toast.warning {
-border-color: var(--warning);
+border-color: rgba(245, 158, 11, 0.55);
+background: color-mix(in srgb, var(--bg-card, var(--bg-surface)) 92%, #f59e0b 8%);
 color: var(--warning);
 }
-@keyframes toastSlide {
-from { transform: translateY(20px); opacity: 0; }
+@keyframes toastTopDrop {
+from { transform: translateY(-10px); opacity: 0; }
 to { transform: translateY(0); opacity: 1; }
+}
+.centered-pill-toast {
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%) scale(0.94);
+z-index: 3200;
+pointer-events: none;
+opacity: 0;
+visibility: hidden;
+max-width: min(88vw, 340px);
+padding: 10px 18px;
+border-radius: 999px;
+background: rgba(15, 23, 42, 0.86);
+color: #f8fafc;
+border: 1px solid rgba(255, 255, 255, 0.16);
+box-shadow: 0 14px 34px rgba(2, 6, 23, 0.36);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+font-size: 0.84rem;
+font-weight: 800;
+line-height: 1.35;
+text-align: center;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.16s ease;
+}
+:root:not([data-theme="dark"]) .centered-pill-toast {
+background: rgba(15, 23, 42, 0.9);
+color: #ffffff;
+border-color: rgba(255, 255, 255, 0.18);
+}
+.centered-pill-toast.visible {
+opacity: 1;
+visibility: visible;
+transform: translate(-50%, -50%) scale(1);
+}
+.centered-pill-toast .pill-dot {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: #38bdf8;
+flex-shrink: 0;
+}
+.centered-pill-toast.is-success .pill-dot {
+background: #10b981;
+}
+@media print {
+.centered-pill-toast,
+.toast-container {
+display: none !important;
+}
 }
 /* وثيقة الطباعة الرسمية A4 */
 @media print {
@@ -10839,7 +10903,7 @@ body.dark-mode .dashboard-quick-alert-chip.is-success {
 }
 .insight-bar-top {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   min-width: 0;
@@ -10849,12 +10913,21 @@ body.dark-mode .dashboard-quick-alert-chip.is-success {
   font-weight: 800;
   color: var(--text-main);
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1 1 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
+  line-height: 1.38;
+}
+.insight-bar-label-text {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  unicode-bidi: plaintext;
 }
 .insight-bar-rank {
   display: inline-flex;
@@ -10869,6 +10942,7 @@ body.dark-mode .dashboard-quick-alert-chip.is-success {
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   flex-shrink: 0;
+  margin-top: 1px;
 }
 .insight-bar-metric {
   font-size: 0.78rem;
@@ -10876,11 +10950,14 @@ body.dark-mode .dashboard-quick-alert-chip.is-success {
   color: var(--text-main);
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .insight-bar-pct {
   color: var(--text-muted);
   font-weight: 700;
-  margin-right: 4px;
+  unicode-bidi: isolate;
 }
 .insight-bar-track {
   width: 100%;
@@ -11695,70 +11772,180 @@ textarea:focus-visible,
   .topbar-fy-prefix {
     display: none;
   }
-  .topbar-domain-dropdown,
-  .topbar-fy-dropdown {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    top: auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100vw !important;
-    max-height: 78dvh !important;
-    overflow-y: auto !important;
-    border-radius: 18px 18px 0 0 !important;
-    border-bottom: none !important;
-    padding: 10px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    box-shadow: 0 -14px 40px rgba(2, 6, 23, 0.45) !important;
-    z-index: 1310 !important;
-    gap: 6px !important;
-    box-sizing: border-box !important;
-  }
-  .topbar-domain-dropdown .topbar-sheet-handle,
-  .topbar-fy-dropdown .topbar-sheet-handle {
-    display: block;
-  }
-  .topbar-domain-dropdown .topbar-sheet-mobile-header,
-  .topbar-fy-dropdown .topbar-sheet-mobile-header {
-    display: flex;
-  }
   .topbar-domain-option,
   .topbar-fy-option {
-    min-height: 44px;
-    padding: 10px 12px;
-    font-size: 0.85rem;
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 0.82rem;
   }
 }
 /* ============================================================================
-   UNIFIED SECTION SUB-NAV, TOPBAR BELL & MOBILE BOTTOM NAV
+   UNIFIED SECTION SUB-NAV, TOPBAR BELL & ANCHORED NOTIFICATIONS POPOVER
    ============================================================================ */
 .header-notif-btn {
   position: relative;
   overflow: visible !important;
 }
+.header-notif-btn svg {
+  display: block;
+  flex-shrink: 0;
+  transform: translateY(0.5px);
+}
 .header-notif-badge {
   position: absolute;
   top: -5px;
-  left: -5px;
-  min-width: 18px;
-  height: 18px;
+  left: -6px;
+  min-width: 17px;
+  height: 17px;
   padding: 0 4px;
   border-radius: 999px;
   background: #ef4444;
   color: #ffffff;
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 900;
   display: none;
   align-items: center;
   justify-content: center;
   line-height: 1;
-  border: 2px solid var(--bg-surface);
+  border: 1.5px solid var(--bg-surface);
   pointer-events: none;
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.38);
+  z-index: 2;
 }
 .header-notif-badge.has-count {
   display: inline-flex;
+}
+.header-notif-popover {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  width: min(336px, calc(100vw - 16px));
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(2, 6, 23, 0.28);
+  direction: rtl;
+  box-sizing: border-box;
+}
+.header-notif-popover.open {
+  display: flex;
+}
+.notif-popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+.notif-popover-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: right;
+}
+.notif-popover-item.is-unread {
+  background: color-mix(in srgb, var(--primary) 8%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+}
+.notif-popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.header-advanced-sync-details {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-muted);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.header-advanced-sync-details > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+.header-advanced-sync-details > summary::-webkit-details-marker {
+  display: none;
+}
+.header-advanced-sync-details > summary .adv-chevron {
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+.header-advanced-sync-details[open] > summary .adv-chevron {
+  transform: rotate(180deg);
+}
+.header-advanced-sync-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+.header-adv-sync-btn {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: right;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.header-adv-sync-btn-title {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.header-adv-sync-btn-desc {
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 600;
+  opacity: 0.82;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.header-adv-sync-btn.is-pull {
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+.header-adv-sync-btn.is-push {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #0284c7;
+  background: rgba(56, 189, 248, 0.08);
+}
+[data-theme="dark"] .header-adv-sync-btn.is-push {
+  color: #38bdf8;
+}
+.header-adv-sync-btn.is-danger-warn {
+  border: 1px dashed rgba(245, 158, 11, 0.55);
+  color: #d97706;
+  background: rgba(245, 158, 11, 0.08);
+}
+[data-theme="dark"] .header-adv-sync-btn.is-danger-warn {
+  color: #fbbf24;
 }
 .unified-section-subnav {
   display: none;
@@ -11928,7 +12115,13 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
     display: inline;
   }
   body:not(.hide-domain-bottom-dock) .app-container {
-    padding-bottom: 84px !important;
+    padding-bottom: 96px !important;
+  }
+  body:not(.hide-domain-bottom-dock) .view-panel {
+    padding-bottom: 24px;
+  }
+  body:not(.hide-domain-bottom-dock) .settings-content-area {
+    padding-bottom: 28px;
   }
   body:not(.hide-domain-bottom-dock) #floating-cart-dock {
     bottom: 78px !important;
@@ -11976,7 +12169,13 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
     max-width: 100%;
   }
   body:not(.hide-domain-bottom-dock) .app-container {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body:not(.hide-domain-bottom-dock) .view-panel {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+  body:not(.hide-domain-bottom-dock) .settings-content-area {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
   }
   body:not(.hide-domain-bottom-dock) #floating-cart-dock {
     bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
@@ -12394,17 +12593,16 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
 }
 
 /* ============================================================================
-   SURGICAL HOTFIX v2027.1 (A): ROOT-PORTALED TOPBAR MENUS (ZERO BLUR / CLIP)
+   SURGICAL HOTFIX v2027.1 + v2027.3: ROOT-PORTALED ANCHORED TOPBAR POPOVERS
    ============================================================================ */
-@media (min-width: 769px) {
-  .topbar-sheet-backdrop,
-  .topbar-sheet-backdrop.open {
-    display: none !important;
-    pointer-events: none !important;
-  }
+.topbar-sheet-backdrop.open {
+  background: rgba(2, 6, 23, 0.22) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 #topbar-domain-dropdown.is-portaled,
 #topbar-fiscal-year-dropdown.is-portaled,
+#header-notifications-popover.is-portaled,
 #header-user-dropdown-menu.is-portaled {
   position: fixed !important;
   z-index: 1350 !important;
@@ -12416,58 +12614,62 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
   background: var(--bg-card) !important;
   color: var(--text-main);
   box-sizing: border-box !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 38px rgba(2, 6, 23, 0.28) !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 10px !important;
+  animation: topbarPopoverReveal 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media (min-width: 769px) {
-  #topbar-domain-dropdown.is-portaled,
-  #topbar-fiscal-year-dropdown.is-portaled,
-  #header-user-dropdown-menu.is-portaled {
-    border: 1px solid var(--border-subtle) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.28) !important;
-    max-height: min(76vh, 520px) !important;
-    overflow-y: auto !important;
-    margin: 0 !important;
-  }
-  #topbar-domain-dropdown.is-portaled .topbar-sheet-handle,
-  #topbar-domain-dropdown.is-portaled .topbar-sheet-mobile-header,
-  #topbar-fiscal-year-dropdown.is-portaled .topbar-sheet-handle,
-  #topbar-fiscal-year-dropdown.is-portaled .topbar-sheet-mobile-header,
-  #header-user-dropdown-menu.is-portaled .topbar-sheet-handle,
-  #header-user-dropdown-menu.is-portaled .topbar-sheet-mobile-header {
-    display: none !important;
-  }
+#topbar-fiscal-year-dropdown.is-portaled {
+  width: min(265px, calc(100vw - 16px)) !important;
+  min-width: 220px !important;
 }
-@media (max-width: 768px) {
-  #topbar-domain-dropdown.is-portaled,
-  #topbar-fiscal-year-dropdown.is-portaled,
-  #header-user-dropdown-menu.is-portaled {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    top: auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100vw !important;
-    max-height: 78dvh !important;
-    overflow-y: auto !important;
-    border-radius: 18px 18px 0 0 !important;
-    border-bottom: none !important;
-    padding: 10px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    box-shadow: 0 -14px 40px rgba(2, 6, 23, 0.45) !important;
-    z-index: 1350 !important;
-    margin: 0 !important;
-  }
-  #topbar-domain-dropdown.is-portaled .topbar-sheet-handle,
-  #topbar-fiscal-year-dropdown.is-portaled .topbar-sheet-handle,
-  #header-user-dropdown-menu.is-portaled .topbar-sheet-handle {
-    display: block !important;
-  }
-  #topbar-domain-dropdown.is-portaled .topbar-sheet-mobile-header,
-  #topbar-fiscal-year-dropdown.is-portaled .topbar-sheet-mobile-header,
-  #header-user-dropdown-menu.is-portaled .topbar-sheet-mobile-header {
-    display: flex !important;
-  }
+#header-notifications-popover.is-portaled {
+  width: min(336px, calc(100vw - 16px)) !important;
+  min-width: 260px !important;
+}
+#header-user-dropdown-menu.is-portaled {
+  width: min(308px, calc(100vw - 16px)) !important;
+  min-width: 255px !important;
+}
+#topbar-domain-dropdown.is-portaled .topbar-sheet-handle,
+#topbar-fiscal-year-dropdown.is-portaled .topbar-sheet-handle,
+#header-notifications-popover.is-portaled .topbar-sheet-handle,
+#header-user-dropdown-menu.is-portaled .topbar-sheet-handle {
+  display: none !important;
+}
+#topbar-fiscal-year-dropdown.is-portaled .topbar-sheet-mobile-header,
+#header-notifications-popover.is-portaled .topbar-sheet-mobile-header,
+#header-user-dropdown-menu.is-portaled .topbar-sheet-mobile-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+@keyframes topbarPopoverReveal {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#command-palette-modal.open {
+  align-items: flex-start !important;
+  padding-top: max(14px, env(safe-area-inset-top, 14px)) !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+#command-palette-modal .modal-card {
+  width: min(580px, 100%) !important;
+  margin: 0 auto !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#command-palette-modal #command-list-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ============================================================================
@@ -12565,6 +12767,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 </head>
 <body>
 <div id="toast-container" class="toast-container" aria-live="polite"></div>
+<div id="centered-pill-toast" class="centered-pill-toast no-print" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 <div id="topbar-sheet-backdrop" class="topbar-sheet-backdrop no-print" onclick="closeAllTopbarMenus()"></div>
 <div class="app-layout">
@@ -12678,7 +12881,7 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.2</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.3</span>
 </button>
 </div>
 </aside>
@@ -12726,12 +12929,13 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
 <span class="btn-text" style="display: none !important;">بحث</span>
 </button>
-<button type="button" class="theme-toggle-btn header-icon-only-btn header-notif-btn" id="header-notifications-btn" onclick="switchTab('notifications-view')" title="مركز التنبيهات" aria-label="مركز التنبيهات">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<button type="button" class="theme-toggle-btn header-icon-only-btn header-notif-btn" id="header-notifications-btn" onclick="toggleHeaderNotificationsPopover(event)" title="التنبيهات السريعة" aria-label="مركز التنبيهات" aria-haspopup="dialog" aria-expanded="false">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5H3.5S6 14.5 6 8Z"/><path d="M10.3 20.5a1.94 1.94 0 0 0 3.4 0"/></svg>
 <span id="header-notif-count-badge" class="header-notif-badge tabular-nums">0</span>
 </button>
+<div class="header-notif-popover" id="header-notifications-popover" onclick="event.stopPropagation();" role="dialog" aria-label="معاينة التنبيهات السريعة"></div>
 <div class="header-user-avatar-wrap" id="header-user-avatar-wrap">
-<button type="button" class="header-user-avatar-btn online" id="header-user-avatar-btn" onclick="toggleHeaderUserDropdown(event)" title="حساب المستخدم وحالة المزامنة السحابية" aria-label="حساب المستخدم والمزامنة">
+<button type="button" class="header-user-avatar-btn online" id="header-user-avatar-btn" onclick="toggleHeaderUserDropdown(event)" title="حساب المستخدم وحالة المزامنة السحابية" aria-label="حساب المستخدم والمزامنة" aria-haspopup="dialog" aria-expanded="false">
 <img id="header-user-avatar-img" class="header-user-avatar-img" src="" alt="صورة المستخدم" />
 <svg id="header-user-avatar-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -12753,12 +12957,41 @@ body.density-compact #dashboard-view .metrics-grid .metric-card.kpi-card .card-v
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.2</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.3</span></div>
 </div>
-<button type="button" class="header-dropdown-sync-now-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة فورية مع السحابة">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-<span>مزامنة الآن</span>
+<button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
+<span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+<span id="header-sync-btn-label">مزامنة الآن</span>
 </button>
+<details class="header-advanced-sync-details" id="header-advanced-sync-details">
+<summary>
+<span>أدوات مزامنة متقدمة</span>
+<svg class="adv-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+</summary>
+<div class="header-advanced-sync-body">
+<button type="button" class="header-adv-sync-btn is-pull" onclick="if(typeof pullLatestFromCloudNow==='function') pullLatestFromCloudNow(); closeHeaderUserDropdown();">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+<span>
+<span class="header-adv-sync-btn-title">سحب آخر التحديثات من السحابة</span>
+<span class="header-adv-sync-btn-desc">جلب أحدث نسخة محفوظة في Firestore إلى هذا الجهاز</span>
+</span>
+</button>
+<button type="button" class="header-adv-sync-btn is-push" onclick="if(typeof pushCurrentDeviceToCloudNow==='function') pushCurrentDeviceToCloudNow(); closeHeaderUserDropdown();">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+<span>
+<span class="header-adv-sync-btn-title">رفع بيانات هذا الجهاز للسحابة</span>
+<span class="header-adv-sync-btn-desc">دفع التعديلات المحلية الحالية مباشرة نحو السحابة</span>
+</span>
+</button>
+<button type="button" class="header-adv-sync-btn is-danger-warn" onclick="if(typeof clearLocalCacheAndPullFromCloud==='function') clearLocalCacheAndPullFromCloud(); closeHeaderUserDropdown();">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+<span>
+<span class="header-adv-sync-btn-title">تفريغ الكاش وإعادة الجلب</span>
+<span class="header-adv-sync-btn-desc">تحذير: يُفرّغ الذاكرة المحلية ويعيد تنزيل قاعدة البيانات من السحابة</span>
+</span>
+</button>
+</div>
+</details>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-dropdown-theme-btn" onclick="toggleTheme(); updateHeaderDropdownThemeLabel();" title="تبديل المظهر بين الوضع الليلي والنهاري">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
 <span id="header-dropdown-theme-label">التبديل إلى الوضع النهاري</span>
@@ -16610,16 +16843,17 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </div>
 </div>
 <div id="command-palette-modal" class="modal-overlay" onclick="if(event.target===this) closeCommandPalette();">
-<div class="modal-card" style="max-width: 580px;">
-<div class="modal-header" style="padding: 10px 14px; display: flex; align-items: center; gap: 8px;">
-<select id="command-search-scope" class="form-control" style="width: auto; min-width: 135px; height: 36px; padding: 4px 8px; font-size: 0.8rem; font-weight: 800;" onchange="filterCommandPalette()" aria-label="مجال البحث الشامل">
-<option value="all" selected>المجال: الكل</option>
-<option value="items">المجال: المواد</option>
-<option value="vouchers">المجال: الإشهادات</option>
+<div class="modal-card" id="command-palette-card" style="max-width: 580px;">
+<div class="modal-header" style="padding: 10px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;">
+<select id="command-search-scope" class="form-control" style="width: auto; min-width: 110px; max-width: 132px; height: 36px; padding: 4px 8px; font-size: 0.78rem; font-weight: 800; flex-shrink: 0;" onchange="filterCommandPalette()" aria-label="مجال البحث السريع">
+<option value="all" selected>الكل</option>
+<option value="items">المواد</option>
+<option value="vouchers">الإشهادات</option>
 </select>
-<input type="text" id="command-search-input" class="form-control" placeholder="بحث ضبابي ذكي في المواد، الإشهادات، المستفيدين، أو الأوامر (مثال: HP)..." oninput="window.__debouncedUiCall('commandSearch', filterCommandPalette, 120)" style="border: none; font-size: 0.95rem; box-shadow: none; flex: 1;" />
+<input type="text" id="command-search-input" class="form-control" placeholder="بحث سريع في المواد والإشهادات والمستفيدين..." oninput="window.__debouncedUiCall('commandSearch', filterCommandPalette, 120)" style="border: none; font-size: 0.9rem; box-shadow: none; flex: 1; min-width: 0;" />
+<button type="button" class="sidebar-close-btn" onclick="closeCommandPalette()" aria-label="إغلاق البحث السريع" title="إغلاق" style="flex-shrink: 0;">&times;</button>
 </div>
-<div class="modal-body" id="command-list-body" style="padding: 8px; max-height: 320px;">
+<div class="modal-body" id="command-list-body" style="padding: 8px; max-height: 340px;">
 </div>
 </div>
 </div>
@@ -18315,54 +18549,127 @@ function _ensureTopbarMenuPortaled(menuEl) {
 function _positionTopbarPortalMenu(menuEl, triggerEl) {
   if (!menuEl) return;
   _ensureTopbarMenuPortaled(menuEl);
-  if (window.innerWidth <= 768) {
-    menuEl.style.top = '';
-    menuEl.style.left = '';
-    menuEl.style.right = '';
-    menuEl.style.bottom = '';
-    menuEl.style.width = '';
-    return;
-  }
   if (!triggerEl) return;
   const rect = triggerEl.getBoundingClientRect();
-  const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-  const vh = window.innerHeight || document.documentElement.clientHeight || 720;
-  const pad = 10;
+  const vv = window.visualViewport;
+  const vw = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 390);
+  const vh = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 720);
+  const pad = 8;
+  const bottomDockReserve = document.body.classList.contains('hide-domain-bottom-dock') ? 14 : 82;
   menuEl.style.right = 'auto';
   menuEl.style.bottom = 'auto';
-  const menuW = Math.min(Math.max(menuEl.offsetWidth || 280, 260), vw - pad * 2);
+  const measuredW = menuEl.offsetWidth || 280;
+  const menuW = Math.min(measuredW, vw - pad * 2);
+  // Align cleanly near the trigger icon in RTL, clamped 100% inside viewport bounds
   let leftPos = rect.right - menuW;
-  if (leftPos < pad) leftPos = Math.max(pad, rect.left);
-  if (leftPos + menuW > vw - pad) leftPos = Math.max(pad, vw - menuW - pad);
-  const menuH = Math.min(menuEl.offsetHeight || 280, Math.round(vh * 0.76));
+  if (leftPos < pad) leftPos = rect.left;
+  leftPos = Math.min(Math.max(pad, leftPos), Math.max(pad, vw - menuW - pad));
+  const spaceBelow = vh - (rect.bottom + 8) - bottomDockReserve;
+  const spaceAbove = rect.top - 8 - pad;
+  const naturalH = menuEl.scrollHeight || menuEl.offsetHeight || 260;
   let topPos = rect.bottom + 8;
-  if (topPos + menuH > vh - pad && rect.top - menuH - 8 >= pad) {
-    topPos = rect.top - menuH - 8;
-  } else if (topPos + menuH > vh - pad) {
-    topPos = Math.max(pad, vh - menuH - pad);
+  let maxH = Math.max(160, Math.min(460, spaceBelow));
+  if (spaceBelow < 180 && spaceAbove > spaceBelow) {
+    maxH = Math.max(160, Math.min(460, spaceAbove));
+    const clampedH = Math.min(naturalH, maxH);
+    topPos = Math.max(pad, rect.top - clampedH - 8);
   }
   menuEl.style.left = `${Math.round(leftPos)}px`;
   menuEl.style.top = `${Math.round(topPos)}px`;
+  menuEl.style.maxHeight = `${Math.round(maxH)}px`;
+  window.__topbarOpenScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 }
 function _syncTopbarSheetBackdropState() {
   const backdrop = document.getElementById('topbar-sheet-backdrop');
-  if (!backdrop) return;
   const domOpen = document.getElementById('topbar-domain-dropdown')?.classList.contains('open');
   const fyOpen = document.getElementById('topbar-fiscal-year-dropdown')?.classList.contains('open');
+  const notifOpen = document.getElementById('header-notifications-popover')?.classList.contains('open');
   const userOpen = document.getElementById('header-user-dropdown-menu')?.classList.contains('open');
+  const fyBtn = document.getElementById('topbar-fiscal-year-btn');
+  const notifBtn = document.getElementById('header-notifications-btn');
+  const userBtn = document.getElementById('header-user-avatar-btn');
+  if (fyBtn) fyBtn.setAttribute('aria-expanded', fyOpen ? 'true' : 'false');
+  if (notifBtn) notifBtn.setAttribute('aria-expanded', notifOpen ? 'true' : 'false');
+  if (userBtn) userBtn.setAttribute('aria-expanded', userOpen ? 'true' : 'false');
+  if (!backdrop) return;
   const isMobile = window.innerWidth <= 768;
-  backdrop.classList.toggle('open', Boolean(isMobile && (domOpen || fyOpen || userOpen)));
+  backdrop.classList.toggle('open', Boolean(isMobile && (domOpen || fyOpen || notifOpen || userOpen)));
 }
 function closeAllTopbarMenus() {
   const domDd = document.getElementById('topbar-domain-dropdown');
   const fyDd = document.getElementById('topbar-fiscal-year-dropdown');
+  const notifDd = document.getElementById('header-notifications-popover');
   const userDd = document.getElementById('header-user-dropdown-menu');
+  const advSync = document.getElementById('header-advanced-sync-details');
   if (domDd) domDd.classList.remove('open');
   if (fyDd) fyDd.classList.remove('open');
+  if (notifDd) notifDd.classList.remove('open');
   if (userDd) userDd.classList.remove('open');
+  if (advSync) advSync.open = false;
   _syncTopbarSheetBackdropState();
 }
 window.closeAllTopbarMenus = closeAllTopbarMenus;
+function renderHeaderNotificationsPopover() {
+  const pop = document.getElementById('header-notifications-popover');
+  if (!pop) return;
+  if (typeof ensureTrashAndNotificationsArrays === 'function') ensureTrashAndNotificationsArrays();
+  const dismissed = typeof getDismissedNotificationIds === 'function' ? getDismissedNotificationIds() : [];
+  const allNotifs = (state?.data?.notifications || []).filter(n => n && !dismissed.includes(n.id));
+  const unreadNotifs = allNotifs.filter(n => !n.read);
+  const previewList = (unreadNotifs.length > 0 ? unreadNotifs : allNotifs).slice(0, 5);
+  const headerBadge = unreadNotifs.length > 0
+    ? `<span style="font-size:0.72rem;font-weight:800;color:#ef4444;" class="tabular-nums">${unreadNotifs.length} غير مقروء</span>`
+    : `<span style="font-size:0.72rem;font-weight:700;color:#10b981;">مقروء بالكامل</span>`;
+  const rowsHtml = previewList.length === 0
+    ? `<div style="padding:18px 10px;text-align:center;color:var(--text-muted);font-size:0.8rem;">لا توجد تنبيهات جديدة حالياً.</div>`
+    : previewList.map(n => {
+        const dotColor = n.level === 'danger' ? '#ef4444' : (n.level === 'warning' ? '#f59e0b' : (n.level === 'success' ? '#10b981' : '#3b82f6'));
+        return `
+          <div class="notif-popover-item ${!n.read ? 'is-unread' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong style="font-size:0.78rem;color:var(--text-main);display:inline-flex;align-items:center;gap:6px;min-width:0;">
+                <span style="width:7px;height:7px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(n.title || 'تنبيه')}</span>
+              </strong>
+              ${!n.read ? `<button type="button" onclick="markNotificationRead('${escapeHtml(n.id)}'); renderHeaderNotificationsPopover();" style="border:none;background:transparent;color:var(--primary);font-size:0.7rem;font-weight:800;cursor:pointer;flex-shrink:0;padding:2px 4px;">مقروء</button>` : ''}
+            </div>
+            <div style="font-size:0.73rem;color:var(--text-secondary);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(n.message || '')}</div>
+            ${n.createdAt ? `<div style="font-size:0.67rem;color:var(--text-muted);" class="tabular-nums">${escapeHtml(n.createdAt)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+  pop.innerHTML = `
+    <div class="topbar-sheet-mobile-header">
+      <span class="topbar-sheet-title" style="display:inline-flex;align-items:center;gap:8px;">التنبيهات السريعة ${headerBadge}</span>
+      <button type="button" class="topbar-sheet-close-btn" onclick="closeAllTopbarMenus()" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="notif-popover-list">${rowsHtml}</div>
+    <div class="notif-popover-footer">
+      ${unreadNotifs.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="markAllNotificationsRead(); renderHeaderNotificationsPopover();" style="font-size:0.73rem;padding:5px 9px;">تعليم الكل كمقروء</button>` : `<span></span>`}
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeAllTopbarMenus(); switchTab('notifications-view');" style="font-size:0.74rem;padding:5px 11px;font-weight:800;">فتح المركز الكامل</button>
+    </div>
+  `;
+}
+window.renderHeaderNotificationsPopover = renderHeaderNotificationsPopover;
+function toggleHeaderNotificationsPopover(ev) {
+  if (ev) ev.stopPropagation();
+  const pop = document.getElementById('header-notifications-popover');
+  const btn = document.getElementById('header-notifications-btn');
+  if (!pop) {
+    if (typeof switchTab === 'function') switchTab('notifications-view');
+    return;
+  }
+  const willOpen = !pop.classList.contains('open');
+  closeAllTopbarMenus();
+  if (willOpen) {
+    renderHeaderNotificationsPopover();
+    _ensureTopbarMenuPortaled(pop);
+    pop.classList.add('open');
+    _positionTopbarPortalMenu(pop, btn);
+    _syncTopbarSheetBackdropState();
+  }
+}
+window.toggleHeaderNotificationsPopover = toggleHeaderNotificationsPopover;
 function toggleTopbarDomainMenu(ev) {
   if (ev) ev.stopPropagation();
   const dd = document.getElementById('topbar-domain-dropdown');
@@ -25544,7 +25851,8 @@ window.print();
 const COMMANDS = [
 { title: 'لوحة القيادة', action: () => switchTab('dashboard-view') },
 { title: 'تسليم جديد (إصدار إشهاد)', action: () => switchTab('issuance-view') },
-{ title: 'عملية التوزيع المركزي (Bulk Distribution Run)', action: () => switchTab('bulk-distribution-view') },
+{ title: 'التوزيع الجماعي عبر لائحة', action: () => switchTab('bulk-distribution-view') },
+{ title: 'الطلبات الواردة والمفتوحة', action: () => switchTab('orders-view') },
 { title: 'التقويم الإداري لعمليات التسليم', action: () => switchTab('calendar-view') },
 { title: 'سجل العمليات والأرشيف', action: () => switchTab('history-view') },
 { title: 'الجرد الدوري للمخزون', action: () => switchTab('inventory-view') },
@@ -25558,13 +25866,33 @@ const COMMANDS = [
 { title: 'تصدير جدول Excel', action: () => exportDataExcel() },
 { title: 'تبديل المظهر النهاري/المظلم', action: () => toggleTheme() }
 ];
+function _syncCommandPaletteViewportHeight() {
+const modal = document.getElementById('command-palette-modal');
+if (!modal || !modal.classList.contains('open')) return;
+const card = document.getElementById('command-palette-card') || modal.querySelector('.modal-card');
+const listBody = document.getElementById('command-list-body');
+const vv = window.visualViewport;
+const availH = Math.round((vv && vv.height) || window.innerHeight || 640);
+const topPad = 14;
+const maxCardH = Math.max(200, availH - topPad - 16);
+if (card) card.style.maxHeight = `${maxCardH}px`;
+if (listBody) listBody.style.maxHeight = `${Math.max(120, maxCardH - 64)}px`;
+}
 function openCommandPalette() {
+if (typeof closeAllTopbarMenus === 'function') closeAllTopbarMenus();
 const modal = document.getElementById('command-palette-modal');
 const input = document.getElementById('command-search-input');
 input.value = '';
 filterCommandPalette();
 modal.classList.add('open');
+_syncCommandPaletteViewportHeight();
+if (window.visualViewport && !window.__cmdPaletteVvBound) {
+window.__cmdPaletteVvBound = true;
+window.visualViewport.addEventListener('resize', _syncCommandPaletteViewportHeight);
+window.visualViewport.addEventListener('scroll', _syncCommandPaletteViewportHeight);
+}
 input.focus();
+setTimeout(_syncCommandPaletteViewportHeight, 120);
 }
 function closeCommandPalette() {
 document.getElementById('command-palette-modal').classList.remove('open');
@@ -25582,7 +25910,8 @@ if ((scope === 'all' || scope === 'items') && query.length >= 1) {
 itemMatches = (state.data.items || []).filter(it => it && !it.isDeleted && fuzzyMatch(`${it.name} ${it.category}`, query))
 .slice(0, 6)
 .map(it => ({
-title: `📦 مادة: ${it.name} (المتوفر: ${sanitize(it.stock)})`,
+title: `مادة: ${it.name} — المتوفر: ${sanitize(it.stock)}`,
+isTech: true,
 action: () => {
 switchTab('inventory-view');
 const invIn = document.getElementById('inventory-search-input');
@@ -25601,7 +25930,7 @@ return fuzzyMatch(`${t.id} ${sCode} ${t.recipient} ${t.destination} ${itemsStr}`
 }).slice(0, 6).map(t => {
 const sCode = t.secretCode || generateCertSecretCode(t);
 return {
-title: `📄 إشهاد: ${t.recipient} (${t.destination}) — [${sCode}]`,
+title: `إشهاد: ${t.recipient} (${t.destination}) — [${sCode}]`,
 action: () => {
 switchTab('history-view');
 const sIn = document.getElementById('history-search-input');
@@ -25617,13 +25946,13 @@ onHistoryFilterChanged();
 }
 _currentPaletteActions = [...itemMatches, ...certMatches, ...baseFiltered];
 if (_currentPaletteActions.length === 0) {
-listBody.innerHTML = '<div style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; text-align: center;">لا توجد أوامر أو إشهادات مطابقة</div>';
+listBody.innerHTML = '<div style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; text-align: center;">لا توجد نتائج مطابقة لبحثك</div>';
 return;
 }
 listBody.innerHTML = _currentPaletteActions.map((c, idx) => `
 <div class="command-palette-item" onclick="executeCommand(${idx})">
-<span>${escapeHtml(c.title)}</span>
-<span style="font-size: 0.72rem; color: var(--text-muted);">تشغيل ↵</span>
+<span style="min-width:0;overflow-wrap:anywhere;">${c.isTech ? `<bdi dir="auto">${escapeHtml(c.title)}</bdi>` : escapeHtml(c.title)}</span>
+<span style="font-size: 0.72rem; color: var(--text-muted); flex-shrink:0;">فتح ↵</span>
 </div>
 `).join('');
 }
@@ -25631,18 +25960,54 @@ function executeCommand(idx) {
 closeCommandPalette();
 if (_currentPaletteActions[idx]) _currentPaletteActions[idx].action();
 }
+window.__appBootTs = Date.now();
+window.__appHasUserInteracted = false;
+['pointerdown', 'keydown', 'touchstart'].forEach(evName => {
+document.addEventListener(evName, () => { window.__appHasUserInteracted = true; }, { once: true, passive: true });
+});
+let _centeredPillTimer = null;
 function showToast(message, type = 'info') {
+const msg = String(message || '').trim();
+if (!msg) return;
+const isAlertLevel = (type === 'error' || type === 'warning');
+if (!isAlertLevel) {
+// Guard against initial page-load boot flashes: only show centered pill on user action
+if (!window.__appHasUserInteracted && (Date.now() - (window.__appBootTs || 0) < 2500)) {
+return;
+}
+const pill = document.getElementById('centered-pill-toast');
+if (pill) {
+pill.classList.remove('is-success');
+if (type === 'success') pill.classList.add('is-success');
+pill.innerHTML = `<span class="pill-dot" aria-hidden="true"></span><span>${escapeHtml(msg)}</span>`;
+pill.classList.add('visible');
+if (_centeredPillTimer) clearTimeout(_centeredPillTimer);
+const duration = type === 'success' ? 1600 : 1200;
+_centeredPillTimer = setTimeout(() => {
+pill.classList.remove('visible');
+}, duration);
+return;
+}
+}
 const container = document.getElementById('toast-container');
 if (!container) return;
+// Deduplicate identical active alert and cap visible alerts at 2
+const existing = Array.from(container.children).find(el => el.dataset.msg === msg);
+if (existing) existing.remove();
+while (container.children.length >= 2) {
+container.firstElementChild.remove();
+}
 const toast = document.createElement('div');
 toast.className = `toast ${type}`;
-toast.textContent = message;
+toast.dataset.msg = msg;
+toast.innerHTML = `<span style="flex:1;min-width:0;line-height:1.4;">${escapeHtml(msg)}</span><span style="opacity:0.65;font-size:1rem;line-height:1;flex-shrink:0;" aria-hidden="true">&times;</span>`;
+toast.onclick = () => toast.remove();
 container.appendChild(toast);
 setTimeout(() => {
 toast.style.opacity = '0';
-toast.style.transition = 'opacity 0.25s ease';
-setTimeout(() => toast.remove(), 250);
-}, 3500);
+toast.style.transition = 'opacity 0.2s ease';
+setTimeout(() => toast.remove(), 220);
+}, type === 'error' ? 4000 : 3000);
 }
 document.addEventListener('keydown', (e) => {
 if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -25709,17 +26074,20 @@ if (typeof _syncTopbarSheetBackdropState === 'function') _syncTopbarSheetBackdro
 }
 function closeHeaderUserDropdown() {
 const menu = document.getElementById('header-user-dropdown-menu');
+const advSync = document.getElementById('header-advanced-sync-details');
 if (menu) menu.classList.remove('open');
+if (advSync) advSync.open = false;
 if (typeof _syncTopbarSheetBackdropState === 'function') _syncTopbarSheetBackdropState();
 }
-document.addEventListener('click', (e) => {
-const target = e.target;
-const pairs = [
+const _TOPBAR_POPOVER_PAIRS = [
 ['topbar-domain-badge-btn', 'topbar-domain-dropdown'],
 ['topbar-fiscal-year-btn', 'topbar-fiscal-year-dropdown'],
+['header-notifications-btn', 'header-notifications-popover'],
 ['header-user-avatar-btn', 'header-user-dropdown-menu']
 ];
-const insideAnyTopbarMenu = pairs.some(([btnId, menuId]) => {
+document.addEventListener('click', (e) => {
+const target = e.target;
+const insideAnyTopbarMenu = _TOPBAR_POPOVER_PAIRS.some(([btnId, menuId]) => {
 const b = document.getElementById(btnId);
 const m = document.getElementById(menuId);
 return (b && b.contains(target)) || (m && m.contains(target));
@@ -25728,13 +26096,8 @@ if (!insideAnyTopbarMenu && typeof closeAllTopbarMenus === 'function') {
 closeAllTopbarMenus();
 }
 });
-window.addEventListener('resize', () => {
-const pairs = [
-['topbar-domain-badge-btn', 'topbar-domain-dropdown'],
-['topbar-fiscal-year-btn', 'topbar-fiscal-year-dropdown'],
-['header-user-avatar-btn', 'header-user-dropdown-menu']
-];
-pairs.forEach(([btnId, menuId]) => {
+function _repositionOpenTopbarPopovers() {
+_TOPBAR_POPOVER_PAIRS.forEach(([btnId, menuId]) => {
 const m = document.getElementById(menuId);
 const b = document.getElementById(btnId);
 if (m && m.classList.contains('open') && typeof _positionTopbarPortalMenu === 'function') {
@@ -25742,7 +26105,19 @@ _positionTopbarPortalMenu(m, b);
 }
 });
 if (typeof _syncTopbarSheetBackdropState === 'function') _syncTopbarSheetBackdropState();
-});
+}
+window.addEventListener('resize', _repositionOpenTopbarPopovers);
+if (window.visualViewport) {
+window.visualViewport.addEventListener('resize', _repositionOpenTopbarPopovers);
+}
+window.addEventListener('scroll', () => {
+const anyOpen = _TOPBAR_POPOVER_PAIRS.some(([, menuId]) => document.getElementById(menuId)?.classList.contains('open'));
+if (!anyOpen) return;
+const curY = window.scrollY || document.documentElement.scrollTop || 0;
+if (Math.abs(curY - (window.__topbarOpenScrollY || 0)) > 50) {
+if (typeof closeAllTopbarMenus === 'function') closeAllTopbarMenus();
+}
+}, { passive: true });
 document.addEventListener('keydown', (e) => {
 if (e.key === 'Escape') {
 if (typeof closeAllTopbarMenus === 'function') closeAllTopbarMenus();
@@ -50521,41 +50896,14 @@ window.forceCloudSyncNow = forceCloudSyncNow;
 function injectQuickCloudSyncHeaderButton() {
 const oldTopBar = document.getElementById("topbar-cloud-sync-controls");
 if (oldTopBar) oldTopBar.remove();
+const legacyWrap = document.getElementById("header-cloud-actions-wrap");
+if (legacyWrap) legacyWrap.remove();
 if (!document.getElementById("v85-sync-spin-keyframes")) {
 const st = document.createElement("style");
 st.id = "v85-sync-spin-keyframes";
 st.textContent = "@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }";
 document.head.appendChild(st);
 }
-const badge = document.getElementById("cloud-sync-status-badge");
-if (!badge || document.getElementById("header-instant-cloud-sync-btn")) return;
-const menu = document.getElementById("header-user-dropdown-menu");
-if (menu) {
-menu.style.minWidth = "255px";
-menu.style.padding = "10px";
-}
-const wrap = document.createElement("div");
-wrap.id = "header-cloud-actions-wrap";
-wrap.style.cssText = "display: flex; flex-direction: column; gap: 6px; margin: 8px 0; padding: 8px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); width: 100%;";
-wrap.innerHTML = `
-<button type="button" onclick="pullLatestFromCloudNow()" style="width: 100%; padding: 7px 10px; font-size: 0.76rem; font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 1px solid rgba(16,185,129,0.45); color: #10b981; background: rgba(16,185,129,0.1); cursor: pointer;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-<span>سحب آخر التحديثات من السحابة</span>
-</button>
-<button type="button" onclick="pushCurrentDeviceToCloudNow()" style="width: 100%; padding: 7px 10px; font-size: 0.76rem; font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 1px solid rgba(56,189,248,0.45); color: #38bdf8; background: rgba(56,189,248,0.08); cursor: pointer;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-<span>رفع بيانات هذا الجهاز للسحابة</span>
-</button>
-<button type="button" id="header-instant-cloud-sync-btn" onclick="forceCloudSyncNow()" style="width: 100%; padding: 7px 10px; font-size: 0.75rem; font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 1px solid var(--border-subtle); color: var(--text-main); background: var(--bg-muted); cursor: pointer;">
-<span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></span>
-<span id="header-sync-btn-label">مزامنة ودمج الأجهزة</span>
-</button>
-<button type="button" onclick="clearLocalCacheAndPullFromCloud()" style="width: 100%; padding: 6px 10px; font-size: 0.73rem; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 1px dashed rgba(245,158,11,0.45); color: #f59e0b; background: rgba(245,158,11,0.06); cursor: pointer;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m2 22 5-5M8 16l4-4M14 10l6-6a2.83 2.83 0 0 1 4 4l-6 6M10 14l4 4"/></svg>
-<span>تفريغ الكاش وإعادة الجلب من السحابة</span>
-</button>
-`;
-badge.insertAdjacentElement("afterend", wrap);
 }
 freeUpLocalStorageQuota(false);
 window.addEventListener("DOMContentLoaded", () => {
@@ -63603,12 +63951,19 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   window.getUiPrefs = getUiPrefs;
 
+  const formatBidiSafeHtml = (rawStr) => {
+    let safe = escapeHtml(String(rawStr ?? ""));
+    safe = safe.replace(/(\d{4}\s*[–—-]\s*\d{4})/g, '<bdi dir="ltr">$1</bdi>');
+    safe = safe.replace(/(\d+(?:[.,]\d+)?%)/g, '<bdi dir="ltr">$1</bdi>');
+    return safe;
+  };
+
   const getActiveTimeframeLabel = () => {
     const fy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
     if (fy && fy !== "all") return `السنة المالية ${fy}`;
     const badgeEl = document.getElementById("dashboard-period-badge");
     const txt = (badgeEl?.textContent || "").trim();
-    return txt || "كامل البيانات";
+    return (txt || "كامل البيانات").replace(/\s*\((\d{4}\s*[–—-]\s*\d{4})\)\s*/g, " $1").trim();
   };
 
   const getScopedDashboardData = () => {
@@ -63679,9 +64034,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const metaEl = document.getElementById(`kpi-slot-${idx}-meta`);
     const footerEl = document.getElementById(`kpi-slot-${idx}-footer`);
     if (titleEl) titleEl.textContent = cfg.title || "";
-    if (valEl) valEl.textContent = String(cfg.value ?? "0");
-    if (metaEl) metaEl.textContent = cfg.meta || "—";
-    if (footerEl) footerEl.textContent = cfg.footer || "";
+    if (valEl) valEl.innerHTML = formatBidiSafeHtml(cfg.value ?? "0");
+    if (metaEl) metaEl.innerHTML = formatBidiSafeHtml(cfg.meta || "—");
+    if (footerEl) footerEl.innerHTML = formatBidiSafeHtml(cfg.footer || "");
     if (card) {
       card.title = cfg.tooltip || cfg.title || "";
       card.onclick = typeof cfg.onClick === "function" ? cfg.onClick : null;
@@ -64085,7 +64440,7 @@ document.addEventListener("DOMContentLoaded", () => {
         recipients: "أعلى 6 مستفيدين تسلّماً",
         categories_procurement: sc.activeDom === "it_hardware" ? "توزيع العتاد حسب مسطرة التموين" : "أعلى 6 أصناف حسب الكمية المسلّمة"
       };
-      subEl.textContent = `${tabTitleMap[_activeInsightsTab] || ""} • ${sc.timeframeLabel}`;
+      subEl.innerHTML = formatBidiSafeHtml(`${tabTitleMap[_activeInsightsTab] || ""} • ${sc.timeframeLabel}`);
     }
 
     if (rows.length === 0) {
@@ -64103,7 +64458,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         bodyEl.innerHTML = `
           <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.83rem;background:var(--bg-muted);border-radius:10px;border:1px dashed var(--border-subtle);">
-            لا توجد عمليات مسجّلة لهذا البُعد ضمن «${escapeHtml(sc.timeframeLabel)}» في المجال المختار (0 عمليات).
+            لا توجد عمليات مسجّلة لهذا البُعد ضمن «${formatBidiSafeHtml(sc.timeframeLabel)}» في المجال المختار (0 عمليات).
           </div>
         `;
       }
@@ -64118,11 +64473,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="insight-bar-top">
               <div class="insight-bar-label" title="${escapeHtml(r.label)}">
                 <span class="insight-bar-rank tabular-nums">${i + 1}</span>
-                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${safeLabel}</span>
+                <span class="insight-bar-label-text">${safeLabel}</span>
               </div>
               <div class="insight-bar-metric tabular-nums">
                 <span>${r.val.toLocaleString("en-US")} ${unitWord}</span>
-                <span class="insight-bar-pct">(${pct}%)</span>
+                <span class="insight-bar-pct">(<bdi dir="ltr">${pct}%</bdi>)</span>
               </div>
             </div>
             <div class="insight-bar-track">
@@ -64136,9 +64491,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sumEl) {
       const shownSum = rows.reduce((s, r) => s + r.val, 0);
       const shownPct = totalDenom > 0 ? Math.round((shownSum / totalDenom) * 100) : 0;
-      sumEl.textContent = totalDenom > 0
-        ? `تمثّل هذه النتائج ${shownSum.toLocaleString("en-US")} من أصل ${totalDenom.toLocaleString("en-US")} ${unitWord} (${shownPct}%)`
-        : `0 عمليات في ${sc.timeframeLabel}`;
+      sumEl.innerHTML = totalDenom > 0
+        ? `تمثّل هذه النتائج ${shownSum.toLocaleString("en-US")} من أصل ${totalDenom.toLocaleString("en-US")} ${unitWord} (<bdi dir="ltr">${shownPct}%</bdi>)`
+        : formatBidiSafeHtml(`0 عمليات في ${sc.timeframeLabel}`);
     }
   };
   window.renderUnifiedSegmentedInsights = renderUnifiedSegmentedInsights;
