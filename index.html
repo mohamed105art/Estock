@@ -14789,6 +14789,13 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 <option value="2025">2025</option>
 </select>
 </div>
+<div class="form-group" style="margin-bottom: 0;">
+<select id="history-mix-filter" class="form-control" onchange="onHistoryFilterChanged()" aria-label="تصفية الإشهادات حسب التداخل المجالي">
+<option value="all" selected>التوزيع المجالي: الكل</option>
+<option value="single">أحادي المجال فقط</option>
+<option value="mixed">إشهاد مشترك فقط</option>
+</select>
+</div>
 </div>
 </div>
 <div id="mobile-select-all-history-bar" class="mobile-select-all-bar">
@@ -14978,6 +14985,13 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </button>
 </div>
 </div>
+<div id="settings-items-world-scope-bar" style="display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-bottom: 10px; border-radius: var(--radius-md); background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.78rem;">
+<span id="settings-items-world-scope-label" style="font-weight: 800; color: var(--text-main);">نطاق العرض: العالم النشط</span>
+<label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 800; color: var(--primary); margin: 0;">
+<input type="checkbox" id="settings-items-all-worlds-cb" onchange="toggleSettingsCatalogAllWorlds('items', this.checked)" style="width: 15px; height: 15px; cursor: pointer;" />
+<span>عرض مواد كافة العوالم</span>
+</label>
+</div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; width: 100%;">
 <select id="settings-items-cat-filter" class="form-control" style="flex: 1 1 220px; min-width: 160px;" onchange="renderSettingsItemsTable()" aria-label="تصفية المواد حسب الصنف">
 <option value="">-- كافة الأصناف المسجلة --</option>
@@ -15014,6 +15028,13 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <button type="button" class="btn-excel-table icon-only" onclick="exportCategoriesTableExcel()" title="تصدير جدول الأصناف إلى ملف Excel منسق (.xls)">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
 </button>
+</div>
+<div id="settings-cats-world-scope-bar" style="display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-bottom: 10px; border-radius: var(--radius-md); background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.78rem;">
+<span id="settings-cats-world-scope-label" style="font-weight: 800; color: var(--text-main);">نطاق العرض: أصناف العالم النشط</span>
+<label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 800; color: var(--primary); margin: 0;">
+<input type="checkbox" id="settings-cats-all-worlds-cb" onchange="toggleSettingsCatalogAllWorlds('cats', this.checked)" style="width: 15px; height: 15px; cursor: pointer;" />
+<span>عرض أصناف كافة العوالم</span>
+</label>
 </div>
 <div style="display: flex; gap: 10px; margin-bottom: 14px; max-width: 560px; align-items: center;">
 <input type="text" id="new-category-name-input" class="form-control" style="flex: 1 1 0%; min-width: 0;" placeholder="اكتب اسم الصنف الجديد..." />
@@ -15546,33 +15567,30 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 <div class="settings-layout-vertical">
 <div class="settings-nav-vertical">
-<div class="settings-catalog-bridge-card" id="settings-catalog-bridge-card">
-<div class="settings-catalog-bridge-head">
-<span class="settings-nav-icon" style="width:32px;height:32px;flex-shrink:0;">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+<button type="button" class="settings-nav-card" id="settings-sub-tab-items" onclick="switchSettingsSubTab('items')">
+<span class="settings-nav-icon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
 </span>
-<div style="min-width:0;">
-<div class="settings-catalog-bridge-title">المواد والأصناف</div>
-<div class="settings-catalog-bridge-meta tabular-nums" id="settings-catalog-bridge-counts">إدارة الدليل الموحد للمخزون</div>
+<div class="settings-nav-info">
+<div class="settings-nav-title">1. إدارة المواد والدليل</div>
+<div class="settings-nav-desc" id="settings-sub-tab-items-desc">إضافة وتعديل المواد، الأرصدة، والعتبات</div>
 </div>
-</div>
-<div class="settings-catalog-bridge-actions">
-<button type="button" class="settings-catalog-bridge-btn" onclick="openInventoryUnifiedTab('items')" title="فتح إدارة المواد في مركز المخزون الموحد">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-<span>إدارة المواد</span>
 </button>
-<button type="button" class="settings-catalog-bridge-btn" onclick="openInventoryUnifiedTab('cats')" title="فتح إدارة الأصناف في مركز المخزون الموحد">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-<span>إدارة الأصناف</span>
+<button type="button" class="settings-nav-card" id="settings-sub-tab-cats" onclick="switchSettingsSubTab('cats')">
+<span class="settings-nav-icon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+</span>
+<div class="settings-nav-info">
+<div class="settings-nav-title">2. الأصناف والمجالات</div>
+<div class="settings-nav-desc" id="settings-sub-tab-cats-desc">ربط الأصناف بالمجالات الأربعة وهيكلة المواد</div>
+</div>
 </button>
-</div>
-</div>
 <button type="button" class="settings-nav-card active" id="settings-sub-tab-dests" onclick="switchSettingsSubTab('dests')">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">1. الجهات والمستفيدون</div>
+<div class="settings-nav-title">3. الجهات والمستفيدون</div>
 <div class="settings-nav-desc">المحاكم والمصالح والمستلمون المعتمدون</div>
 </div>
 </button>
@@ -15581,7 +15599,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">2. المختصرات والترميز</div>
+<div class="settings-nav-title">4. المختصرات والترميز</div>
 <div class="settings-nav-desc">مختصرات المواد والجهات بالواجهة</div>
 </div>
 </button>
@@ -15590,7 +15608,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">3. الهوية البصرية</div>
+<div class="settings-nav-title">5. الهوية البصرية</div>
 <div class="settings-nav-desc">لوغو التطبيق، الشعار، الترويسة والتذييل</div>
 </div>
 </button>
@@ -15599,7 +15617,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">4. النسخ الاحتياطي والأرشيف</div>
+<div class="settings-nav-title">6. النسخ الاحتياطي والأرشيف</div>
 <div class="settings-nav-desc">حفظ المعطيات وتصدير واستيراد JSON / Excel</div>
 </div>
 </button>
@@ -15608,7 +15626,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">5. الحساب والمزامنة والأمان</div>
+<div class="settings-nav-title">7. الحساب والمزامنة والأمان</div>
 <div class="settings-nav-desc">بيانات المسؤول، الصفة، ومقر العمل</div>
 </div>
 </button>
@@ -15617,7 +15635,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">6. النظام ومعايير التنبيه</div>
+<div class="settings-nav-title">8. النظام ومعايير التنبيه</div>
 <div class="settings-nav-desc">المعلومات الإدارية وعتبات الرصيد الحرج</div>
 </div>
 </button>
@@ -15626,7 +15644,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">7. الملاحظات السريعة</div>
+<div class="settings-nav-title">9. الملاحظات السريعة</div>
 <div class="settings-nav-desc">إدارة الكبسولات السريعة المعتمدة</div>
 </div>
 </button>
@@ -15635,12 +15653,14 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">8. تخصيص الواجهة ولوحة القيادة</div>
+<div class="settings-nav-title">10. تخصيص الواجهة ولوحة القيادة</div>
 <div class="settings-nav-desc">البطاقات، كثافة العرض، المجال الافتراضي والتنبيهات</div>
 </div>
 </button>
 </div>
 <div class="settings-content-area">
+<div id="settings-host-items" class="settings-pane" style="display: none;"></div>
+<div id="settings-host-cats" class="settings-pane" style="display: none;"></div>
 <div id="settings-pane-dests" class="settings-pane">
 <div style="background: var(--primary-soft); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.8rem; color: var(--text-main); line-height: 1.55;">
 <strong>حماية الأرشيف وعدم الرجعية:</strong> يمكنك إضافة أو <strong>تعديل</strong> أو حذف أي جهة أو مستفيد أدناه. أي تعديل أو حذف يسري على <strong>العمليات المستقبلية فقط</strong>، ولا يغير مطلقاً الأسماء أو الصفات الموثقة في إشهادات التسليم والطلبيات السابقة المحفوظة في الأرشيف.
@@ -17198,6 +17218,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 </div>
 <div class="modal-body">
 <input type="hidden" id="edit-voucher-id" />
+<div id="edit-voucher-mixed-banner" style="display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); color: var(--text-main); font-size: 0.8rem; line-height: 1.55;"></div>
 <div class="grid-2">
 <div class="form-group">
 <label class="form-label">تاريخ التسليم</label>
@@ -18362,7 +18383,7 @@ footer: ''
 const defaultUiPrefs = {
 showKpis: true,
 showInsights: true,
-showQuickAlerts: true,
+showQuickAlerts: false,
 showRecentOps: true,
 density: 'comfortable',
 defaultDomain: 'all',
@@ -18745,6 +18766,27 @@ function updateMobileBottomNavUI(viewId) {
     btn.classList.toggle('active', Boolean(grpKey && key === grpKey));
   });
 }
+window._settingsCatalogShowAllWorlds = window._settingsCatalogShowAllWorlds || { items: false, cats: false };
+function mountCatalogPane(paneKey, targetView) {
+  if (paneKey !== 'items' && paneKey !== 'cats') return;
+  const paneEl = document.getElementById(`settings-pane-${paneKey}`);
+  const hostId = targetView === 'settings' ? `settings-host-${paneKey}` : `inventory-pane-${paneKey}`;
+  const hostEl = document.getElementById(hostId);
+  if (!paneEl || !hostEl) return;
+  if (paneEl.parentElement !== hostEl) {
+    hostEl.appendChild(paneEl);
+  }
+  paneEl.style.display = 'block';
+  paneEl.classList.add('active');
+}
+window.mountCatalogPane = mountCatalogPane;
+function toggleSettingsCatalogAllWorlds(kind, isChecked) {
+  if (kind !== 'items' && kind !== 'cats') return;
+  window._settingsCatalogShowAllWorlds[kind] = Boolean(isChecked);
+  if (kind === 'items' && typeof renderSettingsItemsTable === 'function') renderSettingsItemsTable();
+  if (kind === 'cats' && typeof renderSettingsCatsTable === 'function') renderSettingsCatsTable();
+}
+window.toggleSettingsCatalogAllWorlds = toggleSettingsCatalogAllWorlds;
 function switchInventorySubTab(subTab) {
   const allowed = ['stock', 'items', 'cats'];
   const next = allowed.includes(subTab) ? subTab : 'stock';
@@ -18752,6 +18794,8 @@ function switchInventorySubTab(subTab) {
   const paneStock = document.getElementById('inventory-pane-stock');
   const paneItems = document.getElementById('inventory-pane-items');
   const paneCats = document.getElementById('inventory-pane-cats');
+  if (next === 'items') mountCatalogPane('items', 'inventory');
+  else if (next === 'cats') mountCatalogPane('cats', 'inventory');
   if (paneStock) paneStock.style.display = next === 'stock' ? 'block' : 'none';
   if (paneItems) paneItems.style.display = next === 'items' ? 'block' : 'none';
   if (paneCats) paneCats.style.display = next === 'cats' ? 'block' : 'none';
@@ -19083,6 +19127,78 @@ function getDomainLabelAr(domainId, shortForm = false) {
   const sch = DOMAIN_SCHEMAS[domainId] || DOMAIN_SCHEMAS.all;
   return shortForm ? sch.shortLabel : sch.label;
 }
+function getTransactionDomainBreakdown(tx, dataObj) {
+  const empty = {
+    domains: [],
+    isMixed: false,
+    primaryDomain: 'it_supplies',
+    byDomain: {},
+    totalQty: 0,
+    totalLines: 0,
+    summaryAr: ''
+  };
+  if (!tx || !Array.isArray(tx.items) || tx.items.length === 0) return empty;
+  const byDomain = {};
+  let totalQty = 0;
+  let totalLines = 0;
+  tx.items.forEach(li => {
+    if (!li) return;
+    const dom = resolveItemDomain(li, dataObj);
+    const q = Math.max(0, Number.isFinite(Number(li.qty)) ? Number(li.qty) : 1);
+    if (!byDomain[dom]) {
+      byDomain[dom] = { domainId: dom, label: getDomainLabelAr(dom), shortLabel: getDomainLabelAr(dom, true), lines: 0, qty: 0 };
+    }
+    byDomain[dom].lines += 1;
+    byDomain[dom].qty += q;
+    totalLines += 1;
+    totalQty += q;
+  });
+  const domains = Object.keys(byDomain).sort((a, b) => byDomain[b].qty - byDomain[a].qty);
+  const summaryAr = domains.map(d => `${byDomain[d].label}: ${byDomain[d].qty}`).join(' • ');
+  return {
+    domains,
+    isMixed: domains.length > 1,
+    primaryDomain: domains[0] || 'it_supplies',
+    byDomain,
+    totalQty,
+    totalLines,
+    summaryAr
+  };
+}
+window.getTransactionDomainBreakdown = getTransactionDomainBreakdown;
+function updateEditVoucherMixedGuardUI() {
+  const banner = document.getElementById('edit-voucher-mixed-banner');
+  if (!banner) return;
+  const editing = typeof state !== 'undefined' && state ? state.editingVoucherState : null;
+  if (!editing) {
+    banner.style.display = 'none';
+    return;
+  }
+  const bd = getTransactionDomainBreakdown(editing);
+  const activeDom = getActiveWorkspaceDomain();
+  const hasForeignLines = activeDom !== 'all' && bd.domains.some(d => d !== activeDom);
+  if (!bd.isMixed && !hasForeignLines) {
+    banner.style.display = 'none';
+    return;
+  }
+  const pillsHtml = bd.domains.map(d => {
+    const info = bd.byDomain[d];
+    const sch = DOMAIN_SCHEMAS[d] || DOMAIN_SCHEMAS.it_supplies;
+    return `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:var(--bg-card);border:1px solid ${sch.accent};font-size:0.74rem;font-weight:800;"><span style="width:7px;height:7px;border-radius:50%;background:${sch.accent};display:inline-block;"></span>${escapeHtml(info.label)}: <strong class="tabular-nums">${info.qty}</strong></span>`;
+  }).join(' ');
+  banner.style.display = 'block';
+  banner.innerHTML = `
+    <div style="display:flex;align-items:flex-start;gap:8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:900;color:#b45309;margin-bottom:4px;">حارس الإشهاد المشترك — هذا الإشهاد يشمل أكثر من مجال ميزانياتي (${bd.domains.length} مجالات • ${bd.totalQty} قطعة)</div>
+        <div style="margin-bottom:6px;color:var(--text-secondary);">تظهر هنا جميع الأسطر كاملة لحماية الوثيقة الرسمية من البتر، وتتيح قائمة الإضافة أدناه اختيار مواد من كافة المجالات.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">${pillsHtml}</div>
+      </div>
+    </div>
+  `;
+}
+window.updateEditVoucherMixedGuardUI = updateEditVoucherMixedGuardUI;
 function updateWorkspaceDomainSwitcherUI() {
   const active = getActiveWorkspaceDomain();
   const sch = DOMAIN_SCHEMAS[active] || DOMAIN_SCHEMAS.all;
@@ -21614,9 +21730,19 @@ return `
 `;
 }
 const DASH_PALETTE = ['#10BBC3', '#FEA24F', '#068187', '#A60E35', '#6A1B9A', '#108AB1', '#3B82F6', '#10B981', '#EC4899', '#F59E0B'];
+function isElementInsideHiddenLegacyBlock(el) {
+if (!el || typeof el.closest !== 'function') return false;
+const legacyWrap = el.closest('.dashboard-legacy-hidden');
+if (!legacyWrap) return false;
+try {
+return window.getComputedStyle(legacyWrap).display === 'none';
+} catch (_) {
+return true;
+}
+}
 function renderDestChart(txsList) {
 const container = document.getElementById('dashboard-dest-chart-container');
-if (!container) return;
+if (!container || isElementInsideHiddenLegacyBlock(container)) return;
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const destCounts = {};
 txs.forEach(t => {
@@ -21638,7 +21764,7 @@ renderUnifiedBarChart(container, entries, totalOps, 'إشهاد', entries[0]?.co
 }
 function renderTopItemsChart(txsList) {
 const container = document.getElementById('dashboard-top-items-container');
-if (!container) return;
+if (!container || isElementInsideHiddenLegacyBlock(container)) return;
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const itemTotals = {};
 let totalAllDistributions = 0;
@@ -21673,7 +21799,7 @@ renderUnifiedBarChart(container, entries, totalAllDistributions, 'قطعة', sor
 }
 function renderRecipientsChart(txsList) {
 const container = document.getElementById('dashboard-recipients-chart-container');
-if (!container) return;
+if (!container || isElementInsideHiddenLegacyBlock(container)) return;
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const recipientTotals = {};
 let totalPieces = 0;
@@ -21705,7 +21831,7 @@ renderUnifiedBarChart(container, entries, totalPieces, 'قطعة', sorted[0]?.to
 }
 function renderCategoriesChart(txsList) {
 const container = document.getElementById('dashboard-categories-chart-container');
-if (!container) return;
+if (!container || isElementInsideHiddenLegacyBlock(container)) return;
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const catTotals = {};
 let totalAll = 0;
@@ -22846,12 +22972,18 @@ destSelect.appendChild(opt);
 }
 }
 const searchScope = document.getElementById('history-search-scope')?.value || 'all';
+const mixFilter = document.getElementById('history-mix-filter')?.value || 'all';
 const activeHistoryDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
 let filtered = (state.data.transactions || []).filter(t => {
 if (!t || t.isDeleted) return false;
 if (activeHistoryDom !== 'all') {
 const txItems = Array.isArray(t.items) ? t.items : [];
 if (!txItems.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li))) return false;
+}
+if (mixFilter !== 'all' && typeof getTransactionDomainBreakdown === 'function') {
+const mixBd = getTransactionDomainBreakdown(t);
+if (mixFilter === 'mixed' && !mixBd.isMixed) return false;
+if (mixFilter === 'single' && mixBd.isMixed) return false;
 }
 if (destFilter && !doesDestinationMatchFilter(t.destination, destFilter)) return false;
 const activeFiscalYr = typeof getActiveFiscalYear === 'function' ? getActiveFiscalYear() : 'all';
@@ -22935,6 +23067,17 @@ const isChecked = state.selectedVouchersForPrint.has(t.id) ? 'checked' : '';
 const items = t.items || [];
 const catCount = new Set(items.map(i => i.category || 'عام')).size;
 const totalQty = items.reduce((sum, i) => sum + (i.qty || 1), 0);
+const txBreak = typeof getTransactionDomainBreakdown === 'function' ? getTransactionDomainBreakdown(t) : null;
+const isMixedVoucher = Boolean(txBreak && txBreak.isMixed);
+const activeDomQty = (activeHistoryDom !== 'all' && txBreak && txBreak.byDomain[activeHistoryDom])
+  ? txBreak.byDomain[activeHistoryDom].qty
+  : totalQty;
+const mixedBadgeHtml = isMixedVoucher
+  ? `<span class="badge" title="${escapeHtml(txBreak.summaryAr)}" style="display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;padding:2px 7px;background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.42);font-weight:800;white-space:nowrap;">إشهاد مشترك (${txBreak.domains.length})</span>`
+  : '';
+const mixedBreakdownSubHtml = isMixedVoucher
+  ? `<div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;line-height:1.4;">${escapeHtml(txBreak.summaryAr)}</div>`
+  : '';
 const secretCodeStr = escapeHtml(t.secretCode || generateCertSecretCode(t));
 const isCollective = t.voucherType === 'collective_list' && t.collectiveList;
 const colRecipientsCount = isCollective
@@ -22947,17 +23090,25 @@ const recipientCellHtml = isCollective
 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg>
 <span>لائحة جماعية • ${colRecipientsCount} مستفيداً</span>
 </span>
+${mixedBadgeHtml}
 </div>
 <strong>${escapeHtml(t.collectiveList.title || t.recipient)}</strong>
+${mixedBreakdownSubHtml}
 </div>`
-: `<strong>${escapeHtml(t.recipient)}</strong>`;
+: `<div style="display:flex;flex-direction:column;gap:2px;">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.recipient)}</strong>${mixedBadgeHtml}</div>
+${mixedBreakdownSubHtml}
+</div>`;
+const qtyCellHtml = (isMixedVoucher && activeHistoryDom !== 'all')
+  ? `<strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${activeDomQty}</strong><div style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;" title="المجموع الكلي بالوثيقة الرسمية">من أصل ${totalQty}</div>`
+  : `<strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong>`;
 const reuseBtnHtml = isCollective
 ? `<button class="btn-icon square-action-btn" onclick="reuseCollectiveVoucher('${t.id}')" title="إعادة استخدام اللائحة (نفس الجهة والموظفين لتوزيع جديد)" aria-label="إعادة استخدام اللائحة" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
 </button>`
 : '';
 return `
-<tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}">
+<tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}${isMixedVoucher ? ' | ' + escapeHtml(txBreak.summaryAr) : ''}">
 <td class="col-compact m-col-check" style="text-align: center;">
 <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
 <input type="checkbox" onchange="toggleSelectVoucher('${t.id}', this.checked)" ${isChecked} style="width: 17px; height: 17px;" />
@@ -22968,7 +23119,7 @@ return `
 <td class="sticky-id-col m-col-full" data-label="${isCollective ? 'اللائحة الجماعية' : 'المستفيد'}">${recipientCellHtml}</td>
 <td class="m-col-full" data-label="الجهة">${escapeHtml(t.destination)}</td>
 <td class="col-compact" data-label="عدد الأصناف" style="text-align: center;"><span class="badge badge-subtle">${catCount} صنف</span></td>
-<td class="col-compact" data-label="مجموع المواد" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong></td>
+<td class="col-compact" data-label="مجموع المواد" style="text-align: center;">${qtyCellHtml}</td>
 <td class="col-compact m-col-actions" style="text-align: center;">
 <div style="display: inline-flex; gap: 6px; align-items: center;">
 <button class="btn-icon square-action-btn" onclick="printSingleVoucherA4('${t.id}')" title="طباعة الإشهاد" aria-label="طباعة">
@@ -23018,9 +23169,11 @@ let activeCount = 0;
 const scope = document.getElementById('history-search-scope')?.value || 'all';
 const dest = document.getElementById('history-dest-filter')?.value || '';
 const yr = document.getElementById('history-year-filter')?.value || '';
+const mixVal = document.getElementById('history-mix-filter')?.value || 'all';
 if (scope !== 'all') activeCount++;
 if (dest) activeCount++;
 if (yr) activeCount++;
+if (mixVal !== 'all') activeCount++;
 badge.textContent = String(activeCount);
 badge.style.display = activeCount > 0 ? 'inline-flex' : 'none';
 }
@@ -23137,13 +23290,41 @@ destSelect.appendChild(opt);
 onEditVoucherDestChanged();
 renderEditVoucherItemsTable();
 const addSelect = document.getElementById('edit-add-item-select');
-addSelect.innerHTML = '<option value="">-- اختر مادة لإضافتها --</option>';
-state.data.items.forEach(it => {
-const opt = document.createElement('option');
-opt.value = it.id;
-opt.textContent = `${it.name} (المتوفر: ${it.stock})`;
-addSelect.appendChild(opt);
+addSelect.innerHTML = '<option value="">-- اختر مادة لإضافتها (كافة المجالات متاحة) --</option>';
+const editBd = typeof getTransactionDomainBreakdown === 'function' ? getTransactionDomainBreakdown(voucher) : null;
+const activeEditDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+const allowCrossDomainInEdit = Boolean((editBd && editBd.isMixed) || activeEditDom === 'all' || (editBd && editBd.domains.some(d => d !== activeEditDom)));
+const allActiveItems = (state.data.items || []).filter(it => it && !it.isDeleted);
+const primaryGroupItems = [];
+const otherGroupItems = [];
+allActiveItems.forEach(it => {
+  const itDom = typeof resolveItemDomain === 'function' ? resolveItemDomain(it) : 'it_supplies';
+  if (activeEditDom === 'all' || itDom === activeEditDom || (editBd && editBd.domains.includes(itDom))) {
+    primaryGroupItems.push({ it, itDom });
+  } else {
+    otherGroupItems.push({ it, itDom });
+  }
 });
+const appendEditItemOpt = (parent, it, itDom) => {
+  const opt = document.createElement('option');
+  opt.value = it.id;
+  const domLbl = typeof getDomainLabelAr === 'function' ? getDomainLabelAr(itDom, true) : '';
+  opt.textContent = `[${domLbl}] ${it.name} (المتوفر: ${it.stock})`;
+  parent.appendChild(opt);
+};
+if (otherGroupItems.length > 0 && primaryGroupItems.length > 0) {
+  const g1 = document.createElement('optgroup');
+  g1.label = allowCrossDomainInEdit ? 'مواد المجالات المشاركة بالإشهاد' : `مواد المجال النشط (${getDomainLabelAr(activeEditDom)})`;
+  primaryGroupItems.forEach(({ it, itDom }) => appendEditItemOpt(g1, it, itDom));
+  addSelect.appendChild(g1);
+  const g2 = document.createElement('optgroup');
+  g2.label = 'مواد المجالات الأخرى (كافة المجالات)';
+  otherGroupItems.forEach(({ it, itDom }) => appendEditItemOpt(g2, it, itDom));
+  addSelect.appendChild(g2);
+} else {
+  [...primaryGroupItems, ...otherGroupItems].forEach(({ it, itDom }) => appendEditItemOpt(addSelect, it, itDom));
+}
+if (typeof updateEditVoucherMixedGuardUI === 'function') updateEditVoucherMixedGuardUI();
 document.getElementById('edit-voucher-modal').classList.add('open');
 }
 function closeEditVoucherModal() {
@@ -24493,23 +24674,31 @@ showToast(`تم حذف الطلبية "${orderId}" بنجاح`, 'info');
 }
 let _activeSettingsSubTab = 'dests';
 function switchSettingsSubTab(tab) {
-if (tab === 'cats' || tab === 'items') {
-if (typeof openInventoryUnifiedTab === 'function') {
-openInventoryUnifiedTab(tab);
-return;
-}
-}
 _activeSettingsSubTab = tab || 'dests';
-['dests', 'about', 'backup', 'profile', 'notes', 'branding', 'shortcuts', 'personalization'].forEach(t => {
-const pane = document.getElementById(`settings-pane-${t}`);
+const allTabs = ['items', 'cats', 'dests', 'about', 'backup', 'profile', 'notes', 'branding', 'shortcuts', 'personalization'];
+if (_activeSettingsSubTab === 'items' || _activeSettingsSubTab === 'cats') {
+if (typeof mountCatalogPane === 'function') mountCatalogPane(_activeSettingsSubTab, 'settings');
+}
+allTabs.forEach(t => {
+const paneId = (t === 'items' || t === 'cats') ? `settings-host-${t}` : `settings-pane-${t}`;
+const pane = document.getElementById(paneId);
 const btn = document.getElementById(`settings-sub-tab-${t}`);
-if (pane) pane.style.display = t === _activeSettingsSubTab ? 'block' : 'none';
+const isCurrent = t === _activeSettingsSubTab;
+if (pane) {
+pane.style.display = isCurrent ? 'block' : 'none';
+pane.classList.toggle('active', isCurrent);
+}
 if (btn) {
-if (t === _activeSettingsSubTab) btn.classList.add('active');
-else btn.classList.remove('active');
+btn.classList.toggle('active', isCurrent);
 }
 });
-if (_activeSettingsSubTab === 'dests') renderSettingsDests();
+if (_activeSettingsSubTab === 'items') {
+if (typeof renderSettingsItemsTable === 'function') renderSettingsItemsTable();
+}
+else if (_activeSettingsSubTab === 'cats') {
+if (typeof renderSettingsCatsTable === 'function') renderSettingsCatsTable();
+}
+else if (_activeSettingsSubTab === 'dests') renderSettingsDests();
 else if (_activeSettingsSubTab === 'about') {
 populateAboutAppSettings();
 populateDefaultDashboardItemSelect();
@@ -24627,8 +24816,9 @@ populateAboutAppSettings();
 renderSettingsQuickNotesTable();
 renderBrandingSettings();
 renderItemShortcutsSettings();
-const safeTab = (_activeSettingsSubTab && _activeSettingsSubTab !== 'cats' && _activeSettingsSubTab !== 'items') ? _activeSettingsSubTab : 'dests';
+const safeTab = _activeSettingsSubTab || 'dests';
 switchSettingsSubTab(safeTab);
+if (typeof updateSettingsCatalogBridgeCounts === 'function') updateSettingsCatalogBridgeCounts();
 if (typeof refreshAdminAuthDiagnosticUI === 'function') refreshAdminAuthDiagnosticUI(false);
 }
 function renderSettingsCatsTable() {
@@ -24659,7 +24849,9 @@ return `
 }).join('');
 }
 function jumpToCategoryItems(catName) {
-if (typeof openInventoryUnifiedTab === 'function') {
+if (state && state.currentTab === 'settings-view') {
+switchSettingsSubTab('items');
+} else if (typeof openInventoryUnifiedTab === 'function') {
 openInventoryUnifiedTab('items');
 } else {
 switchSettingsSubTab('items');
@@ -26887,10 +27079,12 @@ const hSearch = document.getElementById('history-search-input');
 const hDest = document.getElementById('history-dest-filter');
 const hYear = document.getElementById('history-year-filter');
 const hScope = document.getElementById('history-search-scope');
+const hMix = document.getElementById('history-mix-filter');
 if (hSearch) hSearch.value = '';
 if (hDest) hDest.value = '';
 if (hYear) hYear.value = '';
 if (hScope) hScope.value = 'all';
+if (hMix) hMix.value = 'all';
 const invSearch = document.getElementById('inventory-search-input');
 const invCat = document.getElementById('inventory-cat-filter');
 const invStatus = document.getElementById('inventory-status-filter');
@@ -43073,8 +43267,26 @@ theadTr.innerHTML = `
 <th style="text-align: center; min-width: 105px; white-space: nowrap;">الإجراءات</th>
 `;
 }
+const activeDomCats = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+const showAllCatsWorlds = Boolean(window._settingsCatalogShowAllWorlds && window._settingsCatalogShowAllWorlds.cats);
+const catsScopeBar = document.getElementById('settings-cats-world-scope-bar');
+const catsScopeLbl = document.getElementById('settings-cats-world-scope-label');
+const catsAllCb = document.getElementById('settings-cats-all-worlds-cb');
+if (catsScopeBar) {
+  catsScopeBar.style.display = activeDomCats === 'all' ? 'none' : 'flex';
+  if (catsAllCb) catsAllCb.checked = showAllCatsWorlds;
+  if (catsScopeLbl) {
+    catsScopeLbl.textContent = showAllCatsWorlds
+      ? 'نطاق العرض: كافة العوالم الميزانياتية (شامل)'
+      : `نطاق العرض: أصناف «${typeof getDomainLabelAr === 'function' ? getDomainLabelAr(activeDomCats) : activeDomCats}» فقط`;
+  }
+}
 const unmappedSet = new Set((typeof getUnmappedOrFallbackCategories === 'function' ? getUnmappedOrFallbackCategories(state.data) : []).map(x => x.category));
-tbody.innerHTML = (state.data.categories || []).map((c, idx) => {
+const visibleCats = (state.data.categories || []).filter(c => {
+  if (activeDomCats === 'all' || showAllCatsWorlds) return true;
+  return typeof doesCategoryMatchActiveDomain !== 'function' || doesCategoryMatchActiveDomain(c, false);
+});
+tbody.innerHTML = visibleCats.map((c, idx) => {
 const count = (state.data.items || []).filter(i => i && i.category === c).length;
 const cEsc = escapeHtml(c);
 const schema = getCategorySchemaV2(c);
@@ -43177,7 +43389,21 @@ theadTr.innerHTML = `
 }
 if (catFilterEl) {
 const prevCat = catFilterEl.value;
-const domainCats = (state.data.categories || []).filter(c => typeof doesCategoryMatchActiveDomain !== 'function' || doesCategoryMatchActiveDomain(c));
+const activeDomItems = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+const showAllItemsWorlds = Boolean(window._settingsCatalogShowAllWorlds && window._settingsCatalogShowAllWorlds.items);
+const itemsScopeBar = document.getElementById('settings-items-world-scope-bar');
+const itemsScopeLbl = document.getElementById('settings-items-world-scope-label');
+const itemsAllCb = document.getElementById('settings-items-all-worlds-cb');
+if (itemsScopeBar) {
+  itemsScopeBar.style.display = activeDomItems === 'all' ? 'none' : 'flex';
+  if (itemsAllCb) itemsAllCb.checked = showAllItemsWorlds;
+  if (itemsScopeLbl) {
+    itemsScopeLbl.textContent = showAllItemsWorlds
+      ? 'نطاق العرض: مواد كافة العوالم (شامل)'
+      : `نطاق العرض: مواد «${typeof getDomainLabelAr === 'function' ? getDomainLabelAr(activeDomItems) : activeDomItems}» فقط`;
+  }
+}
+const domainCats = (state.data.categories || []).filter(c => typeof doesCategoryMatchActiveDomain !== 'function' || doesCategoryMatchActiveDomain(c, showAllItemsWorlds));
 catFilterEl.innerHTML = `<option value="">-- كافة الأصناف (${domainCats.length}) --</option>` +
 domainCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 if (prevCat && domainCats.includes(prevCat)) {
@@ -43205,9 +43431,10 @@ devFilterEl.value = '';
 }
 }
 const selectedDev = devFilterEl ? devFilterEl.value : '';
+const showAllItemsFilter = Boolean(window._settingsCatalogShowAllWorlds && window._settingsCatalogShowAllWorlds.items);
 const filtered = (state.data.items || []).map(it => it ? parseAndEnrichStructuredItem(it) : null).filter(it => {
 if (!it || it.isDeleted) return false;
-if (typeof doesItemMatchActiveDomain === 'function' && !doesItemMatchActiveDomain(it)) return false;
+if (typeof doesItemMatchActiveDomain === 'function' && !doesItemMatchActiveDomain(it, showAllItemsFilter)) return false;
 if (selectedCat && it.category !== selectedCat) return false;
 if (selectedDev && it.deviceFull !== selectedDev) return false;
 if (search) {
@@ -43223,7 +43450,7 @@ countBadge.textContent = selectedCat
 }
 if (filtered.length === 0) {
 const actDomSet = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
-const hasAnyDomItem = (state.data.items || []).some(it => it && !it.isDeleted && (typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(it)));
+const hasAnyDomItem = (state.data.items || []).some(it => it && !it.isDeleted && (typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(it, showAllItemsFilter)));
 if (actDomSet === 'it_hardware' && !hasAnyDomItem) {
 tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 32px 16px;">
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:400px;margin:0 auto;">
@@ -43244,6 +43471,10 @@ tbody.innerHTML = filtered.map((it, idx) => {
 const nameEsc = escapeHtml(safeText(it.name, 'مادة غير مسماة'));
 const smartDisplayHtml = formatItemDisplayHtml(it);
 const catEsc = escapeHtml(safeText(it.category, 'غير مصنف'));
+const itemDom = typeof resolveItemDomain === 'function' ? resolveItemDomain(it) : 'it_supplies';
+const domBadgeSmall = (showAllItemsFilter || (typeof getActiveWorkspaceDomain === 'function' && getActiveWorkspaceDomain() === 'all')) && typeof DOMAIN_SCHEMAS !== 'undefined' && DOMAIN_SCHEMAS[itemDom]
+  ? `<span style="display:inline-block;margin-right:6px;font-size:0.68rem;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid ${DOMAIN_SCHEMAS[itemDom].accent};color:${DOMAIN_SCHEMAS[itemDom].accent};">${escapeHtml(DOMAIN_SCHEMAS[itemDom].shortLabel)}</span>`
+  : '';
 const stockVal = sanitize(it.stock);
 const level = getItemAvailabilityLevel(it);
 const rowClass = level === 'critical' ? 'inv-row-critical' : (level === 'good' ? 'inv-row-abundant' : 'inv-row-normal');
@@ -43251,7 +43482,7 @@ return `
 <tr class="${rowClass}">
 <td style="text-align: center; font-size: 0.78rem; white-space: nowrap;" class="tabular-nums">${idx + 1}</td>
 <td style="min-width: 420px; white-space: nowrap;"><strong class="inventory-item-name" onclick="openEditItemModal('${escapeHtml(it.id)}')" title="${nameEsc} (اضغط لتعديل المكونات المقسمة والرصيد)">${smartDisplayHtml}</strong></td>
-<td style="min-width: 160px; white-space: nowrap;"><span class="inventory-item-cat">${catEsc}</span></td>
+<td style="min-width: 160px; white-space: nowrap;"><span class="inventory-item-cat">${catEsc}</span>${domBadgeSmall}</td>
 <td style="text-align: center; white-space: nowrap;"><strong class="tabular-nums font-bold" style="font-size: 0.86rem;">${stockVal}</strong></td>
 <td style="text-align: center; white-space: nowrap;">
 <div style="display: inline-flex; gap: 6px;">
@@ -44626,6 +44857,8 @@ list.style.display = "block";
 window.filterItemConsumptionSuggestions = filterItemConsumptionSuggestions;
 const _v78RenderItemConsumptionChart = renderItemConsumptionChart;
 renderItemConsumptionChart = function() {
+const legacyContainer = document.getElementById("item-consumption-chart-container");
+if (!legacyContainer || (typeof isElementInsideHiddenLegacyBlock === "function" && isElementInsideHiddenLegacyBlock(legacyContainer))) return;
 const hiddenInput = document.getElementById("item-consumption-selected-id");
 const periodTotals = getDashboardActivePeriodItemTotals();
 const activeItems = getActiveItemsForAnalytics();
@@ -49671,6 +49904,67 @@ const cloudTdTs = Date.parse(cloudData._tenderDraftsUpdatedAt || "") || 0;
 if (localTdTs > 0 || cloudTdTs > 0) {
   merged._tenderDraftsUpdatedAt = new Date(Math.max(localTdTs, cloudTdTs)).toISOString();
 }
+const validDomSet = new Set(["it_supplies", "copier_printing", "prints_media", "it_hardware"]);
+const localCatDomTs = Date.parse(localData._categoryDomainMapUpdatedAt || "") || 0;
+const cloudCatDomTs = Date.parse(cloudData._categoryDomainMapUpdatedAt || "") || 0;
+const localWinsCatDom = localCatDomTs > cloudCatDomTs || (localCatDomTs === cloudCatDomTs && localTs >= cloudTs);
+const secMap = ((localWinsCatDom ? cloudData : localData).categoryDomainMap && typeof (localWinsCatDom ? cloudData : localData).categoryDomainMap === "object")
+  ? (localWinsCatDom ? cloudData : localData).categoryDomainMap : {};
+const priMap = ((localWinsCatDom ? localData : cloudData).categoryDomainMap && typeof (localWinsCatDom ? localData : cloudData).categoryDomainMap === "object")
+  ? (localWinsCatDom ? localData : cloudData).categoryDomainMap : {};
+const mergedCatDomMap = {};
+Object.keys(secMap).forEach(k => {
+  const cleanK = String(k || "").trim();
+  if (cleanK && validDomSet.has(secMap[k])) mergedCatDomMap[cleanK] = secMap[k];
+});
+Object.keys(priMap).forEach(k => {
+  const cleanK = String(k || "").trim();
+  if (cleanK && validDomSet.has(priMap[k])) mergedCatDomMap[cleanK] = priMap[k];
+});
+merged.categoryDomainMap = mergedCatDomMap;
+if (localCatDomTs > 0 || cloudCatDomTs > 0) {
+  merged._categoryDomainMapUpdatedAt = new Date(Math.max(localCatDomTs, cloudCatDomTs)).toISOString();
+}
+const mergeKeyedRecordArray = (cloudArr, localArr, fallbackKeyFn) => {
+  const map = new Map();
+  const pickTs = (rec) => {
+    if (!rec || typeof rec !== "object") return 0;
+    const raw = rec._updatedAt || rec.updatedAt || rec.modifiedAt || rec.createdAt || rec.isoDate || rec.date || 0;
+    if (typeof raw === "number") return raw;
+    const parsed = Date.parse(String(raw || ""));
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+  const ingest = (arr, isLocalSrc) => {
+    (Array.isArray(arr) ? arr : []).forEach(rec => {
+      if (!rec || typeof rec !== "object") return;
+      const key = String(rec.id || fallbackKeyFn(rec) || "").trim();
+      if (!key) return;
+      if (!map.has(key)) {
+        map.set(key, rec);
+      } else {
+        const cur = map.get(key);
+        const curTs = pickTs(cur);
+        const newTs = pickTs(rec);
+        if (newTs > curTs || (newTs === curTs && isLocalSrc && localTs > cloudTs)) {
+          map.set(key, rec);
+        }
+      }
+    });
+  };
+  ingest(cloudArr, false);
+  ingest(localArr, true);
+  return Array.from(map.values());
+};
+merged.collectiveEmployeeLists = mergeKeyedRecordArray(
+  cloudData.collectiveEmployeeLists,
+  localData.collectiveEmployeeLists,
+  (r) => `${String(r.entity || "").trim()}::${String(r.title || r.name || "").trim()}`
+);
+merged.inventories = mergeKeyedRecordArray(
+  cloudData.inventories,
+  localData.inventories,
+  (r) => `${String(r.date || r.isoDate || "").trim()}::${String(r.title || r.label || "").trim()}`
+);
 merged._rescuedCount = rescuedLocalTxsCount;
 merged._localUpdatedAt = new Date(Math.max(localTs, cloudTs, Date.now())).toISOString();
 return merged;
@@ -49984,10 +50278,27 @@ return;
 }
 const totalUnits = (voucher.items || []).reduce((s, i) => s + sanitize(i.qty), 0);
 const itemsSummary = (voucher.items || []).map(i => `${escapeHtml(formatItemDisplayText(i))} (<strong>${sanitize(i.qty)}</strong>)`).join(" ، ");
+const delBreak = typeof getTransactionDomainBreakdown === "function" ? getTransactionDomainBreakdown(voucher) : null;
+let mixedDeleteWarningHtml = "";
+if (delBreak && delBreak.isMixed) {
+  const domRestoreRows = delBreak.domains.map(d => {
+    const info = delBreak.byDomain[d];
+    const sch = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS[d]) ? DOMAIN_SCHEMAS[d] : { accent: "#d97706" };
+    return `<li style="margin:2px 0;"><strong style="color:${sch.accent};">${escapeHtml(info.label)}:</strong> استرجاع <strong class="tabular-nums">${info.qty}</strong> قطعة (${info.lines} سطر)</li>`;
+  }).join("");
+  mixedDeleteWarningHtml = `
+    <div style="margin-top:8px;padding:9px 11px;border-radius:9px;background:rgba(245,158,11,0.13);border:1px solid rgba(245,158,11,0.45);font-size:0.8rem;line-height:1.55;">
+      <div style="font-weight:900;color:#b45309;margin-bottom:4px;">تنبيه حارس الحذف — إشهاد مشترك بين ${delBreak.domains.length} مجالات</div>
+      <div>حذف هذا الإشهاد سيحذف الوثيقة بالكامل ويعيد أرصدة المواد عبر جميع المجالات المشاركة عند اختيار الاسترجاع:</div>
+      <ul style="margin:4px 0 0 0;padding-right:18px;">${domRestoreRows}</ul>
+    </div>
+  `;
+}
 const descHtml = `
 <div><strong>رقم الإشهاد:</strong> <span class="tabular-nums">${escapeHtml(voucher.id)}</span></div>
 <div><strong>المستفيد:</strong> ${escapeHtml(voucher.recipient)} — ${escapeHtml(voucher.destination)}</div>
 <div><strong>المواد المسحوبة (${totalUnits} قطعة):</strong> ${itemsSummary}</div>
+${mixedDeleteWarningHtml}
 `;
 openDeleteStockChoiceModal(
 "حذف الإشهاد وخيار إعادة المواد للمخزون",
@@ -50272,6 +50583,9 @@ stockItem._stockUpdatedAt = nowMs;
 state.editingVoucherState.items.forEach(newIt => {
 const stockItem = (state.data.items || []).find(i => i && (i.id === newIt.id || i.name === newIt.name));
 const reqQty = Math.max(1, sanitize(newIt.qty));
+if (typeof resolveItemDomain === "function") {
+  newIt.domainId = resolveItemDomain(stockItem || newIt);
+}
 if (stockItem) {
 const curStock = Math.max(0, sanitize(stockItem.stock));
 const actualDed = Math.min(curStock, reqQty);
@@ -54271,11 +54585,17 @@ const origQty = origItem ? Math.max(1, sanitize(origItem.qty)) : 0;
 const totalAllowed = currentStock + origQty;
 const cleanNote = sanitizeAutoForcedNoteString(it.notes);
 it.notes = cleanNote;
+const lineDom = typeof resolveItemDomain === "function" ? resolveItemDomain(stockItem || it) : (it.domainId || "it_supplies");
+it.domainId = lineDom;
+const domSch = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS[lineDom]) ? DOMAIN_SCHEMAS[lineDom] : { shortLabel: "المعلوماتية", accent: "#2563eb" };
 return `
 <tr>
 <td>
 <div style="font-weight: 700;">${escapeHtml(formatItemDisplayText(it))}</div>
-<div style="font-size: 0.73rem; color: var(--text-muted);">${escapeHtml(it.category || "—")}</div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+<span style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(it.category || "—")}</span>
+<span style="display:inline-flex;align-items:center;gap:4px;font-size:0.68rem;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid ${domSch.accent};color:${domSch.accent};background:var(--bg-muted);">${escapeHtml(domSch.shortLabel)}</span>
+</div>
 </td>
 <td style="text-align: center;">
 <input type="number"
@@ -54322,6 +54642,7 @@ aria-label="مسح ملاحظة هذه المادة">
 </tr>
 `;
 }).join("");
+if (typeof updateEditVoucherMixedGuardUI === "function") updateEditVoucherMixedGuardUI();
 };
 window.renderEditVoucherItemsTable = renderEditVoucherItemsTable;
 if (typeof openEditVoucherModal === "function") {
@@ -54399,6 +54720,7 @@ state.editingVoucherState.items.push({
 id: item.id,
 name: item.name,
 category: item.category,
+domainId: typeof resolveItemDomain === "function" ? resolveItemDomain(item) : undefined,
 shortRef: enriched.shortRef,
 deviceType: enriched.deviceType,
 deviceModel: enriched.deviceModel,
@@ -64398,9 +64720,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const orphanStatus = orphanRefs.length === 0 ? "ok" : "warn";
 
-    // 4. Mathematical 4-domain parity check (sum(4 domains) === All for items count & total stock)
+    // 4. Mathematical 4-domain parity check (items count, stock sum & distributed units across all 4 domains)
     const domainCounts = { it_supplies: 0, copier_printing: 0, prints_media: 0, it_hardware: 0 };
     const domainStock = { it_supplies: 0, copier_printing: 0, prints_media: 0, it_hardware: 0 };
+    const domainDistributed = { it_supplies: 0, copier_printing: 0, prints_media: 0, it_hardware: 0 };
     let invalidDomainItems = 0;
     let totalStockAll = 0;
     items.forEach(it => {
@@ -64414,9 +64737,57 @@ document.addEventListener("DOMContentLoaded", () => {
         invalidDomainItems += 1;
       }
     });
+    let totalDistributedAll = 0;
+    const mixedByYear = {};
+    let mixedCount = 0;
+    let sampleMixedTrace = null;
+    txs.forEach(tx => {
+      const lines = Array.isArray(tx.items) ? tx.items : [];
+      const txDomSet = new Set();
+      lines.forEach(li => {
+        if (!li) return;
+        const dom = typeof resolveItemDomain === "function" ? resolveItemDomain(li, data) : "it_supplies";
+        const q = Math.max(0, Number.isFinite(Number(li.qty)) ? Number(li.qty) : 1);
+        totalDistributedAll += q;
+        if (Object.prototype.hasOwnProperty.call(domainDistributed, dom)) {
+          domainDistributed[dom] += q;
+        }
+        txDomSet.add(dom);
+      });
+      if (txDomSet.size > 1) {
+        mixedCount += 1;
+        const iso = typeof getTxISODate === "function" ? getTxISODate(tx) : String(tx.isoDate || tx.date || "");
+        const yr = (/^(\d{4})/.exec(String(iso)) || [])[1] || "غير محدد";
+        mixedByYear[yr] = (mixedByYear[yr] || 0) + 1;
+        if (!sampleMixedTrace) {
+          const bd = typeof getTransactionDomainBreakdown === "function" ? getTransactionDomainBreakdown(tx, data) : null;
+          sampleMixedTrace = {
+            id: tx.id || "—",
+            isoDate: iso || "—",
+            destination: tx.destination || "—",
+            recipient: tx.recipient || "—",
+            totalQty: bd ? bd.totalQty : lines.reduce((s, l) => s + Math.max(0, Number(l?.qty) || 1), 0),
+            domainsCount: txDomSet.size,
+            summaryAr: bd ? bd.summaryAr : "",
+            lines: lines.map(l => {
+              const d = typeof resolveItemDomain === "function" ? resolveItemDomain(l, data) : "it_supplies";
+              return {
+                name: l?.name || "—",
+                category: l?.category || "—",
+                domainId: d,
+                domainLabel: typeof getDomainLabelAr === "function" ? getDomainLabelAr(d) : d,
+                qty: Math.max(0, Number.isFinite(Number(l?.qty)) ? Number(l.qty) : 1)
+              };
+            })
+          };
+        }
+      }
+    });
     const sumDomainItems = domainCounts.it_supplies + domainCounts.copier_printing + domainCounts.prints_media + domainCounts.it_hardware;
     const sumDomainStock = domainStock.it_supplies + domainStock.copier_printing + domainStock.prints_media + domainStock.it_hardware;
-    const domainParityOk = (invalidDomainItems === 0 && sumDomainItems === items.length && sumDomainStock === totalStockAll);
+    const sumDomainDistributed = domainDistributed.it_supplies + domainDistributed.copier_printing + domainDistributed.prints_media + domainDistributed.it_hardware;
+    const distributedParityOk = (sumDomainDistributed === totalDistributedAll);
+    const domainParityOk = (invalidDomainItems === 0 && sumDomainItems === items.length && sumDomainStock === totalStockAll && distributedParityOk);
     const unmappedCategories = typeof getUnmappedOrFallbackCategories === "function" ? getUnmappedOrFallbackCategories(data) : [];
     const domainStatus = !domainParityOk ? "fail" : (unmappedCategories.length > 0 ? "warn" : "ok");
 
@@ -64431,7 +64802,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const stockDateStatus = (negativeStockItems.length > 0) ? "fail" : (invalidDateVouchers.length > 0 ? "warn" : "ok");
 
-    // 6. 2027 schema readiness & active account sync status
+    // 6. 2027 schema readiness, 4 Mixed Vouchers Guards & active account sync status
+    const guards4 = {
+      guard1_lineAccounting: Boolean(distributedParityOk && typeof getTransactionDomainBreakdown === "function"),
+      guard2_fullPrintExcel: Boolean(typeof printCertificate === "function" && typeof exportDataExcel === "function"),
+      guard3_editGuard: Boolean(typeof updateEditVoucherMixedGuardUI === "function" && typeof openEditVoucherModal === "function" && typeof saveEditedVoucher === "function"),
+      guard4_deleteGuard: Boolean(typeof deleteVoucher === "function" && typeof restoreVoucherItemsToStock === "function")
+    };
+    const guardsReadyCount = Object.values(guards4).filter(Boolean).length;
+    const guardsStatus = guardsReadyCount === 4 ? "ok" : "fail";
+
     const schemaChecks = {
       fiscalYears: Boolean(data.fiscalYears && typeof data.fiscalYears === "object"),
       categoryDomainMap: Boolean(data.categoryDomainMap && typeof data.categoryDomainMap === "object" && Object.keys(data.categoryDomainMap).length > 0),
@@ -64448,7 +64828,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.2",
+      version: "v2027.4",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -64465,14 +64845,26 @@ document.addEventListener("DOMContentLoaded", () => {
       domains: {
         counts: domainCounts,
         stock: domainStock,
+        distributed: domainDistributed,
         sumItems: sumDomainItems,
         allItems: items.length,
         sumStock: sumDomainStock,
         allStock: totalStockAll,
+        sumDistributed: sumDomainDistributed,
+        allDistributed: totalDistributedAll,
+        distributedParityOk,
         parityOk: domainParityOk,
         invalidDomainItems,
         unmappedCategories,
         status: domainStatus
+      },
+      mixedVouchers: {
+        count: mixedCount,
+        byYear: mixedByYear,
+        sampleTrace: sampleMixedTrace,
+        guards: guards4,
+        guardsReadyCount,
+        status: guardsStatus
       },
       stockAndDates: {
         negativeStockCount: negativeStockItems.length,
@@ -64500,6 +64892,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function formatPreReleaseAuditPlainText(r) {
     if (!r) return "";
     const statusAr = (s) => s === "ok" ? "سليم (PASS)" : (s === "warn" ? "تنبيه (WARN)" : "يتطلب معالجة (FAIL)");
+    const yrKeys = Object.keys(r.mixedVouchers?.byYear || {}).sort();
+    const yrSummary = yrKeys.length > 0 ? yrKeys.map(y => `${y}: ${r.mixedVouchers.byYear[y]}`).join(" | ") : "لا توجد إشهادات مشتركة";
+    const trace = r.mixedVouchers?.sampleTrace;
+    const traceLines = trace
+      ? [
+          `   - تتبع مثال حقيقي: ${trace.id} (${trace.isoDate}) — ${trace.destination} / ${trace.recipient} [الإجمالي: ${trace.totalQty} قطعة]`,
+          ...trace.lines.map((l, idx) => `       ${idx + 1}. ${l.name} [${l.category} ← ${l.domainLabel}] × ${l.qty}`)
+        ]
+      : ["   - تتبع مثال: لا يوجد إشهاد مشترك في البيانات الحالية"];
+    const g = r.mixedVouchers?.guards || {};
     const lines = [
       `=== تقرير الفحص الشامل لسلامة البيانات — المنظومة الرقمية للمخزون DPJ Settat (${r.version}) ===`,
       `التاريخ: ${r.generatedAt} | النمط: قراءة فقط (Zero-Mutation)`,
@@ -64515,17 +64917,22 @@ document.addEventListener("DOMContentLoaded", () => {
       `   - عدد الأسطر غير المرتبطة بمادة حالية: ${r.orphans.count}`,
       ``,
       `4) التطابق الرياضي للمجالات الميزانياتية الأربعة: [${statusAr(r.domains.status)}]`,
-      `   - الأدوات المعلوماتية: ${r.domains.counts.it_supplies} مادة (الرصيد: ${r.domains.stock.it_supplies})`,
-      `   - مواد الطبع: ${r.domains.counts.copier_printing} مادة (الرصيد: ${r.domains.stock.copier_printing})`,
-      `   - الطباعة والتشوير: ${r.domains.counts.prints_media} مادة (الرصيد: ${r.domains.stock.prints_media})`,
-      `   - العتاد المعلوماتي: ${r.domains.counts.it_hardware} مادة (الرصيد: ${r.domains.stock.it_hardware})`,
-      `   - التطابق: المواد (${r.domains.sumItems} === ${r.domains.allItems}) | الأرصدة (${r.domains.sumStock} === ${r.domains.allStock}) | أصناف بتعيين تلقائي: ${r.domains.unmappedCategories.length}`,
+      `   - الأدوات المعلوماتية: ${r.domains.counts.it_supplies} مادة | رصيد: ${r.domains.stock.it_supplies} | موزع: ${r.domains.distributed.it_supplies}`,
+      `   - مواد الطبع: ${r.domains.counts.copier_printing} مادة | رصيد: ${r.domains.stock.copier_printing} | موزع: ${r.domains.distributed.copier_printing}`,
+      `   - الطباعة والتشوير: ${r.domains.counts.prints_media} مادة | رصيد: ${r.domains.stock.prints_media} | موزع: ${r.domains.distributed.prints_media}`,
+      `   - العتاد المعلوماتي: ${r.domains.counts.it_hardware} مادة | رصيد: ${r.domains.stock.it_hardware} | موزع: ${r.domains.distributed.it_hardware}`,
+      `   - التطابق: المواد (${r.domains.sumItems} === ${r.domains.allItems}) | الأرصدة (${r.domains.sumStock} === ${r.domains.allStock}) | الموزع (${r.domains.sumDistributed} === ${r.domains.allDistributed})`,
       ``,
       `5) فحص الأرصدة السالبة وتنسيق تواريخ الإشهادات: [${statusAr(r.stockAndDates.status)}]`,
       `   - مواد برصيد سالب (< 0): ${r.stockAndDates.negativeStockCount}`,
       `   - إشهادات بتاريخ غير قياسي (غير YYYY-MM-DD): ${r.stockAndDates.invalidDateCount}`,
       ``,
-      `6) جاهزية مخطط 2027 وحالة الحساب والمزامنة: [${statusAr(r.schema2027.status)}]`,
+      `6) الإشهادات المشتركة والحراس الأربعة (Mixed Vouchers Policy): [${statusAr(r.mixedVouchers.status)}]`,
+      `   - الإجمالي: ${r.mixedVouchers.count} إشهاد مشترك (${yrSummary})`,
+      `   - الحراس الأربعة (${r.mixedVouchers.guardsReadyCount}/4): المحاسبة السطرية:${g.guard1_lineAccounting ? "✓" : "✗"} | الطباعة/Excel:${g.guard2_fullPrintExcel ? "✓" : "✗"} | حارس التعديل:${g.guard3_editGuard ? "✓" : "✗"} | حارس الحذف:${g.guard4_deleteGuard ? "✓" : "✗"}`,
+      ...traceLines,
+      ``,
+      `7) جاهزية مخطط 2027 وحالة الحساب والمزامنة: [${statusAr(r.schema2027.status)}]`,
       `   - المكونات الجاهزة: ${r.schema2027.readyCount}/${r.schema2027.totalChecks} (fiscalYears:${r.schema2027.checks.fiscalYears ? "✓" : "✗"}, categoryDomainMap:${r.schema2027.checks.categoryDomainMap ? "✓" : "✗"}, tenderDrafts2027:${r.schema2027.checks.tenderDrafts2027 ? "✓" : "✗"}, inventories:${r.schema2027.checks.inventories ? "✓" : "✗"}, collectiveEmployeeLists:${r.schema2027.checks.collectiveEmployeeLists ? "✓" : "✗"})`,
       `   - السنة المالية النشطة: ${r.schema2027.activeFiscalYear} | الحساب: ${r.schema2027.account} | المزامنة: ${r.schema2027.syncState} (${r.schema2027.lastSync})`
     ];
@@ -64557,6 +64964,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const orphanNote = r.orphans.count > 0
       ? `<br><span style="color:#d97706;">عينة: ${escapeHtml(r.orphans.sample.map(x => `${x.voucherId}: ${x.itemName}`).join(" | "))}</span>`
       : "";
+    const yrKeys = Object.keys(r.mixedVouchers?.byYear || {}).sort();
+    const mixedYearsHtml = yrKeys.length > 0
+      ? yrKeys.map(y => `<strong>${escapeHtml(y)}:</strong> <span class="tabular-nums">${r.mixedVouchers.byYear[y]}</span>`).join(" • ")
+      : "لا توجد";
+    const sampleTrace = r.mixedVouchers?.sampleTrace;
+    const sampleTraceHtml = sampleTrace
+      ? `<div style="margin-top:5px;padding:6px 8px;border-radius:6px;background:var(--bg-muted);border:1px solid var(--border-subtle);font-size:0.73rem;"><strong>تتبع سطري (${escapeHtml(sampleTrace.id)} — ${escapeHtml(sampleTrace.isoDate)}):</strong> ${escapeHtml(sampleTrace.destination)}<br>${sampleTrace.lines.map(l => `• ${escapeHtml(l.name)} [<span style="font-weight:800;">${escapeHtml(l.domainLabel)}</span> × <strong class="tabular-nums">${l.qty}</strong>]`).join("<br>")}</div>`
+      : "";
+    const g = r.mixedVouchers?.guards || {};
     body.innerHTML = [
       rowHtml(
         r.storage.status,
@@ -64575,8 +64991,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ),
       rowHtml(
         r.domains.status,
-        "4. التطابق الرياضي للمجالات الميزانياتية الأربعة",
-        `الأدوات المعلوماتية: <strong class="tabular-nums">${r.domains.counts.it_supplies}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.it_supplies}</strong>) | مواد الطبع: <strong class="tabular-nums">${r.domains.counts.copier_printing}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.copier_printing}</strong>) | الطباعة: <strong class="tabular-nums">${r.domains.counts.prints_media}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.prints_media}</strong>) | العتاد المعلوماتي: <strong class="tabular-nums">${r.domains.counts.it_hardware}</strong> مادة (رصيد <strong class="tabular-nums">${r.domains.stock.it_hardware}</strong>).<br>التطابق: المواد (<strong class="tabular-nums">${r.domains.sumItems} = ${r.domains.allItems}</strong>) والأرصدة (<strong class="tabular-nums">${r.domains.sumStock} = ${r.domains.allStock}</strong>).${unmappedNote}`
+        "4. التطابق الرياضي للمجالات الميزانياتية الأربعة (المواد + الأرصدة + الموزع)",
+        `الأدوات المعلوماتية: <strong class="tabular-nums">${r.domains.counts.it_supplies}</strong> مادة (رصيد ${r.domains.stock.it_supplies} • موزع ${r.domains.distributed.it_supplies}) | مواد الطبع: <strong class="tabular-nums">${r.domains.counts.copier_printing}</strong> (رصيد ${r.domains.stock.copier_printing} • موزع ${r.domains.distributed.copier_printing}) | الطباعة: <strong class="tabular-nums">${r.domains.counts.prints_media}</strong> (رصيد ${r.domains.stock.prints_media} • موزع ${r.domains.distributed.prints_media}) | العتاد: <strong class="tabular-nums">${r.domains.counts.it_hardware}</strong> (رصيد ${r.domains.stock.it_hardware} • موزع ${r.domains.distributed.it_hardware}).<br>التطابق: المواد (<strong class="tabular-nums">${r.domains.sumItems} = ${r.domains.allItems}</strong>) • الأرصدة (<strong class="tabular-nums">${r.domains.sumStock} = ${r.domains.allStock}</strong>) • الوحدات الموزعة (<strong class="tabular-nums">${r.domains.sumDistributed} = ${r.domains.allDistributed}</strong>).${unmappedNote}`
       ),
       rowHtml(
         r.stockAndDates.status,
@@ -64584,8 +65000,13 @@ document.addEventListener("DOMContentLoaded", () => {
         `مواد برصيد سالب (< 0): <strong class="tabular-nums">${r.stockAndDates.negativeStockCount}</strong> | إشهادات بتاريخ غير قياسي: <strong class="tabular-nums">${r.stockAndDates.invalidDateCount}</strong>.`
       ),
       rowHtml(
+        r.mixedVouchers.status,
+        "6. الإشهادات المشتركة والحراس الأربعة (v2027.4)",
+        `إجمالي الإشهادات المشتركة: <strong class="tabular-nums">${r.mixedVouchers.count}</strong> (${mixedYearsHtml}).<br>الحراس الأربعة (<strong class="tabular-nums">${r.mixedVouchers.guardsReadyCount}/4</strong>): المحاسبة السطرية (${g.guard1_lineAccounting ? "✓" : "✗"}) • الطباعة/Excel (${g.guard2_fullPrintExcel ? "✓" : "✗"}) • حارس التعديل (${g.guard3_editGuard ? "✓" : "✗"}) • حارس الحذف (${g.guard4_deleteGuard ? "✓" : "✗"}).${sampleTraceHtml}`
+      ),
+      rowHtml(
         r.schema2027.status,
-        "6. جاهزية مخطط 2027 وحالة المزامنة السحابية",
+        "7. جاهزية مخطط 2027 وحالة المزامنة السحابية",
         `المفاتيح الجاهزة: <strong class="tabular-nums">${r.schema2027.readyCount}/${r.schema2027.totalChecks}</strong> (السنوات المالية، خريطة المجالات، مسودات الصفقة 2027، الجرد الدوري، قوالب اللوائح الجماعية).<br>السنة النشطة: <strong>${escapeHtml(String(r.schema2027.activeFiscalYear))}</strong> | الحساب: <strong dir="ltr">${escapeHtml(r.schema2027.account)}</strong> | الحالة: <strong>${escapeHtml(r.schema2027.syncState)}</strong> (${escapeHtml(r.schema2027.lastSync)}).`
       )
     ].join("");
@@ -65459,13 +65880,16 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   window.renderPersonalizationSettingsPane = renderPersonalizationSettingsPane;
 
-  /* === SETTINGS BRIDGE LIVE COUNTS (PILLAR 3) === */
+  /* === SETTINGS CATALOG LIVE COUNTS === */
   const updateSettingsCatalogBridgeCounts = () => {
-    const el = document.getElementById("settings-catalog-bridge-counts");
-    if (!el) return;
     const activeItems = (state?.data?.items || []).filter(i => i && !i.isDeleted).length;
     const catsCount = (state?.data?.categories || []).length;
-    el.textContent = `${activeItems} مادة نشطة • ${catsCount} صنف معتمد`;
+    const el = document.getElementById("settings-catalog-bridge-counts");
+    if (el) el.textContent = `${activeItems} مادة نشطة • ${catsCount} صنف معتمد`;
+    const itemsDesc = document.getElementById("settings-sub-tab-items-desc");
+    if (itemsDesc) itemsDesc.textContent = `${activeItems} مادة مسجلة — الأرصدة والعتبات`;
+    const catsDesc = document.getElementById("settings-sub-tab-cats-desc");
+    if (catsDesc) catsDesc.textContent = `${catsCount} صنف معتمد — ربط المجالات الأربعة`;
   };
   window.updateSettingsCatalogBridgeCounts = updateSettingsCatalogBridgeCounts;
 
