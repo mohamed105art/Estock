@@ -5982,13 +5982,13 @@ flex-shrink: 0;
 0%, 100% { transform: scale(1); opacity: 1; }
 50% { transform: scale(1.35); opacity: 0.65; }
 }
-/* 2. توحيد تصميم الحاويات في جميع صفحات التطبيق (#0b1d30، الحدود الزجاجية، والمسافة الفاصلة 12px) */
+/* 2. توحيد تصميم الحاويات في جميع صفحات التطبيق باستخدام متغيرات المظهر (Light & Dark) */
 body.dark-mode .card,
 body.dark-mode .glass-box,
 body.dark-mode .glass-panel,
 body.dark-mode .calendar-widget {
-background: #0b1d30 !important;
-border: 1px solid rgba(255, 255, 255, 0.08) !important;
+background: var(--bg-card) !important;
+border: 1px solid var(--border-subtle) !important;
 margin-bottom: 12px !important;
 }
 .stats-grid,
@@ -6060,12 +6060,105 @@ transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease !
 transform: translateY(-50%) rotate(14deg) scale(1.30) !important;
 opacity: 0.32 !important;
 }
-/* شبكة عرض المؤشرات: لوحة القيادة (2×3 هاتف، 3×2 تابلت، 6×1 حاسوب) والتحليل الذكي (1 هاتف، 2×2 تابلت وحاسوب) */
+/* شبكة عرض المؤشرات: لوحة القيادة 4 بطاقات متكيفة (2×2 هاتف وتابلت، 4×1 حاسوب) مع تذييل بعرض 100% كامل */
+#dashboard-view .metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+#dashboard-view .metric-card.kpi-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 0 !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 14px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+#dashboard-view .metric-card.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary) !important;
+  box-shadow: var(--shadow-md);
+}
+#dashboard-view .metric-card.kpi-card .kpi-card-body {
+  padding: 13px 14px 10px !important;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#dashboard-view .metric-card.kpi-card .card-title {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.35;
+  display: block;
+}
+#dashboard-view .metric-card.kpi-card .card-value {
+  font-size: 1.55rem !important;
+  font-weight: 900 !important;
+  color: var(--text-main) !important;
+  line-height: 1.15 !important;
+  margin-top: 6px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dashboard-view .metric-card.kpi-card .kpi-sub-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.35;
+  min-height: 18px;
+}
+#dashboard-view .metric-card.kpi-card .kpi-card-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 7px 14px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  background: var(--bg-muted) !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.73rem !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  position: relative;
+  z-index: 2;
+}
+#dashboard-view .metric-card.kpi-card .kpi-card-footer svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0;
+}
+#dashboard-view .metric-card.kpi-card .kpi-card-footer span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 @media (max-width: 640px) {
   #dashboard-view .metrics-grid {
-    display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    gap: 8px !important;
+  }
+  #dashboard-view .metric-card.kpi-card .kpi-card-body {
+    padding: 11px 11px 8px !important;
+  }
+  #dashboard-view .metric-card.kpi-card .card-value {
+    font-size: 1.32rem !important;
+  }
+  #dashboard-view .metric-card.kpi-card .kpi-card-footer {
+    padding: 6px 10px !important;
+    font-size: 0.69rem !important;
   }
   #ai-insights-view .ai-kpi-grid {
     display: grid !important;
@@ -6075,8 +6168,7 @@ opacity: 0.32 !important;
 }
 @media (min-width: 641px) and (max-width: 1024px) {
   #dashboard-view .metrics-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
   }
   #ai-insights-view .ai-kpi-grid {
@@ -6087,8 +6179,7 @@ opacity: 0.32 !important;
 }
 @media (min-width: 1025px) {
   #dashboard-view .metrics-grid {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 12px !important;
   }
   #ai-insights-view .ai-kpi-grid {
@@ -6140,8 +6231,9 @@ border-radius: 6px !important;
 white-space: nowrap !important;
 overflow: hidden !important;
 text-overflow: ellipsis !important;
-background: #0b1d30 !important;
-border: 1px solid rgba(255, 255, 255, 0.08) !important;
+background: var(--bg-muted) !important;
+border: 1px solid var(--border-subtle) !important;
+color: var(--text-main) !important;
 border-radius: 8px !important;
 padding: 7px 12px !important;
 min-height: 36px !important;
@@ -6207,8 +6299,9 @@ display: none !important;
 }
 #item-consumption-chart-detail-bar {
 margin-top: 6px !important;
-background: #0b1d30 !important;
-border: 1px solid rgba(255, 255, 255, 0.08) !important;
+background: var(--bg-muted) !important;
+border: 1px solid var(--border-subtle) !important;
+color: var(--text-main) !important;
 scrollbar-width: none !important;
 -ms-overflow-style: none !important;
 overflow-x: hidden !important;
@@ -6293,12 +6386,12 @@ bottom: 20px;
 left: 50%;
 transform: translateX(-50%);
 z-index: 10050;
-background: #0b1d30;
-color: #f8fafc;
-border: 1.5px solid #38bdf8;
+background: var(--bg-card);
+color: var(--text-main);
+border: 1.5px solid var(--primary);
 border-radius: 12px;
 padding: 10px 18px;
-box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
 display: none;
 align-items: center;
 gap: 14px;
@@ -10587,8 +10680,31 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
     padding: 0 10px !important;
     gap: 6px !important;
   }
-  #app-header .header-start-box {
+  body:not(.hide-mobile-bottom-nav) #app-header .header-start-box {
     display: none !important;
+  }
+  body.hide-mobile-bottom-nav #mobile-bottom-nav {
+    display: none !important;
+  }
+  body.hide-mobile-bottom-nav .app-container {
+    padding-bottom: 20px !important;
+  }
+  body.hide-mobile-bottom-nav #app-header .header-start-box {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+  body.hide-mobile-bottom-nav #app-header .header-app-logo-badge,
+  body.hide-mobile-bottom-nav #app-header #page-breadcrumb {
+    display: none !important;
+  }
+  body.hide-mobile-bottom-nav #app-header #sidebar-toggle-btn {
+    display: inline-flex !important;
+  }
+  body.hide-mobile-bottom-nav #app-header .header-end-box {
+    flex: 1 1 auto !important;
+    width: auto !important;
   }
   #app-header .header-end-box {
     width: 100% !important;
@@ -10608,6 +10724,312 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
   }
   #app-header #page-breadcrumb-current {
     font-size: 0.92rem !important;
+  }
+}
+
+/* === BATCH B: UNIFIED INSIGHTS CARD, QUICK ALERTS STRIP, COMPACT DENSITY & PERSONALIZATION === */
+.dashboard-legacy-hidden {
+  display: none !important;
+}
+.dashboard-quick-alerts-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 13px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+.dashboard-quick-alerts-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dashboard-quick-alert-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.dashboard-quick-alert-chip:hover {
+  border-color: var(--primary);
+}
+.dashboard-quick-alert-chip.is-danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+}
+body.dark-mode .dashboard-quick-alert-chip.is-danger {
+  color: #f87171;
+}
+.dashboard-quick-alert-chip.is-warning {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.1);
+  color: #b45309;
+}
+body.dark-mode .dashboard-quick-alert-chip.is-warning {
+  color: #fbbf24;
+}
+.dashboard-quick-alert-chip.is-success {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+  color: #047857;
+}
+body.dark-mode .dashboard-quick-alert-chip.is-success {
+  color: #34d399;
+}
+.unified-insights-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.unified-insights-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.unified-insights-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.unified-insights-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.insights-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  max-width: 100%;
+}
+.insights-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.insights-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+.insights-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.insight-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+.insight-bar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.insight-bar-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.insight-bar-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.insight-bar-metric {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.insight-bar-pct {
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.insight-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+.insight-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+.unified-insights-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.unified-insights-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 7px;
+}
+.unified-insights-link-btn:hover {
+  background: var(--primary-soft);
+}
+/* Personalization UI Controls */
+.personalization-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.personalization-card {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.personalization-card-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+.pref-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.pref-toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.pref-toggle-desc {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+/* Compact Display Density Mode */
+body.density-compact .card,
+body.density-compact .unified-insights-card,
+body.density-compact .operations-box {
+  padding: 10px 12px !important;
+}
+body.density-compact #dashboard-view .metric-card.kpi-card .kpi-card-body {
+  padding: 9px 11px 7px !important;
+}
+body.density-compact #dashboard-view .metric-card.kpi-card .card-value {
+  font-size: 1.3rem !important;
+  margin-top: 3px !important;
+}
+body.density-compact .data-table th,
+body.density-compact .data-table td {
+  padding: 6px 8px !important;
+  font-size: 0.78rem !important;
+}
+body.density-compact .insight-bar-row {
+  padding: 5px 8px;
+}
+@media (max-width: 640px) {
+  .unified-insights-card {
+    padding: 12px;
+  }
+  .insights-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .insights-tab-btn {
+    text-align: center;
+    padding: 6px 6px;
+    font-size: 0.74rem;
   }
 }
 
@@ -11804,9 +12226,14 @@ textarea:focus-visible,
 /* === BATCH 2B: TREASURY TENDER PACK 2027 (RESPONSIVE 375px + A4 PRINT ISOLATION) === */
 .tender-domain-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 12px;
+}
+@media (max-width: 1024px) {
+  .tender-domain-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .tender-domain-card {
   display: flex;
@@ -12365,66 +12792,76 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </button>
 </div>
 </div>
-<div class="metrics-grid">
-<div class="metric-card kpi-card card-1" onclick="switchTab('history-view')" title="النقر للانتقال إلى سجل العمليات والأرشيف">
-<svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+<div class="metrics-grid" id="dashboard-kpi-grid">
+<div class="metric-card kpi-card card-1" id="kpi-slot-1" onclick="switchTab('history-view')" title="النقر لعرض التفاصيل">
+<svg class="card-icon kpi-bg-icon" id="kpi-slot-1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title">التسليمات المكتملة</span></div>
-<div class="card-value tabular-nums" id="kpi-total-vouchers">0</div>
-<div class="trend-badge" id="kpi-trend-vouchers"><span>—</span></div>
-<strong id="kpi-total-distributed" style="display: none;">0</strong>
+<div class="card-header"><span class="card-title" id="kpi-slot-1-title">إجمالي الإشهادات</span></div>
+<div class="card-value tabular-nums" id="kpi-slot-1-value">0</div>
+<div class="kpi-sub-meta tabular-nums" id="kpi-slot-1-meta">—</div>
 </div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>إشهاد تسليم معتمد</span></div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span id="kpi-slot-1-footer">إشهاد تسليم معتمد</span></div>
 </div>
-<div class="metric-card kpi-card card-2" onclick="switchTab('orders-view')" title="النقر للانتقال إلى صفحة الطلبات">
-<svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg>
+<div class="metric-card kpi-card card-2" id="kpi-slot-2" onclick="switchTab('history-view')" title="النقر لعرض التفاصيل">
+<svg class="card-icon kpi-bg-icon" id="kpi-slot-2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title">الطلبات قيد المعالجة</span></div>
-<div class="card-value tabular-nums" id="kpi-pending-orders-dash">0</div>
-<div class="trend-badge" id="kpi-trend-orders"><span>—</span></div>
+<div class="card-header"><span class="card-title" id="kpi-slot-2-title">إجمالي الوحدات المسلّمة</span></div>
+<div class="card-value tabular-nums" id="kpi-slot-2-value">0</div>
+<div class="kpi-sub-meta tabular-nums" id="kpi-slot-2-meta">—</div>
 </div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>طلبية مفتوحة</span></div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span id="kpi-slot-2-footer">وحدة مسلّمة</span></div>
 </div>
-<div class="metric-card kpi-card card-3" onclick="rotateConsumptionMetric(event)" title="انقر للتبديل بين: متوسط سنوي | متوسط شهري | مقارنة سنوية">
-<svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+<div class="metric-card kpi-card card-4" id="kpi-slot-3" onclick="openInventoryFilteredByStatus('critical')" title="النقر لعرض حالة المخزون">
+<svg class="card-icon kpi-bg-icon" id="kpi-slot-3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-consumption-title">معدل الاستهلاك</span></div>
-<div class="card-value tabular-nums" id="kpi-consumption-rate">0</div>
-<div class="trend-badge" id="kpi-trend-consumption"><span>—</span></div>
-<span id="consumption-period-label" style="display: none;">متوسط سنوي</span>
+<div class="card-header"><span class="card-title" id="kpi-slot-3-title">حالة المخزون</span></div>
+<div class="card-value tabular-nums" id="kpi-slot-3-value">0</div>
+<div class="kpi-sub-meta tabular-nums" id="kpi-slot-3-meta">—</div>
 </div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span id="kpi-consumption-sub">قطعة / سنة</span></div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span id="kpi-slot-3-footer">متابعة المخزون</span></div>
 </div>
-<div class="metric-card kpi-card card-4" onclick="openInventoryFilteredByStatus('critical')" title="انقر لعرض لائحة المواد الحرجة في الجرد">
-<svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12.5"></line><circle cx="12" cy="16.2" r="0.9" fill="currentColor"></circle></svg>
+<div class="metric-card kpi-card card-6" id="kpi-slot-4" onclick="switchTab('devices-park-view')" title="النقر لعرض التفاصيل">
+<svg class="card-icon kpi-bg-icon" id="kpi-slot-4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title">المواد الحرجة أو النافدة</span></div>
-<div class="card-value tabular-nums" id="kpi-low-stock">0</div>
-<div class="trend-badge" id="kpi-trend-lowstock"><span>—</span></div>
+<div class="card-header"><span class="card-title" id="kpi-slot-4-title">الجهات المستفيدة والحظيرة</span></div>
+<div class="card-value tabular-nums" id="kpi-slot-4-value">0</div>
+<div class="kpi-sub-meta tabular-nums" id="kpi-slot-4-meta">—</div>
 </div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span id="kpi-low-stock-sub">بلغت الحد الأدنى</span></div>
-</div>
-<div class="metric-card kpi-card card-5" onclick="openInventoryFilteredByStatus('good')" title="انقر لعرض لائحة المواد المتوفرة بوفرة في الجرد">
-<svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-<div class="kpi-card-body">
-<div class="card-header"><span class="card-title">المواد المتوفرة فعلياً</span></div>
-<div class="card-value tabular-nums" id="kpi-total-stock">0</div>
-<div class="trend-badge" id="kpi-trend-stock"><span>—</span></div>
-</div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span id="kpi-total-stock-sub">مادة بوفرة</span></div>
-</div>
-<div class="metric-card kpi-card card-6" onclick="rotateEntitiesMetric(event)" title="انقر للتبديل بين: عدد الجهات المستفيدة | عدد الأصناف المعتمدة">
-<svg class="card-icon kpi-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line><line x1="9" y1="18" x2="15" y2="18"></line><line x1="8" y1="6" x2="10" y2="6"></line><line x1="14" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line></svg>
-<div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-entities-title">عدد الجهات المستفيدة</span></div>
-<div class="card-value tabular-nums" id="kpi-total-destinations">0</div>
-<div class="trend-badge" id="kpi-trend-destinations"><span>—</span></div>
-<strong id="kpi-total-categories" class="tabular-nums" style="display: none;">0</strong>
-</div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"></rect><rect x="3" y="17" width="6" height="4" rx="1"></rect><rect x="15" y="17" width="6" height="4" rx="1"></rect><path d="M12 7v5"></path><path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path></svg><span id="kpi-entities-sub">الأصناف: 0 | المواد: 0</span></div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"></rect><rect x="3" y="17" width="6" height="4" rx="1"></rect><rect x="15" y="17" width="6" height="4" rx="1"></rect><path d="M12 7v5"></path></svg><span id="kpi-slot-4-footer">التفاصيل والجهات</span></div>
 </div>
 </div>
-<div class="stats-grid">
+<div style="display:none;" aria-hidden="true">
+<span id="kpi-total-vouchers">0</span><span id="kpi-trend-vouchers"></span><strong id="kpi-total-distributed">0</strong>
+<span id="kpi-pending-orders-dash">0</span><span id="kpi-trend-orders"></span>
+<span id="kpi-consumption-title"></span><span id="kpi-consumption-rate">0</span><span id="kpi-trend-consumption"></span><span id="consumption-period-label"></span><span id="kpi-consumption-sub"></span>
+<span id="kpi-low-stock">0</span><span id="kpi-trend-lowstock"></span><span id="kpi-low-stock-sub"></span>
+<span id="kpi-total-stock">0</span><span id="kpi-trend-stock"></span><span id="kpi-total-stock-sub"></span>
+<span id="kpi-entities-title"></span><span id="kpi-total-destinations">0</span><span id="kpi-trend-destinations"></span><strong id="kpi-total-categories">0</strong><span id="kpi-entities-sub"></span>
+</div>
+<div id="dashboard-quick-alerts-strip" class="dashboard-quick-alerts-strip" style="display:none;"></div>
+<section id="dashboard-unified-insights-card" class="unified-insights-card" aria-label="التحليل التوزيعي الموحّد">
+<div class="unified-insights-head">
+<div>
+<h3 class="unified-insights-title" id="unified-insights-heading">التحليل التوزيعي الموحّد</h3>
+<div class="unified-insights-sub" id="unified-insights-subheading">أعلى 6 نتائج حسب المجال والفترة الزمنية المختارة</div>
+</div>
+<div class="insights-tabs" role="tablist" aria-label="أبعاد التحليل">
+<button type="button" class="insights-tab-btn active" data-insight-tab="destinations" onclick="setUnifiedInsightsTab('destinations')">أعلى الجهات</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="items" onclick="setUnifiedInsightsTab('items')">أعلى المواد</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="recipients" onclick="setUnifiedInsightsTab('recipients')">المستفيدون</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="categories_procurement" onclick="setUnifiedInsightsTab('categories_procurement')">الأصناف والتموين</button>
+</div>
+</div>
+<div id="unified-insights-body" class="insights-bars-list"></div>
+<div class="unified-insights-footer">
+<span id="unified-insights-summary" class="tabular-nums">—</span>
+<button type="button" class="unified-insights-link-btn" onclick="switchTab('ai-insights-view')">
+<span>التحليل المفصّل</span>
+<span aria-hidden="true">←</span>
+</button>
+</div>
+</section>
+<div class="stats-grid dashboard-legacy-hidden">
 <div class="glass-box" id="box-chart-dest">
 <div class="box-header">
 <div class="control-btns">
@@ -12486,7 +12923,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 </div>
 </div>
-<div class="glass-box" id="box-item-consumption-analytics" style="margin-bottom: 12px; width: 100%; box-sizing: border-box;">
+<div class="glass-box dashboard-legacy-hidden" id="box-item-consumption-analytics" style="margin-bottom: 12px; width: 100%; box-sizing: border-box;">
 <div class="box-header" style="display: flex; align-items: center; justify-content: space-between; border-bottom: none; padding-bottom: 0; margin-bottom: 0; gap: 10px;">
 <div class="box-title-wrapper" style="display: flex; align-items: center;">
 <h2 class="box-title" id="item-consumption-box-heading" style="margin: 0; font-size: 1.05rem; font-weight: 800;">تحليل استهلاك المواد</h2>
@@ -12504,7 +12941,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div id="item-consumption-chart-container" style="display: flex; align-items: flex-end; justify-content: space-evenly; gap: 12px; min-height: 240px; width: max-content; min-width: 100%; padding-bottom: 4px;">
 </div>
 </div>
-<div id="item-consumption-chart-detail-bar" style="margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: #0b1d30; border: 1px solid rgba(255,255,255,0.08); min-height: 38px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 0.82rem; width: 100%; box-sizing: border-box;">
+<div id="item-consumption-chart-detail-bar" style="margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: var(--bg-muted); border: 1px solid var(--border-subtle); min-height: 38px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 0.82rem; width: 100%; box-sizing: border-box;">
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--text-main); width: 100%;" id="item-chart-detail-content">
 </div>
 </div>
@@ -12578,7 +13015,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 </div>
 </div>
-<div class="dashboard-dual-ops-grid">
+<div class="dashboard-dual-ops-grid" id="dashboard-recent-ops-grid">
 <div class="operations-box">
 <div class="op-header">
 <div class="box-title-wrapper">
@@ -13012,6 +13449,14 @@ title="مسح البحث">&times;</button>
 <div class="form-group">
 <label class="form-label">مراجع الطلب / رقم المراسلة</label>
 <input type="text" id="voucher-order-ref" class="form-control" placeholder="مثال: إرسالية رقم 42 بتاريخ 15/09/2026" />
+</div>
+<div class="form-group">
+<label class="form-label" for="voucher-procurement-mode">مسطرة التموين (اختياري)</label>
+<select id="voucher-procurement-mode" class="form-control">
+<option value="">تلقائي حسب المجال (سند طلب للطباعة)</option>
+<option value="tender">صفقة (Marché)</option>
+<option value="purchase_order">سند طلب (Bon de commande)</option>
+</select>
 </div>
 </div>
 </div>
@@ -13585,6 +14030,14 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <option value="">كافة مستويات التوفر</option>
 <option value="critical">مستوى حرج</option>
 <option value="good">مستوى متوفر</option>
+</select>
+</div>
+<div class="form-group" style="margin-bottom: 0;">
+<label class="form-label" for="inventory-procurement-filter" style="font-size: 0.78rem; margin-bottom: 4px;">مسطرة التموين</label>
+<select id="inventory-procurement-filter" class="form-control" onchange="renderInventoryTable()">
+<option value="">كافة مساطر التموين</option>
+<option value="tender">صفقة (Marché)</option>
+<option value="purchase_order">سند طلب (Bon de commande)</option>
 </select>
 </div>
 <div class="form-group" style="margin-bottom: 0;">
@@ -14279,6 +14732,15 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">إدارة الكبسولات السريعة المعتمدة</div>
 </div>
 </button>
+<button type="button" class="settings-nav-card" id="settings-sub-tab-personalization" onclick="switchSettingsSubTab('personalization')">
+<span class="settings-nav-icon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+</span>
+<div class="settings-nav-info">
+<div class="settings-nav-title">8. تخصيص الواجهة ولوحة القيادة</div>
+<div class="settings-nav-desc">البطاقات، كثافة العرض، المجال الافتراضي والتنبيهات</div>
+</div>
+</button>
 </div>
 <div class="settings-content-area">
 <div id="settings-pane-dests" class="settings-pane">
@@ -14774,6 +15236,18 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 ضبط المصنع
 </button>
 </div>
+</div>
+</div>
+<div id="settings-pane-personalization" class="settings-pane" style="display: none;">
+<div class="card" style="margin-bottom: 0;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+<div>
+<h3 class="card-title">تخصيص الواجهة ولوحة القيادة</h3>
+<div class="card-subtitle">تحكم مرن في بطاقات القيادة، كثافة العرض، المجال الافتراضي، شريط الهاتف السريع، وهدوء التنبيهات (يُحفظ تلقائياً في ملفك الشخصي).</div>
+</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="if(typeof resetUiPersonalizationPrefs==='function') resetUiPersonalizationPrefs();">استعادة الإعدادات الافتراضية</button>
+</div>
+<div id="settings-personalization-body"></div>
 </div>
 </div>
 <div id="settings-pane-shortcuts" class="settings-pane" style="display: none;">
@@ -16892,6 +17366,30 @@ header: '',
 footer: ''
 };
 }
+const defaultUiPrefs = {
+showKpis: true,
+showInsights: true,
+showQuickAlerts: true,
+showRecentOps: true,
+density: 'comfortable',
+defaultDomain: 'all',
+showMobileBottomNav: true,
+backupReminderDays: 7,
+muteInactiveLowStock: false,
+groupSimilarNotifications: true,
+updatedAt: ''
+};
+profObj.uiPrefs = Object.assign({}, defaultUiPrefs, (profObj.uiPrefs && typeof profObj.uiPrefs === 'object') ? profObj.uiPrefs : {});
+profObj.uiPrefs.density = profObj.uiPrefs.density === 'compact' ? 'compact' : 'comfortable';
+if (!['all', 'it_supplies', 'copier_printing', 'prints_media', 'it_hardware'].includes(profObj.uiPrefs.defaultDomain)) {
+profObj.uiPrefs.defaultDomain = 'all';
+}
+profObj.uiPrefs.backupReminderDays = Math.max(1, Math.min(90, parseInt(profObj.uiPrefs.backupReminderDays, 10) || 7));
+(dataObj.items || []).forEach(it => {
+if (!it) return;
+if (it.procurementMode === 'صفقة') it.procurementMode = 'tender';
+else if (it.procurementMode === 'سند طلب') it.procurementMode = 'purchase_order';
+});
 return { data: dataObj, profile: profObj };
 }
 function updateSidebarUserHeaderUI() {
@@ -18838,6 +19336,7 @@ let _tenderPackState = {
   domainId: 'it_supplies',
   targetYear: '2027',
   safetyMargin: 15,
+  procurementFilter: 'all', // 'all' | 'tender' | 'purchase_order'
   excludeZeroOrStopped: true,
   docMode: 'cps', // 'cps' | 'memo'
   orientation: 'portrait', // 'portrait' | 'landscape'
@@ -18906,12 +19405,25 @@ function computeTenderPackRowsForDomain(domainId, customOpts = null) {
   const targetYear = String(opts.targetYear || '2027');
   const margin = Math.max(0, Number(opts.safetyMargin) || 0);
   const excludeZero = Boolean(opts.excludeZeroOrStopped);
+  const procFilter = String(opts.procurementFilter || 'all');
   const search = String(opts.search || '').trim().toLowerCase();
   const consMap = _buildItemConsumptionMapByYear();
+  const normProc = (val, domId) => {
+    if (typeof window.normalizeProcurementMode === 'function') return window.normalizeProcurementMode(val, domId);
+    const v = String(val || '').trim();
+    if (v === 'tender' || v === 'صفقة') return 'tender';
+    if (v === 'purchase_order' || v === 'سند طلب') return 'purchase_order';
+    return domId === 'prints_media' ? 'purchase_order' : '';
+  };
   const items = (state?.data?.items || []).filter(it => {
     if (!it || it.isDeleted) return false;
     const dom = typeof resolveItemDomain === 'function' ? resolveItemDomain(it) : 'it_supplies';
-    return dom === cfg.id;
+    if (dom !== cfg.id) return false;
+    if (procFilter !== 'all') {
+      const pMode = normProc(it.procurementMode, dom);
+      if (pMode !== procFilter) return false;
+    }
+    return true;
   });
 
   const allRows = items.map(it => {
@@ -18929,6 +19441,8 @@ function computeTenderPackRowsForDomain(domainId, customOpts = null) {
     const openInfo = typeof getOpeningBalanceForItem === 'function' ? getOpeningBalanceForItem(id, targetYear) : null;
     const openingStock = openInfo ? openInfo.stock : null;
     const isStopped = typeof isItemDisabledOrObsolete === 'function' ? isItemDisabledOrObsolete(it) : false;
+    const procurementMode = normProc(it.procurementMode, cfg.id);
+    const procurementLabel = procurementMode === 'tender' ? 'صفقة' : (procurementMode === 'purchase_order' ? 'سند طلب' : 'مرن (صفقة / سند طلب)');
 
     let autoQty = 0;
     let defaultReason = '';
@@ -18939,6 +19453,13 @@ function computeTenderPackRowsForDomain(domainId, customOpts = null) {
       defaultReason = refBase > 0
         ? `تقدير حسب احتياجات المطبوعات (${refBase} + ${margin}% أمان - ${currentStock} رصيد)`
         : 'مادة مطبوعات/لافتات (يمكن تعديل الكمية يدوياً حسب برنامج الأنشطة)';
+    } else if (cfg.id === 'it_hardware') {
+      const refBase = c26 > 0 ? c26 : Math.ceil(annualAvg);
+      const grossNeed = Math.ceil(refBase * (1 + margin / 100));
+      autoQty = isStopped ? 0 : Math.max(0, grossNeed - currentStock);
+      defaultReason = refBase > 0
+        ? `تقدير اقتناء عتاد (${refBase} + ${margin}% أمان - ${currentStock} جاهز)`
+        : 'عتاد معلوماتي (يمكن تحديد الكمية يدوياً حسب خصاص المحاكم والمديرية)';
     } else {
       const grossNeed = Math.ceil(annualAvg * (1 + margin / 100));
       autoQty = isStopped ? 0 : Math.max(0, grossNeed - currentStock);
@@ -18955,7 +19476,7 @@ function computeTenderPackRowsForDomain(domainId, customOpts = null) {
     const qty = (ov && ov.qty !== undefined && ov.qty !== null && ov.qty !== '')
       ? Math.max(0, parseInt(ov.qty, 10) || 0)
       : autoQty;
-    const defaultEnabled = !isStopped && (cfg.id === 'prints_media' ? (qty > 0 || !excludeZero) : qty > 0);
+    const defaultEnabled = !isStopped && ((cfg.id === 'prints_media' || cfg.id === 'it_hardware') ? (qty > 0 || !excludeZero) : qty > 0);
     const enabled = (ov && typeof ov.enabled === 'boolean') ? ov.enabled : defaultEnabled;
     const note = (ov && typeof ov.note === 'string') ? ov.note : defaultReason;
     const unit = (ov && typeof ov.unit === 'string' && ov.unit.trim()) ? ov.unit.trim() : cfg.defaultUnit;
@@ -18967,6 +19488,8 @@ function computeTenderPackRowsForDomain(domainId, customOpts = null) {
       name: String(it.name || ''),
       specText,
       category: String(it.category || ''),
+      procurementMode,
+      procurementLabel,
       unit,
       c24,
       c25,
@@ -19156,7 +19679,12 @@ function renderTreasuryTenderPackBody() {
 
     ${isPrints ? `
       <div style="margin-bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.32);font-size:0.78rem;color:var(--text-main);line-height:1.55;">
-        <strong>تكييف مجال المطبوعات واللافتات والكتب:</strong> تظهر تلقائياً مواصفات (النوع، المقاس/الأبعاد، الطبعة/المناسبة) ضمن بيان المادة، ويمكنك تعديل الكميات المطلوبة يدوياً حسب برنامج الأنشطة دون التقيد بمعدل نفاد الطونير.
+        <strong>تكييف مجال الطباعة (المطبوعات واللافتات والكتب):</strong> المسطرة الافتراضية هي <strong>سند طلب (Bon de commande)</strong>، وتظهر تلقائياً مواصفات (النوع، المقاس، الطبعة) ضمن بيان المادة دون التقيد بمعدل نفاد الطونير.
+      </div>
+    ` : ''}
+    ${cfg.id === 'it_hardware' ? `
+      <div style="margin-bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);font-size:0.78rem;color:var(--text-main);line-height:1.55;">
+        <strong>تكييف مجال العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات):</strong> يدعم هذا المجال مسطرتي <strong>الصفقة</strong> و<strong>سند الطلب</strong> مع ربط اختياري بحظيرة الأجهزة وأرقام الجرد والسيريال (S/N).
       </div>
     ` : ''}
 
@@ -19167,6 +19695,14 @@ function renderTreasuryTenderPackBody() {
           <option value="2027" ${_tenderPackState.targetYear === '2027' ? 'selected' : ''}>2027 (السنة المقبلة)</option>
           <option value="2028" ${_tenderPackState.targetYear === '2028' ? 'selected' : ''}>2028</option>
           <option value="2026" ${_tenderPackState.targetYear === '2026' ? 'selected' : ''}>2026</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" style="font-size:0.74rem;margin-bottom:4px;">مسطرة التموين</label>
+        <select class="form-control" style="height:36px;font-size:0.8rem;" onchange="_tenderPackState.procurementFilter=this.value; renderTreasuryTenderPackBody();">
+          <option value="all" ${_tenderPackState.procurementFilter === 'all' ? 'selected' : ''}>الكل (صفقة + سند طلب)</option>
+          <option value="tender" ${_tenderPackState.procurementFilter === 'tender' ? 'selected' : ''}>صفقة (Marché) فقط</option>
+          <option value="purchase_order" ${_tenderPackState.procurementFilter === 'purchase_order' ? 'selected' : ''}>سند طلب (Bon de commande) فقط</option>
         </select>
       </div>
       <div class="form-group" style="margin-bottom:0;">
@@ -19233,7 +19769,7 @@ function renderTreasuryTenderPackBody() {
         <tbody>
           ${computed.visibleRows.length === 0 ? `
             <tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">
-              لا توجد مواد معروضة حالياً (قم بإلغاء خيار «استبعاد المواد 0 / الموقوفة» لإظهار جميع مواد المجال وإدخال الكميات يدوياً).
+              لا توجد مواد معروضة حالياً (قم بإلغاء خيار «استبعاد المواد 0 / الموقوفة» أو تغيير مرشح مسطرة التموين لإظهار جميع مواد المجال).
             </td></tr>
           ` : computed.visibleRows.map((r, idx) => `
             <tr style="${!r.enabled ? 'opacity:0.55;' : ''}">
@@ -19242,8 +19778,12 @@ function renderTreasuryTenderPackBody() {
               </td>
               <td style="text-align:center;" class="tabular-nums">${idx + 1}</td>
               <td>
-                <div style="font-weight:800;font-size:0.81rem;line-height:1.45;">${escapeHtml(r.specText)}</div>
-                <div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(r.category)}${r.isStopped ? ' • <span style="color:#ef4444;font-weight:800;">موقوفة</span>' : ''}</div>
+                <div style="font-weight:800;font-size:0.81rem;line-height:1.45;"><bdi dir="auto">${escapeHtml(r.specText)}</bdi></div>
+                <div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span>${escapeHtml(r.category)}</span>
+                  ${r.procurementMode ? `<span class="badge ${r.procurementMode === 'tender' ? 'badge-primary' : 'badge-subtle'}" style="font-size:0.64rem;padding:1px 6px;">${escapeHtml(r.procurementLabel)}</span>` : ''}
+                  ${r.isStopped ? '<span style="color:#ef4444;font-weight:800;">موقوفة</span>' : ''}
+                </div>
               </td>
               <td style="text-align:center;white-space:nowrap;font-size:0.75rem;" class="tabular-nums">${r.c24} | ${r.c25} | ${r.c26}</td>
               <td style="text-align:center;" class="tabular-nums">${r.annualAvg}</td>
@@ -19273,7 +19813,7 @@ function renderTreasuryTenderPackBody() {
         تصدير Excel (.xlsx) للمجال
       </button>
       <button type="button" class="btn btn-outline btn-sm" onclick="exportAllThreeTenderPacksXlsx()">
-        تصدير الملفات الثلاثة المفصولة (.xlsx)
+        تصدير الملفات الأربعة المفصولة (.xlsx)
       </button>
     </div>
     <button type="button" class="btn btn-secondary btn-sm" onclick="closeTreasuryTenderPackModal()">إغلاق</button>
@@ -19319,11 +19859,14 @@ async function exportTreasuryTenderPackXlsx(domainId) {
   const sumAuto = rows.reduce((s, r) => s + r.autoQty, 0);
   const sumQty = rows.reduce((s, r) => s + r.qty, 0);
 
+  const procSuffix = _tenderPackState.procurementFilter === 'tender'
+    ? ' — مسطرة التموين: صفقة (Marché)'
+    : (_tenderPackState.procurementFilter === 'purchase_order' ? ' — مسطرة التموين: سند طلب (Bon de commande)' : '');
   const sheets = [
     {
       name: 'جدول الحاجيات للخزينة',
       title: `المملكة المغربية — وزارة العدل — المديرية الإقليمية للعدل بسطات`,
-      subtitle: `جدول الحاجيات التقديرية للخزينة (CPS) — ${cfg.title} — برسم السنة المالية ${yr}`,
+      subtitle: `جدول الحاجيات التقديرية للخزينة (CPS) — ${cfg.title} — برسم السنة المالية ${yr}${procSuffix}`,
       headers: ['ر.ت', 'تعيين المادة والمواصفات التقنية', 'الوحدة', 'الكمية التقديرية', 'ملاحظات تقنية'],
       rows: sheet1Rows,
       footerRow: ['الإجمالي', `${rows.length} مادة`, '', sumQty, 'صفقة مستقلة ومفصولة ميزانياتياً']
@@ -19331,7 +19874,7 @@ async function exportTreasuryTenderPackXlsx(domainId) {
     {
       name: 'المذكرة التبريرية الداخلية',
       title: `المذكرة التبريرية الإحصائية — ${cfg.title} (${yr})`,
-      subtitle: `هامش الأمان المعتمد: +${margin}% | المعادلة: الكمية المقترحة = سقف(المتوسط السنوي × (1 + ${margin}%)) − الرصيد الحالي`,
+      subtitle: `هامش الأمان المعتمد: +${margin}%${procSuffix} | المعادلة: الكمية المقترحة = سقف(المتوسط السنوي × (1 + ${margin}%)) − الرصيد الحالي`,
       headers: ['ر.ت', 'بيان المادة والمواصفات', 'الصنف', 'استهلاك 2024', 'استهلاك 2025', 'استهلاك 2026', 'المتوسط السنوي', 'الرصيد الحالي', 'الرصيد الافتتاحي', 'الكمية الآلية', 'الكمية المعتمدة', 'المبرر الإحصائي / الملاحظات'],
       rows: sheet2Rows,
       footerRow: ['الإجمالي', `${rows.length} مادة`, '', sumC24, sumC25, sumC26, '', sumStock, '', sumAuto, sumQty, 'تقرير إشراف داخلي — DPJ Settat']
@@ -20640,9 +21183,11 @@ state.pendingConvertedOrderId = null;
 const vNum = document.getElementById('voucher-num-input');
 const vDate = document.getElementById('voucher-date-input');
 const vDest = document.getElementById('voucher-dest-select');
+const vProc = document.getElementById('voucher-procurement-mode');
 if (vNum) vNum.value = generateNextVoucherNumber();
 if (vDate) vDate.value = new Date().toISOString().split('T')[0];
 if (vDest) vDest.value = '';
+if (vProc) vProc.value = '';
 onDestinationChanged();
 renderCartTable();
 }
@@ -21839,6 +22384,7 @@ let active = 0;
 if ((document.getElementById('inventory-cat-filter')?.value || '') !== '') active++;
 if ((document.getElementById('inventory-device-filter')?.value || '') !== '') active++;
 if ((document.getElementById('inventory-status-filter')?.value || '') !== '') active++;
+if ((document.getElementById('inventory-procurement-filter')?.value || '') !== '') active++;
 const lim = document.getElementById('inventory-limit-filter')?.value || 'all';
 if (lim !== 'all') active++;
 badge.textContent = String(active);
@@ -22686,7 +23232,7 @@ return;
 }
 }
 _activeSettingsSubTab = tab || 'dests';
-['dests', 'about', 'backup', 'profile', 'notes', 'branding', 'shortcuts'].forEach(t => {
+['dests', 'about', 'backup', 'profile', 'notes', 'branding', 'shortcuts', 'personalization'].forEach(t => {
 const pane = document.getElementById(`settings-pane-${t}`);
 const btn = document.getElementById(`settings-sub-tab-${t}`);
 if (pane) pane.style.display = t === _activeSettingsSubTab ? 'block' : 'none';
@@ -22703,6 +23249,9 @@ renderSettingsAbbreviationsTable();
 }
 else if (_activeSettingsSubTab === 'profile') populateUserProfileSettings();
 else if (_activeSettingsSubTab === 'notes') renderSettingsQuickNotesTable();
+else if (_activeSettingsSubTab === 'personalization') {
+if (typeof renderPersonalizationSettingsPane === 'function') renderPersonalizationSettingsPane();
+}
 else if (_activeSettingsSubTab === 'shortcuts') {
 renderItemShortcutsSettings();
 renderEntityAndRecipientShortcutsSettings();
@@ -24918,10 +25467,12 @@ if (hScope) hScope.value = 'all';
 const invSearch = document.getElementById('inventory-search-input');
 const invCat = document.getElementById('inventory-cat-filter');
 const invStatus = document.getElementById('inventory-status-filter');
+const invProc = document.getElementById('inventory-procurement-filter');
 const invLimit = document.getElementById('inventory-limit-filter');
 if (invSearch) invSearch.value = '';
 if (invCat) invCat.value = '';
 if (invStatus) invStatus.value = '';
+if (invProc) invProc.value = '';
 if (invLimit) invLimit.value = 'all';
 const ordSearch = document.getElementById('orders-search-input');
 const ordDest = document.getElementById('orders-dest-filter');
@@ -25161,8 +25712,25 @@ renderNotificationsView();
 function scanLowStockNotifications(showFeedback = false) {
 ensureTrashAndNotificationsArrays();
 const critThresh = safeNum(state.profile?.invThresholds?.critical, 10, false);
-const activeItems = (state.data.items || []).filter(it => it && !it.isDeleted);
-const lowItems = activeItems.filter(it => getItemAvailabilityLevel(it) === 'critical');
+const muteInactive = Boolean(state.profile?.uiPrefs?.muteInactiveLowStock);
+let activeItemIdSet = null;
+if (muteInactive) {
+activeItemIdSet = new Set();
+const cutoffMs = Date.now() - (180 * 24 * 60 * 60 * 1000);
+(state.data.transactions || []).forEach(tx => {
+if (!tx || tx.isDeleted) return;
+const ts = tx.isoDate ? new Date(tx.isoDate).getTime() : 0;
+if (!ts || ts >= cutoffMs) {
+(tx.items || []).forEach(li => { if (li && li.id) activeItemIdSet.add(li.id); });
+}
+});
+}
+const activeItems = (state.data.items || []).filter(it => it && !it.isDeleted && !(typeof isItemDisabledOrObsolete === 'function' && isItemDisabledOrObsolete(it)));
+const lowItems = activeItems.filter(it => {
+if (getItemAvailabilityLevel(it) !== 'critical') return false;
+if (muteInactive && activeItemIdSet && !activeItemIdSet.has(it.id)) return false;
+return true;
+});
 state.data.notifications = state.data.notifications.filter(n => n.category !== 'low_stock_auto');
 function getDismissedNotificationIds() {
 try {
@@ -26807,7 +27375,8 @@ const activeVouchersCount = (state.data.transactions || []).filter(t => t && !t.
 const activeOrdersCount = (state.data.orders || []).filter(o => o && !o.isDeleted).length;
 const opsCount = activeVouchersCount + activeOrdersCount;
 const pendingOpsSinceBackup = parseInt(auditMeta.opsSinceLastBackup, 10) || 0;
-const needsBackupWarning = (!auditMeta.lastBackupIso && pendingOpsSinceBackup >= 5) || (daysSinceBackup !== null && daysSinceBackup >= 7);
+const backupReminderDays = Math.max(1, parseInt(state.profile?.uiPrefs?.backupReminderDays, 10) || 7);
+const needsBackupWarning = (!auditMeta.lastBackupIso && pendingOpsSinceBackup >= 5) || (daysSinceBackup !== null && daysSinceBackup >= backupReminderDays);
 const advisoryStatusBadge = needsBackupWarning
 ? `<span class="badge badge-warning" style="font-size:0.76rem;">يوصى بنسخة احتياطية الآن</span>`
 : `<span class="badge badge-success" style="font-size:0.76rem;">✓ النسخة الاحتياطية محدّثة</span>`;
@@ -26833,10 +27402,10 @@ return `
 }).join('');
 const advisoryNoteHtml = needsBackupWarning
 ? `<div style="margin-top:4px; padding:8px 10px; border-radius:8px; background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.45); color:var(--text-main); line-height:1.55;">
-<strong>نصيحة وقائية:</strong> مضى أكثر من 7 أيام أو ${pendingOpsSinceBackup} عملية جديدة دون تصدير نسخة احتياطية محلية (إجمالي السجل النشط: ${opsCount} عملية: ${activeVouchersCount} إشهاد و${activeOrdersCount} طلب).
+<strong>نصيحة وقائية:</strong> مضى أكثر من ${backupReminderDays} أيام أو ${pendingOpsSinceBackup} عملية جديدة دون تصدير نسخة احتياطية محلية (إجمالي السجل النشط: ${opsCount} عملية: ${activeVouchersCount} إشهاد و${activeOrdersCount} طلب).
 </div>`
 : `<div style="margin-top:4px; padding:8px 10px; border-radius:8px; background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.3); color:var(--text-secondary); line-height:1.55;">
-إجمالي السجل النشط الموحد: <strong class="tabular-nums" style="color:var(--text-main);">${opsCount}</strong> عملية (<span class="tabular-nums">${activeVouchersCount}</span> إشهاد${activeOrdersCount > 0 ? ` + <span class="tabular-nums">${activeOrdersCount}</span> طلب` : ''}).
+إجمالي السجل النشط الموحد: <strong class="tabular-nums" style="color:var(--text-main);">${opsCount}</strong> عملية (<span class="tabular-nums">${activeVouchersCount}</span> إشهاد${activeOrdersCount > 0 ? ` + <span class="tabular-nums">${activeOrdersCount}</span> طلب` : ''}) • فاصل التذكير المعتمد: <strong class="tabular-nums">${backupReminderDays}</strong> أيام.
 </div>`;
 adminHub.innerHTML = `
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; margin-bottom: 12px;">
@@ -26893,7 +27462,23 @@ ${connectedRowsHtml}
 }
 const dismissedNotifs = typeof getDismissedNotificationIds === "function" ? getDismissedNotificationIds() : [];
 const allNotifs = (state.data.notifications || []).filter(n => n && !dismissedNotifs.includes(n.id));
-const visibleList = allNotifs.filter(isNotificationVisibleForCurrentUser);
+const rawVisibleList = allNotifs.filter(isNotificationVisibleForCurrentUser);
+const groupSimilar = state.profile?.uiPrefs?.groupSimilarNotifications !== false;
+let visibleList = rawVisibleList;
+if (groupSimilar && rawVisibleList.length > 1) {
+const groupedMap = new Map();
+rawVisibleList.forEach(n => {
+const key = `${n.category || 'general'}|${n.level || 'info'}`;
+if (!groupedMap.has(key)) {
+groupedMap.set(key, Object.assign({}, n, { _groupCount: 1 }));
+} else {
+const g = groupedMap.get(key);
+g._groupCount++;
+if (!n.read) g.read = false;
+}
+});
+visibleList = Array.from(groupedMap.values());
+}
 if (visibleList.length === 0) {
 container.innerHTML = `
 <div style="text-align: center; padding: 32px; color: var(--text-muted); background: var(--bg-muted); border-radius: var(--radius-md); border: 1px dashed var(--border-subtle);">
@@ -26905,11 +27490,13 @@ return;
 container.innerHTML = visibleList.map(n => {
 const borderCol = n.level === 'danger' ? '#ef4444' : (n.level === 'warning' ? '#f59e0b' : (n.level === 'success' ? '#10b981' : '#3b82f6'));
 const unreadBg = n.read ? 'var(--bg-muted)' : 'var(--bg-card)';
+const groupBadge = (n._groupCount && n._groupCount > 1) ? `<span class="badge badge-subtle tabular-nums" style="font-size: 0.68rem;">مجمّع (${n._groupCount})</span>` : '';
 return `
 <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 16px; background: ${unreadBg}; border: 1px solid var(--border-subtle); border-right: 4px solid ${borderCol}; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
 <div style="flex: 1 1 auto;">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
 <strong style="font-size: 0.9rem; color: var(--text-main);">${escapeHtml(n.title)}</strong>
+${groupBadge}
 ${!n.read ? '<span class="badge badge-danger" style="font-size: 0.68rem;">جديد</span>' : ''}
 </div>
 <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">${escapeHtml(n.message)}</div>
@@ -40181,7 +40768,8 @@ structuredBox.innerHTML = `
 <div style="font-size:0.78rem;font-weight:800;color:#38bdf8;margin-bottom:8px;">
 تقسيم معلومات المادة الذكي (يتكيف تلقائياً مع الصنف والمجال الميزانياتي):
 </div>
-<div class="form-group" style="margin-bottom:8px;">
+<div class="grid-2" style="gap:10px;margin-bottom:8px;">
+<div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.76rem;">المجال الميزانياتي للمادة (تلقائي حسب الصنف أو تخصيص يدوي)</label>
 <select id="modal-item-domain" class="form-control" onchange="onStructuredItemModalCatChange('new')" style="font-size:0.8rem;">
 <option value="">تلقائي حسب الصنف (موصى به)</option>
@@ -40190,6 +40778,15 @@ structuredBox.innerHTML = `
 <option value="prints_media">الطباعة (المطبوعات واللافتات والكتب والسجلات)</option>
 <option value="it_hardware">العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات الضوئية)</option>
 </select>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.76rem;">مسطرة التموين (صفقة / سند طلب)</label>
+<select id="modal-item-procurement-mode" class="form-control" style="font-size:0.8rem;">
+<option value="">تلقائي (سند طلب للطباعة / مرن لباقي المجالات)</option>
+<option value="tender">صفقة (Marché)</option>
+<option value="purchase_order">سند طلب (Bon de commande)</option>
+</select>
+</div>
 </div>
 <div class="grid-2" style="gap:10px;margin-bottom:8px;">
 <div class="form-group" style="margin-bottom:0;">
@@ -40256,14 +40853,6 @@ structuredBox.innerHTML = `
 <input type="text" id="modal-item-hw-inventory" class="form-control" dir="ltr" placeholder="INV-2026-..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
-<label class="form-label" style="font-size:0.74rem;">مسطرة الاقتناء</label>
-<select id="modal-item-hw-proc-mode" class="form-control">
-<option value="">غير محدد</option>
-<option value="صفقة">صفقة (Marché)</option>
-<option value="سند طلب">سند طلب (Bon de commande)</option>
-</select>
-</div>
-<div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">مرجع الصفقة / سند الطلب</label>
 <input type="text" id="modal-item-hw-proc-ref" class="form-control" dir="ltr" placeholder="N° 12/2026..." />
 </div>
@@ -40293,7 +40882,8 @@ structuredBox.innerHTML = `
 <div style="font-size:0.78rem;font-weight:800;color:#38bdf8;margin-bottom:8px;">
 المكونات المقسمة للمادة والمجال الميزانياتي:
 </div>
-<div class="form-group" style="margin-bottom:8px;">
+<div class="grid-2" style="gap:10px;margin-bottom:8px;">
+<div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.76rem;">المجال الميزانياتي للمادة</label>
 <select id="edit-item-domain" class="form-control" onchange="onStructuredItemModalCatChange('edit')" style="font-size:0.8rem;">
 <option value="">تلقائي حسب الصنف (موصى به)</option>
@@ -40302,6 +40892,15 @@ structuredBox.innerHTML = `
 <option value="prints_media">الطباعة (المطبوعات واللافتات والكتب والسجلات)</option>
 <option value="it_hardware">العتاد المعلوماتي (الحواسيب، الطابعات، الماسحات الضوئية)</option>
 </select>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:0.76rem;">مسطرة التموين (صفقة / سند طلب)</label>
+<select id="edit-item-procurement-mode" class="form-control" style="font-size:0.8rem;">
+<option value="">تلقائي (سند طلب للطباعة / مرن لباقي المجالات)</option>
+<option value="tender">صفقة (Marché)</option>
+<option value="purchase_order">سند طلب (Bon de commande)</option>
+</select>
+</div>
 </div>
 <div class="grid-2" style="gap:10px;margin-bottom:8px;">
 <div class="form-group" style="margin-bottom:0;">
@@ -40366,14 +40965,6 @@ structuredBox.innerHTML = `
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">رقم الجرد (N° Inventaire)</label>
 <input type="text" id="edit-item-hw-inventory" class="form-control" dir="ltr" placeholder="INV-2026-..." />
-</div>
-<div class="form-group" style="margin-bottom:0;">
-<label class="form-label" style="font-size:0.74rem;">مسطرة الاقتناء</label>
-<select id="edit-item-hw-proc-mode" class="form-control">
-<option value="">غير محدد</option>
-<option value="صفقة">صفقة (Marché)</option>
-<option value="سند طلب">سند طلب (Bon de commande)</option>
-</select>
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">مرجع الصفقة / سند الطلب</label>
@@ -40445,6 +41036,10 @@ colorSel.value = /دروم/.test(catVal) ? "" : "Noir";
 if (devTypeSel) devTypeSel.value = "";
 if (colorSel) colorSel.value = "";
 }
+const procSel = document.getElementById(isNew ? "modal-item-procurement-mode" : "edit-item-procurement-mode");
+if (isNew && procSel && !procSel.value && isPrintsDomain) {
+procSel.value = "purchase_order";
+}
 syncStructuredModalFullName(modePrefix);
 }
 window.onStructuredItemModalCatChange = onStructuredItemModalCatChange;
@@ -40490,25 +41085,25 @@ _v6OpenNewItemModal(effectivePreCat);
 const sr = document.getElementById("modal-item-short-ref");
 const sec = document.getElementById("modal-item-secondary");
 const domSel = document.getElementById("modal-item-domain");
+const procModeSel = document.getElementById("modal-item-procurement-mode");
 const pt = document.getElementById("modal-item-print-type");
 const pd = document.getElementById("modal-item-print-dimensions");
 const pe = document.getElementById("modal-item-print-edition");
 const hwBrand = document.getElementById("modal-item-hw-brand");
 const hwSerial = document.getElementById("modal-item-hw-serial");
 const hwInv = document.getElementById("modal-item-hw-inventory");
-const hwProcMode = document.getElementById("modal-item-hw-proc-mode");
 const hwProcRef = document.getElementById("modal-item-hw-proc-ref");
 const hwStatus = document.getElementById("modal-item-hw-status");
 if (sr) sr.value = "";
 if (sec) sec.value = "";
 if (domSel) domSel.value = "";
+if (procModeSel) procModeSel.value = "";
 if (pt) pt.value = "";
 if (pd) pd.value = "";
 if (pe) pe.value = "";
 if (hwBrand) hwBrand.value = "";
 if (hwSerial) hwSerial.value = "";
 if (hwInv) hwInv.value = "";
-if (hwProcMode) hwProcMode.value = "";
 if (hwProcRef) hwProcRef.value = "";
 if (hwStatus) hwStatus.value = "جديد بالمخزن";
 onStructuredItemModalCatChange("new");
@@ -40542,7 +41137,10 @@ const printEdition = (document.getElementById("modal-item-print-edition")?.value
 const brandModel = (document.getElementById("modal-item-hw-brand")?.value || "").trim();
 const serialNumber = (document.getElementById("modal-item-hw-serial")?.value || "").trim();
 const inventoryNumber = (document.getElementById("modal-item-hw-inventory")?.value || "").trim();
-const procurementMode = (document.getElementById("modal-item-hw-proc-mode")?.value || "").trim();
+const rawProcMode = (document.getElementById("modal-item-procurement-mode")?.value || "").trim();
+const procurementMode = typeof window.normalizeProcurementMode === "function"
+? window.normalizeProcurementMode(rawProcMode, resolvedDom)
+: (rawProcMode || (resolvedDom === "prints_media" ? "purchase_order" : ""));
 const procurementRef = (document.getElementById("modal-item-hw-proc-ref")?.value || "").trim();
 const hardwareStatus = (document.getElementById("modal-item-hw-status")?.value || "").trim();
 let baseObj = {
@@ -40555,6 +41153,7 @@ criticalThreshold: critMin,
 abundantThreshold: abundMin
 };
 if (explicitDom) baseObj._manualDomainOverride = true;
+if (procurementMode) baseObj.procurementMode = procurementMode;
 if (resolvedDom === "prints_media") {
 if (printType) baseObj.printType = printType;
 if (printDimensions) baseObj.printDimensions = printDimensions;
@@ -40564,7 +41163,6 @@ if (resolvedDom === "it_hardware") {
 if (brandModel) baseObj.brandModel = brandModel;
 if (serialNumber) baseObj.serialNumber = serialNumber;
 if (inventoryNumber) baseObj.inventoryNumber = inventoryNumber;
-if (procurementMode) baseObj.procurementMode = procurementMode;
 if (procurementRef) baseObj.procurementRef = procurementRef;
 if (hardwareStatus) baseObj.hardwareStatus = hardwareStatus;
 }
@@ -40586,6 +41184,7 @@ baseObj.specDetail = secondary;
 }
 const newItem = parseAndEnrichStructuredItem(baseObj, cat);
 newItem.domainId = resolvedDom;
+if (procurementMode) newItem.procurementMode = procurementMode;
 if (explicitDom) newItem._manualDomainOverride = true;
 state.data.items.unshift(newItem);
 persistAll();
@@ -40619,25 +41218,30 @@ const sr = document.getElementById("edit-item-short-ref");
 const dt = document.getElementById("edit-item-device-type");
 const sec = document.getElementById("edit-item-secondary");
 const ct = document.getElementById("edit-item-color-tag");
+const procModeSel = document.getElementById("edit-item-procurement-mode");
 const pt = document.getElementById("edit-item-print-type");
 const pd = document.getElementById("edit-item-print-dimensions");
 const pe = document.getElementById("edit-item-print-edition");
 const hwBrand = document.getElementById("edit-item-hw-brand");
 const hwSerial = document.getElementById("edit-item-hw-serial");
 const hwInv = document.getElementById("edit-item-hw-inventory");
-const hwProcMode = document.getElementById("edit-item-hw-proc-mode");
 const hwProcRef = document.getElementById("edit-item-hw-proc-ref");
 const hwStatus = document.getElementById("edit-item-hw-status");
 const resolvedDom = typeof resolveItemDomain === "function" ? resolveItemDomain(rawIt) : "it_supplies";
 const schema = getCategorySchemaV2(it.category);
 if (sr) sr.value = it.shortRef || it.name || "";
+if (procModeSel) {
+const normP = typeof window.normalizeProcurementMode === "function"
+? window.normalizeProcurementMode(rawIt.procurementMode, resolvedDom)
+: (rawIt.procurementMode === "صفقة" ? "tender" : (rawIt.procurementMode === "سند طلب" ? "purchase_order" : (rawIt.procurementMode || "")));
+procModeSel.value = normP || "";
+}
 if (pt) pt.value = rawIt.printType || "";
 if (pd) pd.value = rawIt.printDimensions || "";
 if (pe) pe.value = rawIt.printEdition || "";
 if (hwBrand) hwBrand.value = rawIt.brandModel || "";
 if (hwSerial) hwSerial.value = rawIt.serialNumber || "";
 if (hwInv) hwInv.value = rawIt.inventoryNumber || "";
-if (hwProcMode) hwProcMode.value = rawIt.procurementMode || "";
 if (hwProcRef) hwProcRef.value = rawIt.procurementRef || "";
 if (hwStatus) hwStatus.value = rawIt.hardwareStatus || "جديد بالمخزن";
 if (resolvedDom !== "prints_media" && resolvedDom !== "it_hardware" && schema.mode === "device") {
@@ -40677,12 +41281,20 @@ const printEdition = (document.getElementById("edit-item-print-edition")?.value 
 const brandModel = (document.getElementById("edit-item-hw-brand")?.value || "").trim();
 const serialNumber = (document.getElementById("edit-item-hw-serial")?.value || "").trim();
 const inventoryNumber = (document.getElementById("edit-item-hw-inventory")?.value || "").trim();
-const procurementMode = (document.getElementById("edit-item-hw-proc-mode")?.value || "").trim();
+const rawProcMode = (document.getElementById("edit-item-procurement-mode")?.value || "").trim();
+const procurementMode = typeof window.normalizeProcurementMode === "function"
+? window.normalizeProcurementMode(rawProcMode, resolvedDom)
+: (rawProcMode || (resolvedDom === "prints_media" ? "purchase_order" : ""));
 const procurementRef = (document.getElementById("edit-item-hw-proc-ref")?.value || "").trim();
 const hardwareStatus = (document.getElementById("edit-item-hw-status")?.value || "").trim();
 it.name = newName;
 it.category = newCat;
 it.domainId = resolvedDom;
+if (procurementMode) {
+it.procurementMode = procurementMode;
+} else {
+delete it.procurementMode;
+}
 if (explicitDom) {
 it._manualDomainOverride = true;
 } else {
@@ -40697,7 +41309,6 @@ if (resolvedDom === "it_hardware") {
 it.brandModel = brandModel;
 it.serialNumber = serialNumber;
 it.inventoryNumber = inventoryNumber;
-it.procurementMode = procurementMode;
 it.procurementRef = procurementRef;
 it.hardwareStatus = hardwareStatus;
 }
@@ -42291,6 +42902,8 @@ if (scopePane) scopePane.style.display = tab === "scope" ? "block" : "none";
 if (scopeBtn) scopeBtn.classList.toggle("active", tab === "scope");
 if (tab === "scope") {
 renderAnalyticsScopeCategoriesAndItems();
+} else if (tab === "personalization" && typeof renderPersonalizationSettingsPane === "function") {
+renderPersonalizationSettingsPane();
 }
 };
 window.switchSettingsSubTab = switchSettingsSubTab;
@@ -43820,6 +44433,14 @@ state.pendingConvertedOrderIds = [];
 if (anyPartialOrder && statusVal === "استجابة كلية") {
 statusVal = "استجابة جزئية";
 }
+const rawVoucherProc = (document.getElementById("voucher-procurement-mode")?.value || "").trim();
+const taggedCartItems = JSON.parse(JSON.stringify(state.cart)).map(li => Object.assign({}, li, {
+domainId: typeof resolveItemDomain === "function" ? resolveItemDomain(li) : undefined
+}));
+const allPrintsCart = taggedCartItems.length > 0 && taggedCartItems.every(li => li.domainId === "prints_media");
+const voucherProcMode = typeof window.normalizeProcurementMode === "function"
+? window.normalizeProcurementMode(rawVoucherProc, allPrintsCart ? "prints_media" : "")
+: (rawVoucherProc || (allPrintsCart ? "purchase_order" : ""));
 const newVoucher = {
 id: voucherId,
 operationId: voucherId,
@@ -43831,11 +44452,18 @@ reason: reasonVal,
 channel: channelVal,
 status: statusVal,
 orderRef: orderRefVal,
-items: JSON.parse(JSON.stringify(state.cart))
+procurementMode: voucherProcMode || undefined,
+items: taggedCartItems
 };
 newVoucher.secretCode = generateCertSecretCode(newVoucher);
 state.data.transactions.unshift(newVoucher);
 sortTransactionsByDeliveryDateDesc(state.data.transactions);
+if (document.getElementById("issuance-enroll-device-park-cb")?.checked && typeof enrollHardwareItemsToDevicePark === "function") {
+const enrolledHw = enrollHardwareItemsToDevicePark(newVoucher);
+if (enrolledHw > 0) {
+showToast(`تم إدراج ${enrolledHw} بند(بنود) من العتاد المعلوماتي في حظيرة أجهزة الجهة المستفيدة ✓`, "info");
+}
+}
 if (typeof logSystemNotification === "function") {
 logSystemNotification(
 `إصدار إشهاد تسليم جديد (${voucherId})`,
@@ -46622,6 +47250,8 @@ invCard.insertBefore(bannerWrap, invCard.firstChild);
 }
 bannerWrap.innerHTML = buildAuditStatusBannerHtml(getSystemAuditStatusSummary());
 }
+const procFilterVal = (document.getElementById("inventory-procurement-filter")?.value || "").trim();
+let visibleDataRowsCount = 0;
 tbody.querySelectorAll("tr").forEach(tr => {
 if (tr.classList.contains("inventory-group-header")) return;
 const editBtn = tr.querySelector("button[onclick*='openEditItemModal']");
@@ -46629,6 +47259,27 @@ if (!editBtn) return;
 const m = (editBtn.getAttribute("onclick") || "").match(/openEditItemModal\(['"]([^'"]+)['"]\)/);
 if (!m) return;
 const itemId = m[1];
+const itemObj = (state.data.items || []).find(i => i && i.id === itemId);
+if (itemObj) {
+const domId = typeof resolveItemDomain === "function" ? resolveItemDomain(itemObj) : "it_supplies";
+const effProc = typeof window.normalizeProcurementMode === "function"
+? window.normalizeProcurementMode(itemObj.procurementMode, domId)
+: (itemObj.procurementMode === "صفقة" ? "tender" : (itemObj.procurementMode === "سند طلب" ? "purchase_order" : (itemObj.procurementMode || (domId === "prints_media" ? "purchase_order" : ""))));
+if (procFilterVal && effProc !== procFilterVal) {
+tr.style.display = "none";
+return;
+}
+visibleDataRowsCount++;
+const nameCellPre = tr.children[1];
+if (nameCellPre && effProc && !nameCellPre.querySelector(".v-proc-mode-chip")) {
+const pChip = document.createElement("span");
+pChip.className = `badge ${effProc === "tender" ? "badge-primary" : "badge-subtle"} v-proc-mode-chip`;
+pChip.style.cssText = "font-size:0.65rem;padding:1px 6px;margin-right:6px;vertical-align:middle;";
+pChip.textContent = effProc === "tender" ? "صفقة" : "سند طلب";
+const nameStrong = nameCellPre.querySelector(".inventory-item-name");
+if (nameStrong) nameStrong.insertAdjacentElement("afterend", pChip);
+}
+}
 const lastInfo = getLastDeliveryInfoForItem(itemId);
 const nameCell = tr.children[1];
 if (nameCell && !nameCell.querySelector(".v82-item-last-dist-chip")) {
@@ -46660,6 +47311,9 @@ histBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"
 actionCell.insertBefore(histBtn, actionCell.firstChild);
 }
 });
+if (procFilterVal && visibleDataRowsCount === 0) {
+tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">لا توجد مواد مطابقة لمسطرة التموين المختارة (${procFilterVal === "tender" ? "صفقة" : "سند طلب"}).</td></tr>`;
+}
 if (typeof updateInventoryAdvFilterBadge === "function") updateInventoryAdvFilterBadge();
 };
 window.renderInventoryTable = renderInventoryTable;
@@ -55799,6 +56453,9 @@ journal.transactions = {};
 saveLocalEditsJournal(journal);
 }
 const mergedProfile = Object.assign({}, parsedProfile, state.profile || {});
+if (parsedProfile?.uiPrefs?.updatedAt && (!state.profile?.uiPrefs?.updatedAt || String(parsedProfile.uiPrefs.updatedAt) > String(state.profile.uiPrefs.updatedAt))) {
+mergedProfile.uiPrefs = Object.assign({}, parsedProfile.uiPrefs);
+}
 if (!mergedProfile.branding) mergedProfile.branding = {};
 mergedProfile.branding.appLogo = state.profile?.branding?.appLogo || parsedProfile?.branding?.appLogo || DEFAULT_PROFILE?.branding?.appLogo || window.FALLBACK_APP_LOGO_B64;
 const migrated = migrateAndNormalizeData(parsedData, mergedProfile, isNonAdmin);
@@ -55931,6 +56588,9 @@ const merged = (typeof mergeTransactionsAndOrdersAcrossDevices === 'function')
 ? mergeTransactionsAndOrdersAcrossDevices(state.data, parsedData)
 : parsedData;
 const mergedProfile = Object.assign({}, parsedProfile, state.profile || {});
+if (parsedProfile?.uiPrefs?.updatedAt && (!state.profile?.uiPrefs?.updatedAt || String(parsedProfile.uiPrefs.updatedAt) > String(state.profile.uiPrefs.updatedAt))) {
+mergedProfile.uiPrefs = Object.assign({}, parsedProfile.uiPrefs);
+}
 if (!mergedProfile.branding) mergedProfile.branding = {};
 mergedProfile.branding.appLogo = state.profile?.branding?.appLogo || parsedProfile?.branding?.appLogo || DEFAULT_PROFILE?.branding?.appLogo || window.FALLBACK_APP_LOGO_B64;
 const migrated = migrateAndNormalizeData(merged, mergedProfile, isNonAdmin);
@@ -55975,6 +56635,9 @@ const merged = (typeof mergeTransactionsAndOrdersAcrossDevices === 'function')
 ? mergeTransactionsAndOrdersAcrossDevices(state.data, pData)
 : pData;
 const mergedProfile = Object.assign({}, pProf, state.profile || {});
+if (pProf?.uiPrefs?.updatedAt && (!state.profile?.uiPrefs?.updatedAt || String(pProf.uiPrefs.updatedAt) > String(state.profile.uiPrefs.updatedAt))) {
+mergedProfile.uiPrefs = Object.assign({}, pProf.uiPrefs);
+}
 if (!mergedProfile.branding) mergedProfile.branding = {};
 mergedProfile.branding.appLogo = state.profile?.branding?.appLogo || pProf?.branding?.appLogo || DEFAULT_PROFILE?.branding?.appLogo || window.FALLBACK_APP_LOGO_B64;
 const mig = migrateAndNormalizeData(merged, mergedProfile, isNonAdmin);
@@ -62535,6 +63198,779 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.copyPreReleaseAuditReport = copyPreReleaseAuditReport;
 
+})();
+/* === BATCH B ENGINE: ADAPTIVE 4-CARD KPIs, UNIFIED SEGMENTED INSIGHTS, PROCUREMENT NORMALIZATION & PERSONALIZATION === */
+(function initBatchBAdaptiveDashboardAndPersonalization() {
+  const DEFAULT_UI_PREFS = {
+    showKpis: true,
+    showInsights: true,
+    showQuickAlerts: true,
+    showRecentOps: true,
+    density: "comfortable",
+    defaultDomain: "all",
+    showMobileBottomNav: true,
+    backupReminderDays: 7,
+    muteInactiveLowStock: false,
+    groupSimilarNotifications: true,
+    updatedAt: ""
+  };
+
+  let _activeInsightsTab = "destinations";
+  let _defaultDomainAppliedOnce = false;
+
+  const normalizeProcurementMode = (val, domainId = "") => {
+    const raw = String(val || "").trim();
+    if (raw === "tender" || raw === "صفقة" || raw.toLowerCase() === "marche" || raw.toLowerCase() === "marché") return "tender";
+    if (raw === "purchase_order" || raw === "سند طلب" || raw.toLowerCase() === "bc" || raw.toLowerCase() === "bon de commande") return "purchase_order";
+    if (domainId === "prints_media") return "purchase_order";
+    return "";
+  };
+  window.normalizeProcurementMode = normalizeProcurementMode;
+
+  const getProcurementModeLabelAr = (mode) => {
+    const norm = normalizeProcurementMode(mode, "");
+    if (norm === "tender") return "صفقة";
+    if (norm === "purchase_order") return "سند طلب";
+    return "غير محدد";
+  };
+  window.getProcurementModeLabelAr = getProcurementModeLabelAr;
+
+  const getUiPrefs = () => {
+    const cur = (state && state.profile && state.profile.uiPrefs && typeof state.profile.uiPrefs === "object")
+      ? state.profile.uiPrefs
+      : {};
+    const merged = Object.assign({}, DEFAULT_UI_PREFS, cur);
+    merged.density = merged.density === "compact" ? "compact" : "comfortable";
+    if (!["all", "it_supplies", "copier_printing", "prints_media", "it_hardware"].includes(merged.defaultDomain)) {
+      merged.defaultDomain = "all";
+    }
+    merged.backupReminderDays = Math.max(1, Math.min(90, parseInt(merged.backupReminderDays, 10) || 7));
+    return merged;
+  };
+  window.getUiPrefs = getUiPrefs;
+
+  const getActiveTimeframeLabel = () => {
+    const fy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
+    if (fy && fy !== "all") return `السنة المالية ${fy}`;
+    const badgeEl = document.getElementById("dashboard-period-badge");
+    const txt = (badgeEl?.textContent || "").trim();
+    return txt || "كامل البيانات";
+  };
+
+  const getScopedDashboardData = () => {
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const allItems = (state?.data?.items || []).filter(it => it && !it.isDeleted);
+    const domainItems = activeDom === "all"
+      ? allItems
+      : allItems.filter(it => typeof resolveItemDomain === "function" ? resolveItemDomain(it) === activeDom : true);
+
+    const rawTxs = (state?.data?.transactions || []).filter(tx => tx && !tx.isDeleted);
+    const tfTxs = typeof getDashboardTimeframeTransactions === "function"
+      ? getDashboardTimeframeTransactions()
+      : rawTxs;
+    const yearFilteredTxs = tfTxs.filter(tx => {
+      if (!tx || tx.isDeleted) return false;
+      if (typeof doesTxMatchActiveFiscalYear === "function" && !doesTxMatchActiveFiscalYear(tx)) return false;
+      return true;
+    });
+
+    const domainTxs = [];
+    let totalUnits = 0;
+    let totalLines = 0;
+    const itemById = new Map(allItems.map(it => [it.id, it]));
+
+    yearFilteredTxs.forEach(tx => {
+      const lines = Array.isArray(tx.items) ? tx.items : [];
+      const matchedLines = activeDom === "all"
+        ? lines
+        : lines.filter(li => {
+            if (!li) return false;
+            const refIt = itemById.get(li.id) || li;
+            const d = typeof resolveItemDomain === "function" ? resolveItemDomain(refIt) : "it_supplies";
+            return d === activeDom;
+          });
+      if (activeDom === "all" || matchedLines.length > 0) {
+        let txUnits = 0;
+        matchedLines.forEach(li => {
+          const q = Math.max(0, Number(li?.qty) || 0);
+          txUnits += q;
+        });
+        totalUnits += txUnits;
+        totalLines += matchedLines.length;
+        domainTxs.push({ tx, lines: matchedLines, units: txUnits });
+      }
+    });
+
+    const openOrders = (state?.data?.orders || []).filter(o => o && !o.isDeleted && o.status !== "converted");
+    const devices = Array.isArray(state?.data?.devicePark?.devices) ? state.data.devicePark.devices : [];
+    const allocs = Array.isArray(state?.data?.devicePark?.allocations) ? state.data.devicePark.allocations : [];
+
+    return {
+      activeDom,
+      allItems,
+      domainItems,
+      itemById,
+      allTxsCount: yearFilteredTxs.length,
+      domainTxs,
+      totalVouchers: domainTxs.length,
+      totalUnits,
+      totalLines,
+      openOrders,
+      devices,
+      allocs,
+      timeframeLabel: getActiveTimeframeLabel()
+    };
+  };
+
+  const setKpiSlot = (idx, cfg) => {
+    const card = document.getElementById(`kpi-slot-${idx}`);
+    const titleEl = document.getElementById(`kpi-slot-${idx}-title`);
+    const valEl = document.getElementById(`kpi-slot-${idx}-value`);
+    const metaEl = document.getElementById(`kpi-slot-${idx}-meta`);
+    const footerEl = document.getElementById(`kpi-slot-${idx}-footer`);
+    if (titleEl) titleEl.textContent = cfg.title || "";
+    if (valEl) valEl.textContent = String(cfg.value ?? "0");
+    if (metaEl) metaEl.textContent = cfg.meta || "—";
+    if (footerEl) footerEl.textContent = cfg.footer || "";
+    if (card) {
+      card.title = cfg.tooltip || cfg.title || "";
+      card.onclick = typeof cfg.onClick === "function" ? cfg.onClick : null;
+    }
+  };
+
+  const estimateActiveMonths = (domainTxs) => {
+    const ym = new Set();
+    domainTxs.forEach(entry => {
+      const iso = String(entry.tx?.isoDate || "").slice(0, 7);
+      if (/^\d{4}-\d{2}$/.test(iso)) ym.add(iso);
+    });
+    return Math.max(1, ym.size);
+  };
+
+  const renderAdaptiveDashboardKPIs = () => {
+    if (!document.getElementById("dashboard-kpi-grid")) return;
+    const sc = getScopedDashboardData();
+    const activeDom = sc.activeDom;
+
+    const activeNonObsolete = sc.domainItems.filter(it => !(typeof isItemDisabledOrObsolete === "function" && isItemDisabledOrObsolete(it)));
+    let goodCount = 0;
+    let criticalCount = 0;
+    let zeroCount = 0;
+    let totalStockUnits = 0;
+    activeNonObsolete.forEach(it => {
+      const st = Math.max(0, Number(it.stock) || 0);
+      totalStockUnits += st;
+      if (st === 0) zeroCount++;
+      const lvl = typeof getItemAvailabilityLevel === "function" ? getItemAvailabilityLevel(it) : (st <= 10 ? "critical" : "good");
+      if (lvl === "critical") criticalCount++;
+      else goodCount++;
+    });
+
+    const destCounts = new Map();
+    sc.domainTxs.forEach(e => {
+      const d = String(e.tx?.destination || "غير محدد").trim();
+      destCounts.set(d, (destCounts.get(d) || 0) + 1);
+    });
+    const uniqueDests = destCounts.size;
+    let topDestName = "لا توجد عمليات";
+    let topDestCount = 0;
+    destCounts.forEach((cnt, name) => {
+      if (cnt > topDestCount) { topDestCount = cnt; topDestName = name; }
+    });
+
+    const monthsSpan = estimateActiveMonths(sc.domainTxs);
+    const monthlyRate = Math.round((sc.totalUnits / monthsSpan) * 10) / 10;
+    const avgPerVoucher = sc.totalVouchers > 0 ? Math.round((sc.totalUnits / sc.totalVouchers) * 10) / 10 : 0;
+    const totalParkUnits = sc.allocs.reduce((s, a) => s + Math.max(0, Number(a?.qty) || 0), 0);
+
+    let cards = [];
+    if (activeDom === "all") {
+      cards = [
+        {
+          title: "إجمالي الإشهادات",
+          value: sc.totalVouchers.toLocaleString("en-US"),
+          meta: `النطاق: ${sc.timeframeLabel}`,
+          footer: `من أصل ${sc.allTxsCount} إشهاد مسجّل • ${sc.openOrders.length} طلب مفتوح`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "إجمالي الوحدات المسلّمة",
+          value: sc.totalUnits.toLocaleString("en-US"),
+          meta: `بمتوسط ${avgPerVoucher} وحدة / إشهاد`,
+          footer: `${sc.totalLines} بند توزيع عبر المجالات الأربعة`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "حالة المخزون (متوفر / حرج / نافد)",
+          value: `${goodCount} / ${criticalCount} / ${zeroCount}`,
+          meta: `إجمالي المواد النشطة: ${activeNonObsolete.length} مادة`,
+          footer: `الرصيد المتاح: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          onClick: () => openInventoryFilteredByStatus(criticalCount > 0 ? "critical" : "")
+        },
+        {
+          title: "الجهات المستفيدة وحظيرة الأجهزة",
+          value: `${uniqueDests} جهة`,
+          meta: `حظيرة الأجهزة: ${totalParkUnits} جهاز مخصّص`,
+          footer: `${sc.devices.length} موديل مسجّل بالحظيرة`,
+          onClick: () => switchTab("devices-park-view")
+        }
+      ];
+    } else if (activeDom === "it_supplies") {
+      const topPct = sc.totalVouchers > 0 ? Math.round((topDestCount / sc.totalVouchers) * 100) : 0;
+      cards = [
+        {
+          title: "إشهادات الأدوات المعلوماتية",
+          value: sc.totalVouchers.toLocaleString("en-US"),
+          meta: `من أصل ${sc.allTxsCount} إشهاد (${sc.timeframeLabel})`,
+          footer: `متوسط ${avgPerVoucher} وحدة لكل إشهاد`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "الوحدات المسلّمة ومعدل التوزيع",
+          value: sc.totalUnits.toLocaleString("en-US"),
+          meta: `معدل السحب: ${monthlyRate} وحدة / شهر`,
+          footer: `عبر ${monthsSpan} شهر نشاط مسجّل`,
+          onClick: () => switchTab("ai-insights-view")
+        },
+        {
+          title: "المواد الحرجة أو النافدة بالمخزن",
+          value: `${criticalCount} مادة`,
+          meta: `منها ${zeroCount} نافدة • من أصل ${activeNonObsolete.length} مادة`,
+          footer: `الرصيد المتوفر بالمجال: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          onClick: () => openInventoryFilteredByStatus("critical")
+        },
+        {
+          title: "أعلى الجهات طلباً بالمجال",
+          value: topDestCount > 0 ? `${topDestCount} إشهاد (${topPct}%)` : "0 إشهاد",
+          meta: topDestName,
+          footer: `إجمالي الجهات المستفيدة: ${uniqueDests} جهة`,
+          onClick: () => switchTab("history-view")
+        }
+      ];
+    } else if (activeDom === "copier_printing") {
+      const copierAllocs = sc.allocs.filter(a => {
+        const dev = sc.devices.find(d => d && d.id === a.deviceId);
+        const txt = `${dev?.type || ""} ${dev?.model || ""} ${a.deviceModelFallback || ""}`;
+        return /نسخ|photocop|multifonction|فاكس|fax|ricoh|kyocera|sharp|konica|toshiba|canon\s*ir/i.test(txt);
+      });
+      const copierUnits = copierAllocs.reduce((s, a) => s + Math.max(0, Number(a?.qty) || 0), 0);
+      const copierDests = new Set(copierAllocs.map(a => a.destination).filter(Boolean)).size;
+      cards = [
+        {
+          title: "إشهادات مواد الطبع وآلات النسخ",
+          value: sc.totalVouchers.toLocaleString("en-US"),
+          meta: `من أصل ${sc.allTxsCount} إشهاد (${sc.timeframeLabel})`,
+          footer: `عبر ${uniqueDests} جهة مستفيدة`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "الوحدات المستهلكة ومعدل السحب",
+          value: sc.totalUnits.toLocaleString("en-US"),
+          meta: `معدل السحب: ${monthlyRate} وحدة / شهر`,
+          footer: `متوسط ${avgPerVoucher} وحدة / إشهاد`,
+          onClick: () => switchTab("ai-insights-view")
+        },
+        {
+          title: "نواقص طونير ومواد النسخ الحرجة",
+          value: `${criticalCount} مادة`,
+          meta: `منها ${zeroCount} نافدة • من أصل ${activeNonObsolete.length} مادة`,
+          footer: `الرصيد المتبقي: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          onClick: () => openInventoryFilteredByStatus("critical")
+        },
+        {
+          title: "آلات النسخ بحظيرة الأجهزة",
+          value: `${copierUnits} آلة`,
+          meta: `موزّعة على ${copierDests} جهة / مصلحة`,
+          footer: `متابعة آلات النسخ المرتبطة بالمجال`,
+          onClick: () => switchTab("devices-park-view")
+        }
+      ];
+    } else if (activeDom === "prints_media") {
+      const activePrintCats = new Set(activeNonObsolete.map(it => it.category).filter(Boolean)).size;
+      const poVouchers = sc.domainTxs.filter(e => normalizeProcurementMode(e.tx?.procurementMode, "prints_media") === "purchase_order").length;
+      cards = [
+        {
+          title: "عمليات تسليم المطبوعات واللافتات",
+          value: sc.totalVouchers.toLocaleString("en-US"),
+          meta: `النطاق: ${sc.timeframeLabel}`,
+          footer: `${sc.totalLines} بند مطبوعات وكتب وسجلات`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "إجمالي النسخ والقطع المسلّمة",
+          value: sc.totalUnits.toLocaleString("en-US"),
+          meta: `بمتوسط ${avgPerVoucher} نسخة / عملية`,
+          footer: `تسليمات الكتب، السجلات واللافتات`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "أصناف المطبوعات والكتب النشطة",
+          value: `${activePrintCats} صنف`,
+          meta: `${activeNonObsolete.length} مطبوع مسجّل • رصيد ${totalStockUnits} نسخة`,
+          footer: `بدون مؤشر نضوب آلي (حسب الحاجة والأنشطة)`,
+          onClick: () => openInventoryUnifiedTab("stock")
+        },
+        {
+          title: "الجهات المستفيدة وسندات الطلب",
+          value: `${uniqueDests} جهة`,
+          meta: `مسطرة سند الطلب: ${poVouchers} من ${sc.totalVouchers} عملية`,
+          footer: `سند طلب (Bon de commande) كخيار افتراضي`,
+          onClick: () => switchTab("history-view")
+        }
+      ];
+    } else {
+      // it_hardware
+      let tenderItems = 0;
+      let poItems = 0;
+      activeNonObsolete.forEach(it => {
+        const pm = normalizeProcurementMode(it.procurementMode, "it_hardware");
+        if (pm === "tender") tenderItems++;
+        else if (pm === "purchase_order") poItems++;
+      });
+      const hwLinkedAllocs = sc.allocs.filter(a => a && (a.serialNumber || a.inventoryTag || /حاسوب|طابع|ماسح|عتاد/i.test(`${a.deviceModelFallback || ""} ${a.notes || ""}`)));
+      const hwSerialCount = sc.allocs.filter(a => a && (a.serialNumber || a.inventoryTag)).length + activeNonObsolete.filter(it => it.serialNumber || it.inventoryNumber).length;
+      const hwCats = new Set(activeNonObsolete.map(it => it.category).filter(Boolean)).size;
+      cards = [
+        {
+          title: "إجمالي العتاد المسلّم",
+          value: `${sc.totalUnits.toLocaleString("en-US")} وحدة`,
+          meta: `عبر ${sc.totalVouchers} إشهاد (${sc.timeframeLabel})`,
+          footer: `توزيع الحواسيب، الطابعات والماسحات`,
+          onClick: () => switchTab("history-view")
+        },
+        {
+          title: "العتاد الجاهز بالمخزن",
+          value: `${totalStockUnits.toLocaleString("en-US")} وحدة`,
+          meta: `${activeNonObsolete.length} مرجع عتاد ضمن ${hwCats} أصناف`,
+          footer: `جاهز للتخصيص والتسليم للمحاكم`,
+          onClick: () => openInventoryUnifiedTab("stock")
+        },
+        {
+          title: "التوزيع حسب مسطرة التموين",
+          value: `${tenderItems} صفقة / ${poItems} سند`,
+          meta: `من أصل ${activeNonObsolete.length} مرجع عتاد`,
+          footer: `مرونة كاملة بين الصفقة وسند الطلب`,
+          onClick: () => openInventoryUnifiedTab("stock")
+        },
+        {
+          title: "العتاد المربوط بحظيرة الأجهزة",
+          value: `${hwLinkedAllocs.length} تخصيص`,
+          meta: `موثق برقم تسلسلي (S/N) أو جرد: ${hwSerialCount}`,
+          footer: `إجمالي حظيرة الأجهزة: ${totalParkUnits} وحدة`,
+          onClick: () => switchTab("devices-park-view")
+        }
+      ];
+    }
+
+    cards.forEach((c, idx) => setKpiSlot(idx + 1, c));
+  };
+  window.renderAdaptiveDashboardKPIs = renderAdaptiveDashboardKPIs;
+
+  const renderDashboardQuickAlertsStrip = () => {
+    const el = document.getElementById("dashboard-quick-alerts-strip");
+    if (!el) return;
+    const prefs = getUiPrefs();
+    if (!prefs.showQuickAlerts) {
+      el.style.display = "none";
+      return;
+    }
+    const sc = getScopedDashboardData();
+    const activeNonObsolete = sc.domainItems.filter(it => !(typeof isItemDisabledOrObsolete === "function" && isItemDisabledOrObsolete(it)));
+    const criticalCount = activeNonObsolete.filter(it => typeof getItemAvailabilityLevel === "function" && getItemAvailabilityLevel(it) === "critical").length;
+    const dismissed = typeof getDismissedNotificationIds === "function" ? getDismissedNotificationIds() : [];
+    const unreadNotifs = (state?.data?.notifications || []).filter(n => n && !n.read && !dismissed.includes(n.id)).length;
+    const openOrdersCount = sc.openOrders.length;
+
+    const pills = [];
+    if (sc.activeDom !== "prints_media") {
+      pills.push(`
+        <button type="button" class="dashboard-quick-alert-chip ${criticalCount > 0 ? "is-danger" : "is-success"}" onclick="openInventoryFilteredByStatus('critical')">
+          <span class="tabular-nums">${criticalCount > 0 ? `مواد حرجة: ${criticalCount}` : "المخزون مستقر ✓"}</span>
+        </button>
+      `);
+    }
+    pills.push(`
+      <button type="button" class="dashboard-quick-alert-chip ${openOrdersCount > 0 ? "is-warning" : ""}" onclick="switchTab('orders-view')">
+        <span class="tabular-nums">طلبات مفتوحة: ${openOrdersCount}</span>
+      </button>
+    `);
+    pills.push(`
+      <button type="button" class="dashboard-quick-alert-chip ${unreadNotifs > 0 ? "is-warning" : ""}" onclick="switchTab('notifications-view')">
+        <span class="tabular-nums">تنبيهات غير مقروءة: ${unreadNotifs}</span>
+      </button>
+    `);
+
+    el.style.display = "flex";
+    el.innerHTML = `
+      <div class="dashboard-quick-alerts-pills">${pills.join("")}</div>
+      <span style="font-size:0.74rem;color:var(--text-muted);font-weight:700;" class="tabular-nums">النطاق النشط: ${escapeHtml(sc.timeframeLabel)}</span>
+    `;
+  };
+  window.renderDashboardQuickAlertsStrip = renderDashboardQuickAlertsStrip;
+
+  const setUnifiedInsightsTab = (tabKey) => {
+    const valid = ["destinations", "items", "recipients", "categories_procurement"];
+    _activeInsightsTab = valid.includes(tabKey) ? tabKey : "destinations";
+    document.querySelectorAll("#dashboard-unified-insights-card .insights-tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-insight-tab") === _activeInsightsTab);
+    });
+    renderUnifiedSegmentedInsights();
+  };
+  window.setUnifiedInsightsTab = setUnifiedInsightsTab;
+
+  const renderUnifiedSegmentedInsights = () => {
+    const bodyEl = document.getElementById("unified-insights-body");
+    const subEl = document.getElementById("unified-insights-subheading");
+    const sumEl = document.getElementById("unified-insights-summary");
+    if (!bodyEl) return;
+
+    const sc = getScopedDashboardData();
+    const palette = ["#2563eb", "#0891b2", "#7c3aed", "#10b981", "#d97706", "#e11d48"];
+    let rows = [];
+    let totalDenom = 0;
+    let unitWord = "إشهاد";
+    let isTechLabel = false;
+
+    if (_activeInsightsTab === "destinations") {
+      const map = new Map();
+      sc.domainTxs.forEach(e => {
+        const k = String(e.tx?.destination || "غير محدد").trim();
+        map.set(k, (map.get(k) || 0) + 1);
+      });
+      totalDenom = sc.totalVouchers;
+      unitWord = "إشهاد";
+      rows = Array.from(map.entries()).map(([label, val]) => ({ label, val }));
+    } else if (_activeInsightsTab === "items") {
+      const map = new Map();
+      sc.domainTxs.forEach(e => {
+        e.lines.forEach(li => {
+          const ref = sc.itemById.get(li.id) || li;
+          const label = String(ref?.shortRef || ref?.name || li?.name || "مادة غير مسماة").trim();
+          map.set(label, (map.get(label) || 0) + Math.max(0, Number(li?.qty) || 0));
+        });
+      });
+      totalDenom = sc.totalUnits;
+      unitWord = sc.activeDom === "prints_media" ? "نسخة" : "وحدة";
+      isTechLabel = true;
+      rows = Array.from(map.entries()).map(([label, val]) => ({ label, val }));
+    } else if (_activeInsightsTab === "recipients") {
+      const map = new Map();
+      sc.domainTxs.forEach(e => {
+        const k = String(e.tx?.recipient || "غير محدد").trim();
+        map.set(k, (map.get(k) || 0) + 1);
+      });
+      totalDenom = sc.totalVouchers;
+      unitWord = "إشهاد";
+      rows = Array.from(map.entries()).map(([label, val]) => ({ label, val }));
+    } else {
+      // categories_procurement
+      const map = new Map();
+      if (sc.activeDom === "it_hardware") {
+        // Show procurement mode + hardware categories clearly
+        let tenderCnt = 0;
+        let poCnt = 0;
+        let flexCnt = 0;
+        sc.domainItems.forEach(it => {
+          const pm = normalizeProcurementMode(it.procurementMode, "it_hardware");
+          if (pm === "tender") tenderCnt++;
+          else if (pm === "purchase_order") poCnt++;
+          else flexCnt++;
+          const cat = String(it.category || "أخرى").trim();
+          map.set(cat, (map.get(cat) || 0) + Math.max(1, Number(it.stock) || 0));
+        });
+        rows = [
+          { label: "مسطرة التموين: صفقة (Marché)", val: tenderCnt },
+          { label: "مسطرة التموين: سند طلب (Bon de commande)", val: poCnt },
+          ...(flexCnt > 0 ? [{ label: "مسطرة التموين: غير محددة بعد", val: flexCnt }] : [])
+        ];
+        totalDenom = sc.domainItems.length;
+        unitWord = "مرجع";
+      } else {
+        sc.domainTxs.forEach(e => {
+          e.lines.forEach(li => {
+            const ref = sc.itemById.get(li.id) || li;
+            const cat = String(ref?.category || li?.category || "أصناف عامة").trim();
+            map.set(cat, (map.get(cat) || 0) + Math.max(0, Number(li?.qty) || 0));
+          });
+        });
+        totalDenom = sc.totalUnits;
+        unitWord = sc.activeDom === "prints_media" ? "نسخة" : "وحدة";
+        rows = Array.from(map.entries()).map(([label, val]) => ({ label, val }));
+      }
+    }
+
+    rows = rows.filter(r => r.val > 0).sort((a, b) => b.val - a.val).slice(0, 6);
+    const maxVal = rows.length > 0 ? rows[0].val : 1;
+
+    if (subEl) {
+      const tabTitleMap = {
+        destinations: "أعلى 6 جهات مستفيدة",
+        items: "أعلى 6 مواد توزيعاً",
+        recipients: "أعلى 6 مستفيدين تسلّماً",
+        categories_procurement: sc.activeDom === "it_hardware" ? "توزيع العتاد حسب مسطرة التموين" : "أعلى 6 أصناف حسب الكمية المسلّمة"
+      };
+      subEl.textContent = `${tabTitleMap[_activeInsightsTab] || ""} • ${sc.timeframeLabel}`;
+    }
+
+    if (rows.length === 0) {
+      bodyEl.innerHTML = `
+        <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.83rem;background:var(--bg-muted);border-radius:10px;border:1px dashed var(--border-subtle);">
+          لا توجد معطيات مسجّلة لهذا البُعد ضمن النطاق الزمني والمجال المختار حالياً.
+        </div>
+      `;
+    } else {
+      bodyEl.innerHTML = rows.map((r, i) => {
+        const pct = totalDenom > 0 ? Math.round((r.val / totalDenom) * 100) : 0;
+        const barW = Math.max(4, Math.round((r.val / maxVal) * 100));
+        const col = palette[i % palette.length];
+        const safeLabel = isTechLabel ? `<bdi dir="auto">${escapeHtml(r.label)}</bdi>` : escapeHtml(r.label);
+        return `
+          <div class="insight-bar-row">
+            <div class="insight-bar-top">
+              <div class="insight-bar-label" title="${escapeHtml(r.label)}">
+                <span class="insight-bar-rank tabular-nums">${i + 1}</span>
+                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${safeLabel}</span>
+              </div>
+              <div class="insight-bar-metric tabular-nums">
+                <span>${r.val.toLocaleString("en-US")} ${unitWord}</span>
+                <span class="insight-bar-pct">(${pct}%)</span>
+              </div>
+            </div>
+            <div class="insight-bar-track">
+              <div class="insight-bar-fill" style="width:${barW}%;background:${col};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    if (sumEl) {
+      const shownSum = rows.reduce((s, r) => s + r.val, 0);
+      const shownPct = totalDenom > 0 ? Math.round((shownSum / totalDenom) * 100) : 0;
+      sumEl.textContent = totalDenom > 0
+        ? `تمثّل هذه النتائج ${shownSum.toLocaleString("en-US")} من أصل ${totalDenom.toLocaleString("en-US")} ${unitWord} (${shownPct}%)`
+        : "لا توجد عمليات في هذا النطاق";
+    }
+  };
+  window.renderUnifiedSegmentedInsights = renderUnifiedSegmentedInsights;
+
+  const applyUiPersonalizationPrefs = (isInitialBoot = false) => {
+    const prefs = getUiPrefs();
+    document.body.classList.toggle("density-compact", prefs.density === "compact");
+    document.body.classList.toggle("hide-mobile-bottom-nav", prefs.showMobileBottomNav === false);
+
+    const kpiGrid = document.getElementById("dashboard-kpi-grid");
+    const alertsStrip = document.getElementById("dashboard-quick-alerts-strip");
+    const insightsCard = document.getElementById("dashboard-unified-insights-card");
+    const recentOps = document.getElementById("dashboard-recent-ops-grid");
+
+    if (kpiGrid) kpiGrid.style.display = prefs.showKpis === false ? "none" : "";
+    if (alertsStrip) alertsStrip.style.display = prefs.showQuickAlerts === false ? "none" : "flex";
+    if (insightsCard) insightsCard.style.display = prefs.showInsights === false ? "none" : "";
+    if (recentOps) recentOps.style.display = prefs.showRecentOps === false ? "none" : "";
+
+    if (isInitialBoot && !_defaultDomainAppliedOnce) {
+      _defaultDomainAppliedOnce = true;
+      if (prefs.defaultDomain && typeof setActiveWorkspaceDomain === "function") {
+        const curDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+        if (curDom !== prefs.defaultDomain) {
+          setActiveWorkspaceDomain(prefs.defaultDomain, { silent: true });
+        }
+      }
+    }
+  };
+  window.applyUiPersonalizationPrefs = applyUiPersonalizationPrefs;
+
+  const updateUiPref = (key, value) => {
+    if (!state || !state.profile) return;
+    const prefs = getUiPrefs();
+    if (key === "backupReminderDays") {
+      prefs.backupReminderDays = Math.max(1, Math.min(90, parseInt(value, 10) || 7));
+    } else {
+      prefs[key] = value;
+    }
+    prefs.updatedAt = new Date().toISOString();
+    state.profile.uiPrefs = prefs;
+    persistAll(true);
+    applyUiPersonalizationPrefs(false);
+    renderAdaptiveDashboardKPIs();
+    renderDashboardQuickAlertsStrip();
+    renderUnifiedSegmentedInsights();
+    if (key === "muteInactiveLowStock" && typeof scanLowStockNotifications === "function") {
+      scanLowStockNotifications(false);
+    }
+    if ((key === "backupReminderDays" || key === "groupSimilarNotifications") && typeof renderNotificationsView === "function") {
+      renderNotificationsView();
+    }
+    if (typeof showToast === "function") {
+      showToast("تم حفظ تفضيل الواجهة وتطبيقه فوراً ✓", "success");
+    }
+  };
+  window.updateUiPref = updateUiPref;
+
+  const resetUiPersonalizationPrefs = () => {
+    if (!state || !state.profile) return;
+    state.profile.uiPrefs = Object.assign({}, DEFAULT_UI_PREFS, { updatedAt: new Date().toISOString() });
+    persistAll(true);
+    applyUiPersonalizationPrefs(false);
+    renderPersonalizationSettingsPane();
+    renderAdaptiveDashboardKPIs();
+    renderDashboardQuickAlertsStrip();
+    renderUnifiedSegmentedInsights();
+    if (typeof showToast === "function") {
+      showToast("تمت استعادة إعدادات الواجهة الافتراضية ✓", "info");
+    }
+  };
+  window.resetUiPersonalizationPrefs = resetUiPersonalizationPrefs;
+
+  const renderPersonalizationSettingsPane = () => {
+    const container = document.getElementById("settings-personalization-body");
+    if (!container) return;
+    const p = getUiPrefs();
+    container.innerHTML = `
+      <div class="personalization-grid">
+        <div class="personalization-card">
+          <h4 class="personalization-card-title">1. إظهار وإخفاء بطاقات لوحة القيادة</h4>
+          <label class="pref-toggle-row">
+            <span>
+              بطاقات المؤشرات الذكية (4 بطاقات)
+              <span class="pref-toggle-desc">المؤشرات المتكيفة مع المجال الميزانياتي النشط</span>
+            </span>
+            <input type="checkbox" ${p.showKpis !== false ? "checked" : ""} onchange="updateUiPref('showKpis', this.checked)" />
+          </label>
+          <label class="pref-toggle-row">
+            <span>
+              شريط ملخص التنبيهات السريع
+              <span class="pref-toggle-desc">عرض مختصر للمواد الحرجة والطلبات والتنبيهات أسفل المؤشرات</span>
+            </span>
+            <input type="checkbox" ${p.showQuickAlerts !== false ? "checked" : ""} onchange="updateUiPref('showQuickAlerts', this.checked)" />
+          </label>
+          <label class="pref-toggle-row">
+            <span>
+              بطاقة التحليل التوزيعي الموحّدة
+              <span class="pref-toggle-desc">أعلى الجهات، المواد، المستفيدين، والأصناف والتموين</span>
+            </span>
+            <input type="checkbox" ${p.showInsights !== false ? "checked" : ""} onchange="updateUiPref('showInsights', this.checked)" />
+          </label>
+          <label class="pref-toggle-row">
+            <span>
+              صندوق آخر العمليات وآخر الطلبات
+              <span class="pref-toggle-desc">القائمتان المزدوجتان بأسفل لوحة القيادة</span>
+            </span>
+            <input type="checkbox" ${p.showRecentOps !== false ? "checked" : ""} onchange="updateUiPref('showRecentOps', this.checked)" />
+          </label>
+        </div>
+
+        <div class="personalization-card">
+          <h4 class="personalization-card-title">2. كثافة العرض، المجال الافتراضي والهاتف</h4>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">كثافة العرض (Display Density)</label>
+            <select class="form-control" onchange="updateUiPref('density', this.value)">
+              <option value="comfortable" ${p.density === "comfortable" ? "selected" : ""}>مفصّل ومريح (Comfortable — افتراضي)</option>
+              <option value="compact" ${p.density === "compact" ? "selected" : ""}>مضغوط عالي الكثافة (Compact)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">المجال الميزانياتي الافتراضي عند فتح التطبيق</label>
+            <select class="form-control" onchange="updateUiPref('defaultDomain', this.value)">
+              <option value="all" ${p.defaultDomain === "all" ? "selected" : ""}>الشامل لكل الأعمال</option>
+              <option value="it_supplies" ${p.defaultDomain === "it_supplies" ? "selected" : ""}>الأدوات المعلوماتية</option>
+              <option value="copier_printing" ${p.defaultDomain === "copier_printing" ? "selected" : ""}>مواد الطبع</option>
+              <option value="prints_media" ${p.defaultDomain === "prints_media" ? "selected" : ""}>الطباعة (المطبوعات والكتب واللافتات)</option>
+              <option value="it_hardware" ${p.defaultDomain === "it_hardware" ? "selected" : ""}>العتاد المعلوماتي</option>
+            </select>
+          </div>
+          <label class="pref-toggle-row">
+            <span>
+              إظهار الشريط السفلي السريع على الهاتف
+              <span class="pref-toggle-desc">عند إيقافه يظهر زر القائمة (☰) تلقائياً في الشريط العلوي</span>
+            </span>
+            <input type="checkbox" ${p.showMobileBottomNav !== false ? "checked" : ""} onchange="updateUiPref('showMobileBottomNav', this.checked)" />
+          </label>
+        </div>
+
+        <div class="personalization-card">
+          <h4 class="personalization-card-title">3. ضبط هدوء التنبيهات والتذكير</h4>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">فاصل التذكير بالنسخة الاحتياطية (بالأيام)</label>
+            <select class="form-control" onchange="updateUiPref('backupReminderDays', this.value)">
+              <option value="3" ${p.backupReminderDays === 3 ? "selected" : ""}>كل 3 أيام</option>
+              <option value="7" ${p.backupReminderDays === 7 ? "selected" : ""}>كل 7 أيام (موصى به)</option>
+              <option value="14" ${p.backupReminderDays === 14 ? "selected" : ""}>كل 14 يوماً</option>
+              <option value="30" ${p.backupReminderDays === 30 ? "selected" : ""}>كل 30 يوماً</option>
+            </select>
+          </div>
+          <label class="pref-toggle-row">
+            <span>
+              كتم تنبيهات الرصيد الحرج للمواد الخاملة
+              <span class="pref-toggle-desc">استثناء المواد التي لم تُوزّع خلال آخر 6 أشهر من تنبيهات النقص</span>
+            </span>
+            <input type="checkbox" ${p.muteInactiveLowStock ? "checked" : ""} onchange="updateUiPref('muteInactiveLowStock', this.checked)" />
+          </label>
+          <label class="pref-toggle-row">
+            <span>
+              تجميع التنبيهات المتشابهة في مركز التنبيهات
+              <span class="pref-toggle-desc">دمج التنبيهات المتكررة من نفس الفئة لتقليل الضوضاء البصرية</span>
+            </span>
+            <input type="checkbox" ${p.groupSimilarNotifications !== false ? "checked" : ""} onchange="updateUiPref('groupSimilarNotifications', this.checked)" />
+          </label>
+        </div>
+      </div>
+    `;
+  };
+  window.renderPersonalizationSettingsPane = renderPersonalizationSettingsPane;
+
+  const refreshBatchBDashboard = () => {
+    try {
+      applyUiPersonalizationPrefs(false);
+      renderAdaptiveDashboardKPIs();
+      renderDashboardQuickAlertsStrip();
+      renderUnifiedSegmentedInsights();
+    } catch (e) {
+      console.warn("Batch B dashboard refresh warning:", e);
+    }
+  };
+
+  if (typeof window.renderDashboard === "function") {
+    const _prevRenderDashboard = window.renderDashboard;
+    const _wrappedRenderDashboard = function() {
+      const res = _prevRenderDashboard.apply(this, arguments);
+      refreshBatchBDashboard();
+      return res;
+    };
+    window.renderDashboard = _wrappedRenderDashboard;
+    if (typeof renderDashboard === "function") renderDashboard = _wrappedRenderDashboard;
+  }
+
+  if (typeof window.updateDashboardDualCardsMetrics === "function") {
+    const _prevDualMetrics = window.updateDashboardDualCardsMetrics;
+    const _wrappedDualMetrics = function() {
+      const res = _prevDualMetrics.apply(this, arguments);
+      refreshBatchBDashboard();
+      return res;
+    };
+    window.updateDashboardDualCardsMetrics = _wrappedDualMetrics;
+    if (typeof updateDashboardDualCardsMetrics === "function") updateDashboardDualCardsMetrics = _wrappedDualMetrics;
+  }
+
+  if (typeof window.refreshAllViewsAfterAuth === "function") {
+    const _prevRefreshAfterAuth = window.refreshAllViewsAfterAuth;
+    const _wrappedRefreshAfterAuth = function() {
+      const res = _prevRefreshAfterAuth.apply(this, arguments);
+      applyUiPersonalizationPrefs(true);
+      refreshBatchBDashboard();
+      return res;
+    };
+    window.refreshAllViewsAfterAuth = _wrappedRefreshAfterAuth;
+    if (typeof refreshAllViewsAfterAuth === "function") refreshAllViewsAfterAuth = _wrappedRefreshAfterAuth;
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      applyUiPersonalizationPrefs(true);
+      refreshBatchBDashboard();
+    }, 60);
+  });
 })();
 </script>
 <nav id="mobile-bottom-nav" class="no-print" aria-label="شريط التنقل السريع للهاتف">
