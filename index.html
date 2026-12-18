@@ -14263,6 +14263,390 @@ input[type="date"],
 input[type="date"]::-webkit-date-and-time-value {
   text-align: right !important;
 }
+
+/* ============================================================================
+   v2027.6 BATCH A: UNIFIED SMART TYPEAHEAD, STACKED FILTER CHIPS & ARCHIVE
+   MULTI-FILTER UPGRADE (DARK & LIGHT THEMES — MOBILE / TABLET / DESKTOP)
+   ============================================================================ */
+#history-world-scope-bar.world-scope-inline-bar {
+  padding: 6px 11px !important;
+  min-height: 34px !important;
+  font-size: 0.78rem !important;
+  margin-bottom: 10px !important;
+}
+.history-search-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.history-search-primary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.sta-combobox-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sta-input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.sta-input-icon {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sta-input-with-icon input.form-control {
+  padding-right: 34px !important;
+  padding-left: 30px !important;
+  width: 100%;
+}
+.sta-input-clear-btn {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.sta-input-clear-btn.is-visible {
+  display: inline-flex;
+}
+.sta-input-clear-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-muted);
+}
+.sta-dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  z-index: 940;
+  display: none;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.24);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  max-height: 320px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.sta-dropdown.is-open {
+  display: flex;
+}
+.sta-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding: 6px 8px 4px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+  letter-spacing: 0.01em;
+}
+.sta-group-title:first-child {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 3px;
+}
+.sta-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.83rem;
+  text-align: right;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.sta-option:hover,
+.sta-option.is-active {
+  background: color-mix(in srgb, var(--primary, #2563eb) 12%, transparent);
+}
+.sta-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.sta-option-label {
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sta-option-sub {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sta-option-count {
+  flex-shrink: 0;
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary, var(--text-muted));
+  white-space: nowrap;
+}
+.sta-mark {
+  background: color-mix(in srgb, var(--primary, #2563eb) 22%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 900;
+}
+[data-theme="dark"] .sta-mark,
+body.dark-mode .sta-mark {
+  background: rgba(56, 189, 248, 0.28);
+  color: #e0f2fe;
+}
+.sta-empty {
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Quick Pills + Active Filter Chips + Bridge to Statistics */
+.history-toolbar-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.history-quick-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.history-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary, var(--text-main));
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.history-quick-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.history-quick-pill.is-active {
+  background: color-mix(in srgb, var(--primary, #2563eb) 14%, transparent);
+  border-color: var(--primary, #2563eb);
+  color: var(--primary, #2563eb);
+  font-weight: 800;
+}
+.history-stats-bridge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #7c3aed 40%, var(--border-subtle));
+  background: color-mix(in srgb, #7c3aed 10%, transparent);
+  color: #6d28d9;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+[data-theme="dark"] .history-stats-bridge-btn,
+body.dark-mode .history-stats-bridge-btn {
+  color: #c4b5fd;
+}
+.history-stats-bridge-btn:hover {
+  background: color-mix(in srgb, #7c3aed 18%, transparent);
+  border-color: #7c3aed;
+}
+.history-active-chips-bar {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+.history-active-chips-bar.has-chips {
+  display: flex;
+}
+.history-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 6px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--chip-accent, #2563eb) 13%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--chip-accent, #2563eb) 36%, transparent);
+  color: var(--text-main);
+  max-width: 100%;
+}
+.history-filter-chip-kind {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--chip-accent, #2563eb);
+  white-space: nowrap;
+}
+.history-filter-chip-val {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+.history-filter-chip-rm {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.history-filter-chip-rm:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #ef4444;
+}
+
+/* 6-Control Multi-Criteria Drawer Grid */
+#history-adv-filters-drawer.history-adv-filters-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+#history-adv-filters-drawer .history-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+#history-adv-filters-drawer .history-filter-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.collective-member-hit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+  border: 1px solid rgba(139, 92, 246, 0.34);
+  width: fit-content;
+}
+[data-theme="dark"] .collective-member-hit-badge,
+body.dark-mode .collective-member-hit-badge {
+  color: #c4b5fd;
+}
+@media (max-width: 1024px) and (min-width: 768px) {
+  #history-adv-filters-drawer.history-adv-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 767px) {
+  .history-search-primary-row {
+    flex-wrap: wrap;
+  }
+  .history-search-primary-row .sta-combobox-wrap {
+    flex: 1 1 100%;
+  }
+  .history-search-primary-row .history-adv-toggle-btn,
+  .history-search-primary-row #btn-clear-history-filters {
+    flex: 1 1 calc(50% - 4px);
+    min-height: 40px;
+    justify-content: center;
+  }
+  #history-adv-filters-drawer.history-adv-filters-grid {
+    grid-template-columns: 1fr !important;
+    gap: 9px !important;
+    padding: 10px;
+  }
+  #history-adv-filters-drawer.history-adv-filters-grid.is-collapsed-mobile {
+    display: none !important;
+  }
+  .sta-option {
+    min-height: 44px;
+    padding: 9px 10px;
+  }
+  .history-filter-chip-val {
+    max-width: 165px;
+  }
+}
 </style>
 </head>
 <body class="hide-domain-bottom-dock">
@@ -15820,50 +16204,105 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 <span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
 <span>المجال النشط: <strong data-ws-scope-name>—</strong></span>
 </div>
-<div class="world-scope-inline-actions">
-<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل المجال</button>
-<button type="button" class="world-scope-inline-btn" onclick="setActiveWorkspaceDomain('all')">العرض الشامل</button>
-</div>
 </div>
 <div class="history-search-shell">
 <div class="history-search-primary-row">
-<input type="text" id="history-search-input" class="form-control" placeholder="بحث سريع (المادة، المستفيد، الجهة، الكود)..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 160)" />
+<div class="sta-combobox-wrap" id="history-search-combobox">
+<div class="sta-input-with-icon">
+<span class="sta-input-icon" aria-hidden="true">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</span>
+<input type="text" id="history-search-input" class="form-control" autocomplete="off" placeholder="ابحث عن مستفيد، مادة، صنف، جهة أو رقم إشهاد (مثل: المدير، 057، USB)..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 140)" />
+<button type="button" id="btn-clear-history-search-text" class="sta-input-clear-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.clearSearchText();" title="مسح نص البحث" aria-label="مسح نص البحث">&times;</button>
+</div>
+<div id="history-search-typeahead" class="sta-dropdown" role="listbox" aria-label="اقتراحات البحث الفورية"></div>
+</div>
 <button type="button" class="btn btn-outline btn-sm history-adv-toggle-btn" id="btn-toggle-history-adv-filters" onclick="toggleHistoryAdvancedFilters()" aria-expanded="false">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-<span>فلاتر متقدمة</span>
+<span>فلاتر متعددة</span>
 <span id="history-adv-filter-badge" class="badge badge-primary tabular-nums" style="display: none; font-size: 0.68rem; padding: 1px 6px;">0</span>
 </button>
 <button type="button" class="btn btn-outline btn-sm" id="btn-clear-history-filters" onclick="clearFilters()" title="مسح جميع الفلاتر والبحث وعرض كافة السجلات" style="border-color: var(--primary); color: var(--primary); font-weight: 800;">
-عرض الكل
+مسح الفلاتر
 </button>
 </div>
+
+<div class="history-toolbar-subrow">
+<div class="history-quick-pills" role="group" aria-label="اختصارات سريعة للأرشيف">
+<button type="button" class="history-quick-pill" data-quick-filter="7d" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('7d')">آخر 7 أيام</button>
+<button type="button" class="history-quick-pill" data-quick-filter="this_month" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('this_month')">هذا الشهر</button>
+<button type="button" class="history-quick-pill" data-quick-filter="collective" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('collective')">اللوائح الجماعية</button>
+</div>
+<button type="button" id="btn-history-bridge-stats" class="history-stats-bridge-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.openCurrentFilterInStatsStudio()" title="نقل نفس معايير التصفية الحالية إلى قسم الإحصائيات والاستعلام">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+<span>عرض إحصائيات هذا البحث ←</span>
+</button>
+</div>
+
+<div id="history-active-chips-bar" class="history-active-chips-bar" role="region" aria-label="الفلاتر النشطة"></div>
+
 <div id="history-adv-filters-drawer" class="history-adv-filters-grid is-collapsed-mobile">
-<div class="form-group" style="margin-bottom: 0;">
-<select id="history-search-scope" class="form-control" onchange="onHistoryFilterChanged()" aria-label="مجال البحث">
-<option value="all" selected>مجال البحث: الكل</option>
-<option value="items">مجال البحث: المواد فقط</option>
-<option value="vouchers">مجال البحث: الإشهادات والمستفيدون</option>
+<div class="history-filter-field">
+<label class="history-filter-lbl" for="history-dest-filter">الجهة المستفيدة</label>
+<select id="history-dest-filter" class="form-control" onchange="if(window.HistoryArchiveUI) window.HistoryArchiveUI.onDestDropdownChanged(); else onHistoryFilterChanged();">
+<option value="">كافة الجهات</option>
 </select>
 </div>
-<div class="form-group" style="margin-bottom: 0;">
-<select id="history-dest-filter" class="form-control" onchange="onHistoryFilterChanged()">
-<option value="">اختيار الجهة (كافة الجهات)</option>
-</select>
+<div class="history-filter-field">
+<label class="history-filter-lbl" for="history-recipient-input">المستفيد (فردي أو ضمن لائحة جماعية)</label>
+<div class="sta-combobox-wrap" id="history-recipient-combobox">
+<div class="sta-input-with-icon">
+<span class="sta-input-icon" aria-hidden="true">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+</span>
+<input type="text" id="history-recipient-input" class="form-control" autocomplete="off" placeholder="اختر أو اكتب اسم المستفيد..." />
+<button type="button" id="btn-clear-history-recipient" class="sta-input-clear-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.clearRecipientFilter();" title="مسح المستفيد" aria-label="مسح المستفيد">&times;</button>
 </div>
-<div class="form-group" style="margin-bottom: 0;">
+<div id="history-recipient-typeahead" class="sta-dropdown" role="listbox" aria-label="قائمة المستفيدين"></div>
+</div>
+</div>
+<div class="history-filter-field">
+<label class="history-filter-lbl" for="history-item-input">الصنف أو المادة</label>
+<div class="sta-combobox-wrap" id="history-item-combobox">
+<div class="sta-input-with-icon">
+<span class="sta-input-icon" aria-hidden="true">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+</span>
+<input type="text" id="history-item-input" class="form-control" autocomplete="off" placeholder="اختر صنفاً أو مادة محددة..." />
+<button type="button" id="btn-clear-history-item" class="sta-input-clear-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.clearItemFilter();" title="مسح الصنف أو المادة" aria-label="مسح الصنف أو المادة">&times;</button>
+</div>
+<div id="history-item-typeahead" class="sta-dropdown" role="listbox" aria-label="قائمة الأصناف والمواد"></div>
+</div>
+</div>
+<div class="history-filter-field">
+<label class="history-filter-lbl" for="history-year-filter">السنة المالية</label>
 <select id="history-year-filter" class="form-control" onchange="onHistoryFilterChanged()">
-<option value="">اختيار السنة (كافة السنوات)</option>
-<option value="2026" selected>2026</option>
-<option value="2025">2025</option>
+<option value="">كافة السنوات</option>
 </select>
 </div>
-<div class="form-group" style="margin-bottom: 0;">
-<select id="history-mix-filter" class="form-control" onchange="onHistoryFilterChanged()" aria-label="تصفية الإشهادات حسب التداخل المجالي">
-<option value="all" selected>التوزيع المجالي: الكل</option>
-<option value="single">أحادي المجال فقط</option>
+<div class="history-filter-field">
+<label class="history-filter-lbl" for="history-mix-filter">نوع الإشهاد</label>
+<select id="history-mix-filter" class="form-control" onchange="onHistoryFilterChanged()" aria-label="تصفية حسب نوع الإشهاد">
+<option value="all" selected>الكل (جميع الأنماط)</option>
+<option value="individual">إشهاد فردي فقط</option>
+<option value="collective">لائحة جماعية فقط</option>
 <option value="mixed">إشهاد مشترك فقط</option>
+<option value="single">أحادي المجال فقط</option>
 </select>
 </div>
+<div class="history-filter-field">
+<label class="history-filter-lbl" for="history-sort-filter">ترتيب العرض</label>
+<select id="history-sort-filter" class="form-control" onchange="onHistoryFilterChanged()" aria-label="ترتيب سجل الإشهادات">
+<option value="date_desc" selected>الأحدث أولاً</option>
+<option value="date_asc">الأقدم أولاً</option>
+<option value="qty_desc">الأكبر كمية</option>
+</select>
+</div>
+<select id="history-search-scope" style="display:none;" aria-hidden="true">
+<option value="all" selected>all</option>
+<option value="items">items</option>
+<option value="vouchers">vouchers</option>
+</select>
 </div>
 </div>
 <div id="mobile-select-all-history-bar" class="mobile-select-all-bar">
@@ -24266,6 +24705,9 @@ document.getElementById('about-app-modal').classList.remove('open');
 }
 function onHistoryFilterChanged() {
 state.historyPage = 1;
+if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.syncControlsState === 'function') {
+window.HistoryArchiveUI.syncControlsState();
+}
 renderHistoryTable();
 }
 function setHistoryPage(page) {
@@ -24274,14 +24716,17 @@ renderHistoryTable();
 }
 function renderHistoryTable() {
 const tbody = document.getElementById('history-table-body');
-const search = (document.getElementById('history-search-input').value || '').trim().toLowerCase();
-const destFilter = document.getElementById('history-dest-filter').value;
-const yearFilter = document.getElementById('history-year-filter').value;
+const searchInputEl = document.getElementById('history-search-input');
+const search = (searchInputEl ? searchInputEl.value : '').trim();
+const destSelect = document.getElementById('history-dest-filter');
+const yearSelect = document.getElementById('history-year-filter');
 const countEl = document.getElementById('history-records-count');
 const paginationEl = document.getElementById('history-pagination-controls');
 if (!tbody) return;
-const destSelect = document.getElementById('history-dest-filter');
-if (destSelect && destSelect.options.length <= 1) {
+
+if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.syncDynamicDropdownOptions === 'function') {
+window.HistoryArchiveUI.syncDynamicDropdownOptions();
+} else if (destSelect && destSelect.options.length <= 1) {
 for (const d in state.data.destinations) {
 const opt = document.createElement('option');
 opt.value = d;
@@ -24289,52 +24734,45 @@ opt.textContent = d;
 destSelect.appendChild(opt);
 }
 }
-const searchScope = document.getElementById('history-search-scope')?.value || 'all';
-const mixFilter = document.getElementById('history-mix-filter')?.value || 'all';
+
 const activeHistoryDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
-let filtered = (state.data.transactions || []).filter(t => {
-if (!t || t.isDeleted) return false;
-if (activeHistoryDom !== 'all') {
-const txItems = Array.isArray(t.items) ? t.items : [];
-if (!txItems.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li))) return false;
+const criteria = (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.getCurrentCriteria === 'function')
+  ? window.HistoryArchiveUI.getCurrentCriteria()
+  : {
+      domainId: activeHistoryDom,
+      fiscalYear: yearSelect ? yearSelect.value : '',
+      destinations: destSelect && destSelect.value ? [destSelect.value] : [],
+      recipients: [],
+      categories: [],
+      items: [],
+      voucherType: document.getElementById('history-mix-filter')?.value || 'all',
+      searchText: search,
+      searchScope: document.getElementById('history-search-scope')?.value || 'all',
+      sortBy: document.getElementById('history-sort-filter')?.value || 'date_desc'
+    };
+
+let matchedEntries = [];
+if (window.DPJQueryEngine && typeof window.DPJQueryEngine.executeUnifiedQuery === 'function') {
+const qRes = window.DPJQueryEngine.executeUnifiedQuery(criteria);
+matchedEntries = qRes.matchedVouchers || [];
+window._lastArchiveQueryResult = qRes;
+} else {
+const fallbackList = (state.data.transactions || []).filter(t => t && !t.isDeleted);
+matchedEntries = fallbackList.map(tx => ({ tx, matchedCollectiveMembers: [], matchedQty: (tx.items || []).reduce((s, i) => s + (i.qty || 1), 0) }));
 }
-if (mixFilter !== 'all' && typeof getTransactionDomainBreakdown === 'function') {
-const mixBd = getTransactionDomainBreakdown(t);
-if (mixFilter === 'mixed' && !mixBd.isMixed) return false;
-if (mixFilter === 'single' && mixBd.isMixed) return false;
-}
-if (destFilter && !doesDestinationMatchFilter(t.destination, destFilter)) return false;
-const activeFiscalYr = typeof getActiveFiscalYear === 'function' ? getActiveFiscalYear() : 'all';
-const effectiveYearFilter = yearFilter || (activeFiscalYr !== 'all' ? activeFiscalYr : '');
-if (effectiveYearFilter) {
-  const txFy = typeof _extractFiscalYearFromTx === 'function' ? _extractFiscalYearFromTx(t) : '';
-  if (txFy ? txFy !== String(effectiveYearFilter) : !(t.isoDate || t.date || '').includes(effectiveYearFilter)) return false;
-}
-if (search) {
-const sCode = (t.secretCode || generateCertSecretCode(t));
-const vId = (t.id || '');
-const opId = (t.operationId || '');
-const colMetaText = t.collectiveList
-? `${t.collectiveList.title || ''} ${t.collectiveList.entity || ''} ${(t.collectiveList.recipients || []).map(r => `${r?.name || ''} ${r?.role || ''} ${r?.notes || ''}`).join(' ')}`
-: '';
-const matchVoucherMeta = fuzzyMatch(`${vId} ${opId} ${sCode} ${t.recipient || ''} ${t.destination || ''} ${t.reason || ''} ${colMetaText}`, search);
-const matchItem = (t.items || []).some(i => fuzzyMatch(`${i.name || ''} ${i.category || ''} ${i.notes || ''}`, search));
-if (searchScope === 'items') return matchItem;
-if (searchScope === 'vouchers') return matchVoucherMeta;
-if (!matchVoucherMeta && !matchItem) return false;
-}
-return true;
-});
-const totalItems = filtered.length;
+
+const totalItems = matchedEntries.length;
 const pageSize = state.historyPageSize || 10;
 const totalPages = Math.ceil(totalItems / pageSize) || 1;
 if (state.historyPage > totalPages) state.historyPage = totalPages;
 if (state.historyPage < 1) state.historyPage = 1;
 const startIndex = (state.historyPage - 1) * pageSize;
 const endIndex = Math.min(startIndex + pageSize, totalItems);
-const pageItems = filtered.slice(startIndex, endIndex);
+const pageEntries = matchedEntries.slice(startIndex, endIndex);
+
 if (countEl) {
-countEl.innerHTML = `<strong>عرض ${totalItems > 0 ? startIndex + 1 : 0} إلى ${endIndex}</strong> من أصل <strong>${totalItems}</strong> عملية مسجلة (صفحة ${state.historyPage} من ${totalPages})`;
+const totalMatchedUnits = matchedEntries.reduce((s, e) => s + (Number(e.matchedQty) || 0), 0);
+countEl.innerHTML = `<strong>عرض ${totalItems > 0 ? startIndex + 1 : 0} إلى ${endIndex}</strong> من أصل <strong>${totalItems}</strong> إشهاد مطابق <span class="tabular-nums" style="opacity:0.85;">(${totalMatchedUnits.toLocaleString('en-US')} وحدة • صفحة ${state.historyPage} من ${totalPages})</span>`;
 }
 if (paginationEl) {
 let pagHtml = '';
@@ -24370,21 +24808,33 @@ pagHtml += `
 }
 paginationEl.innerHTML = pagHtml;
 }
-if (pageItems.length === 0) {
+
+if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.renderActiveChips === 'function') {
+window.HistoryArchiveUI.renderActiveChips();
+}
+
+if (pageEntries.length === 0) {
 tbody.innerHTML = `
 <tr>
 <td colspan="7" style="text-align: center; padding: 30px; color: var(--text-muted);">
-لا توجد إشهادات مطابقة لمعايير البحث في هذه الصفحة.
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<span>لا توجد إشهادات مطابقة لمعايير التصفية الحالية.</span>
+<button type="button" class="btn btn-outline btn-sm" onclick="clearFilters()" style="font-weight:800;">مسح الفلاتر وعرض كافة الإشهادات</button>
+</div>
 </td>
 </tr>
 `;
+updateHistorySelectionCountersUI();
+updateHistoryFilterBadgeUI();
 return;
 }
-tbody.innerHTML = pageItems.map(t => {
+
+tbody.innerHTML = pageEntries.map(entry => {
+const t = entry.tx;
 const isChecked = state.selectedVouchersForPrint.has(t.id) ? 'checked' : '';
 const items = t.items || [];
 const catCount = new Set(items.map(i => i.category || 'عام')).size;
-const totalQty = items.reduce((sum, i) => sum + (i.qty || 1), 0);
+const totalQty = items.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
 const txBreak = typeof getTransactionDomainBreakdown === 'function' ? getTransactionDomainBreakdown(t) : null;
 const isMixedVoucher = Boolean(txBreak && txBreak.isMixed);
 const activeDomQty = (activeHistoryDom !== 'all' && txBreak && txBreak.byDomain[activeHistoryDom])
@@ -24401,6 +24851,10 @@ const isCollective = t.voucherType === 'collective_list' && t.collectiveList;
 const colRecipientsCount = isCollective
 ? (t.collectiveList.recipients || []).filter(r => r && r.checked !== false).length
 : 0;
+const matchedMembers = Array.isArray(entry.matchedCollectiveMembers) ? entry.matchedCollectiveMembers : [];
+const memberHitHtml = (isCollective && matchedMembers.length > 0)
+  ? `<div class="collective-member-hit-badge">ضمن لائحة جماعية • ${matchedMembers.map(m => `${escapeHtml(m.name)} (${m.matchedQty} قطعة)`).join('، ')}</div>`
+  : '';
 const recipientCellHtml = isCollective
 ? `<div style="display:flex;flex-direction:column;gap:4px;">
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -24411,20 +24865,31 @@ const recipientCellHtml = isCollective
 ${mixedBadgeHtml}
 </div>
 <strong>${escapeHtml(t.collectiveList.title || t.recipient)}</strong>
+${memberHitHtml}
 ${mixedBreakdownSubHtml}
 </div>`
 : `<div style="display:flex;flex-direction:column;gap:2px;">
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.recipient)}</strong>${mixedBadgeHtml}</div>
 ${mixedBreakdownSubHtml}
 </div>`;
-const qtyCellHtml = (isMixedVoucher && activeHistoryDom !== 'all')
-  ? `<strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${activeDomQty}</strong><div style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;" title="المجموع الكلي بالوثيقة الرسمية">من أصل ${totalQty}</div>`
-  : `<strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong>`;
+
+const showMemberSliceQty = isCollective && matchedMembers.length > 0;
+const qtyCellHtml = showMemberSliceQty
+  ? `<strong class="tabular-nums font-bold" style="font-size: 0.95rem; color: #7c3aed;">${entry.matchedQty}</strong><div style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;" title="مجموع اللائحة الجماعية كاملة">من أصل ${totalQty}</div>`
+  : ((isMixedVoucher && activeHistoryDom !== 'all')
+    ? `<strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${activeDomQty}</strong><div style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;" title="المجموع الكلي بالوثيقة الرسمية">من أصل ${totalQty}</div>`
+    : `<strong class="tabular-nums font-bold" style="font-size: 0.95rem;">${totalQty}</strong>`);
+
 const reuseBtnHtml = isCollective
 ? `<button class="btn-icon square-action-btn" onclick="reuseCollectiveVoucher('${t.id}')" title="إعادة استخدام اللائحة (نفس الجهة والموظفين لتوزيع جديد)" aria-label="إعادة استخدام اللائحة" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
 </button>`
 : '';
+const statsRecipientArg = isCollective && matchedMembers.length === 1 ? matchedMembers[0].name : (isCollective ? '' : (t.recipient || ''));
+const statsQuickBtnHtml = `<button class="btn-icon square-action-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.openBeneficiaryStats('${escapeHtml(statsRecipientArg).replace(/'/g, "\\'")}', '${escapeHtml(t.destination || '').replace(/'/g, "\\'")}')" title="${statsRecipientArg ? 'إحصائيات هذا المستفيد عبر المدة كاملة' : 'إحصائيات هذه الجهة عبر المدة كاملة'}" aria-label="إحصائيات المستفيد" style="color:#7c3aed;border-color:rgba(139,92,246,0.38);">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+</button>`;
+
 return `
 <tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}${isMixedVoucher ? ' | ' + escapeHtml(txBreak.summaryAr) : ''}">
 <td class="col-compact m-col-check" style="text-align: center;">
@@ -24433,7 +24898,7 @@ return `
 <span class="mobile-only-inline" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: none;">تحديد الإشهاد</span>
 </label>
 </td>
-<td class="col-compact tabular-nums" data-label="تاريخ التسليم" style="font-weight: 600;"><span class="bidi-nowrap">${escapeHtml(t.isoDate || t.date)}</span></td>
+<td class="col-compact tabular-nums" data-label="تاريخ التسليم" style="font-weight: 600;"><span class="bidi-nowrap"><bdi dir="ltr">${escapeHtml(t.isoDate || t.date)}</bdi></span></td>
 <td class="sticky-id-col m-col-full" data-label="${isCollective ? 'اللائحة الجماعية' : 'المستفيد'}">${recipientCellHtml}</td>
 <td class="m-col-full" data-label="الجهة">${escapeHtml(t.destination)}</td>
 <td class="col-compact" data-label="عدد الأصناف" style="text-align: center;"><span class="badge badge-subtle">${catCount} صنف</span></td>
@@ -24447,6 +24912,7 @@ return `
 <rect x="6" y="14" width="12" height="8"></rect>
 </svg>
 </button>
+${statsQuickBtnHtml}
 ${reuseBtnHtml}
 <button class="btn-icon square-action-btn" onclick="openEditVoucherModal('${t.id}')" title="${isCollective ? 'تعديل اللائحة الجماعية' : 'تعديل العملية'}" aria-label="تعديل">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -24484,14 +24950,16 @@ function updateHistoryFilterBadgeUI() {
 const badge = document.getElementById('history-adv-filter-badge');
 if (!badge) return;
 let activeCount = 0;
-const scope = document.getElementById('history-search-scope')?.value || 'all';
+if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.countActiveFilters === 'function') {
+activeCount = window.HistoryArchiveUI.countActiveFilters();
+} else {
 const dest = document.getElementById('history-dest-filter')?.value || '';
 const yr = document.getElementById('history-year-filter')?.value || '';
 const mixVal = document.getElementById('history-mix-filter')?.value || 'all';
-if (scope !== 'all') activeCount++;
 if (dest) activeCount++;
 if (yr) activeCount++;
 if (mixVal !== 'all') activeCount++;
+}
 badge.textContent = String(activeCount);
 badge.style.display = activeCount > 0 ? 'inline-flex' : 'none';
 }
@@ -28385,9 +28853,12 @@ const DEFAULT_INV_PRINT_COLUMNS = [
 ];
 function fuzzyMatch(targetText, rawQuery) {
 if (!rawQuery) return true;
-const cleanQuery = String(rawQuery).toLowerCase().replace(/\s+/g, ' ').trim();
+const normFn = (window.DPJQueryEngine && typeof window.DPJQueryEngine.normalizeText === 'function')
+  ? window.DPJQueryEngine.normalizeText
+  : (s => String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ؤ]/g, 'و').replace(/[ئ]/g, 'ي').replace(/\s+/g, ' ').trim());
+const cleanQuery = normFn(rawQuery);
 if (!cleanQuery) return true;
-const hay = String(targetText || '').toLowerCase().replace(/\s+/g, ' ');
+const hay = normFn(targetText);
 if (hay.includes(cleanQuery)) return true;
 const tokens = cleanQuery.split(' ').filter(Boolean);
 return tokens.length > 0 && tokens.every(tok => hay.includes(tok));
@@ -28398,11 +28869,20 @@ const hDest = document.getElementById('history-dest-filter');
 const hYear = document.getElementById('history-year-filter');
 const hScope = document.getElementById('history-search-scope');
 const hMix = document.getElementById('history-mix-filter');
+const hSort = document.getElementById('history-sort-filter');
+const hRecip = document.getElementById('history-recipient-input');
+const hItem = document.getElementById('history-item-input');
 if (hSearch) hSearch.value = '';
 if (hDest) hDest.value = '';
 if (hYear) hYear.value = '';
 if (hScope) hScope.value = 'all';
 if (hMix) hMix.value = 'all';
+if (hSort) hSort.value = 'date_desc';
+if (hRecip) hRecip.value = '';
+if (hItem) hItem.value = '';
+if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.resetState === 'function') {
+window.HistoryArchiveUI.resetState();
+}
 const invSearch = document.getElementById('inventory-search-input');
 const invCat = document.getElementById('inventory-cat-filter');
 const invStatus = document.getElementById('inventory-status-filter');
@@ -67913,6 +68393,1361 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof updateWorkspaceDomainSwitcherUI === "function") updateWorkspaceDomainSwitcherUI();
       maybeOpenWorkspacePortalAfterAuth();
     }, 80);
+  });
+})();
+/* ============================================================================
+   v2027.6 BATCH A — UNIFIED QUERY ENGINE (window.DPJQueryEngine),
+   REUSABLE SMART TYPEAHEAD (window.SmartTypeahead) & ARCHIVE MULTI-FILTER UI
+   Zero-Mutation Read-Only Engine | Zero Duplicate Top-Level Functions
+   ============================================================================ */
+(function initDPJUnifiedQueryAndArchiveBatchA() {
+  if (window.__dpjBatchAQueryEngineInit) return;
+  window.__dpjBatchAQueryEngineInit = true;
+
+  const normalizeText = (raw) => {
+    return String(raw ?? "")
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  };
+
+  const escapeHtmlLocal = (str) => {
+    if (typeof escapeHtml === "function") return escapeHtml(str);
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+
+  const highlightMatchHtml = (originalText, rawQuery) => {
+    const src = String(originalText ?? "");
+    const nq = normalizeText(rawQuery);
+    if (!nq || !src) return escapeHtmlLocal(src);
+
+    // Map each character in normalized string back to its original string index
+    const normChars = [];
+    const origIdxMap = [];
+    let prevWasSpace = true;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (/[\u064B-\u065F\u0670\u0640]/.test(ch)) continue;
+      let mapped = ch
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .toLowerCase();
+      if (/\s/.test(mapped)) {
+        if (prevWasSpace) continue;
+        mapped = " ";
+        prevWasSpace = true;
+      } else {
+        prevWasSpace = false;
+      }
+      normChars.push(mapped);
+      origIdxMap.push(i);
+    }
+    if (normChars.length > 0 && normChars[normChars.length - 1] === " ") {
+      normChars.pop();
+      origIdxMap.pop();
+    }
+    const normStr = normChars.join("");
+    const tokens = nq.split(" ").filter(Boolean);
+    const marks = new Array(src.length).fill(false);
+
+    tokens.forEach(tok => {
+      let from = 0;
+      while (from < normStr.length) {
+        const pos = normStr.indexOf(tok, from);
+        if (pos === -1) break;
+        const startOrig = origIdxMap[pos];
+        const endNormIdx = pos + tok.length - 1;
+        const endOrig = origIdxMap[endNormIdx];
+        for (let k = startOrig; k <= endOrig; k++) marks[k] = true;
+        // Include trailing combining marks directly attached to endOrig
+        let trail = endOrig + 1;
+        while (trail < src.length && /[\u064B-\u065F\u0670\u0640]/.test(src[trail])) {
+          marks[trail] = true;
+          trail++;
+        }
+        from = pos + tok.length;
+      }
+    });
+
+    let out = "";
+    let inMark = false;
+    for (let i = 0; i < src.length; i++) {
+      if (marks[i] && !inMark) {
+        out += '<mark class="sta-mark">';
+        inMark = true;
+      } else if (!marks[i] && inMark) {
+        out += "</mark>";
+        inMark = false;
+      }
+      out += escapeHtmlLocal(src[i]);
+    }
+    if (inMark) out += "</mark>";
+    return out;
+  };
+
+  const resolveTxIsoDate = (tx) => {
+    if (!tx) return "";
+    if (typeof getTxISODate === "function") {
+      const v = getTxISODate(tx);
+      if (v) return String(v).slice(0, 10);
+    }
+    const raw = String(tx.isoDate || tx.date || "").trim();
+    const m = raw.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    const dm = raw.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    if (dm) return `${dm[3]}-${dm[2]}-${dm[1]}`;
+    return "";
+  };
+
+  const extractTxYear = (tx) => {
+    if (typeof _extractFiscalYearFromTx === "function") {
+      const y = _extractFiscalYearFromTx(tx);
+      if (y) return String(y);
+    }
+    const iso = resolveTxIsoDate(tx);
+    return iso ? iso.slice(0, 4) : "";
+  };
+
+  const resolveAlias = (rawName, aliasObj) => {
+    const clean = String(rawName || "").trim();
+    if (!clean || !aliasObj || typeof aliasObj !== "object") return clean;
+    if (aliasObj[clean]) return String(aliasObj[clean]).trim();
+    const nClean = normalizeText(clean);
+    for (const [k, v] of Object.entries(aliasObj)) {
+      if (normalizeText(k) === nClean && v) return String(v).trim();
+    }
+    return clean;
+  };
+
+  const isCollectiveTx = (tx) => Boolean(tx && tx.voucherType === "collective_list" && tx.collectiveList);
+
+  const getItemDomainSafe = (li) => {
+    if (typeof resolveItemDomain === "function") return resolveItemDomain(li);
+    return "it_supplies";
+  };
+
+  const matchesDomainLine = (li, dom, expandAllDomains) => {
+    if (expandAllDomains || !dom || dom === "all") return true;
+    return getItemDomainSafe(li) === dom;
+  };
+
+  const getQuickRangeBounds = (quickRange) => {
+    if (!quickRange) return { from: "", to: "" };
+    const now = new Date();
+    const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const to = fmt(now);
+    if (quickRange === "7d") {
+      const start = new Date(now);
+      start.setDate(start.getDate() - 6);
+      return { from: fmt(start), to };
+    }
+    if (quickRange === "30d") {
+      const start = new Date(now);
+      start.setDate(start.getDate() - 29);
+      return { from: fmt(start), to };
+    }
+    if (quickRange === "this_month") {
+      const start = new Date(now.getFullYear(), now.getMonth(), 1);
+      return { from: fmt(start), to };
+    }
+    if (quickRange === "6m") {
+      const start = new Date(now);
+      start.setMonth(start.getMonth() - 6);
+      return { from: fmt(start), to };
+    }
+    if (quickRange === "this_year") {
+      return { from: `${now.getFullYear()}-01-01`, to };
+    }
+    return { from: "", to: "" };
+  };
+
+  // Memoized Canonical Search Index (Deduplicates Arabic spelling variants & merges aliases)
+  let _indexCacheKey = "";
+  let _indexCacheVal = null;
+
+  const invalidateIndex = () => {
+    _indexCacheKey = "";
+    _indexCacheVal = null;
+  };
+
+  const buildSearchIndex = (opts = {}) => {
+    const dom = opts.expandAllDomains
+      ? "all"
+      : (opts.domainId || (typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all"));
+    const activeFy = opts.fiscalYear !== undefined
+      ? String(opts.fiscalYear || "all")
+      : (typeof getActiveFiscalYear === "function" ? String(getActiveFiscalYear() || "all") : "all");
+
+    const rawTxs = Array.isArray(state?.data?.transactions) ? state.data.transactions : [];
+    const rawItems = Array.isArray(state?.data?.items) ? state.data.items : [];
+    const destDict = (state?.data?.destinations && typeof state.data.destinations === "object") ? state.data.destinations : {};
+    const firstTxSig = rawTxs[0] ? `${rawTxs[0].id || ""}_${rawTxs[0]._updatedAt || ""}` : "none";
+    const cacheKey = `${dom}|${activeFy}|${rawTxs.length}|${rawItems.length}|${Object.keys(destDict).length}|${firstTxSig}`;
+    if (_indexCacheVal && _indexCacheKey === cacheKey) return _indexCacheVal;
+
+    const recipAliases = state?.data?.recipientAliases || {};
+    const destAliases = state?.data?.destinationAliases || {};
+    const entShortcuts = Array.isArray(state?.data?.entityShortcuts) ? state.data.entityShortcuts : [];
+    const recShortcuts = Array.isArray(state?.data?.recipientShortcuts) ? state.data.recipientShortcuts : [];
+
+    const destMap = new Map();
+    const recipMap = new Map();
+    const catMap = new Map();
+    const itemMap = new Map();
+    const voucherList = [];
+    const availableYears = new Set();
+
+    const ensureDest = (rawDest, isOfficial = false) => {
+      const resolved = resolveAlias(rawDest, destAliases);
+      const clean = String(resolved || "").trim();
+      if (!clean) return null;
+      const key = normalizeText(clean);
+      if (!key) return null;
+      let entry = destMap.get(key);
+      if (!entry) {
+        const sc = entShortcuts.find(x => x && normalizeText(x.fullName) === key);
+        entry = {
+          type: "destination",
+          key,
+          label: clean,
+          official: isOfficial,
+          count: 0,
+          variantFreq: new Map([[clean, isOfficial ? 1000 : 1]]),
+          searchBlob: normalizeText(`${clean} ${sc ? sc.shortName : ""}`)
+        };
+        destMap.set(key, entry);
+      } else {
+        if (isOfficial && !entry.official) {
+          entry.label = clean;
+          entry.official = true;
+        }
+        entry.variantFreq.set(clean, (entry.variantFreq.get(clean) || 0) + (isOfficial ? 1000 : 1));
+      }
+      return entry;
+    };
+
+    const ensureRecip = (rawRecip, rawDest, isOfficial = false, role = "") => {
+      const resolved = resolveAlias(rawRecip, recipAliases);
+      const clean = String(resolved || "").trim();
+      if (!clean) return null;
+      const key = normalizeText(clean);
+      if (!key) return null;
+      const dEntry = rawDest ? ensureDest(rawDest, false) : null;
+      let entry = recipMap.get(key);
+      if (!entry) {
+        const sc = recShortcuts.find(x => x && normalizeText(x.fullName) === key);
+        entry = {
+          type: "recipient",
+          key,
+          label: clean,
+          official: isOfficial,
+          count: 0,
+          destKeys: new Set(),
+          destLabels: new Set(),
+          roles: new Set(),
+          variantFreq: new Map([[clean, isOfficial ? 1000 : 1]]),
+          shortcutText: sc ? sc.shortName : ""
+        };
+        recipMap.set(key, entry);
+      } else {
+        entry.variantFreq.set(clean, (entry.variantFreq.get(clean) || 0) + (isOfficial ? 1000 : 1));
+        if (isOfficial && !entry.official) {
+          entry.label = clean;
+          entry.official = true;
+        } else if (!entry.official) {
+          // Pick most frequent manual spelling
+          let bestLbl = entry.label;
+          let bestCnt = -1;
+          entry.variantFreq.forEach((c, lbl) => {
+            if (c > bestCnt) { bestCnt = c; bestLbl = lbl; }
+          });
+          entry.label = bestLbl;
+        }
+      }
+      if (dEntry) {
+        entry.destKeys.add(dEntry.key);
+        entry.destLabels.add(dEntry.label);
+      }
+      if (role) entry.roles.add(String(role).trim());
+      return entry;
+    };
+
+    const ensureCat = (rawCat) => {
+      const clean = String(rawCat || "").trim();
+      if (!clean) return null;
+      const key = normalizeText(clean);
+      if (!key) return null;
+      let entry = catMap.get(key);
+      if (!entry) {
+        entry = { type: "category", key, label: clean, count: 0, searchBlob: key };
+        catMap.set(key, entry);
+      }
+      return entry;
+    };
+
+    const ensureItem = (rawName, rawCat, itemId = "") => {
+      const clean = String(rawName || "").trim();
+      if (!clean) return null;
+      const key = normalizeText(clean);
+      if (!key) return null;
+      let entry = itemMap.get(key);
+      if (!entry) {
+        entry = {
+          type: "item",
+          key,
+          id: itemId || "",
+          label: clean,
+          category: String(rawCat || "").trim(),
+          count: 0,
+          searchBlob: normalizeText(`${clean} ${rawCat || ""}`)
+        };
+        itemMap.set(key, entry);
+      } else {
+        if (!entry.category && rawCat) entry.category = String(rawCat).trim();
+        if (!entry.id && itemId) entry.id = itemId;
+      }
+      return entry;
+    };
+
+    // 1. Seed official dictionary destinations & recipients (Canonical Priority)
+    Object.entries(destDict).forEach(([destName, recs]) => {
+      const dEntry = ensureDest(destName, true);
+      if (Array.isArray(recs)) {
+        recs.forEach(r => {
+          const rName = typeof r === "string" ? r : (r && (r.name || r.label || r.recipient) || "");
+          if (rName) ensureRecip(rName, dEntry ? dEntry.label : destName, true);
+        });
+      }
+    });
+
+    const catalogById = new Map();
+    rawItems.forEach(it => {
+      if (!it || it.isDeleted) return;
+      if (it.id) catalogById.set(String(it.id), it);
+      if (!matchesDomainLine(it, dom, false)) return;
+      if (it.category) ensureCat(it.category);
+      if (it.name) ensureItem(it.name, it.category, it.id);
+    });
+    const enrichLineSafe = (li) => {
+      if (!li) return li;
+      if (li.name && li.category) return li;
+      const catIt = li.id ? catalogById.get(String(li.id)) : null;
+      if (!catIt) return li;
+      return { ...li, name: li.name || catIt.name || "", category: li.category || catIt.category || "" };
+    };
+
+    // 3. Scan transactions for accurate counts, unlisted recipients & collective list members
+    rawTxs.forEach(tx => {
+      if (!tx || tx.isDeleted) return;
+      const yr = extractTxYear(tx);
+      if (/^\d{4}$/.test(yr)) availableYears.add(yr);
+      if (activeFy && activeFy !== "all" && yr && yr !== activeFy) return;
+
+      const allLines = (Array.isArray(tx.items) ? tx.items : []).map(enrichLineSafe);
+      const domainLines = allLines.filter(li => li && matchesDomainLine(li, dom, false));
+      if (dom !== "all" && domainLines.length === 0) return;
+
+      const dEntry = ensureDest(tx.destination, false);
+      if (dEntry) dEntry.count++;
+
+      if (isCollectiveTx(tx)) {
+        const seenRecKeys = new Set();
+        (tx.collectiveList.recipients || []).forEach(r => {
+          if (!r || r.checked === false || !r.name) return;
+          const rEntry = ensureRecip(r.name, tx.destination, false, r.role || "");
+          if (rEntry && !seenRecKeys.has(rEntry.key)) {
+            seenRecKeys.add(rEntry.key);
+            rEntry.count++;
+          }
+        });
+      } else if (tx.recipient) {
+        const rEntry = ensureRecip(tx.recipient, tx.destination, false);
+        if (rEntry) rEntry.count++;
+      }
+
+      const seenCatKeys = new Set();
+      const seenItemKeys = new Set();
+      domainLines.forEach(li => {
+        if (li.category) {
+          const cEntry = ensureCat(li.category);
+          if (cEntry && !seenCatKeys.has(cEntry.key)) {
+            seenCatKeys.add(cEntry.key);
+            cEntry.count++;
+          }
+        }
+        if (li.name) {
+          const iEntry = ensureItem(li.name, li.category, li.id);
+          if (iEntry && !seenItemKeys.has(iEntry.key)) {
+            seenItemKeys.add(iEntry.key);
+            iEntry.count++;
+          }
+        }
+      });
+
+      const sCode = tx.secretCode || (typeof generateCertSecretCode === "function" ? generateCertSecretCode(tx) : "");
+      voucherList.push({
+        type: "voucher",
+        key: normalizeText(tx.id || ""),
+        id: tx.id || "",
+        label: tx.id || tx.operationId || "",
+        sub: `${resolveTxIsoDate(tx) || tx.date || ""} • ${isCollectiveTx(tx) ? (tx.collectiveList.title || tx.destination || "") : (tx.recipient || "")}`,
+        destination: tx.destination || "",
+        count: domainLines.reduce((s, li) => s + Math.max(1, Number(li.qty) || 1), 0),
+        searchBlob: normalizeText(`${tx.id || ""} ${tx.operationId || ""} ${sCode || ""}`)
+      });
+    });
+
+    // Finalize searchBlob on recipients (includes destinations, roles & shortcuts)
+    const recipients = Array.from(recipMap.values()).map(r => {
+      const destArr = Array.from(r.destLabels);
+      const roleArr = Array.from(r.roles);
+      return {
+        ...r,
+        sub: destArr.slice(0, 2).join(" • ") + (roleArr.length > 0 ? ` (${roleArr[0]})` : ""),
+        searchBlob: normalizeText(`${r.label} ${r.shortcutText} ${destArr.join(" ")} ${roleArr.join(" ")}`)
+      };
+    });
+
+    const result = {
+      destinations: Array.from(destMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar")),
+      recipients: recipients.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar")),
+      categories: Array.from(catMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar")),
+      items: Array.from(itemMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar")),
+      vouchers: voucherList,
+      years: Array.from(availableYears).sort((a, b) => b.localeCompare(a))
+    };
+    _indexCacheKey = cacheKey;
+    _indexCacheVal = result;
+    return result;
+  };
+
+  const scoreAndFilter = (list, rawQuery, limit, extraPred) => {
+    const nq = normalizeText(rawQuery);
+    const tokens = nq ? nq.split(" ").filter(Boolean) : [];
+    const scored = [];
+    for (let i = 0; i < list.length; i++) {
+      const entry = list[i];
+      if (extraPred && !extraPred(entry)) continue;
+      if (!nq) {
+        scored.push({ entry, score: entry.count || 0 });
+        continue;
+      }
+      const lblNorm = entry.key || normalizeText(entry.label);
+      const blob = entry.searchBlob || lblNorm;
+      if (!tokens.every(tok => blob.includes(tok))) continue;
+      let score = (entry.count || 0);
+      if (lblNorm === nq) score += 10000;
+      else if (lblNorm.startsWith(nq)) score += 5000;
+      else if (lblNorm.includes(nq)) score += 2500;
+      scored.push({ entry, score });
+    }
+    scored.sort((a, b) => b.score - a.score || (b.entry.count || 0) - (a.entry.count || 0));
+    return scored.slice(0, limit).map(x => x.entry);
+  };
+
+  const querySuggestions = (rawText, opts = {}) => {
+    const idx = buildSearchIndex(opts);
+    const allowed = Array.isArray(opts.allowedTypes) && opts.allowedTypes.length > 0
+      ? opts.allowedTypes
+      : ["recipient", "category", "item", "destination", "voucher"];
+    const limitPerGroup = opts.limitPerGroup || 5;
+    const destFilterNorm = opts.destFilter ? normalizeText(resolveAlias(opts.destFilter, state?.data?.destinationAliases)) : "";
+
+    const groups = [];
+    if (allowed.includes("recipient")) {
+      const hits = scoreAndFilter(idx.recipients, rawText, limitPerGroup, (r) => {
+        if (!destFilterNorm) return true;
+        return r.destKeys && r.destKeys.has(destFilterNorm);
+      });
+      if (hits.length > 0) groups.push({ type: "recipient", title: "المستفيدون", items: hits });
+    }
+    if (allowed.includes("category")) {
+      const hits = scoreAndFilter(idx.categories, rawText, limitPerGroup);
+      if (hits.length > 0) groups.push({ type: "category", title: "الأصناف", items: hits });
+    }
+    if (allowed.includes("item")) {
+      const hits = scoreAndFilter(idx.items, rawText, limitPerGroup);
+      if (hits.length > 0) groups.push({ type: "item", title: "المواد", items: hits });
+    }
+    if (allowed.includes("destination")) {
+      const hits = scoreAndFilter(idx.destinations, rawText, limitPerGroup);
+      if (hits.length > 0) groups.push({ type: "destination", title: "الجهات", items: hits });
+    }
+    if (allowed.includes("voucher") && normalizeText(rawText).length >= 2) {
+      const hits = scoreAndFilter(idx.vouchers, rawText, 4);
+      if (hits.length > 0) groups.push({ type: "voucher", title: "أرقام الإشهادات", items: hits });
+    }
+    return groups;
+  };
+
+  // Authoritative Read-Only Unified Query Executor (Line-Level Domain Lock + Collective Member Slice Accounting)
+  const executeUnifiedQuery = (criteria = {}) => {
+    const expandAllDomains = Boolean(criteria.expandAllDomains);
+    const activeDom = expandAllDomains
+      ? "all"
+      : (criteria.domainId || (typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all"));
+    const activeFiscalYr = typeof getActiveFiscalYear === "function" ? String(getActiveFiscalYear() || "all") : "all";
+    const explicitYear = String(criteria.fiscalYear || "").trim();
+    const effectiveYear = explicitYear && explicitYear !== "all"
+      ? explicitYear
+      : (criteria.ignoreTopbarFiscalYear ? "" : (activeFiscalYr !== "all" ? activeFiscalYr : ""));
+
+    const qBounds = getQuickRangeBounds(criteria.quickRange || "");
+    const dateFrom = String(criteria.dateFrom || qBounds.from || "").trim();
+    const dateTo = String(criteria.dateTo || qBounds.to || "").trim();
+
+    const destAliases = state?.data?.destinationAliases || {};
+    const recipAliases = state?.data?.recipientAliases || {};
+    const catalogById = new Map();
+    (Array.isArray(state?.data?.items) ? state.data.items : []).forEach(it => {
+      if (it && it.id) catalogById.set(String(it.id), it);
+    });
+    const enrichLine = (li) => {
+      if (!li) return li;
+      if (li.name && li.category) return li;
+      const catIt = li.id ? catalogById.get(String(li.id)) : null;
+      if (!catIt) return li;
+      return { ...li, name: li.name || catIt.name || "", category: li.category || catIt.category || "" };
+    };
+
+    const destNormSet = new Set(
+      (Array.isArray(criteria.destinations) ? criteria.destinations : [])
+        .map(d => normalizeText(resolveAlias(d, destAliases)))
+        .filter(Boolean)
+    );
+    const recipNormSet = new Set(
+      (Array.isArray(criteria.recipients) ? criteria.recipients : [])
+        .map(r => normalizeText(resolveAlias(typeof r === "string" ? r : (r?.name || ""), recipAliases)))
+        .filter(Boolean)
+    );
+    const catNormSet = new Set(
+      (Array.isArray(criteria.categories) ? criteria.categories : [])
+        .map(c => normalizeText(c))
+        .filter(Boolean)
+    );
+    const itemNormSet = new Set(
+      (Array.isArray(criteria.items) ? criteria.items : [])
+        .map(it => normalizeText(typeof it === "string" ? it : (it?.name || "")))
+        .filter(Boolean)
+    );
+    const voucherTypeFilter = String(criteria.voucherType || "all");
+    const searchNorm = normalizeText(criteria.searchText || "");
+    const searchScope = String(criteria.searchScope || "all");
+    const sortBy = String(criteria.sortBy || "date_desc");
+
+    const rawTxs = (state?.data?.transactions || []).filter(tx => tx && !tx.isDeleted);
+    const matchedVouchers = [];
+    const lineEvents = [];
+
+    const doesLineMatchItemFilters = (li) => {
+      if (!li) return false;
+      if (!matchesDomainLine(li, activeDom, expandAllDomains)) return false;
+      const hasCatOrItem = catNormSet.size > 0 || itemNormSet.size > 0;
+      if (!hasCatOrItem) return true;
+      const liCatNorm = normalizeText(li.category || "");
+      const liNameNorm = normalizeText(li.name || "");
+      const catOk = catNormSet.size > 0 && catNormSet.has(liCatNorm);
+      const itemOk = itemNormSet.size > 0 && itemNormSet.has(liNameNorm);
+      // If both categories and items are stacked, satisfy BOTH; if only one kind is active, satisfy that kind
+      if (catNormSet.size > 0 && itemNormSet.size > 0) return catOk && itemOk;
+      return catOk || itemOk;
+    };
+
+    rawTxs.forEach(tx => {
+      // 1. Fiscal Year & Date Range Filter
+      const iso = resolveTxIsoDate(tx);
+      const txYr = extractTxYear(tx);
+      if (effectiveYear && !dateFrom && !dateTo) {
+        if (txYr ? txYr !== effectiveYear : !(tx.isoDate || tx.date || "").includes(effectiveYear)) return;
+      }
+      if (dateFrom && (!iso || iso < dateFrom)) return;
+      if (dateTo && (!iso || iso > dateTo)) return;
+
+      // 2. Voucher Type / Domain-Mix Filter
+      const isCol = isCollectiveTx(tx);
+      const mixBd = typeof getTransactionDomainBreakdown === "function" ? getTransactionDomainBreakdown(tx) : null;
+      const isMixed = Boolean(mixBd && mixBd.isMixed);
+      if (voucherTypeFilter === "individual" && isCol) return;
+      if (voucherTypeFilter === "collective" && !isCol) return;
+      if (voucherTypeFilter === "mixed" && !isMixed) return;
+      if (voucherTypeFilter === "single" && isMixed) return;
+
+      // 3. Destination & Beneficiary Priority Filter (Constraint #1: Multi-Member Collective Slice + Priority Rule)
+      const txDestNorm = normalizeText(resolveAlias(tx.destination, destAliases));
+      if (destNormSet.size > 0 && !destNormSet.has(txDestNorm)) return;
+
+      let matchedCollectiveMembers = [];
+      let txLineEvents = [];
+
+      if (recipNormSet.size > 0) {
+        if (isCol) {
+          const activeMembers = (tx.collectiveList.recipients || []).filter(r => r && r.checked !== false && r.name);
+          activeMembers.forEach(m => {
+            const mNorm = normalizeText(resolveAlias(m.name, recipAliases));
+            if (!recipNormSet.has(mNorm)) return;
+            const personalItems = (Array.isArray(m.items) ? m.items : []).map(enrichLine).filter(doesLineMatchItemFilters);
+            if (personalItems.length === 0) return;
+            const mQty = personalItems.reduce((s, li) => s + Math.max(0, Number(li.qty) || 0), 0);
+            if (mQty <= 0) return;
+            matchedCollectiveMembers.push({ name: m.name, role: m.role || "", matchedQty: mQty, items: personalItems });
+            personalItems.forEach(li => {
+              txLineEvents.push({
+                voucherId: tx.id,
+                isoDate: iso,
+                dateDisplay: iso || tx.date || "—",
+                destination: tx.destination || "غير محدد",
+                recipient: m.name,
+                recipientRole: m.role || "",
+                itemId: li.id || "",
+                itemName: li.name || "مادة غير محددة",
+                category: li.category || "أخرى",
+                qty: Math.max(0, Number(li.qty) || 0),
+                isCollective: true,
+                isCollectiveMember: true,
+                collectiveTitle: tx.collectiveList.title || "",
+                isMixed
+              });
+            });
+          });
+          if (matchedCollectiveMembers.length === 0) return;
+        } else {
+          const txRecNorm = normalizeText(resolveAlias(tx.recipient, recipAliases));
+          if (!recipNormSet.has(txRecNorm)) return;
+          const matchedLines = (Array.isArray(tx.items) ? tx.items : []).map(enrichLine).filter(doesLineMatchItemFilters);
+          if (matchedLines.length === 0) return;
+          matchedLines.forEach(li => {
+            txLineEvents.push({
+              voucherId: tx.id,
+              isoDate: iso,
+              dateDisplay: iso || tx.date || "—",
+              destination: tx.destination || "غير محدد",
+              recipient: tx.recipient || "غير محدد",
+              recipientRole: "",
+              itemId: li.id || "",
+              itemName: li.name || "مادة غير محددة",
+              category: li.category || "أخرى",
+              qty: Math.max(0, Number(li.qty) || 0),
+              isCollective: false,
+              isCollectiveMember: false,
+              collectiveTitle: "",
+              isMixed
+            });
+          });
+        }
+      } else {
+        // No specific recipients selected -> Entity/Global mode (count tx.items ONCE — zero double counting)
+        const matchedLines = (Array.isArray(tx.items) ? tx.items : []).map(enrichLine).filter(doesLineMatchItemFilters);
+        if (matchedLines.length === 0) return;
+        matchedLines.forEach(li => {
+          txLineEvents.push({
+            voucherId: tx.id,
+            isoDate: iso,
+            dateDisplay: iso || tx.date || "—",
+            destination: tx.destination || "غير محدد",
+            recipient: isCol ? (tx.collectiveList.title || tx.destination || "لائحة جماعية") : (tx.recipient || "غير محدد"),
+            recipientRole: "",
+            itemId: li.id || "",
+            itemName: li.name || "مادة غير محددة",
+            category: li.category || "أخرى",
+            qty: Math.max(0, Number(li.qty) || 0),
+            isCollective: isCol,
+            isCollectiveMember: false,
+            collectiveTitle: isCol ? (tx.collectiveList.title || "") : "",
+            isMixed
+          });
+        });
+      }
+
+      // 4. Optional Free-Text Search Fallback (Arabic-Normalized + Collective Members + Secret Code)
+      if (searchNorm) {
+        const sCode = tx.secretCode || (typeof generateCertSecretCode === "function" ? generateCertSecretCode(tx) : "");
+        const colMembersTxt = isCol
+          ? (tx.collectiveList.recipients || []).map(r => `${r?.name || ""} ${r?.role || ""} ${r?.notes || ""}`).join(" ")
+          : "";
+        const metaBlob = normalizeText(`${tx.id || ""} ${tx.operationId || ""} ${sCode} ${tx.recipient || ""} ${tx.destination || ""} ${tx.reason || ""} ${isCol ? (tx.collectiveList.title || "") : ""} ${colMembersTxt}`);
+        const tokens = searchNorm.split(" ").filter(Boolean);
+        const matchMeta = tokens.every(tok => metaBlob.includes(tok));
+        const matchItems = txLineEvents.some(ev => {
+          const iBlob = normalizeText(`${ev.itemName} ${ev.category}`);
+          return tokens.every(tok => iBlob.includes(tok));
+        });
+        if (searchScope === "items" && !matchItems) return;
+        if (searchScope === "vouchers" && !matchMeta) return;
+        if (searchScope === "all" && !matchMeta && !matchItems) return;
+
+        // If free-text matched specific collective member(s) when no recipient chip was active, surface them nicely!
+        if (isCol && matchedCollectiveMembers.length === 0) {
+          const hitMembers = (tx.collectiveList.recipients || []).filter(r => {
+            if (!r || r.checked === false || !r.name) return false;
+            const rBlob = normalizeText(`${r.name} ${r.role || ""}`);
+            return tokens.every(tok => rBlob.includes(tok));
+          });
+          if (hitMembers.length > 0) {
+            matchedCollectiveMembers = hitMembers.map(m => {
+              const pItems = (Array.isArray(m.items) ? m.items : []).map(enrichLine).filter(doesLineMatchItemFilters);
+              return { name: m.name, role: m.role || "", matchedQty: pItems.reduce((s, li) => s + Math.max(0, Number(li.qty) || 0), 0), items: pItems };
+            }).filter(m => m.matchedQty > 0);
+          }
+        }
+      }
+
+      const matchedQty = txLineEvents.reduce((s, ev) => s + ev.qty, 0);
+      matchedVouchers.push({
+        tx,
+        isoDate: iso,
+        matchedQty,
+        matchedCollectiveMembers,
+        lineEvents: txLineEvents
+      });
+      txLineEvents.forEach(ev => lineEvents.push(ev));
+    });
+
+    // 5. Sorting
+    if (sortBy === "date_asc") {
+      matchedVouchers.sort((a, b) => (a.isoDate || "").localeCompare(b.isoDate || "") || String(a.tx.id || "").localeCompare(String(b.tx.id || "")));
+      lineEvents.sort((a, b) => (a.isoDate || "").localeCompare(b.isoDate || ""));
+    } else if (sortBy === "qty_desc") {
+      matchedVouchers.sort((a, b) => b.matchedQty - a.matchedQty || (b.isoDate || "").localeCompare(a.isoDate || ""));
+      lineEvents.sort((a, b) => b.qty - a.qty || (b.isoDate || "").localeCompare(a.isoDate || ""));
+    } else {
+      matchedVouchers.sort((a, b) => (b.isoDate || "").localeCompare(a.isoDate || "") || String(b.tx.id || "").localeCompare(String(a.tx.id || "")));
+      lineEvents.sort((a, b) => (b.isoDate || "").localeCompare(a.isoDate || ""));
+    }
+
+    const totalUnits = lineEvents.reduce((s, ev) => s + ev.qty, 0);
+    return {
+      matchedVouchers,
+      lineEvents,
+      meta: {
+        totalVouchers: matchedVouchers.length,
+        totalUnits,
+        activeDomain: activeDom,
+        effectiveYear
+      }
+    };
+  };
+
+  window.DPJQueryEngine = {
+    normalizeText,
+    highlightMatchHtml,
+    resolveTxIsoDate,
+    extractTxYear,
+    isCollectiveTx,
+    buildSearchIndex,
+    invalidateIndex,
+    querySuggestions,
+    executeUnifiedQuery
+  };
+
+  /* === REUSABLE SMART TYPEAHEAD CONTROLLER (visualViewport Mobile-Safe) === */
+  const _activeTypeaheads = new Set();
+
+  const clampDropdownToViewport = (inputEl, dropdownEl) => {
+    if (!inputEl || !dropdownEl) return;
+    try {
+      const rect = inputEl.getBoundingClientRect();
+      const vpH = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 640;
+      const spaceBelow = Math.floor(vpH - rect.bottom - 16);
+      const maxH = Math.max(135, Math.min(320, spaceBelow));
+      dropdownEl.style.maxHeight = `${maxH}px`;
+    } catch (_) {}
+  };
+
+  const attachSmartTypeahead = (inputEl, dropdownEl, config = {}) => {
+    if (!inputEl || !dropdownEl) return null;
+    let flatItems = [];
+    let activeIdx = -1;
+    let debounceTimer = null;
+
+    const close = () => {
+      dropdownEl.classList.remove("is-open");
+      activeIdx = -1;
+    };
+
+    const renderGroups = (groups, rawText) => {
+      flatItems = [];
+      activeIdx = -1;
+      if (!groups || groups.length === 0) {
+        if (config.showEmptyOnQuery && normalizeText(rawText).length >= (config.minChars ?? 2)) {
+          dropdownEl.innerHTML = `<div class="sta-empty">لا توجد اقتراحات مطابقة لـ «${escapeHtmlLocal(rawText)}»</div>`;
+          clampDropdownToViewport(inputEl, dropdownEl);
+          dropdownEl.classList.add("is-open");
+        } else {
+          close();
+        }
+        return;
+      }
+
+      let html = "";
+      groups.forEach(grp => {
+        html += `<div class="sta-group-title"><span>${escapeHtmlLocal(grp.title)}</span></div>`;
+        grp.items.forEach(item => {
+          const idx = flatItems.length;
+          flatItems.push(item);
+          const countLabel = item.type === "voucher"
+            ? `${item.count} وحدة`
+            : (typeof window.formatArabicCount === "function"
+              ? window.formatArabicCount(item.count || 0, "إشهاد", "إشهادان", "إشهادات", "إشهاداً")
+              : `${item.count || 0} إشهاد`);
+          const subLine = item.sub || item.category || "";
+          html += `
+            <button type="button" class="sta-option" role="option" data-sta-idx="${idx}">
+              <span class="sta-option-main">
+                <span class="sta-option-label">${highlightMatchHtml(item.label, rawText)}</span>
+                ${subLine ? `<span class="sta-option-sub">${escapeHtmlLocal(subLine)}</span>` : ""}
+              </span>
+              <span class="sta-option-count tabular-nums">${escapeHtmlLocal(countLabel)}</span>
+            </button>
+          `;
+        });
+      });
+      dropdownEl.innerHTML = html;
+      dropdownEl.querySelectorAll(".sta-option").forEach(btn => {
+        btn.addEventListener("mousedown", (ev) => {
+          ev.preventDefault();
+          const idx = parseInt(btn.dataset.staIdx, 10);
+          const picked = flatItems[idx];
+          if (picked && typeof config.onSelect === "function") {
+            config.onSelect(picked);
+          }
+          close();
+        });
+      });
+      clampDropdownToViewport(inputEl, dropdownEl);
+      dropdownEl.classList.add("is-open");
+    };
+
+    const runQuery = (forceOpen = false) => {
+      const rawText = String(inputEl.value || "").trim();
+      const minChars = config.minChars !== undefined ? config.minChars : 2;
+      if (!forceOpen && normalizeText(rawText).length < minChars) {
+        close();
+        return;
+      }
+      if (typeof config.getGroups === "function") {
+        const groups = config.getGroups(rawText);
+        renderGroups(groups, rawText);
+      }
+    };
+
+    const highlightActive = () => {
+      const opts = dropdownEl.querySelectorAll(".sta-option");
+      opts.forEach((el, i) => {
+        el.classList.toggle("is-active", i === activeIdx);
+        if (i === activeIdx && typeof el.scrollIntoView === "function") {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+    };
+
+    inputEl.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => runQuery(false), 110);
+    });
+    inputEl.addEventListener("focus", () => {
+      if (config.openOnFocus) runQuery(true);
+      else if (normalizeText(inputEl.value).length >= (config.minChars ?? 2)) runQuery(false);
+    });
+    inputEl.addEventListener("keydown", (ev) => {
+      if (!dropdownEl.classList.contains("is-open")) return;
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        close();
+        return;
+      }
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        if (flatItems.length > 0) {
+          activeIdx = (activeIdx + 1) % flatItems.length;
+          highlightActive();
+        }
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        if (flatItems.length > 0) {
+          activeIdx = (activeIdx - 1 + flatItems.length) % flatItems.length;
+          highlightActive();
+        }
+      } else if (ev.key === "Enter" && activeIdx >= 0 && flatItems[activeIdx]) {
+        ev.preventDefault();
+        const picked = flatItems[activeIdx];
+        if (typeof config.onSelect === "function") config.onSelect(picked);
+        close();
+      }
+    });
+
+    const inst = { inputEl, dropdownEl, close, refresh: () => runQuery(true), clamp: () => clampDropdownToViewport(inputEl, dropdownEl) };
+    _activeTypeaheads.add(inst);
+    return inst;
+  };
+
+  document.addEventListener("click", (ev) => {
+    _activeTypeaheads.forEach(inst => {
+      if (!inst.dropdownEl.classList.contains("is-open")) return;
+      if (inst.inputEl.contains(ev.target) || inst.dropdownEl.contains(ev.target)) return;
+      inst.close();
+    });
+  });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => {
+      _activeTypeaheads.forEach(inst => {
+        if (inst.dropdownEl.classList.contains("is-open")) inst.clamp();
+      });
+    });
+  }
+
+  window.SmartTypeahead = {
+    attach: attachSmartTypeahead,
+    closeAll: () => _activeTypeaheads.forEach(inst => inst.close())
+  };
+
+  /* === HISTORY ARCHIVE MULTI-FILTER & STACKED CHIPS UI CONTROLLER === */
+  const archiveState = {
+    destinations: [],
+    recipients: [],
+    categories: [],
+    items: [],
+    quickRange: ""
+  };
+
+  const addUniqueStr = (arr, val) => {
+    const clean = String(val || "").trim();
+    if (!clean) return false;
+    const norm = normalizeText(clean);
+    if (arr.some(x => normalizeText(x) === norm)) return false;
+    arr.push(clean);
+    return true;
+  };
+
+  const removeByNorm = (arr, val) => {
+    const norm = normalizeText(val);
+    const idx = arr.findIndex(x => normalizeText(x) === norm);
+    if (idx >= 0) arr.splice(idx, 1);
+  };
+
+  const autoCollapseDrawerOnMobile = () => {
+    if (window.innerWidth > 767) return;
+    const drawer = document.getElementById("history-adv-filters-drawer");
+    const btn = document.getElementById("btn-toggle-history-adv-filters");
+    if (drawer && !drawer.classList.contains("is-collapsed-mobile")) {
+      drawer.classList.add("is-collapsed-mobile");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  };
+
+  const syncClearButtons = () => {
+    const pairs = [
+      ["history-search-input", "btn-clear-history-search-text"],
+      ["history-recipient-input", "btn-clear-history-recipient"],
+      ["history-item-input", "btn-clear-history-item"]
+    ];
+    pairs.forEach(([inpId, btnId]) => {
+      const inp = document.getElementById(inpId);
+      const btn = document.getElementById(btnId);
+      if (inp && btn) btn.classList.toggle("is-visible", Boolean((inp.value || "").trim()));
+    });
+  };
+
+  const syncQuickPillsUI = () => {
+    const mixSel = document.getElementById("history-mix-filter");
+    const isColActive = mixSel && mixSel.value === "collective";
+    document.querySelectorAll("#history-view .history-quick-pill").forEach(btn => {
+      const key = btn.dataset.quickFilter;
+      if (key === "collective") btn.classList.toggle("is-active", Boolean(isColActive));
+      else btn.classList.toggle("is-active", archiveState.quickRange === key);
+    });
+  };
+
+  const syncDynamicDropdownOptions = () => {
+    const idx = buildSearchIndex({ fiscalYear: "all" });
+    const destSelect = document.getElementById("history-dest-filter");
+    if (destSelect) {
+      const curVal = destSelect.value || "";
+      const existingOpts = Array.from(destSelect.options).slice(1).map(o => o.value);
+      const targetDests = idx.destinations.map(d => d.label);
+      if (existingOpts.length !== targetDests.length || existingOpts.some((v, i) => v !== targetDests[i])) {
+        destSelect.innerHTML = `<option value="">كافة الجهات</option>` + targetDests.map(d => `<option value="${escapeHtmlLocal(d)}">${escapeHtmlLocal(d)}</option>`).join("");
+        if (curVal && targetDests.includes(curVal)) destSelect.value = curVal;
+      }
+    }
+
+    const yearSelect = document.getElementById("history-year-filter");
+    if (yearSelect) {
+      const curVal = yearSelect.value || "";
+      const existingYrs = Array.from(yearSelect.options).slice(1).map(o => o.value);
+      const targetYrs = idx.years;
+      if (existingYrs.length !== targetYrs.length || existingYrs.some((v, i) => v !== targetYrs[i])) {
+        yearSelect.innerHTML = `<option value="">كافة السنوات</option>` + targetYrs.map(y => `<option value="${escapeHtmlLocal(y)}">${escapeHtmlLocal(y)}</option>`).join("");
+        if (curVal && targetYrs.includes(curVal)) yearSelect.value = curVal;
+      }
+    }
+  };
+
+  const getCurrentCriteria = () => {
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const destVal = document.getElementById("history-dest-filter")?.value || "";
+    const yearVal = document.getElementById("history-year-filter")?.value || "";
+    const mixVal = document.getElementById("history-mix-filter")?.value || "all";
+    const sortVal = document.getElementById("history-sort-filter")?.value || "date_desc";
+    const searchVal = (document.getElementById("history-search-input")?.value || "").trim();
+    const scopeVal = document.getElementById("history-search-scope")?.value || "all";
+
+    const mergedDests = [...archiveState.destinations];
+    if (destVal) addUniqueStr(mergedDests, destVal);
+
+    return {
+      domainId: activeDom,
+      fiscalYear: yearVal,
+      quickRange: archiveState.quickRange,
+      destinations: mergedDests,
+      recipients: [...archiveState.recipients],
+      categories: [...archiveState.categories],
+      items: [...archiveState.items],
+      voucherType: mixVal,
+      searchText: searchVal,
+      searchScope: scopeVal,
+      sortBy: sortVal
+    };
+  };
+
+  const countActiveFilters = () => {
+    const c = getCurrentCriteria();
+    let n = 0;
+    n += c.destinations.length;
+    n += c.recipients.length;
+    n += c.categories.length;
+    n += c.items.length;
+    if (c.fiscalYear) n++;
+    if (c.quickRange) n++;
+    if (c.voucherType && c.voucherType !== "all") n++;
+    if (c.sortBy && c.sortBy !== "date_desc") n++;
+    return n;
+  };
+
+  const renderActiveChips = () => {
+    const bar = document.getElementById("history-active-chips-bar");
+    if (!bar) return;
+    const c = getCurrentCriteria();
+    const chips = [];
+
+    c.destinations.forEach(d => chips.push({ kind: "الجهة", val: d, accent: "#0284c7", onRm: `window.HistoryArchiveUI.removeFilterChip('destination','${escapeHtmlLocal(d).replace(/'/g, "\\'")}')` }));
+    c.recipients.forEach(r => chips.push({ kind: "المستفيد", val: r, accent: "#7c3aed", onRm: `window.HistoryArchiveUI.removeFilterChip('recipient','${escapeHtmlLocal(r).replace(/'/g, "\\'")}')` }));
+    c.categories.forEach(cat => chips.push({ kind: "الصنف", val: cat, accent: "#d97706", onRm: `window.HistoryArchiveUI.removeFilterChip('category','${escapeHtmlLocal(cat).replace(/'/g, "\\'")}')` }));
+    c.items.forEach(it => chips.push({ kind: "المادة", val: it, accent: "#059669", onRm: `window.HistoryArchiveUI.removeFilterChip('item','${escapeHtmlLocal(it).replace(/'/g, "\\'")}')` }));
+    if (c.fiscalYear) chips.push({ kind: "السنة", val: c.fiscalYear, accent: "#2563eb", onRm: `window.HistoryArchiveUI.removeFilterChip('year','')` });
+    if (c.quickRange) {
+      const qLbl = c.quickRange === "7d" ? "آخر 7 أيام" : (c.quickRange === "this_month" ? "هذا الشهر" : c.quickRange);
+      chips.push({ kind: "المدة", val: qLbl, accent: "#0d9488", onRm: `window.HistoryArchiveUI.removeFilterChip('quickRange','')` });
+    }
+    if (c.voucherType && c.voucherType !== "all") {
+      const tMap = { individual: "فردي فقط", collective: "لائحة جماعية", mixed: "إشهاد مشترك", single: "أحادي المجال" };
+      chips.push({ kind: "النوع", val: tMap[c.voucherType] || c.voucherType, accent: "#6d28d9", onRm: `window.HistoryArchiveUI.removeFilterChip('voucherType','')` });
+    }
+
+    if (chips.length === 0) {
+      bar.classList.remove("has-chips");
+      bar.innerHTML = "";
+      return;
+    }
+
+    bar.classList.add("has-chips");
+    bar.innerHTML = chips.map(ch => `
+      <span class="history-filter-chip" style="--chip-accent:${ch.accent};">
+        <span class="history-filter-chip-kind">${escapeHtmlLocal(ch.kind)}:</span>
+        <span class="history-filter-chip-val" title="${escapeHtmlLocal(ch.val)}">${escapeHtmlLocal(ch.val)}</span>
+        <button type="button" class="history-filter-chip-rm" onclick="${ch.onRm}" aria-label="إزالة الفلتر">&times;</button>
+      </span>
+    `).join("");
+  };
+
+  const applySuggestionChip = (picked, clearInputEl) => {
+    if (!picked) return;
+    if (picked.type === "recipient") {
+      addUniqueStr(archiveState.recipients, picked.label);
+      const rInp = document.getElementById("history-recipient-input");
+      if (rInp) rInp.value = picked.label;
+    } else if (picked.type === "destination") {
+      addUniqueStr(archiveState.destinations, picked.label);
+      const dSel = document.getElementById("history-dest-filter");
+      if (dSel && Array.from(dSel.options).some(o => o.value === picked.label)) dSel.value = picked.label;
+    } else if (picked.type === "category") {
+      addUniqueStr(archiveState.categories, picked.label);
+      const iInp = document.getElementById("history-item-input");
+      if (iInp) iInp.value = picked.label;
+    } else if (picked.type === "item") {
+      addUniqueStr(archiveState.items, picked.label);
+      const iInp = document.getElementById("history-item-input");
+      if (iInp) iInp.value = picked.label;
+    } else if (picked.type === "voucher") {
+      const sInp = document.getElementById("history-search-input");
+      if (sInp) sInp.value = picked.id || picked.label;
+    }
+
+    if (clearInputEl && picked.type !== "voucher") {
+      clearInputEl.value = "";
+    }
+    syncClearButtons();
+    syncQuickPillsUI();
+    autoCollapseDrawerOnMobile();
+    state.historyPage = 1;
+    renderHistoryTable();
+  };
+
+  const removeFilterChip = (kind, val) => {
+    if (kind === "destination") {
+      removeByNorm(archiveState.destinations, val);
+      const dSel = document.getElementById("history-dest-filter");
+      if (dSel && normalizeText(dSel.value) === normalizeText(val)) dSel.value = archiveState.destinations[0] || "";
+    } else if (kind === "recipient") {
+      removeByNorm(archiveState.recipients, val);
+      const rInp = document.getElementById("history-recipient-input");
+      if (rInp) rInp.value = archiveState.recipients[archiveState.recipients.length - 1] || "";
+    } else if (kind === "category") {
+      removeByNorm(archiveState.categories, val);
+      const iInp = document.getElementById("history-item-input");
+      if (iInp && normalizeText(iInp.value) === normalizeText(val)) iInp.value = archiveState.items[0] || archiveState.categories[0] || "";
+    } else if (kind === "item") {
+      removeByNorm(archiveState.items, val);
+      const iInp = document.getElementById("history-item-input");
+      if (iInp && normalizeText(iInp.value) === normalizeText(val)) iInp.value = archiveState.items[0] || archiveState.categories[0] || "";
+    } else if (kind === "year") {
+      const ySel = document.getElementById("history-year-filter");
+      if (ySel) ySel.value = "";
+    } else if (kind === "quickRange") {
+      archiveState.quickRange = "";
+    } else if (kind === "voucherType") {
+      const mSel = document.getElementById("history-mix-filter");
+      if (mSel) mSel.value = "all";
+    }
+    syncClearButtons();
+    syncQuickPillsUI();
+    state.historyPage = 1;
+    renderHistoryTable();
+  };
+
+  const toggleQuickPill = (key) => {
+    if (key === "collective") {
+      const mSel = document.getElementById("history-mix-filter");
+      if (mSel) mSel.value = mSel.value === "collective" ? "all" : "collective";
+    } else {
+      archiveState.quickRange = archiveState.quickRange === key ? "" : key;
+    }
+    syncQuickPillsUI();
+    state.historyPage = 1;
+    renderHistoryTable();
+  };
+
+  const openCurrentFilterInStatsStudio = () => {
+    const criteria = getCurrentCriteria();
+    window._pendingStatsStudioCriteria = criteria;
+    if (typeof window.openStatsStudioWithCriteria === "function") {
+      window.openStatsStudioWithCriteria(criteria);
+      return;
+    }
+    if (typeof showToast === "function") {
+      showToast("تم تجهيز معايير البحث الحالي — سيُفتح قسم «الإحصائيات والاستعلام» مباشرةً فور إتمام الدفعة B ✓", "info");
+    }
+  };
+
+  const openBeneficiaryStats = (recipientName, destName) => {
+    const criteria = {
+      domainId: typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all",
+      destinations: destName ? [destName] : [],
+      recipients: recipientName ? [recipientName] : [],
+      categories: [],
+      items: [],
+      fiscalYear: "all",
+      ignoreTopbarFiscalYear: true
+    };
+    window._pendingStatsStudioCriteria = criteria;
+    if (typeof window.openStatsStudioWithCriteria === "function") {
+      window.openStatsStudioWithCriteria(criteria);
+      return;
+    }
+    // In Batch A: apply directly as instant filter in Archive so user already benefits!
+    archiveState.recipients = recipientName ? [recipientName] : [];
+    archiveState.destinations = destName ? [destName] : [];
+    const dSel = document.getElementById("history-dest-filter");
+    const rInp = document.getElementById("history-recipient-input");
+    if (dSel && destName && Array.from(dSel.options).some(o => o.value === destName)) dSel.value = destName;
+    if (rInp) rInp.value = recipientName || "";
+    syncClearButtons();
+    state.historyPage = 1;
+    renderHistoryTable();
+    if (typeof showToast === "function") {
+      showToast(`تمت تصفية الأرشيف لـ «${recipientName || destName}» (سيُنقل تلقائياً للاستوديو في الدفعة B)`, "info");
+    }
+  };
+
+  window.HistoryArchiveUI = {
+    syncDynamicDropdownOptions,
+    syncControlsState: () => {
+      syncClearButtons();
+      syncQuickPillsUI();
+      autoCollapseDrawerOnMobile();
+    },
+    getCurrentCriteria,
+    countActiveFilters,
+    renderActiveChips,
+    removeFilterChip,
+    toggleQuickPill,
+    clearSearchText: () => {
+      const sInp = document.getElementById("history-search-input");
+      if (sInp) sInp.value = "";
+      syncClearButtons();
+      state.historyPage = 1;
+      renderHistoryTable();
+    },
+    clearRecipientFilter: () => {
+      archiveState.recipients = [];
+      const rInp = document.getElementById("history-recipient-input");
+      if (rInp) rInp.value = "";
+      syncClearButtons();
+      state.historyPage = 1;
+      renderHistoryTable();
+    },
+    clearItemFilter: () => {
+      archiveState.categories = [];
+      archiveState.items = [];
+      const iInp = document.getElementById("history-item-input");
+      if (iInp) iInp.value = "";
+      syncClearButtons();
+      state.historyPage = 1;
+      renderHistoryTable();
+    },
+    onDestDropdownChanged: () => {
+      const dSel = document.getElementById("history-dest-filter");
+      const val = dSel ? dSel.value : "";
+      archiveState.destinations = val ? [val] : [];
+      autoCollapseDrawerOnMobile();
+      state.historyPage = 1;
+      renderHistoryTable();
+    },
+    resetState: () => {
+      archiveState.destinations = [];
+      archiveState.recipients = [];
+      archiveState.categories = [];
+      archiveState.items = [];
+      archiveState.quickRange = "";
+      syncClearButtons();
+      syncQuickPillsUI();
+      renderActiveChips();
+    },
+    openCurrentFilterInStatsStudio,
+    openBeneficiaryStats
+  };
+
+  const wireArchiveTypeaheads = () => {
+    const searchInp = document.getElementById("history-search-input");
+    const searchDd = document.getElementById("history-search-typeahead");
+    if (searchInp && searchDd && !searchInp.dataset.staWired) {
+      searchInp.dataset.staWired = "1";
+      attachSmartTypeahead(searchInp, searchDd, {
+        minChars: 2,
+        openOnFocus: false,
+        showEmptyOnQuery: true,
+        getGroups: (rawText) => querySuggestions(rawText, {
+          allowedTypes: ["recipient", "category", "item", "destination", "voucher"],
+          limitPerGroup: 4
+        }),
+        onSelect: (picked) => applySuggestionChip(picked, searchInp)
+      });
+      searchInp.addEventListener("input", syncClearButtons);
+    }
+
+    const recipInp = document.getElementById("history-recipient-input");
+    const recipDd = document.getElementById("history-recipient-typeahead");
+    if (recipInp && recipDd && !recipInp.dataset.staWired) {
+      recipInp.dataset.staWired = "1";
+      attachSmartTypeahead(recipInp, recipDd, {
+        minChars: 0,
+        openOnFocus: true,
+        showEmptyOnQuery: true,
+        getGroups: (rawText) => {
+          const destVal = document.getElementById("history-dest-filter")?.value || archiveState.destinations[0] || "";
+          return querySuggestions(rawText, {
+            allowedTypes: ["recipient"],
+            destFilter: destVal,
+            limitPerGroup: 14
+          });
+        },
+        onSelect: (picked) => applySuggestionChip(picked, null)
+      });
+      recipInp.addEventListener("input", () => {
+        syncClearButtons();
+        if (!recipInp.value.trim() && archiveState.recipients.length > 0) {
+          archiveState.recipients = [];
+          state.historyPage = 1;
+          renderHistoryTable();
+        }
+      });
+    }
+
+    const itemInp = document.getElementById("history-item-input");
+    const itemDd = document.getElementById("history-item-typeahead");
+    if (itemInp && itemDd && !itemInp.dataset.staWired) {
+      itemInp.dataset.staWired = "1";
+      attachSmartTypeahead(itemInp, itemDd, {
+        minChars: 0,
+        openOnFocus: true,
+        showEmptyOnQuery: true,
+        getGroups: (rawText) => querySuggestions(rawText, {
+          allowedTypes: ["category", "item"],
+          limitPerGroup: 8
+        }),
+        onSelect: (picked) => applySuggestionChip(picked, null)
+      });
+      itemInp.addEventListener("input", () => {
+        syncClearButtons();
+        if (!itemInp.value.trim() && (archiveState.categories.length > 0 || archiveState.items.length > 0)) {
+          archiveState.categories = [];
+          archiveState.items = [];
+          state.historyPage = 1;
+          renderHistoryTable();
+        }
+      });
+    }
+  };
+
+  // Keep index fresh on domain or fiscal year switches
+  if (typeof window.setActiveWorkspaceDomain === "function") {
+    const _prevSetDom = window.setActiveWorkspaceDomain;
+    window.setActiveWorkspaceDomain = function() {
+      invalidateIndex();
+      return _prevSetDom.apply(this, arguments);
+    };
+    if (typeof setActiveWorkspaceDomain === "function") setActiveWorkspaceDomain = window.setActiveWorkspaceDomain;
+  }
+  if (typeof window.setActiveFiscalYear === "function") {
+    const _prevSetFy = window.setActiveFiscalYear;
+    window.setActiveFiscalYear = function() {
+      invalidateIndex();
+      return _prevSetFy.apply(this, arguments);
+    };
+    if (typeof setActiveFiscalYear === "function") setActiveFiscalYear = window.setActiveFiscalYear;
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    wireArchiveTypeaheads();
+    setTimeout(() => {
+      syncDynamicDropdownOptions();
+      syncClearButtons();
+      syncQuickPillsUI();
+    }, 120);
   });
 })();
 </script>
