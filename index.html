@@ -16233,10 +16233,6 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 <button type="button" class="history-quick-pill" data-quick-filter="this_month" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('this_month')">هذا الشهر</button>
 <button type="button" class="history-quick-pill" data-quick-filter="collective" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('collective')">اللوائح الجماعية</button>
 </div>
-<button type="button" id="btn-history-bridge-stats" class="history-stats-bridge-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.openCurrentFilterInStatsStudio()" title="نقل نفس معايير التصفية الحالية إلى قسم الإحصائيات والاستعلام">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-<span>عرض إحصائيات هذا البحث ←</span>
-</button>
 </div>
 
 <div id="history-active-chips-bar" class="history-active-chips-bar" role="region" aria-label="الفلاتر النشطة"></div>
@@ -17092,12 +17088,21 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc" id="settings-sub-tab-cats-desc">ربط الأصناف بالمجالات الأربعة وهيكلة المواد</div>
 </div>
 </button>
+<button type="button" class="settings-nav-card" id="settings-sub-tab-devices" onclick="switchSettingsSubTab('devices')">
+<span class="settings-nav-icon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
+</span>
+<div class="settings-nav-info">
+<div class="settings-nav-title">3. العتاد والأجهزة المعتمدة</div>
+<div class="settings-nav-desc" id="settings-sub-tab-devices-desc">دليل الأجهزة والموديلات وآلات النسخ (المرجع الموحّد)</div>
+</div>
+</button>
 <button type="button" class="settings-nav-card active" id="settings-sub-tab-dests" onclick="switchSettingsSubTab('dests')">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">3. الجهات والمستفيدون</div>
+<div class="settings-nav-title">4. الجهات والمستفيدون</div>
 <div class="settings-nav-desc">المحاكم والمصالح والمستلمون المعتمدون</div>
 </div>
 </button>
@@ -17106,7 +17111,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">4. المختصرات والترميز</div>
+<div class="settings-nav-title">5. المختصرات والترميز</div>
 <div class="settings-nav-desc">مختصرات المواد والجهات بالواجهة</div>
 </div>
 </button>
@@ -17115,7 +17120,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">5. الهوية البصرية</div>
+<div class="settings-nav-title">6. الهوية البصرية</div>
 <div class="settings-nav-desc">لوغو التطبيق، الشعار، الترويسة والتذييل</div>
 </div>
 </button>
@@ -17124,7 +17129,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">6. النسخ الاحتياطي والأرشيف</div>
+<div class="settings-nav-title">7. النسخ الاحتياطي والأرشيف</div>
 <div class="settings-nav-desc">حفظ المعطيات وتصدير واستيراد JSON / Excel</div>
 </div>
 </button>
@@ -17133,7 +17138,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">7. الحساب والمزامنة والأمان</div>
+<div class="settings-nav-title">8. الحساب والمزامنة والأمان</div>
 <div class="settings-nav-desc">بيانات المسؤول، الصفة، ومقر العمل</div>
 </div>
 </button>
@@ -17142,7 +17147,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">8. النظام ومعايير التنبيه</div>
+<div class="settings-nav-title">9. النظام ومعايير التنبيه</div>
 <div class="settings-nav-desc">المعلومات الإدارية وعتبات الرصيد الحرج</div>
 </div>
 </button>
@@ -17151,7 +17156,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">9. الملاحظات السريعة</div>
+<div class="settings-nav-title">10. الملاحظات السريعة</div>
 <div class="settings-nav-desc">إدارة الكبسولات السريعة المعتمدة</div>
 </div>
 </button>
@@ -17160,7 +17165,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">10. تخصيص الواجهة ولوحة القيادة</div>
+<div class="settings-nav-title">11. تخصيص الواجهة ولوحة القيادة</div>
 <div class="settings-nav-desc">البطاقات، كثافة العرض، المجال الافتراضي والتنبيهات</div>
 </div>
 </button>
@@ -17168,6 +17173,43 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-content-area">
 <div id="settings-host-items" class="settings-pane" style="display: none;"></div>
 <div id="settings-host-cats" class="settings-pane" style="display: none;"></div>
+<div id="settings-pane-devices" class="settings-pane" style="display: none;">
+<div style="background: rgba(5, 150, 105, 0.08); border: 1px solid rgba(5, 150, 105, 0.32); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; font-size: 0.81rem; color: var(--text-main); line-height: 1.6;">
+<strong>المرجع الموحّد للعتاد والأجهزة المعتمدة (Single Source of Truth):</strong> يجمع هذا الدليل جميع أجهزة العتاد المعلوماتي (حواسيب، طابعات، ماسحات ضوئية، شاشات ومعدات الشبكة) بالإضافة إلى <strong>آلات النسخ الكبرى (Photocopieurs) وأجهزة الفاكس</strong> كاستثناء تنظيمي مرتبط بمواد الطبع. أي إضافة أو تعديل أو حذف هنا يتزامن فوراً مع <strong>حظيرة الأجهزة</strong> وقوائم الأجهزة المرتبطة بالطونرات في مجالي الأدوات المعلوماتية ومواد الطبع.
+</div>
+<div id="settings-devices-kpi-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px;"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 320px;">
+<input type="text" id="settings-devices-search" class="form-control" style="flex: 1 1 200px; min-width: 180px; font-size: 0.82rem;" placeholder="ابحث عن موديل طابعة، ناسخة، حاسوب أو حبر..." oninput="if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane()" />
+<select id="settings-devices-group-filter" class="form-control" style="min-width: 175px; max-width: 240px; font-size: 0.82rem;" onchange="if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane()">
+<option value="all">كل أصناف العتاد والأجهزة</option>
+<option value="printers">الطابعات</option>
+<option value="copiers_fax">آلات النسخ الكبرى والفاكس</option>
+<option value="it_hardware">الحواسيب والماسحات والشبكة</option>
+</select>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+<button type="button" class="btn btn-outline btn-sm" onclick="syncDevicesFromInventoryItems(true); if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane();" style="font-weight: 700;">مزامنة من الكتالوج</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="openDeviceCatalogModal()" style="font-weight: 800;">+ إضافة جهاز / موديل</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="setActiveWorkspaceDomain('it_hardware'); switchTab('devices-view');" style="color:#059669;border-color:rgba(5,150,105,0.4);font-weight:700;">فتح حظيرة الأجهزة ←</button>
+</div>
+</div>
+<div class="table-scroll-wrapper">
+<table class="data-table mobile-card-table sticky-first-col" id="settings-devices-table" style="min-width: 720px;">
+<thead>
+<tr>
+<th class="col-compact" style="text-align: center;">#</th>
+<th class="sticky-id-col" style="min-width: 190px;">الموديل / الجهاز المعتمد</th>
+<th class="col-compact" style="text-align: center;">التصنيف</th>
+<th style="min-width: 185px;">المواد / الطونرات المرتبطة</th>
+<th class="col-compact" style="text-align: center;">الموزّع ميدانياً</th>
+<th class="col-compact" style="text-align: center;">إجراءات</th>
+</tr>
+</thead>
+<tbody id="settings-devices-tbody"></tbody>
+</table>
+</div>
+</div>
 <div id="settings-pane-dests" class="settings-pane">
 <div style="background: var(--primary-soft); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.8rem; color: var(--text-main); line-height: 1.55;">
 <strong>حماية الأرشيف وعدم الرجعية:</strong> يمكنك إضافة أو <strong>تعديل</strong> أو حذف أي جهة أو مستفيد أدناه. أي تعديل أو حذف يسري على <strong>العمليات المستقبلية فقط</strong>، ولا يغير مطلقاً الأسماء أو الصفات الموثقة في إشهادات التسليم والطلبيات السابقة المحفوظة في الأرشيف.
@@ -20498,6 +20540,15 @@ const DOMAIN_SCHEMAS = {
   }
 };
 const VALID_BUDGET_DOMAIN_IDS = ['it_supplies', 'copier_printing', 'prints_media', 'it_hardware'];
+const OFFICIAL_IT_HARDWARE_CATEGORIES = [
+  'حواسيب مكتبية',
+  'حواسيب محمولة',
+  'طابعات',
+  'ماسحات ضوئية (Scanners)',
+  'آلات النسخ الكبرى (Photocopieurs)',
+  'أجهزة فاكس',
+  'شاشات ومعدات الشبكة'
+];
 const DEFAULT_CATEGORY_DOMAIN_MAP = {
   'طونير طابعات': 'it_supplies',
   'طونير طابعات بالألوان': 'it_supplies',
@@ -20511,11 +20562,19 @@ const DEFAULT_CATEGORY_DOMAIN_MAP = {
   'طونير فاكس': 'copier_printing',
   'دروم فاكس': 'copier_printing',
   'المطبوعات، الكتب واللافتات': 'prints_media',
+  'حواسيب مكتبية': 'it_hardware',
+  'حواسيب محمولة': 'it_hardware',
+  'طابعات': 'it_hardware',
+  'ماسحات ضوئية (Scanners)': 'it_hardware',
+  'آلات النسخ الكبرى (Photocopieurs)': 'it_hardware',
+  'أجهزة فاكس': 'it_hardware',
+  'شاشات ومعدات الشبكة': 'it_hardware',
   'الحواسيب المكتبية': 'it_hardware',
   'الحواسيب المحمولة': 'it_hardware',
   'الطابعات': 'it_hardware',
   'الماسحات الضوئية': 'it_hardware'
 };
+window.OFFICIAL_IT_HARDWARE_CATEGORIES = OFFICIAL_IT_HARDWARE_CATEGORIES;
 window.DOMAIN_SCHEMAS = DOMAIN_SCHEMAS;
 window._activeWorkspaceDomain = 'all';
 window._issuanceAllowMixedDomains = false;
@@ -20527,8 +20586,9 @@ function inferDefaultDomainForCategory(catName) {
   if (!clean) return 'it_supplies';
   if (DEFAULT_CATEGORY_DOMAIN_MAP[clean]) return DEFAULT_CATEGORY_DOMAIN_MAP[clean];
   if (/مطبوع|لافت|كتب|سجل|دلائل|مطوي|شارات|أظرف/i.test(clean)) return 'prints_media';
+  const isConsumableWord = /طونير|دروم|toner|drum|حبر|كابل|تخزين/i.test(clean);
+  if (!isConsumableWord && /آلات النسخ|أجهزة فاكس|حاسوب|حواسيب|كمبيوتر|ماسح|سكانير|عتاد|شاش|خادم|سيرفر|شبكة|laptop|desktop|scanner|server|monitor|طابعات/i.test(clean)) return 'it_hardware';
   if (/نسخ|فاكس|photocop|copier|fax/i.test(clean)) return 'copier_printing';
-  if (!/طونير|دروم|toner|drum|حبر|كابل|تخزين/i.test(clean) && /حاسوب|حواسيب|كمبيوتر|ماسح|سكانير|عتاد|شاش|خادم|سيرفر|laptop|desktop|scanner|server|monitor|طابعات/i.test(clean)) return 'it_hardware';
   return 'it_supplies';
 }
 function ensureCategoryDomainMapInitialized(dataObj) {
@@ -20537,7 +20597,18 @@ function ensureCategoryDomainMapInitialized(dataObj) {
   if (!target.categoryDomainMap || typeof target.categoryDomainMap !== 'object') {
     target.categoryDomainMap = {};
   }
-  const cats = Array.isArray(target.categories) ? target.categories : Object.keys(DEFAULT_CATEGORY_DOMAIN_MAP);
+  if (!Array.isArray(target.categories)) {
+    target.categories = Object.keys(DEFAULT_CATEGORY_DOMAIN_MAP);
+  }
+  // Non-destructive seeding of official IT Hardware categories (never mutates DEFAULT_DATA)
+  const existingCatSet = new Set(target.categories.map(c => String(c || '').trim()));
+  OFFICIAL_IT_HARDWARE_CATEGORIES.forEach(hwCat => {
+    if (!existingCatSet.has(hwCat)) {
+      target.categories.push(hwCat);
+      existingCatSet.add(hwCat);
+    }
+  });
+  const cats = target.categories;
   Object.keys(DEFAULT_CATEGORY_DOMAIN_MAP).forEach(k => {
     if (!VALID_BUDGET_DOMAIN_IDS.includes(target.categoryDomainMap[k])) {
       target.categoryDomainMap[k] = DEFAULT_CATEGORY_DOMAIN_MAP[k];
@@ -20633,13 +20704,12 @@ function doesItemMatchActiveDomain(itemOrLine, allowMixed = false) {
 }
 function doesDeviceTypeMatchActiveDomain(rawType) {
   const active = getActiveWorkspaceDomain();
-  if (active === 'all') return true;
+  if (active === 'all' || active === 'it_hardware') return true;
   if (active === 'prints_media') return false;
   const grp = typeof getDeviceCategoryGroup === 'function'
     ? getDeviceCategoryGroup(rawType)
-    : (/نسخ|فاكس|photocop|fax/i.test(String(rawType || '')) ? 'copiers_fax' : (/حاسوب|كمبيوتر|ماسح|سكانير|شاش|laptop|desktop|scanner/i.test(String(rawType || '')) ? 'it_hardware' : 'printers'));
+    : (/نسخ|فاكس|photocop|fax/i.test(String(rawType || '')) ? 'copiers_fax' : (/حاسوب|كمبيوتر|ماسح|سكانير|شاش|شبك|laptop|desktop|scanner/i.test(String(rawType || '')) ? 'it_hardware' : 'printers'));
   if (active === 'copier_printing') return grp === 'copiers_fax';
-  if (active === 'it_hardware') return grp === 'it_hardware' || grp === 'printers';
   return grp === 'printers' || grp === 'it_hardware';
 }
 function filterTransactionByDomain(tx, domainId) {
@@ -20813,6 +20883,18 @@ function updateWorkspaceDomainSwitcherUI() {
         ? 'الوضع المشترك مفعل: يمكن توزيع مواد من مجالات مختلفة مع وسم كل سطر بمجاله تلقائياً'
         : `الوضع النقي: مواد «${sch.label}» فقط للتوزيع المجمع`;
     }
+  }
+  // Sidebar Domain Visibility: show Device Park ONLY inside 'it_hardware' and 'all'
+  const devSidebarBtn = document.getElementById('tab-btn-devices');
+  if (devSidebarBtn) {
+    const showDeviceParkNav = active === 'it_hardware' || active === 'all';
+    devSidebarBtn.style.display = showDeviceParkNav ? '' : 'none';
+  }
+  const histSearchInp = document.getElementById('history-search-input');
+  if (histSearchInp) {
+    histSearchInp.placeholder = (active === 'it_hardware' || active === 'all')
+      ? 'ابحث عن مستفيد، مادة، رقم إشهاد، رقم الجرد (الإحصاء) أو الرقم التسلسلي...'
+      : 'ابحث عن مستفيد، مادة، صنف، جهة أو رقم إشهاد (مثل: المدير، 057، USB)...';
   }
   if (typeof syncIssuanceHardwareParkVisibility === 'function') syncIssuanceHardwareParkVisibility();
 }
@@ -21039,6 +21121,10 @@ function setActiveWorkspaceDomain(domainId, silent = false) {
   if (typeof renderHistoryTable === 'function') renderHistoryTable();
   if (typeof renderOrdersList === 'function') renderOrdersList();
   if (typeof renderDevicesParkView === 'function') renderDevicesParkView();
+  // Auto-redirect away from devices-view when switching to a non-hardware domain
+  if (state && state.currentTab === 'devices-view' && next !== 'it_hardware' && next !== 'all') {
+    if (typeof switchTab === 'function') switchTab('dashboard-view');
+  }
   if (typeof renderBulkMultiSelectList === 'function') renderBulkMultiSelectList();
   if (typeof renderIssuanceItemMultiSelectDropdown === 'function') renderIssuanceItemMultiSelectDropdown();
   if (typeof renderAiInsightsView === 'function' && state && state.currentTab === 'ai-insights-view') {
@@ -24225,6 +24311,12 @@ function enrollHardwareItemsToDevicePark(voucherObj) {
         };
         devices.push(devObj);
       }
+      const lineSerial = String(li.serialNumber || stockItem?.serialNumber || '').trim();
+      const lineInv = String(li.inventoryNumber || stockItem?.inventoryNumber || '').trim();
+      const lineSupplier = String(li.supplierOrContract || stockItem?.supplierOrContract || stockItem?.procurementRef || '').trim();
+      const extraParts = [];
+      if (lineSupplier) extraParts.push(`الشركة/الصفقة: ${lineSupplier}`);
+      if (li.notes) extraParts.push(li.notes);
       allocs.push({
         id: 'alloc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         destination: voucherObj.destination || 'غير محدد',
@@ -24234,9 +24326,9 @@ function enrollHardwareItemsToDevicePark(voucherObj) {
         qty: Math.max(1, sanitize(li.qty)),
         status: 'working',
         lastCensusDate: dateStr,
-        serialNumber: String(stockItem?.serialNumber || '').trim(),
-        inventoryTag: String(stockItem?.inventoryNumber || '').trim(),
-        notes: `إدراج تلقائي عبر إشهاد التسليم ${voucherObj.id}${li.notes ? ' — ' + li.notes : ''}`,
+        serialNumber: lineSerial,
+        inventoryTag: lineInv,
+        notes: `إدراج تلقائي عبر إشهاد التسليم ${voucherObj.id}${extraParts.length ? ' — ' + extraParts.join(' | ') : ''}`,
         updatedAt: nowIso
       });
       enrolledCount++;
@@ -24761,6 +24853,15 @@ const fallbackList = (state.data.transactions || []).filter(t => t && !t.isDelet
 matchedEntries = fallbackList.map(tx => ({ tx, matchedCollectiveMembers: [], matchedQty: (tx.items || []).reduce((s, i) => s + (i.qty || 1), 0) }));
 }
 
+const filteredIds = matchedEntries.map(e => e && e.tx && e.tx.id).filter(Boolean);
+window._lastFilteredHistoryVoucherIds = filteredIds;
+const filteredIdSet = new Set(filteredIds);
+if (state.selectedVouchersForPrint && state.selectedVouchersForPrint.size > 0) {
+Array.from(state.selectedVouchersForPrint).forEach(selId => {
+if (!filteredIdSet.has(selId)) state.selectedVouchersForPrint.delete(selId);
+});
+}
+
 const totalItems = matchedEntries.length;
 const pageSize = state.historyPageSize || 10;
 const totalPages = Math.ceil(totalItems / pageSize) || 1;
@@ -24772,7 +24873,7 @@ const pageEntries = matchedEntries.slice(startIndex, endIndex);
 
 if (countEl) {
 const totalMatchedUnits = matchedEntries.reduce((s, e) => s + (Number(e.matchedQty) || 0), 0);
-countEl.innerHTML = `<strong>عرض ${totalItems > 0 ? startIndex + 1 : 0} إلى ${endIndex}</strong> من أصل <strong>${totalItems}</strong> إشهاد مطابق <span class="tabular-nums" style="opacity:0.85;">(${totalMatchedUnits.toLocaleString('en-US')} وحدة • صفحة ${state.historyPage} من ${totalPages})</span>`;
+countEl.innerHTML = `<strong>عرض ${totalItems > 0 ? startIndex + 1 : 0} إلى ${endIndex}</strong> من أصل <strong>${totalItems}</strong> إشهاد مطابق <span class="tabular-nums" style="opacity:0.85;">(${totalMatchedUnits.toLocaleString('en-US')} وحدة • صفحة ${state.historyPage} من ${totalPages})</span> <span id="desktop-selected-vouchers-count" class="badge badge-primary tabular-nums" style="display:none;margin-inline-start:6px;font-size:0.72rem;padding:2px 8px;"></span>`;
 }
 if (paginationEl) {
 let pagHtml = '';
@@ -24855,6 +24956,41 @@ const matchedMembers = Array.isArray(entry.matchedCollectiveMembers) ? entry.mat
 const memberHitHtml = (isCollective && matchedMembers.length > 0)
   ? `<div class="collective-member-hit-badge">ضمن لائحة جماعية • ${matchedMembers.map(m => `${escapeHtml(m.name)} (${m.matchedQty} قطعة)`).join('، ')}</div>`
   : '';
+const hwInvSet = new Set();
+const hwSnSet = new Set();
+items.forEach(li => {
+  if (!li) return;
+  if (li.inventoryNumber && String(li.inventoryNumber).trim()) hwInvSet.add(String(li.inventoryNumber).trim());
+  if (li.serialNumber && String(li.serialNumber).trim()) hwSnSet.add(String(li.serialNumber).trim());
+});
+if (isCollective) {
+  (t.collectiveList.recipients || []).forEach(r => {
+    if (!r || r.checked === false) return;
+    (Array.isArray(r.items) ? r.items : []).forEach(li => {
+      if (!li) return;
+      if (li.inventoryNumber && String(li.inventoryNumber).trim()) hwInvSet.add(String(li.inventoryNumber).trim());
+      if (li.serialNumber && String(li.serialNumber).trim()) hwSnSet.add(String(li.serialNumber).trim());
+    });
+  });
+}
+const hwInvList = Array.from(hwInvSet);
+const hwSnList = Array.from(hwSnSet);
+const hwTagsParts = [];
+hwInvList.slice(0, 2).forEach(inv => {
+  hwTagsParts.push(`<span class="tabular-nums" style="display:inline-flex;align-items:center;font-size:0.68rem;padding:1px 6px;border-radius:4px;background:rgba(14,165,233,0.11);color:#0369a1;border:1px solid rgba(14,165,233,0.3);font-weight:700;">جرد: <bdi dir="ltr">${escapeHtml(inv)}</bdi></span>`);
+});
+if (hwInvList.length > 2) {
+  hwTagsParts.push(`<span style="font-size:0.66rem;color:var(--text-muted);font-weight:700;">+${hwInvList.length - 2} جرد</span>`);
+}
+hwSnList.slice(0, 2).forEach(sn => {
+  hwTagsParts.push(`<span class="tabular-nums" style="display:inline-flex;align-items:center;font-size:0.68rem;padding:1px 6px;border-radius:4px;background:rgba(100,116,139,0.1);color:var(--text-muted);border:1px solid var(--border-color);font-weight:600;">S/N: <bdi dir="ltr">${escapeHtml(sn)}</bdi></span>`);
+});
+if (hwSnList.length > 2) {
+  hwTagsParts.push(`<span style="font-size:0.66rem;color:var(--text-muted);font-weight:600;">+${hwSnList.length - 2} S/N</span>`);
+}
+const hwTagsHtml = hwTagsParts.length > 0
+  ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">${hwTagsParts.join('')}</div>`
+  : '';
 const recipientCellHtml = isCollective
 ? `<div style="display:flex;flex-direction:column;gap:4px;">
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -24866,10 +25002,12 @@ ${mixedBadgeHtml}
 </div>
 <strong>${escapeHtml(t.collectiveList.title || t.recipient)}</strong>
 ${memberHitHtml}
+${hwTagsHtml}
 ${mixedBreakdownSubHtml}
 </div>`
 : `<div style="display:flex;flex-direction:column;gap:2px;">
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>${escapeHtml(t.recipient)}</strong>${mixedBadgeHtml}</div>
+${hwTagsHtml}
 ${mixedBreakdownSubHtml}
 </div>`;
 
@@ -24885,10 +25023,6 @@ const reuseBtnHtml = isCollective
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
 </button>`
 : '';
-const statsRecipientArg = isCollective && matchedMembers.length === 1 ? matchedMembers[0].name : (isCollective ? '' : (t.recipient || ''));
-const statsQuickBtnHtml = `<button class="btn-icon square-action-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.openBeneficiaryStats('${escapeHtml(statsRecipientArg).replace(/'/g, "\\'")}', '${escapeHtml(t.destination || '').replace(/'/g, "\\'")}')" title="${statsRecipientArg ? 'إحصائيات هذا المستفيد عبر المدة كاملة' : 'إحصائيات هذه الجهة عبر المدة كاملة'}" aria-label="إحصائيات المستفيد" style="color:#7c3aed;border-color:rgba(139,92,246,0.38);">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-</button>`;
 
 return `
 <tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}${isMixedVoucher ? ' | ' + escapeHtml(txBreak.summaryAr) : ''}">
@@ -24912,7 +25046,6 @@ return `
 <rect x="6" y="14" width="12" height="8"></rect>
 </svg>
 </button>
-${statsQuickBtnHtml}
 ${reuseBtnHtml}
 <button class="btn-icon square-action-btn" onclick="openEditVoucherModal('${t.id}')" title="${isCollective ? 'تعديل اللائحة الجماعية' : 'تعديل العملية'}" aria-label="تعديل">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -24935,16 +25068,30 @@ updateHistorySelectionCountersUI();
 updateHistoryFilterBadgeUI();
 }
 function updateHistorySelectionCountersUI() {
-const count = state.selectedVouchersForPrint ? state.selectedVouchersForPrint.size : 0;
+const filteredIds = Array.isArray(window._lastFilteredHistoryVoucherIds) ? window._lastFilteredHistoryVoucherIds : [];
+const selSet = state.selectedVouchersForPrint || new Set();
+const selectedInFiltered = filteredIds.filter(id => selSet.has(id)).length;
+const totalFiltered = filteredIds.length;
+const labelText = `تم تحديد ${selectedInFiltered} من أصل ${totalFiltered} مطابق`;
 const badgeEl = document.getElementById('mobile-selected-vouchers-count');
-if (badgeEl) badgeEl.textContent = `${count} محدد`;
-const totalVisible = document.querySelectorAll('#history-table-body input[type="checkbox"]').length;
-const checkedVisible = document.querySelectorAll('#history-table-body input[type="checkbox"]:checked').length;
-const allChecked = totalVisible > 0 && checkedVisible === totalVisible;
+if (badgeEl) badgeEl.textContent = labelText;
+const deskPill = document.getElementById('desktop-selected-vouchers-count');
+if (deskPill) {
+  deskPill.textContent = labelText;
+  deskPill.style.display = selectedInFiltered > 0 ? 'inline-flex' : 'none';
+}
+const allChecked = totalFiltered > 0 && selectedInFiltered === totalFiltered;
+const someChecked = selectedInFiltered > 0 && selectedInFiltered < totalFiltered;
 const deskAll = document.getElementById('check-all-vouchers');
 const mobAll = document.getElementById('check-all-vouchers-mobile');
-if (deskAll) deskAll.checked = allChecked;
-if (mobAll) mobAll.checked = allChecked;
+if (deskAll) {
+  deskAll.checked = allChecked;
+  deskAll.indeterminate = someChecked;
+}
+if (mobAll) {
+  mobAll.checked = allChecked;
+  mobAll.indeterminate = someChecked;
+}
 }
 function updateHistoryFilterBadgeUI() {
 const badge = document.getElementById('history-adv-filter-badge');
@@ -24979,17 +25126,13 @@ else state.selectedVouchersForPrint.delete(id);
 updateHistorySelectionCountersUI();
 }
 function toggleSelectAllVouchers(checked) {
-const checkboxes = document.querySelectorAll('#history-table-body input[type="checkbox"]');
-checkboxes.forEach(cb => cb.checked = checked);
-if (checked) {
-state.data.transactions.forEach(t => state.selectedVouchersForPrint.add(t.id));
-} else {
+const filteredIds = Array.isArray(window._lastFilteredHistoryVoucherIds) ? window._lastFilteredHistoryVoucherIds : [];
 state.selectedVouchersForPrint.clear();
+if (checked) {
+filteredIds.forEach(id => state.selectedVouchersForPrint.add(id));
 }
-const deskAll = document.getElementById('check-all-vouchers');
-const mobAll = document.getElementById('check-all-vouchers-mobile');
-if (deskAll) deskAll.checked = checked;
-if (mobAll) mobAll.checked = checked;
+const checkboxes = document.querySelectorAll('#history-table-body input[type="checkbox"]');
+checkboxes.forEach(cb => cb.checked = checked && filteredIds.length > 0);
 updateHistorySelectionCountersUI();
 }
 function deleteSelectedVouchersBatch() {
@@ -25140,11 +25283,20 @@ const currentStock = stockItem ? stockItem.stock : 0;
 const origItem = origVoucher ? (origVoucher.items || []).find(oi => oi.id === it.id) : null;
 const origQty = origItem ? origItem.qty : 0;
 const totalAllowed = currentStock + origQty;
+const isHwLine = typeof resolveItemDomain === 'function' && resolveItemDomain(it) === 'it_hardware';
+const hwFieldsHtml = isHwLine ? `
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:6px;padding:7px 8px;border-radius:8px;background:rgba(5,150,105,0.06);border:1px dashed rgba(5,150,105,0.38);">
+<input type="text" class="form-control" dir="ltr" style="height:28px;font-size:0.74rem;padding:2px 7px;" value="${escapeHtml(it.inventoryNumber || '')}" placeholder="رقم الجرد (الإحصاء)" oninput="updateEditVoucherItemHwField(${idx}, 'inventoryNumber', this.value)" />
+<input type="text" class="form-control" dir="ltr" style="height:28px;font-size:0.74rem;padding:2px 7px;" value="${escapeHtml(it.serialNumber || '')}" placeholder="الرقم التسلسلي (S/N)" oninput="updateEditVoucherItemHwField(${idx}, 'serialNumber', this.value)" />
+<input type="text" class="form-control" style="height:28px;font-size:0.74rem;padding:2px 7px;" value="${escapeHtml(it.supplierOrContract || it.procurementRef || '')}" placeholder="الشركة المورّدة / الصفقة (اختياري)" oninput="updateEditVoucherItemHwField(${idx}, 'supplierOrContract', this.value)" />
+</div>
+` : '';
 return `
 <tr>
 <td>
-<div style="font-weight: 700;">${it.name}</div>
-<div style="font-size: 0.75rem; color: var(--text-muted);">${it.category || '—'}</div>
+<div style="font-weight: 700;">${escapeHtml(it.name)}</div>
+<div style="font-size: 0.75rem; color: var(--text-muted);">${escapeHtml(it.category || '—')}</div>
+${hwFieldsHtml}
 </td>
 <td style="text-align: center;">
 <input type="number" class="form-control tabular-nums text-center" style="width: 80px; padding: 4px; display: inline-block;" value="${it.qty}" min="1" max="${totalAllowed}" onchange="updateEditVoucherItemQty(${idx}, this.value)" />
@@ -25161,6 +25313,15 @@ return `
 `;
 }).join('');
 }
+function updateEditVoucherItemHwField(idx, field, val) {
+if (!state.editingVoucherState || !Array.isArray(state.editingVoucherState.items)) return;
+const it = state.editingVoucherState.items[idx];
+if (!it) return;
+if (field === 'inventoryNumber' || field === 'serialNumber' || field === 'supplierOrContract') {
+it[field] = String(val || '').trim();
+}
+}
+window.updateEditVoucherItemHwField = updateEditVoucherItemHwField;
 function updateEditVoucherItemQty(idx, val) {
 if (!state.editingVoucherState) return;
 const num = parseInt(val, 10);
@@ -25197,17 +25358,24 @@ const curStock = sanitize(item.stock);
 if (qty > curStock) {
 showToast(`تنبيه: الكمية المطلوبة (${qty}) تتجاوز رصيد المخزن الحالي (${curStock}) وتمت الإضافة بنجاح للمتابعة`, 'warning');
 }
-const existing = state.editingVoucherState.items.find(i => i.id === item.id);
+const isHw = typeof resolveItemDomain === 'function' && resolveItemDomain(item) === 'it_hardware';
+const existing = !isHw ? state.editingVoucherState.items.find(i => i.id === item.id) : null;
 if (existing) {
 existing.qty += qty;
 } else {
-state.editingVoucherState.items.push({
+const newEntry = {
 id: item.id,
 name: item.name,
 category: item.category,
 qty: qty,
 notes: ''
-});
+};
+if (isHw) {
+newEntry.inventoryNumber = String(item.inventoryNumber || '').trim();
+newEntry.serialNumber = String(item.serialNumber || '').trim();
+newEntry.supplierOrContract = String(item.supplierOrContract || item.procurementRef || '').trim();
+}
+state.editingVoucherState.items.push(newEntry);
 }
 select.value = '';
 qtyInput.value = 1;
@@ -26461,7 +26629,7 @@ showToast(`تم حذف الطلبية "${orderId}" بنجاح`, 'info');
 let _activeSettingsSubTab = 'dests';
 function switchSettingsSubTab(tab) {
 _activeSettingsSubTab = tab || 'dests';
-const allTabs = ['items', 'cats', 'dests', 'about', 'backup', 'profile', 'notes', 'branding', 'shortcuts', 'personalization'];
+const allTabs = ['items', 'cats', 'devices', 'dests', 'about', 'backup', 'profile', 'notes', 'branding', 'shortcuts', 'personalization'];
 if (_activeSettingsSubTab === 'items' || _activeSettingsSubTab === 'cats') {
 if (typeof mountCatalogPane === 'function') mountCatalogPane(_activeSettingsSubTab, 'settings');
 }
@@ -26483,6 +26651,9 @@ if (typeof renderSettingsItemsTable === 'function') renderSettingsItemsTable();
 }
 else if (_activeSettingsSubTab === 'cats') {
 if (typeof renderSettingsCatsTable === 'function') renderSettingsCatsTable();
+}
+else if (_activeSettingsSubTab === 'devices') {
+if (typeof renderSettingsDevicesPane === 'function') renderSettingsDevicesPane();
 }
 else if (_activeSettingsSubTab === 'dests') renderSettingsDests();
 else if (_activeSettingsSubTab === 'about') {
@@ -39332,7 +39503,7 @@ const slashJoined = slashParts.length > 0 ? slashParts.join(sep) : safeText(rawL
 return hasValidCat ? `(${catStr}) ${slashJoined}` : slashJoined;
 }
 window.formatCertificateItemCellPlainText = formatCertificateItemCellPlainText;
-function getUniqueLinkedDevicesList(categoryFilter = "", onlyActiveInAnalytics = false) {
+function extractRawCatalogLinkedDevices(categoryFilter = "", onlyActiveInAnalytics = false) {
 const normCat = categoryFilter && categoryFilter !== "all" ? normalizeCategoryNameV2(categoryFilter) : "";
 if (normCat && getCategorySchemaV2(normCat).mode !== "device") {
 return [];
@@ -39366,6 +39537,73 @@ entry.itemIds.push(it.id);
 }
 });
 return Array.from(devMap.values()).sort((a, b) => a.deviceModel.localeCompare(b.deviceModel));
+}
+window.extractRawCatalogLinkedDevices = extractRawCatalogLinkedDevices;
+
+// Single Source of Truth: Device Park Directory feeds linked-device dropdowns across all domains
+function getUniqueLinkedDevicesList(categoryFilter = "", onlyActiveInAnalytics = false) {
+const normCat = categoryFilter && categoryFilter !== "all" ? normalizeCategoryNameV2(categoryFilter) : "";
+if (normCat && getCategorySchemaV2(normCat).mode !== "device") {
+return [];
+}
+if (onlyActiveInAnalytics && normCat && typeof isCategoryIncludedInAnalytics === "function" && !isCategoryIncludedInAnalytics(normCat)) {
+return [];
+}
+if (typeof ensureDeviceParkInitialized === "function" && state && state.data && (!state.data.devicePark || !Array.isArray(state.data.devicePark.devices) || state.data.devicePark.devices.length === 0)) {
+ensureDeviceParkInitialized();
+}
+const catalogEntries = extractRawCatalogLinkedDevices(categoryFilter, onlyActiveInAnalytics);
+const parkDevices = (state && state.data && state.data.devicePark && Array.isArray(state.data.devicePark.devices))
+? state.data.devicePark.devices
+: [];
+if (parkDevices.length === 0) return catalogEntries;
+
+const catByNormModel = new Map();
+catalogEntries.forEach(ce => {
+const k1 = String(ce.deviceModel || "").trim().toLowerCase();
+const k2 = String(ce.deviceFull || "").trim().toLowerCase();
+if (k1) catByNormModel.set(k1, ce);
+if (k2) catByNormModel.set(k2, ce);
+});
+
+const wantsCopier = normCat && /نسخ/i.test(normCat);
+const wantsFax = normCat && /فاكس/i.test(normCat);
+const wantsPrinter = normCat && /طابع/i.test(normCat);
+
+const out = [];
+const seen = new Set();
+parkDevices.forEach(d => {
+if (!d || !d.model) return;
+const modelClean = String(d.model).trim();
+const normM = modelClean.toLowerCase();
+if (!normM || seen.has(normM)) return;
+const rawType = String(d.type || "");
+const isCopier = /نسخ|photocop|copier/i.test(rawType);
+const isFax = /فاكس|fax/i.test(rawType);
+const isPrinter = /طابع|printer|imprimante/i.test(rawType);
+if (wantsCopier && !isCopier) return;
+if (wantsFax && !isFax) return;
+if (wantsPrinter && !isPrinter) return;
+
+const linkedMeta = catByNormModel.get(normM) || catByNormModel.get(String(d.deviceFull || "").trim().toLowerCase()) || null;
+// When filtering an inventory/analytics table by a specific category, keep matched items + any manually added park devices of that type
+if (onlyActiveInAnalytics && normCat && !linkedMeta && d.autoImported) return;
+
+const devTypePrefix = linkedMeta?.deviceType || (isCopier ? "Photocopieur" : (isFax ? "FAX" : (isPrinter ? "Imprimante" : rawType)));
+const devFull = linkedMeta?.deviceFull || (d.deviceFull || (devTypePrefix && !modelClean.toLowerCase().startsWith(devTypePrefix.toLowerCase()) && /^(Imprimante|Photocopieur|FAX)$/i.test(devTypePrefix) ? `${devTypePrefix} ${modelClean}` : modelClean));
+
+seen.add(normM);
+out.push({
+deviceParkId: d.id,
+deviceFull: devFull,
+deviceType: devTypePrefix,
+deviceModel: modelClean,
+category: linkedMeta?.category || normCat || rawType,
+itemsCount: linkedMeta ? linkedMeta.itemsCount : 0,
+itemIds: linkedMeta ? linkedMeta.itemIds : []
+});
+});
+return out.sort((a, b) => (b.itemsCount - a.itemsCount) || a.deviceModel.localeCompare(b.deviceModel));
 }
 window.getUniqueLinkedDevicesList = getUniqueLinkedDevicesList;
 function formatStructuredItemBadgeHtml(itemOrName) {
@@ -40060,6 +40298,18 @@ const rawNotes = (item?.notes === undefined || item?.notes === null || String(it
 ? ""
 : String(item.notes).trim();
 return forPlainText ? rawNotes : escapeHtml(rawNotes);
+}
+if (colKey === "hw_inventory") {
+const v = String(item?.inventoryNumber || "").trim();
+return forPlainText ? (v || "—") : (v ? `<bdi dir="ltr" class="tabular-nums" style="font-weight:700;">${escapeHtml(v)}</bdi>` : "—");
+}
+if (colKey === "hw_serial") {
+const v = String(item?.serialNumber || "").trim();
+return forPlainText ? (v || "—") : (v ? `<bdi dir="ltr" class="tabular-nums" style="font-weight:700;">${escapeHtml(v)}</bdi>` : "—");
+}
+if (colKey === "hw_supplier") {
+const v = String(item?.supplierOrContract || item?.procurementRef || "").trim();
+return forPlainText ? (v || "—") : (v ? `<span dir="auto">${escapeHtml(v)}</span>` : "—");
 }
 if (colKey === "extra") {
 const sf = colObj?.sourceField || "category";
@@ -44283,12 +44533,12 @@ structuredBox.innerHTML = `
 <input type="text" id="modal-item-hw-serial" class="form-control" dir="ltr" placeholder="S/N اختياري" />
 </div>
 <div class="form-group" style="margin-bottom:0;">
-<label class="form-label" style="font-size:0.74rem;">رقم الجرد (N° Inventaire)</label>
+<label class="form-label" style="font-size:0.74rem;">رقم الجرد (الإحصاء)</label>
 <input type="text" id="modal-item-hw-inventory" class="form-control" dir="ltr" placeholder="INV-2026-..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
-<label class="form-label" style="font-size:0.74rem;">مرجع الصفقة / سند الطلب</label>
-<input type="text" id="modal-item-hw-proc-ref" class="form-control" dir="ltr" placeholder="N° 12/2026..." />
+<label class="form-label" style="font-size:0.74rem;">الشركة المورّدة / الصفقة (اختياري)</label>
+<input type="text" id="modal-item-hw-proc-ref" class="form-control" placeholder="اسم الشركة أو مرجع الصفقة (اختياري)..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">وضعية العتاد</label>
@@ -44397,12 +44647,12 @@ structuredBox.innerHTML = `
 <input type="text" id="edit-item-hw-serial" class="form-control" dir="ltr" placeholder="S/N اختياري" />
 </div>
 <div class="form-group" style="margin-bottom:0;">
-<label class="form-label" style="font-size:0.74rem;">رقم الجرد (N° Inventaire)</label>
+<label class="form-label" style="font-size:0.74rem;">رقم الجرد (الإحصاء)</label>
 <input type="text" id="edit-item-hw-inventory" class="form-control" dir="ltr" placeholder="INV-2026-..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
-<label class="form-label" style="font-size:0.74rem;">مرجع الصفقة / سند الطلب</label>
-<input type="text" id="edit-item-hw-proc-ref" class="form-control" dir="ltr" placeholder="N° 12/2026..." />
+<label class="form-label" style="font-size:0.74rem;">الشركة المورّدة / الصفقة (اختياري)</label>
+<input type="text" id="edit-item-hw-proc-ref" class="form-control" placeholder="اسم الشركة أو مرجع الصفقة (اختياري)..." />
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:0.74rem;">وضعية العتاد</label>
@@ -44597,7 +44847,7 @@ if (resolvedDom === "it_hardware") {
 if (brandModel) baseObj.brandModel = brandModel;
 if (serialNumber) baseObj.serialNumber = serialNumber;
 if (inventoryNumber) baseObj.inventoryNumber = inventoryNumber;
-if (procurementRef) baseObj.procurementRef = procurementRef;
+if (procurementRef) { baseObj.procurementRef = procurementRef; baseObj.supplierOrContract = procurementRef; }
 if (hardwareStatus) baseObj.hardwareStatus = hardwareStatus;
 }
 if (shortRef) {
@@ -44676,7 +44926,7 @@ if (pe) pe.value = rawIt.printEdition || "";
 if (hwBrand) hwBrand.value = rawIt.brandModel || "";
 if (hwSerial) hwSerial.value = rawIt.serialNumber || "";
 if (hwInv) hwInv.value = rawIt.inventoryNumber || "";
-if (hwProcRef) hwProcRef.value = rawIt.procurementRef || "";
+if (hwProcRef) hwProcRef.value = rawIt.supplierOrContract || rawIt.procurementRef || "";
 if (hwStatus) hwStatus.value = rawIt.hardwareStatus || "جديد بالمخزن";
 if (resolvedDom !== "prints_media" && resolvedDom !== "it_hardware" && schema.mode === "device") {
 if (dt) dt.value = it.deviceType || (resolvedDom === "copier_printing" ? "Photocopieur" : "Imprimante");
@@ -44744,6 +44994,7 @@ it.brandModel = brandModel;
 it.serialNumber = serialNumber;
 it.inventoryNumber = inventoryNumber;
 it.procurementRef = procurementRef;
+it.supplierOrContract = procurementRef;
 it.hardwareStatus = hardwareStatus;
 }
 it.stock = Math.max(0, safeNum(document.getElementById("edit-item-stock")?.value, 0, false));
@@ -55567,7 +55818,24 @@ function getOptimizedCertColumnsForVoucher(voucher, cfgOverride) {
 const baseCols = getActiveCertColumnsForVoucher(voucher, cfgOverride).map(c => Object.assign({}, c));
 const items = Array.isArray(voucher?.items) ? voucher.items : [];
 const hasAnyNotes = items.some(it => it && it.notes && String(it.notes).trim() !== "" && String(it.notes).trim() !== "undefined");
+const hasHwLine = items.some(it => it && typeof resolveItemDomain === "function" && resolveItemDomain(it) === "it_hardware");
+const hasHwSupplier = hasHwLine && items.some(it => it && String(it.supplierOrContract || it.procurementRef || "").trim() !== "");
 const filteredCols = baseCols.filter(c => !(c.key === "extra" && (c.sourceField === "category" || !c.sourceField)));
+if (hasHwLine) {
+// Inject IT Hardware administrative columns cleanly before qty/notes (never shown on toner/prints vouchers)
+const insertIdx = filteredCols.findIndex(c => c.key === "qty");
+const hwCols = [
+{ key: "hw_inventory", title: "رقم الجرد (الإحصاء)", widthPct: 14 },
+{ key: "hw_serial", title: "الرقم التسلسلي", widthPct: 15 }
+];
+if (hasHwSupplier) {
+hwCols.push({ key: "hw_supplier", title: "الشركة / الصفقة", widthPct: 14 });
+}
+const itemCol = filteredCols.find(c => c.key === "item");
+if (itemCol) itemCol.widthPct = Math.max(24, itemCol.widthPct - (hasHwSupplier ? 28 : 20));
+if (insertIdx >= 0) filteredCols.splice(insertIdx, 0, ...hwCols);
+else filteredCols.push(...hwCols);
+}
 if (!hasAnyNotes) {
 const itemCol = filteredCols.find(c => c.key === "item");
 const notesCol = filteredCols.find(c => c.key === "notes");
@@ -56587,10 +56855,27 @@ return;
 tbody.innerHTML = state.cart.map((it, idx) => {
 const cleanNote = sanitizeAutoForcedNoteString(it.notes);
 it.notes = cleanNote;
+const isHwCartItem = typeof resolveItemDomain === "function" && resolveItemDomain(it) === "it_hardware";
+if (isHwCartItem) {
+const stockRef = (state?.data?.items || []).find(s => s && s.id === it.id);
+if (it.inventoryNumber === undefined) it.inventoryNumber = String(stockRef?.inventoryNumber || "").trim();
+if (it.serialNumber === undefined) it.serialNumber = String(stockRef?.serialNumber || "").trim();
+if (it.supplierOrContract === undefined) it.supplierOrContract = String(stockRef?.supplierOrContract || stockRef?.procurementRef || "").trim();
+}
+const hwMetaInlineHtml = isHwCartItem ? `
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:6px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(5,150,105,0.06);border:1px dashed rgba(5,150,105,0.38);">
+<input type="text" class="form-control" dir="ltr" value="${escapeHtml(it.inventoryNumber || "")}" placeholder="رقم الجرد (الإحصاء)" style="height:28px;font-size:0.74rem;padding:2px 7px;" oninput="updateCartItemHwField(${idx}, 'inventoryNumber', this.value)" />
+<input type="text" class="form-control" dir="ltr" value="${escapeHtml(it.serialNumber || "")}" placeholder="الرقم التسلسلي (S/N)" style="height:28px;font-size:0.74rem;padding:2px 7px;" oninput="updateCartItemHwField(${idx}, 'serialNumber', this.value)" />
+<input type="text" class="form-control" value="${escapeHtml(it.supplierOrContract || "")}" placeholder="الشركة المورّدة / الصفقة (اختياري)" style="height:28px;font-size:0.74rem;padding:2px 7px;" oninput="updateCartItemHwField(${idx}, 'supplierOrContract', this.value)" />
+</div>
+` : "";
 return `
 <tr>
 <td style="text-align: center; font-weight: bold;" class="tabular-nums">${idx + 1}</td>
-<td><strong title="${escapeHtml(it.name)}">${formatItemDisplayHtml(it)}</strong></td>
+<td>
+<strong title="${escapeHtml(it.name)}">${formatItemDisplayHtml(it)}</strong>
+${hwMetaInlineHtml}
+</td>
 <td style="color: var(--text-muted); font-size: 0.8rem;">${escapeHtml(it.category || "—")}</td>
 <td style="text-align: center; width: 105px;">
 <input type="number" class="form-control tabular-nums text-center" value="${Math.max(1, sanitize(it.qty))}" min="1"
@@ -56618,6 +56903,14 @@ onclick="clearCartItemNote(${idx})" title="مسح الملاحظة">&times;</but
 }).join("");
 };
 window.renderCartTable = renderCartTable;
+function updateCartItemHwField(idx, field, val) {
+if (!Array.isArray(state.cart) || !state.cart[idx]) return;
+if (field === "inventoryNumber" || field === "serialNumber" || field === "supplierOrContract") {
+state.cart[idx][field] = String(val || "").trim();
+if (typeof saveIssuanceSessionDraft === "function") saveIssuanceSessionDraft();
+}
+}
+window.updateCartItemHwField = updateCartItemHwField;
 function updateCartItemQtyLive(idx, rawVal) {
 if (!Array.isArray(state.cart) || !state.cart[idx]) return;
 const n = parseInt(rawVal, 10);
@@ -61645,6 +61938,7 @@ function ensureDeviceParkInitialized() {
   }
   if (!Array.isArray(state.data.devicePark.devices)) state.data.devicePark.devices = [];
   if (!Array.isArray(state.data.devicePark.allocations)) state.data.devicePark.allocations = [];
+  const deletedModelsSet = new Set((state.data._deletedDeviceModels || []).map(m => String(m || "").trim().toLowerCase()));
 
   // Upgrade legacy simple types gently without losing any user edits
   state.data.devicePark.devices.forEach(d => {
@@ -61656,14 +61950,16 @@ function ensureDeviceParkInitialized() {
     }
   });
 
-  // Auto-seed from linked inventory devices once or whenever new devices exist in inventory
-  if (typeof getUniqueLinkedDevicesList === "function") {
-    const linked = getUniqueLinkedDevicesList("", false);
+  // Non-destructive auto-seed of catalog-linked devices (printers, photocopiers, fax) into Device Park
+  const extractFn = typeof extractRawCatalogLinkedDevices === "function" ? extractRawCatalogLinkedDevices : null;
+  if (extractFn) {
+    const linked = extractFn("", false);
     let addedAny = false;
     linked.forEach(ld => {
       const modelName = String(ld.deviceModel || ld.deviceFull || "").trim();
       if (!modelName) return;
       const norm = modelName.toLowerCase();
+      if (deletedModelsSet.has(norm)) return;
       const exists = state.data.devicePark.devices.some(d => String(d.model || "").trim().toLowerCase() === norm);
       if (!exists) {
         const isColor = isInventoryDeviceColorPrinter(modelName);
@@ -61684,13 +61980,19 @@ function ensureDeviceParkInitialized() {
     }
   }
   updateDevicesSidebarBadge();
+  const devDescEl = document.getElementById("settings-sub-tab-devices-desc");
+  if (devDescEl) {
+    devDescEl.textContent = `${state.data.devicePark.devices.length} جهاز/موديل معتمد (طابعات، ناسخات، حواسيب)`;
+  }
 }
 window.ensureDeviceParkInitialized = ensureDeviceParkInitialized;
 
 function syncDevicesFromInventoryItems(notify = true) {
+  if (state && state.data) state.data._deletedDeviceModels = [];
   ensureDeviceParkInitialized();
-  if (typeof getUniqueLinkedDevicesList !== "function") return;
-  const linked = getUniqueLinkedDevicesList("", false);
+  const extractFn = typeof extractRawCatalogLinkedDevices === "function" ? extractRawCatalogLinkedDevices : null;
+  if (!extractFn) return;
+  const linked = extractFn("", false);
   let addedCount = 0;
   linked.forEach(ld => {
     const modelName = String(ld.deviceModel || ld.deviceFull || "").trim();
@@ -61712,6 +62014,8 @@ function syncDevicesFromInventoryItems(notify = true) {
   });
   if (addedCount > 0) persistAll(true);
   renderDevicesParkView();
+  if (typeof renderSettingsDevicesPane === "function") renderSettingsDevicesPane();
+  if (typeof refreshStructuredDevicesDatalist === "function") refreshStructuredDevicesDatalist();
   if (notify) {
     showToast(addedCount > 0 ? `تمت مزامنة وإضافة ${addedCount} موديل جديد من المخزون` : "جميع الأجهزة المرتبطة بالمخزون متزامنة بالفعل", addedCount > 0 ? "success" : "info");
   }
@@ -62144,12 +62448,23 @@ function saveDeviceCatalogEntry() {
   persistAll(true);
   closeDeviceCatalogModal();
   renderDevicesParkView();
-  showToast(editId ? "تم تحديث بيانات الجهاز بنجاح" : `تمت إضافة الجهاز "${model}" إلى الحظيرة`, "success");
+  if (typeof renderSettingsDevicesPane === "function") renderSettingsDevicesPane();
+  if (typeof refreshStructuredDevicesDatalist === "function") refreshStructuredDevicesDatalist();
+  if (typeof renderInventoryTable === "function" && state?.currentTab === "inventory-view") renderInventoryTable();
+  showToast(editId ? "تم تحديث بيانات الجهاز ومزامنته عبر المجالات بنجاح ✓" : `تمت إضافة الجهاز "${model}" إلى الدليل الموحّد ✓`, "success");
 }
 window.saveDeviceCatalogEntry = saveDeviceCatalogEntry;
 
 function deleteDeviceCatalogEntry(devId) {
   ensureDeviceParkInitialized();
+  const targetDev = (state.data.devicePark.devices || []).find(d => d && d.id === devId);
+  if (targetDev && targetDev.model) {
+    if (!Array.isArray(state.data._deletedDeviceModels)) state.data._deletedDeviceModels = [];
+    const normM = String(targetDev.model).trim().toLowerCase();
+    if (normM && !state.data._deletedDeviceModels.includes(normM)) {
+      state.data._deletedDeviceModels.push(normM);
+    }
+  }
   if (!Array.isArray(state.data._deletedDeviceIds)) state.data._deletedDeviceIds = [];
   if (!state.data._deletedDeviceIds.includes(devId)) state.data._deletedDeviceIds.push(devId);
   if (!Array.isArray(state.data._deletedDeviceAllocIds)) state.data._deletedDeviceAllocIds = [];
@@ -62162,9 +62477,102 @@ function deleteDeviceCatalogEntry(devId) {
   state.data.devicePark.allocations = state.data.devicePark.allocations.filter(a => a.deviceId !== devId);
   persistAll(true);
   renderDevicesParkView();
-  showToast("تم حذف الجهاز وسجلاته من الحظيرة", "info");
+  if (typeof renderSettingsDevicesPane === "function") renderSettingsDevicesPane();
+  if (typeof refreshStructuredDevicesDatalist === "function") refreshStructuredDevicesDatalist();
+  showToast("تم حذف الجهاز وسجلاته من الدليل الموحّد", "info");
 }
 window.deleteDeviceCatalogEntry = deleteDeviceCatalogEntry;
+
+function renderSettingsDevicesPane() {
+  ensureDeviceParkInitialized();
+  const tbody = document.getElementById("settings-devices-tbody");
+  const kpiWrap = document.getElementById("settings-devices-kpi-strip");
+  if (!tbody) return;
+  const park = state.data.devicePark || { devices: [], allocations: [] };
+  const devices = park.devices || [];
+  const allocs = park.allocations || [];
+  const q = String(document.getElementById("settings-devices-search")?.value || "").trim().toLowerCase();
+  const grpFilter = document.getElementById("settings-devices-group-filter")?.value || "all";
+  const allItems = (state?.data?.items || []).filter(i => i && !i.isDeleted).map(i => parseAndEnrichStructuredItem(i));
+
+  const counts = { all: devices.length, printers: 0, copiers_fax: 0, it_hardware: 0 };
+  devices.forEach(d => {
+    const g = getDeviceCategoryGroup(normalizeDeviceArabicType(d.type));
+    counts[g] = (counts[g] || 0) + 1;
+  });
+  if (kpiWrap) {
+    kpiWrap.innerHTML = `
+      <div style="background:var(--bg-muted);border:1px solid var(--border-subtle);border-radius:10px;padding:10px 12px;">
+        <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">إجمالي الموديلات المعتمدة</div>
+        <div class="tabular-nums" style="font-size:1.25rem;font-weight:900;color:var(--text-main);">${counts.all}</div>
+      </div>
+      <div style="background:var(--bg-muted);border:1px solid var(--border-subtle);border-radius:10px;padding:10px 12px;">
+        <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">الطابعات</div>
+        <div class="tabular-nums" style="font-size:1.25rem;font-weight:900;color:#0284c7;">${counts.printers}</div>
+      </div>
+      <div style="background:var(--bg-muted);border:1px solid var(--border-subtle);border-radius:10px;padding:10px 12px;">
+        <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">آلات النسخ الكبرى والفاكس</div>
+        <div class="tabular-nums" style="font-size:1.25rem;font-weight:900;color:#d97706;">${counts.copiers_fax}</div>
+      </div>
+      <div style="background:var(--bg-muted);border:1px solid var(--border-subtle);border-radius:10px;padding:10px 12px;">
+        <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">الحواسيب والماسحات والشبكة</div>
+        <div class="tabular-nums" style="font-size:1.25rem;font-weight:900;color:#059669;">${counts.it_hardware}</div>
+      </div>
+    `;
+  }
+
+  const filtered = devices.filter(d => {
+    const nt = normalizeDeviceArabicType(d.type);
+    if (grpFilter !== "all" && getDeviceCategoryGroup(nt) !== grpFilter) return false;
+    if (q) {
+      const hay = `${d.model || ""} ${nt} ${d.notes || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:26px;color:var(--text-muted);">لا توجد أجهزة مطابقة لمعايير البحث الحالية.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((d, idx) => {
+    const normM = String(d.model || "").trim().toLowerCase();
+    const linked = allItems.filter(it => {
+      const m = String(it.deviceModel || it.deviceFull || "").trim().toLowerCase();
+      return m && (m === normM || m.includes(normM) || normM.includes(m));
+    });
+    const deployed = allocs.filter(a => a.deviceId === d.id).reduce((s, a) => s + Math.max(0, sanitize(a.qty)), 0);
+    const chipsHtml = linked.length > 0
+      ? linked.slice(0, 5).map(it => `<span class="device-consumable-chip" dir="ltr">${escapeHtml(it.shortRef || it.name)}</span>`).join("")
+      : `<span style="font-size:0.74rem;color:var(--text-muted);">عتاد مستقل</span>`;
+    const safeId = escapeHtml(d.id);
+    const normType = normalizeDeviceArabicType(d.type);
+    return `
+      <tr>
+        <td class="col-compact tabular-nums" style="text-align:center;font-weight:800;">${idx + 1}</td>
+        <td class="sticky-id-col m-col-full" data-label="الموديل / الجهاز">
+          <div class="bidi-tech-name" style="font-weight:800;font-size:0.86rem;">${escapeHtml(d.model)}</div>
+          ${d.notes ? `<div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(d.notes)}</div>` : ""}
+        </td>
+        <td class="col-compact" data-label="التصنيف" style="text-align:center;"><span class="badge badge-subtle">${escapeHtml(normType)}</span></td>
+        <td class="m-col-full" data-label="المواد المرتبطة"><div style="display:flex;flex-wrap:wrap;gap:4px;">${chipsHtml}</div></td>
+        <td class="col-compact tabular-nums" data-label="الموزّع" style="text-align:center;font-weight:900;color:${deployed > 0 ? "#059669" : "var(--text-muted)"};">${deployed}</td>
+        <td class="col-compact m-col-actions" style="text-align:center;">
+          <div style="display:inline-flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceCatalogModal('${safeId}')" title="تعديل الجهاز" aria-label="تعديل" style="min-height:32px;min-width:32px;padding:0 8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteDeviceCatalogEntry('${safeId}')" title="حذف الجهاز" aria-label="حذف" style="min-height:32px;min-width:32px;padding:0 8px;color:#ef4444;border-color:rgba(239,68,68,0.35);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+window.renderSettingsDevicesPane = renderSettingsDevicesPane;
 
 function populateDeviceAllocRecipientSelect(selectedRec = "") {
   const dest = document.getElementById("dev-alloc-dest-select")?.value || "";
@@ -63667,7 +64075,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateCollectiveRecipientField(idx, field, val) {
     if (!cState.recipients[idx]) return;
-    if (field === "name" || field === "role" || field === "notes") {
+    if (field === "name" || field === "role" || field === "notes" || field === "inventoryNumber" || field === "serialNumber" || field === "supplierOrContract") {
       cState.recipients[idx][field] = String(val || "");
       if (field === "name") {
         updateCollectiveModeCountPill();
@@ -63727,6 +64135,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const cartItems = Array.isArray(state.cart) ? state.cart : [];
+    const hasHwInCollectiveCart = cartItems.some(c => typeof resolveItemDomain === "function" && resolveItemDomain(c) === "it_hardware");
 
     tbody.innerHTML = cState.recipients.map((row, idx) => {
       const isCustom = !cState.uniformQty || Boolean(row.customMode);
@@ -63757,6 +64166,14 @@ document.addEventListener("DOMContentLoaded", () => {
         qtyCellHtml = `<div class="collective-qty-custom-box">${miniInputs}${backBtn}</div>`;
       }
 
+      const hwPerRowHtml = hasHwInCollectiveCart ? `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:4px;margin-top:5px;padding:5px 6px;border-radius:7px;background:rgba(5,150,105,0.06);border:1px dashed rgba(5,150,105,0.35);">
+          <input type="text" class="form-control" dir="ltr" value="${escapeHtml(row.inventoryNumber || "")}" placeholder="رقم الجرد (الإحصاء)" oninput="updateCollectiveRecipientField(${idx}, 'inventoryNumber', this.value)" style="min-height:28px;height:28px;font-size:0.72rem;padding:2px 6px;" />
+          <input type="text" class="form-control" dir="ltr" value="${escapeHtml(row.serialNumber || "")}" placeholder="الرقم التسلسلي" oninput="updateCollectiveRecipientField(${idx}, 'serialNumber', this.value)" style="min-height:28px;height:28px;font-size:0.72rem;padding:2px 6px;" />
+          <input type="text" class="form-control" value="${escapeHtml(row.supplierOrContract || "")}" placeholder="الشركة/الصفقة (اختياري)" oninput="updateCollectiveRecipientField(${idx}, 'supplierOrContract', this.value)" style="min-height:28px;height:28px;font-size:0.72rem;padding:2px 6px;" />
+        </div>
+      ` : "";
+
       const rowOpacity = row.checked ? "" : "opacity: 0.55;";
       return `
         <tr style="${rowOpacity}">
@@ -63775,6 +64192,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </td>
           <td data-label="ملاحظات">
             <input type="text" class="form-control" value="${escapeHtml(row.notes)}" placeholder="ملاحظة..." oninput="updateCollectiveRecipientField(${idx}, 'notes', this.value)" style="min-height: 36px; font-size: 0.78rem;" />
+            ${hwPerRowHtml}
           </td>
           <td class="col-compact" data-label="الترتيب والحذف" style="text-align: center;">
             <div style="display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap;">
@@ -63943,15 +64361,30 @@ document.addEventListener("DOMContentLoaded", () => {
       const nowIso = now.toISOString();
 
       const recipientsSnapshot = calc.activeRecipients.map((row, idx) => {
+        const rInv = String(row.inventoryNumber || "").trim();
+        const rSer = String(row.serialNumber || "").trim();
+        const rSup = String(row.supplierOrContract || "").trim();
         const rowItems = state.cart
-          .map(c => ({
-            id: c.id,
-            name: c.name,
-            category: c.category || "",
-            qty: getCollectiveRowItemQty(row, c)
-          }))
+          .map(c => {
+            const isHwC = typeof resolveItemDomain === "function" && resolveItemDomain(c) === "it_hardware";
+            const obj = {
+              id: c.id,
+              name: c.name,
+              category: c.category || "",
+              qty: getCollectiveRowItemQty(row, c)
+            };
+            if (isHwC) {
+              const iVal = rInv || String(c.inventoryNumber || "").trim();
+              const sVal = rSer || String(c.serialNumber || "").trim();
+              const pVal = rSup || String(c.supplierOrContract || "").trim();
+              if (iVal) obj.inventoryNumber = iVal;
+              if (sVal) obj.serialNumber = sVal;
+              if (pVal) obj.supplierOrContract = pVal;
+            }
+            return obj;
+          })
           .filter(x => x.qty > 0);
-        return {
+        const recObj = {
           index: idx + 1,
           name: String(row.name || "").trim(),
           role: String(row.role || "").trim(),
@@ -63959,6 +64392,10 @@ document.addEventListener("DOMContentLoaded", () => {
           totalQty: rowItems.reduce((s, x) => s + x.qty, 0),
           items: rowItems
         };
+        if (rInv) recObj.inventoryNumber = rInv;
+        if (rSer) recObj.serialNumber = rSer;
+        if (rSup) recObj.supplierOrContract = rSup;
+        return recObj;
       });
 
       const collectivePayload = {
@@ -64188,6 +64625,9 @@ document.addEventListener("DOMContentLoaded", () => {
         name: String(r.name || "").trim(),
         role: String(r.role || "").trim(),
         notes: String(r.notes || "").trim(),
+        inventoryNumber: String(r.inventoryNumber || "").trim(),
+        serialNumber: String(r.serialNumber || "").trim(),
+        supplierOrContract: String(r.supplierOrContract || "").trim(),
         customMode: !cState.uniformQty || differsFromBase,
         customQtyMap: qMap
       };
@@ -64403,11 +64843,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const headerSrc = escapeHtml((typeof getBrandingAssetSrc === "function" ? getBrandingAssetSrc("header") : "") || "./en_tete.png");
     const footerSrc = escapeHtml((typeof getBrandingAssetSrc === "function" ? getBrandingAssetSrc("footer") : "") || "./en_pied.png");
 
+    const hasHwCollective = items.some(li => li && typeof resolveItemDomain === "function" && resolveItemDomain(li) === "it_hardware");
+    const hasHwSupplierCol = hasHwCollective && (
+      recipients.some(r => String(r?.supplierOrContract || "").trim() !== "") ||
+      items.some(li => String(li?.supplierOrContract || li?.procurementRef || "").trim() !== "")
+    );
     const widths = computeCollectiveColumnWidths(cfg);
     const thCells = [];
     if (cfg.showIndex) thCells.push(`<th style="width: ${widths.wIdx}%;">ر.ت</th>`);
-    thCells.push(`<th style="width: ${widths.wName}%;">الاسم الكامل للمستفيد</th>`);
-    if (cfg.showRole) thCells.push(`<th style="width: ${widths.wRole}%;">الصفة / المصلحة</th>`);
+    thCells.push(`<th style="width: ${hasHwCollective ? Math.max(18, widths.wName - (hasHwSupplierCol ? 22 : 16)) : widths.wName}%;">الاسم الكامل للمستفيد</th>`);
+    if (cfg.showRole) thCells.push(`<th style="width: ${hasHwCollective ? Math.max(12, widths.wRole - 4) : widths.wRole}%;">الصفة / المصلحة</th>`);
+    if (hasHwCollective) {
+      thCells.push(`<th style="width: 11%;">رقم الجرد (الإحصاء)</th>`);
+      thCells.push(`<th style="width: 12%;">الرقم التسلسلي</th>`);
+      if (hasHwSupplierCol) thCells.push(`<th style="width: 11%;">الشركة / الصفقة</th>`);
+    }
     if (cfg.showQty) thCells.push(`<th style="width: ${widths.wQty}%;">الكمية</th>`);
     if (cfg.showNotes) thCells.push(`<th style="width: ${widths.wNotes}%;">الملاحظات</th>`);
     thCells.push(`<th style="width: ${widths.wSign}%;">التوقيع</th>`);
@@ -64418,6 +64868,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (cfg.showIndex) tds.push(`<td class="col-idx">${idx + 1}</td>`);
       tds.push(`<td class="col-name">${escapeHtml(rec.name || "")}</td>`);
       if (cfg.showRole) tds.push(`<td class="col-role">${escapeHtml(rec.role || "")}</td>`);
+      if (hasHwCollective) {
+        const recHwItems = Array.isArray(rec.items) ? rec.items : [];
+        const invStr = String(rec.inventoryNumber || recHwItems.map(x => x.inventoryNumber).filter(Boolean).join(" / ") || "").trim();
+        const serStr = String(rec.serialNumber || recHwItems.map(x => x.serialNumber).filter(Boolean).join(" / ") || "").trim();
+        const supStr = String(rec.supplierOrContract || recHwItems.map(x => x.supplierOrContract || x.procurementRef).filter(Boolean).join(" / ") || "").trim();
+        tds.push(`<td style="text-align:center;"><bdi dir="ltr" class="tabular-nums">${escapeHtml(invStr || "—")}</bdi></td>`);
+        tds.push(`<td style="text-align:center;"><bdi dir="ltr" class="tabular-nums">${escapeHtml(serStr || "—")}</bdi></td>`);
+        if (hasHwSupplierCol) tds.push(`<td style="text-align:center;">${escapeHtml(supStr || "—")}</td>`);
+      }
       if (cfg.showQty) {
         const qText = formatRecipientQtyCellText(rec, items, cl.uniformQty !== false);
         tds.push(`<td class="col-qty"><span dir="auto">${escapeHtml(qText)}</span></td>`);
@@ -64433,6 +64892,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (cfg.showIndex) tds.push(`<td class="col-idx">${recipients.length + b + 1}</td>`);
       tds.push(`<td class="col-name"></td>`);
       if (cfg.showRole) tds.push(`<td class="col-role"></td>`);
+      if (hasHwCollective) {
+        tds.push(`<td></td>`);
+        tds.push(`<td></td>`);
+        if (hasHwSupplierCol) tds.push(`<td></td>`);
+      }
       if (cfg.showQty) tds.push(`<td class="col-qty"></td>`);
       if (cfg.showNotes) tds.push(`<td class="col-notes"></td>`);
       tds.push(`<td class="col-sign"></td>`);
@@ -65170,40 +65634,37 @@ document.addEventListener("DOMContentLoaded", () => {
   window.exportAiReportCSV = exportAiReportCSV;
   window.exportAiReportXlsx = exportAiReportCSV;
 
-  // Filtered History Archive Export (.xlsx)
+  // Filtered History Archive Export (.xlsx) — Honors unified Archive filters & appends IT Hardware tracking columns ONLY when relevant
   function getFilteredHistoryForExport() {
+    if (window._lastArchiveQueryResult && Array.isArray(window._lastArchiveQueryResult.matchedVouchers) && state?.currentTab === "history-view") {
+      const txs = window._lastArchiveQueryResult.matchedVouchers.map(e => e.tx).filter(Boolean);
+      const activeCnt = (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.countActiveFilters === "function")
+        ? window.HistoryArchiveUI.countActiveFilters()
+        : 0;
+      return { filtered: txs, isFiltered: activeCnt > 0 || (typeof getActiveWorkspaceDomain === "function" && getActiveWorkspaceDomain() !== "all") };
+    }
+    if (window.DPJQueryEngine && typeof window.DPJQueryEngine.executeUnifiedQuery === "function") {
+      const crit = (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.getCurrentCriteria === "function")
+        ? window.HistoryArchiveUI.getCurrentCriteria()
+        : { domainId: typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all" };
+      const qRes = window.DPJQueryEngine.executeUnifiedQuery(crit);
+      const txs = (qRes.matchedVouchers || []).map(e => e.tx).filter(Boolean);
+      const activeCnt = (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.countActiveFilters === "function")
+        ? window.HistoryArchiveUI.countActiveFilters()
+        : 0;
+      return { filtered: txs, isFiltered: activeCnt > 0 || (typeof getActiveWorkspaceDomain === "function" && getActiveWorkspaceDomain() !== "all") };
+    }
     const allTxs = (state && state.data && state.data.transactions) || [];
-    const q = String((document.getElementById("history-search-input") && document.getElementById("history-search-input").value) || "").trim().toLowerCase();
-    const scope = String((document.getElementById("history-search-scope") && document.getElementById("history-search-scope").value) || "all");
-    const destFilter = String((document.getElementById("history-dest-filter") && document.getElementById("history-dest-filter").value) || "");
-    const yearFilter = String((document.getElementById("history-year-filter") && document.getElementById("history-year-filter").value) || "");
-
-    const filtered = allTxs.filter(t => {
-      if (!t) return false;
-      if (destFilter && t.destination !== destFilter) return false;
-      if (yearFilter && yearFilter !== "all") {
-        const y = String(t.isoDate || t.date || "").slice(0, 4);
-        if (y !== yearFilter) return false;
-      }
-      if (!q) return true;
-      const itemsText = (t.items || []).map(i => `${i.name || ""} ${i.category || ""} ${i.notes || ""}`).join(" ").toLowerCase();
-      const colRecsText = (t.collectiveList && Array.isArray(t.collectiveList.recipients))
-        ? t.collectiveList.recipients.map(r => `${r.name || ""} ${r.role || ""} ${r.notes || ""}`).join(" ").toLowerCase()
-        : "";
-      const colMetaText = t.collectiveList ? `${t.collectiveList.title || ""} ${t.collectiveList.entity || ""} ${colRecsText}`.toLowerCase() : "";
-      if (scope === "item") return itemsText.includes(q);
-      if (scope === "recipient") return String(t.recipient || "").toLowerCase().includes(q) || colRecsText.includes(q);
-      if (scope === "destination") return String(t.destination || "").toLowerCase().includes(q);
-      if (scope === "code") return `${t.id || ""} ${t.secretCode || ""}`.toLowerCase().includes(q);
-      const fullHay = `${t.id || ""} ${t.secretCode || ""} ${t.recipient || ""} ${t.destination || ""} ${t.isoDate || ""} ${itemsText} ${colMetaText}`.toLowerCase();
-      return fullHay.includes(q);
-    });
-    return { filtered, isFiltered: Boolean(q || destFilter || (yearFilter && yearFilter !== "all")), q, destFilter, yearFilter };
+    return { filtered: allTxs.filter(t => t && !t.isDeleted), isFiltered: false };
   }
 
   exportDataExcel = function() {
     const res = getFilteredHistoryForExport();
     const txs = res.filtered;
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const includeHwCols = activeDom === "it_hardware" || txs.some(t =>
+      (t.items || []).some(li => li && typeof resolveItemDomain === "function" && resolveItemDomain(li) === "it_hardware")
+    );
     let totalPiecesAll = 0;
     const rows = txs.map((t, idx) => {
       const itemsStr = (t.items || []).map(i => `${i.name} (عدد: ${sanitize(i.qty || 1)}${i.notes ? " - " + i.notes : ""})`).join(" | ");
@@ -65216,7 +65677,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const recipDisplay = isCol && colRecs.length > 0
         ? `${t.recipient} — [${colRecs.map(r => r.name).join("، ")}]`
         : (t.recipient || "");
-      return [
+      const baseRow = [
         idx + 1,
         t.id || "",
         typeLabel,
@@ -65230,17 +65691,45 @@ document.addEventListener("DOMContentLoaded", () => {
         typeof translateStatus === "function" ? translateStatus(t.status, "استجابة كلية") : (t.status || "استجابة كلية"),
         itemsStr
       ];
+      if (includeHwCols) {
+        const invList = [];
+        const serList = [];
+        const supList = [];
+        (t.items || []).forEach(li => {
+          if (li?.inventoryNumber) invList.push(String(li.inventoryNumber).trim());
+          if (li?.serialNumber) serList.push(String(li.serialNumber).trim());
+          const sup = li?.supplierOrContract || li?.procurementRef || "";
+          if (sup) supList.push(String(sup).trim());
+        });
+        colRecs.forEach(r => {
+          if (r?.inventoryNumber) invList.push(String(r.inventoryNumber).trim());
+          if (r?.serialNumber) serList.push(String(r.serialNumber).trim());
+          if (r?.supplierOrContract) supList.push(String(r.supplierOrContract).trim());
+        });
+        baseRow.push(
+          Array.from(new Set(invList)).join(" / ") || "—",
+          Array.from(new Set(serList)).join(" / ") || "—",
+          Array.from(new Set(supList)).join(" / ") || "—"
+        );
+      }
+      return baseRow;
     });
     const filterInfo = res.isFiltered ? " (البيانات المفلترة حالياً)" : " (السجل الكامل)";
+    const headers = ["#", "رقم الإشهاد", "نوع الوثيقة", "الرقم السري (CERT)", "تاريخ التسليم", "المستفيد / لائحة الموظفين", "الجهة المستفيدة", "عدد البنود", "مجموع القطع", "قناة التوصل", "حالة الاستجابة", "تفاصيل المواد المسلمة"];
+    const footerRow = ["المجموع", `${txs.length} عملية`, "", "", "", "", "", "", totalPiecesAll, "", "", ""];
+    if (includeHwCols) {
+      headers.push("رقم الجرد (الإحصاء)", "الرقم التسلسلي", "الشركة المورّدة / الصفقة");
+      footerRow.push("", "", "");
+    }
     exportWorkbookToXlsx({
       filename: "سجل_إشهادات_التسليم_والأرشيف_سطات",
       sheets: [{
         name: "سجل الإشهادات",
         title: `سجل إشهادات التسليم والأرشيف${filterInfo} — المديرية الإقليمية للعدل بسطات`,
         subtitle: `عدد العمليات: ${txs.length} | مجموع القطع المسلمة: ${totalPiecesAll} قطعة | تاريخ التصدير: ${new Date().toISOString().split("T")[0]}`,
-        headers: ["#", "رقم الإشهاد", "نوع الوثيقة", "الرقم السري (CERT)", "تاريخ التسليم", "المستفيد / لائحة الموظفين", "الجهة المستفيدة", "عدد البنود", "مجموع القطع", "قناة التوصل", "حالة الاستجابة", "تفاصيل المواد المسلمة"],
+        headers,
         rows,
-        footerRow: ["المجموع", `${txs.length} عملية`, "", "", "", "", "", "", totalPiecesAll, "", "", ""]
+        footerRow
       }]
     });
   };
@@ -68799,15 +69288,31 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const sCode = tx.secretCode || (typeof generateCertSecretCode === "function" ? generateCertSecretCode(tx) : "");
+      const hwMetaParts = [];
+      const pushHwMeta = (li) => {
+        if (!li) return;
+        if (li.inventoryNumber) hwMetaParts.push(li.inventoryNumber);
+        if (li.serialNumber) hwMetaParts.push(li.serialNumber);
+        if (li.supplierOrContract) hwMetaParts.push(li.supplierOrContract);
+        if (li.procurementRef) hwMetaParts.push(li.procurementRef);
+      };
+      allLines.forEach(pushHwMeta);
+      if (isCollectiveTx(tx)) {
+        (tx.collectiveList.recipients || []).forEach(r => {
+          if (!r || r.checked === false) return;
+          (Array.isArray(r.items) ? r.items : []).forEach(pushHwMeta);
+        });
+      }
+      const hwSubSuffix = hwMetaParts.length > 0 ? ` • ${hwMetaParts.slice(0, 2).join(" / ")}` : "";
       voucherList.push({
         type: "voucher",
         key: normalizeText(tx.id || ""),
         id: tx.id || "",
         label: tx.id || tx.operationId || "",
-        sub: `${resolveTxIsoDate(tx) || tx.date || ""} • ${isCollectiveTx(tx) ? (tx.collectiveList.title || tx.destination || "") : (tx.recipient || "")}`,
+        sub: `${resolveTxIsoDate(tx) || tx.date || ""} • ${isCollectiveTx(tx) ? (tx.collectiveList.title || tx.destination || "") : (tx.recipient || "")}${hwSubSuffix}`,
         destination: tx.destination || "",
         count: domainLines.reduce((s, li) => s + Math.max(1, Number(li.qty) || 1), 0),
-        searchBlob: normalizeText(`${tx.id || ""} ${tx.operationId || ""} ${sCode || ""}`)
+        searchBlob: normalizeText(`${tx.id || ""} ${tx.operationId || ""} ${sCode || ""} ${hwMetaParts.join(" ")}`)
       });
     });
 
@@ -69016,6 +69521,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 itemName: li.name || "مادة غير محددة",
                 category: li.category || "أخرى",
                 qty: Math.max(0, Number(li.qty) || 0),
+                inventoryNumber: li.inventoryNumber || "",
+                serialNumber: li.serialNumber || "",
+                supplierOrContract: li.supplierOrContract || li.procurementRef || "",
                 isCollective: true,
                 isCollectiveMember: true,
                 collectiveTitle: tx.collectiveList.title || "",
@@ -69041,6 +69549,9 @@ document.addEventListener("DOMContentLoaded", () => {
               itemName: li.name || "مادة غير محددة",
               category: li.category || "أخرى",
               qty: Math.max(0, Number(li.qty) || 0),
+              inventoryNumber: li.inventoryNumber || "",
+              serialNumber: li.serialNumber || "",
+              supplierOrContract: li.supplierOrContract || li.procurementRef || "",
               isCollective: false,
               isCollectiveMember: false,
               collectiveTitle: "",
@@ -69064,6 +69575,9 @@ document.addEventListener("DOMContentLoaded", () => {
             itemName: li.name || "مادة غير محددة",
             category: li.category || "أخرى",
             qty: Math.max(0, Number(li.qty) || 0),
+            inventoryNumber: li.inventoryNumber || "",
+            serialNumber: li.serialNumber || "",
+            supplierOrContract: li.supplierOrContract || li.procurementRef || "",
             isCollective: isCol,
             isCollectiveMember: false,
             collectiveTitle: isCol ? (tx.collectiveList.title || "") : "",
@@ -69072,17 +69586,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      // 4. Optional Free-Text Search Fallback (Arabic-Normalized + Collective Members + Secret Code)
+      // 4. Optional Free-Text Search Fallback (Arabic-Normalized + Collective Members + Secret Code + IT Hardware Metadata)
       if (searchNorm) {
         const sCode = tx.secretCode || (typeof generateCertSecretCode === "function" ? generateCertSecretCode(tx) : "");
         const colMembersTxt = isCol
-          ? (tx.collectiveList.recipients || []).map(r => `${r?.name || ""} ${r?.role || ""} ${r?.notes || ""}`).join(" ")
+          ? (tx.collectiveList.recipients || []).map(r => {
+              const rHw = (Array.isArray(r?.items) ? r.items : []).map(li => `${li?.inventoryNumber || ""} ${li?.serialNumber || ""} ${li?.supplierOrContract || ""} ${li?.procurementRef || ""}`).join(" ");
+              return `${r?.name || ""} ${r?.role || ""} ${r?.notes || ""} ${rHw}`;
+            }).join(" ")
           : "";
-        const metaBlob = normalizeText(`${tx.id || ""} ${tx.operationId || ""} ${sCode} ${tx.recipient || ""} ${tx.destination || ""} ${tx.reason || ""} ${isCol ? (tx.collectiveList.title || "") : ""} ${colMembersTxt}`);
+        const txHwTxt = (Array.isArray(tx.items) ? tx.items : []).map(li => `${li?.inventoryNumber || ""} ${li?.serialNumber || ""} ${li?.supplierOrContract || ""} ${li?.procurementRef || ""}`).join(" ");
+        const metaBlob = normalizeText(`${tx.id || ""} ${tx.operationId || ""} ${sCode} ${tx.recipient || ""} ${tx.destination || ""} ${tx.reason || ""} ${isCol ? (tx.collectiveList.title || "") : ""} ${colMembersTxt} ${txHwTxt}`);
         const tokens = searchNorm.split(" ").filter(Boolean);
         const matchMeta = tokens.every(tok => metaBlob.includes(tok));
         const matchItems = txLineEvents.some(ev => {
-          const iBlob = normalizeText(`${ev.itemName} ${ev.category}`);
+          const iBlob = normalizeText(`${ev.itemName} ${ev.category} ${ev.inventoryNumber || ""} ${ev.serialNumber || ""} ${ev.supplierOrContract || ""}`);
           return tokens.every(tok => iBlob.includes(tok));
         });
         if (searchScope === "items" && !matchItems) return;
@@ -69551,48 +70069,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderHistoryTable();
   };
 
-  const openCurrentFilterInStatsStudio = () => {
-    const criteria = getCurrentCriteria();
-    window._pendingStatsStudioCriteria = criteria;
-    if (typeof window.openStatsStudioWithCriteria === "function") {
-      window.openStatsStudioWithCriteria(criteria);
-      return;
-    }
-    if (typeof showToast === "function") {
-      showToast("تم تجهيز معايير البحث الحالي — سيُفتح قسم «الإحصائيات والاستعلام» مباشرةً فور إتمام الدفعة B ✓", "info");
-    }
-  };
-
-  const openBeneficiaryStats = (recipientName, destName) => {
-    const criteria = {
-      domainId: typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all",
-      destinations: destName ? [destName] : [],
-      recipients: recipientName ? [recipientName] : [],
-      categories: [],
-      items: [],
-      fiscalYear: "all",
-      ignoreTopbarFiscalYear: true
-    };
-    window._pendingStatsStudioCriteria = criteria;
-    if (typeof window.openStatsStudioWithCriteria === "function") {
-      window.openStatsStudioWithCriteria(criteria);
-      return;
-    }
-    // In Batch A: apply directly as instant filter in Archive so user already benefits!
-    archiveState.recipients = recipientName ? [recipientName] : [];
-    archiveState.destinations = destName ? [destName] : [];
-    const dSel = document.getElementById("history-dest-filter");
-    const rInp = document.getElementById("history-recipient-input");
-    if (dSel && destName && Array.from(dSel.options).some(o => o.value === destName)) dSel.value = destName;
-    if (rInp) rInp.value = recipientName || "";
-    syncClearButtons();
-    state.historyPage = 1;
-    renderHistoryTable();
-    if (typeof showToast === "function") {
-      showToast(`تمت تصفية الأرشيف لـ «${recipientName || destName}» (سيُنقل تلقائياً للاستوديو في الدفعة B)`, "info");
-    }
-  };
-
   window.HistoryArchiveUI = {
     syncDynamicDropdownOptions,
     syncControlsState: () => {
@@ -69646,9 +70122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       syncClearButtons();
       syncQuickPillsUI();
       renderActiveChips();
-    },
-    openCurrentFilterInStatsStudio,
-    openBeneficiaryStats
+    }
   };
 
   const wireArchiveTypeaheads = () => {
