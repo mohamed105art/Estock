@@ -11577,80 +11577,26 @@ textarea:focus-visible,
   flex-direction: column;
   gap: 6px;
 }
-.sidebar-active-world-card {
-  margin: 0 12px 10px 12px;
-  padding: 9px 10px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 28%, var(--border-subtle));
-  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 7%, var(--bg-surface));
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.sidebar-active-world-top {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-.sidebar-active-world-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+.sidebar-header-domain-indicator {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 15%, transparent);
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
   color: var(--active-world-accent, #2563eb);
-  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 28%, transparent);
-}
-.sidebar-active-world-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-.sidebar-active-world-kicker {
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.sidebar-active-world-name {
-  font-size: 0.82rem;
-  font-weight: 900;
-  color: var(--text-main);
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
 }
-.sidebar-switch-world-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 32px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 36%, var(--border-subtle));
-  background: var(--bg-card);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-.sidebar-switch-world-btn:hover,
-.sidebar-switch-world-btn:focus-visible {
-  border-color: var(--active-world-accent, #2563eb);
-  color: var(--active-world-accent, #2563eb);
-  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 10%, var(--bg-card));
+.sidebar-domain-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--active-world-accent, #2563eb);
+  flex-shrink: 0;
 }
 .topbar-domain-wrap {
   position: relative;
@@ -13715,6 +13661,285 @@ body.dark-mode .ws-portal-metric-val.is-alert,
     font-size: 1rem;
   }
 }
+
+/* ============================================================================
+   v2027.4.1 SURGICAL POLISH: TINTED PORTAL CARDS, HEADER SYNC ICON ONLY,
+   HARMONIZED 5-ROW DASHBOARD GRID & 50/50 DUAL-COLOR ISSUANCE SWITCHER
+   ============================================================================ */
+
+/* 1. Tinted Domain Portal Cards (Dark & Light) + Larger Crisp Titles */
+.ws-portal-card-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.ws-portal-card[data-world="it_supplies"] {
+  background: rgba(37, 99, 235, 0.11);
+  border-color: rgba(59, 130, 246, 0.32);
+}
+.ws-portal-card[data-world="it_supplies"]:hover,
+.ws-portal-card[data-world="it_supplies"]:focus-visible {
+  background: rgba(37, 99, 235, 0.17);
+  border-color: rgba(59, 130, 246, 0.62);
+}
+.ws-portal-card[data-world="copier_printing"] {
+  background: rgba(217, 119, 6, 0.11);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+.ws-portal-card[data-world="copier_printing"]:hover,
+.ws-portal-card[data-world="copier_printing"]:focus-visible {
+  background: rgba(217, 119, 6, 0.17);
+  border-color: rgba(245, 158, 11, 0.62);
+}
+.ws-portal-card[data-world="prints_media"] {
+  background: rgba(124, 58, 237, 0.11);
+  border-color: rgba(139, 92, 246, 0.32);
+}
+.ws-portal-card[data-world="prints_media"]:hover,
+.ws-portal-card[data-world="prints_media"]:focus-visible {
+  background: rgba(124, 58, 237, 0.17);
+  border-color: rgba(139, 92, 246, 0.62);
+}
+.ws-portal-card[data-world="it_hardware"] {
+  background: rgba(5, 150, 105, 0.11);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+.ws-portal-card[data-world="it_hardware"]:hover,
+.ws-portal-card[data-world="it_hardware"]:focus-visible {
+  background: rgba(5, 150, 105, 0.17);
+  border-color: rgba(16, 185, 129, 0.62);
+}
+:root:not([data-theme="dark"]) .ws-portal-card[data-world="it_supplies"] {
+  background: rgba(37, 99, 235, 0.075);
+  border-color: rgba(37, 99, 235, 0.28);
+}
+:root:not([data-theme="dark"]) .ws-portal-card[data-world="copier_printing"] {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.30);
+}
+:root:not([data-theme="dark"]) .ws-portal-card[data-world="prints_media"] {
+  background: rgba(124, 58, 237, 0.075);
+  border-color: rgba(124, 58, 237, 0.28);
+}
+:root:not([data-theme="dark"]) .ws-portal-card[data-world="it_hardware"] {
+  background: rgba(5, 150, 105, 0.075);
+  border-color: rgba(5, 150, 105, 0.28);
+}
+.ws-portal-card.is-current {
+  border-width: 1.5px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--world-accent, #2563eb) 28%, transparent);
+}
+@media (max-width: 640px) {
+  .ws-portal-card-title {
+    font-size: 1.06rem;
+  }
+}
+
+/* 2. Remove Top Sync Strip Permanently — Rely Strictly on Animated Header Account/Sync Icon */
+#sync-trust-strip,
+#sync-trust-strip.is-alert-visible,
+#sync-trust-strip.is-offline {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+@keyframes headerSyncRingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); }
+}
+#header-user-avatar-btn.syncing,
+#header-user-avatar-btn.pending {
+  animation: headerSyncRingPulse 1.6s ease-in-out infinite;
+}
+#header-user-avatar-btn.syncing .header-avatar-status-dot {
+  animation: headerSyncRingPulse 1.1s ease-in-out infinite;
+}
+
+/* 3. Harmonized 5-Row Dashboard Grid (Desktop/Tablet: 4 -> 1(100%) -> 2 -> 2 -> 2 | Mobile: 2x2 -> 1 col) */
+#dashboard-view .dashboard-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+#dashboard-view .dashboard-header-bar {
+  margin-bottom: 0 !important;
+}
+#dashboard-view #dashboard-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+}
+#dashboard-view #dashboard-kpi-grid .metric-card.kpi-card {
+  height: 100% !important;
+  margin: 0 !important;
+}
+#dashboard-view #dashboard-quick-alerts-strip {
+  margin: 0 !important;
+}
+#dashboard-view .dashboard-main-split-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#dashboard-view .dashboard-main-split-grid > #dashboard-unified-insights-card {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+#dashboard-view .stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+}
+#dashboard-view .stats-grid > .glass-box {
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#dashboard-view .stats-grid > .glass-box .chart-content {
+  flex: 1 1 auto;
+}
+#dashboard-view #dashboard-recent-ops-grid,
+#dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+}
+#dashboard-view #dashboard-recent-ops-grid > .operations-box {
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 1099px) and (min-width: 768px) {
+  #dashboard-view #dashboard-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+}
+@media (max-width: 767px) {
+  #dashboard-view .dashboard-container,
+  #dashboard-view .dashboard-main-split-grid {
+    gap: 12px !important;
+  }
+  #dashboard-view #dashboard-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  #dashboard-view .stats-grid,
+  #dashboard-view #dashboard-recent-ops-grid,
+  #dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+/* 4. Full-Width 50% / 50% Dual-Color Issuance Top Switcher Bar */
+#unified-section-subnav.is-visible[data-subnav-group="distribution"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 9px 14px !important;
+  justify-content: center !important;
+  font-size: 0.87rem !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"] {
+  background: rgba(37, 99, 235, 0.09);
+  border: 1.5px solid rgba(59, 130, 246, 0.34);
+  color: #1d4ed8;
+}
+[data-theme="dark"] #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"],
+body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"] {
+  color: #93c5fd;
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"]:hover {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(59, 130, 246, 0.58);
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"].active {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="bulk-distribution-view"] {
+  background: rgba(5, 150, 105, 0.09);
+  border: 1.5px solid rgba(16, 185, 129, 0.34);
+  color: #047857;
+}
+[data-theme="dark"] #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="bulk-distribution-view"],
+body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="bulk-distribution-view"] {
+  color: #6ee7b7;
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="bulk-distribution-view"]:hover {
+  background: rgba(5, 150, 105, 0.16);
+  border-color: rgba(16, 185, 129, 0.58);
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="bulk-distribution-view"].active {
+  background: linear-gradient(135deg, #047857, #059669) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28) !important;
+}
+@media (max-width: 520px) {
+  #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab {
+    font-size: 0.78rem !important;
+    padding: 8px 8px !important;
+    min-height: 42px !important;
+    gap: 5px !important;
+  }
+}
+/* Keep internal voucher format tabs cleanly subordinate to the top 50/50 mode switcher */
+#issuance-mode-switch-bar.issuance-mode-switch {
+  padding: 4px !important;
+  border-radius: 10px !important;
+  background: var(--bg-muted) !important;
+  border: 1px solid var(--border-subtle) !important;
+  gap: 6px !important;
+}
+#issuance-mode-switch-bar .issuance-mode-btn {
+  min-height: 35px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+}
 </style>
 </head>
 <body class="hide-domain-bottom-dock">
@@ -13739,7 +13964,11 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 </div>
 <div class="brand-titles">
 <h1>تدبير المخزون والمواد</h1>
-<span>المديرية الإقليمية بسطات</span>
+<span>المديرية الإقليمية للعدل بسطات</span>
+<span id="sidebar-header-domain-indicator" class="sidebar-header-domain-indicator" title="المجال الميزانياتي النشط">
+<span class="sidebar-domain-swatch" aria-hidden="true"></span>
+<span id="sidebar-active-world-name">العرض الشامل</span>
+</span>
 </div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="toggleSidebar(false)" title="تقليص وإغلاق الشريط الجانبي" aria-label="إغلاق القائمة">
@@ -13747,22 +13976,6 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 <polyline points="13 17 18 12 13 7"></polyline>
 <polyline points="6 17 11 12 6 7"></polyline>
 </svg>
-</button>
-</div>
-<div id="sidebar-active-world-card" class="sidebar-active-world-card no-print">
-<div class="sidebar-active-world-top">
-<span id="sidebar-active-world-icon" class="sidebar-active-world-icon" aria-hidden="true"></span>
-<div class="sidebar-active-world-meta">
-<span class="sidebar-active-world-kicker">
-<span>العالم النشط</span>
-<span id="sidebar-domain-count-chip" class="tabular-nums">0 مادة</span>
-</span>
-<span id="sidebar-active-world-name" class="sidebar-active-world-name">العرض الشامل</span>
-</div>
-</div>
-<button type="button" class="sidebar-switch-world-btn" id="sidebar-switch-world-btn" onclick="toggleSidebar(false); openWorkspacePortal();" title="فتح بوابة العوالم الأربعة للتبديل السريع">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-<span>تبديل العالم</span>
 </button>
 </div>
 <div class="sidebar-action-wrap" style="display: flex; flex-direction: column; gap: 8px;">
@@ -13849,7 +14062,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.4</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.4.1</span>
 </button>
 </div>
 </aside>
@@ -13880,7 +14093,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 <div class="header-end-box">
 <div class="topbar-header-group-start">
 <div class="topbar-domain-wrap no-print" id="topbar-domain-wrap">
-<button type="button" class="topbar-world-switcher-btn" id="topbar-domain-badge-btn" onclick="openWorkspacePortal()" title="تبديل العالم الميزانياتي (فتح بوابة العوالم)" aria-label="تبديل العالم الميزانياتي">
+<button type="button" class="topbar-world-switcher-btn" id="topbar-domain-badge-btn" onclick="openWorkspacePortal()" title="تبديل المجال الميزانياتي (فتح بوابة المجالات)" aria-label="تبديل المجال الميزانياتي">
 <span id="topbar-domain-icon" class="topbar-world-switcher-icon" aria-hidden="true"></span>
 <span id="topbar-domain-label" class="topbar-world-switcher-label">الشامل</span>
 <span class="topbar-world-switcher-grid" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/></svg></span>
@@ -13932,7 +14145,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.4</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.4.1</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -14016,7 +14229,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.4</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.4.1</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -14226,7 +14439,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </button>
 </div>
 </section>
-<div class="stats-grid dashboard-legacy-hidden">
+<div class="stats-grid" id="dashboard-analytics-charts-grid">
 <div class="glass-box" id="box-chart-dest">
 <div class="box-header">
 <div class="control-btns">
@@ -14428,13 +14641,13 @@ VIEW 2: تسليم جديد (issuance-view)
 <span id="issuance-pending-orders-badge" class="pending-orders-badge" style="display: none;">0</span>
 </button>
 </div>
-<div id="issuance-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق العالم النشط">
+<div id="issuance-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق المجال النشط">
 <div class="world-scope-inline-start">
 <span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
-<span>أنت داخل عالم: <strong data-ws-scope-name>—</strong></span>
+<span>المجال النشط: <strong data-ws-scope-name>—</strong></span>
 </div>
 <div class="world-scope-inline-actions">
-<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل العالم</button>
+<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل المجال</button>
 <button type="button" class="world-scope-inline-btn" onclick="setActiveWorkspaceDomain('all')">العرض الشامل</button>
 </div>
 </div>
@@ -15281,13 +15494,13 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </button>
 </div>
 </div>
-<div id="history-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق العالم النشط في الأرشيف">
+<div id="history-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق المجال النشط في الأرشيف">
 <div class="world-scope-inline-start">
 <span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
-<span>أنت داخل عالم: <strong data-ws-scope-name>—</strong></span>
+<span>المجال النشط: <strong data-ws-scope-name>—</strong></span>
 </div>
 <div class="world-scope-inline-actions">
-<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل العالم</button>
+<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل المجال</button>
 <button type="button" class="world-scope-inline-btn" onclick="setActiveWorkspaceDomain('all')">العرض الشامل</button>
 </div>
 </div>
@@ -15520,10 +15733,10 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </div>
 </div>
 <div id="settings-items-world-scope-bar" style="display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-bottom: 10px; border-radius: var(--radius-md); background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.78rem;">
-<span id="settings-items-world-scope-label" style="font-weight: 800; color: var(--text-main);">نطاق العرض: العالم النشط</span>
+<span id="settings-items-world-scope-label" style="font-weight: 800; color: var(--text-main);">نطاق العرض: المجال النشط</span>
 <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 800; color: var(--primary); margin: 0;">
 <input type="checkbox" id="settings-items-all-worlds-cb" onchange="toggleSettingsCatalogAllWorlds('items', this.checked)" style="width: 15px; height: 15px; cursor: pointer;" />
-<span>عرض مواد كافة العوالم</span>
+<span>عرض مواد كافة المجالات</span>
 </label>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; width: 100%;">
@@ -15564,10 +15777,10 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </button>
 </div>
 <div id="settings-cats-world-scope-bar" style="display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-bottom: 10px; border-radius: var(--radius-md); background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.78rem;">
-<span id="settings-cats-world-scope-label" style="font-weight: 800; color: var(--text-main);">نطاق العرض: أصناف العالم النشط</span>
+<span id="settings-cats-world-scope-label" style="font-weight: 800; color: var(--text-main);">نطاق العرض: أصناف المجال النشط</span>
 <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 800; color: var(--primary); margin: 0;">
 <input type="checkbox" id="settings-cats-all-worlds-cb" onchange="toggleSettingsCatalogAllWorlds('cats', this.checked)" style="width: 15px; height: 15px; cursor: pointer;" />
-<span>عرض أصناف كافة العوالم</span>
+<span>عرض أصناف كافة المجالات</span>
 </label>
 </div>
 <div style="display: flex; gap: 10px; margin-bottom: 14px; max-width: 560px; align-items: center;">
@@ -19229,11 +19442,13 @@ function renderUnifiedSectionSubNav(viewId) {
   const grpKey = getViewGroupKey(viewId);
   if (!grpKey || grpKey === 'command' || !VIEW_GROUP_CONFIG[grpKey]) {
     nav.classList.remove('is-visible');
+    delete nav.dataset.subnavGroup;
     nav.innerHTML = '';
     return;
   }
   const grp = VIEW_GROUP_CONFIG[grpKey];
   const activeKey = viewId === 'inventory-view' ? ('inv-' + (window._activeInventorySubTab || 'stock')) : viewId;
+  nav.dataset.subnavGroup = grpKey;
   nav.innerHTML = '';
   let activeBtn = null;
   grp.tabs.forEach(t => {
@@ -19770,7 +19985,7 @@ function updateWorkspaceDomainSwitcherUI() {
   const topLbl = document.getElementById('topbar-domain-label');
   if (topBtn) {
     topBtn.style.setProperty('--domain-accent', sch.accent);
-    topBtn.title = `العالم النشط: ${sch.label} (${counts[active] || 0} مادة) — اضغط لتبديل العالم`;
+    topBtn.title = `المجال النشط: ${sch.label} (${counts[active] || 0} مادة) — اضغط لتبديل المجال`;
   }
   if (topIcon) topIcon.innerHTML = sch.iconSvg;
   if (topLbl) topLbl.textContent = active === 'all' ? 'الشامل' : sch.shortLabel;
@@ -22066,7 +22281,9 @@ barsBtn.classList.remove('active');
 }
 }
 }
-const filteredTxs = filterTransactionsByTimeframe(state.data.transactions || []);
+const rawTxs = (state.data.transactions || []).filter(t => t && !t.isDeleted);
+const scopedTxs = typeof filterTransactionsByAnalyticsScope === 'function' ? filterTransactionsByAnalyticsScope(rawTxs) : rawTxs;
+const filteredTxs = filterTransactionsByTimeframe(scopedTxs);
 if (key === 'dest') renderDestChart(filteredTxs);
 else if (key === 'items') renderTopItemsChart(filteredTxs);
 else if (key === 'recipients') renderRecipientsChart(filteredTxs);
@@ -43840,7 +44057,7 @@ if (catsScopeBar) {
   if (catsAllCb) catsAllCb.checked = showAllCatsWorlds;
   if (catsScopeLbl) {
     catsScopeLbl.textContent = showAllCatsWorlds
-      ? 'نطاق العرض: كافة العوالم الميزانياتية (شامل)'
+      ? 'نطاق العرض: كافة المجالات الميزانياتية (شامل)'
       : `نطاق العرض: أصناف «${typeof getDomainLabelAr === 'function' ? getDomainLabelAr(activeDomCats) : activeDomCats}» فقط`;
   }
 }
@@ -43962,7 +44179,7 @@ if (itemsScopeBar) {
   if (itemsAllCb) itemsAllCb.checked = showAllItemsWorlds;
   if (itemsScopeLbl) {
     itemsScopeLbl.textContent = showAllItemsWorlds
-      ? 'نطاق العرض: مواد كافة العوالم (شامل)'
+      ? 'نطاق العرض: مواد كافة المجالات (شامل)'
       : `نطاق العرض: مواد «${typeof getDomainLabelAr === 'function' ? getDomainLabelAr(activeDomItems) : activeDomItems}» فقط`;
   }
 }
@@ -51980,10 +52197,17 @@ const cloudTextEl = document.getElementById("cloud-sync-text");
 const cloudDotEl = document.getElementById("cloud-sync-dot");
 const avatarDotEl = document.getElementById("header-avatar-status-dot");
 
-const needsEmergencyBanner = Boolean(isOffline || (diag && !diag.hasFirebaseUser) || pendingCount > 0);
 if (stripEl) {
-stripEl.classList.toggle("is-alert-visible", needsEmergencyBanner);
-stripEl.classList.toggle("is-offline", isOffline);
+stripEl.classList.remove("is-alert-visible", "is-offline");
+}
+const avatarBtnEl = document.getElementById("header-user-avatar-btn");
+if (avatarBtnEl) {
+avatarBtnEl.classList.remove("online", "offline", "syncing", "pending");
+if (effectiveState === "offline") avatarBtnEl.classList.add("offline");
+else if (effectiveState === "syncing") avatarBtnEl.classList.add("syncing");
+else if (effectiveState === "pending") avatarBtnEl.classList.add("pending");
+else avatarBtnEl.classList.add("online");
+avatarBtnEl.title = `${stateLabel} — اضغط لتفاصيل الحساب والمزامنة`;
 }
 
 if (dotEl) {
@@ -64046,14 +64270,14 @@ document.addEventListener("DOMContentLoaded", () => {
       ? `جدول_الجرد_${safeWorldFileSlug}_سطات`
       : "جدول_الجرد_الدوري_الشامل_للمخزون_سطات";
     const title = isSingleWorld
-      ? `جدول الجرد الدوري لمخزون عالم: ${domLabel}${filterTag} — المديرية الإقليمية للعدل بسطات`
+      ? `جدول الجرد الدوري لمخزون مجال: ${domLabel}${filterTag} — المديرية الإقليمية للعدل بسطات`
       : `جدول الجرد الدوري الشامل للمخزون وأرصدة المستودع${filterTag} — المديرية الإقليمية للعدل بسطات`;
     const headers = isSingleWorld
       ? ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "الرصيد الحالي بالنظام", "مستوى التوفر"]
-      : ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "المجال / العالم", "الرصيد الحالي بالنظام", "مستوى التوفر"];
+      : ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "المجال الميزانياتي", "الرصيد الحالي بالنظام", "مستوى التوفر"];
     const footerRow = isSingleWorld
       ? ["المجموع", `${items.length} مادة`, "", totalStock, ""]
-      : ["المجموع", `${items.length} مادة`, "", "كافة العوالم", totalStock, ""];
+      : ["المجموع", `${items.length} مادة`, "", "كافة المجالات", totalStock, ""];
 
     exportWorkbookToXlsx({
       filename,
@@ -65422,7 +65646,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.4",
+      version: "v2027.4.1",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -66435,18 +66659,18 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="personalization-card">
-          <h4 class="personalization-card-title">2. بوابة العوالم، كثافة العرض والشريط السفلي</h4>
+          <h4 class="personalization-card-title">2. بوابة المجالات، كثافة العرض والشريط السفلي</h4>
           <label class="pref-toggle-row">
             <span>
-              فتح آخر عالم تلقائياً (تخطي البوابة عند الدخول)
-              <span class="pref-toggle-desc">عند إيقاف هذا الخيار تظهر بوابة العوالم الأربعة فور تسجيل الدخول لاختيار مجال العمل</span>
+              فتح آخر مجال تلقائياً (تخطي البوابة عند الدخول)
+              <span class="pref-toggle-desc">عند إيقاف هذا الخيار تظهر بوابة المجالات الأربعة فور تسجيل الدخول لاختيار مجال العمل</span>
             </span>
             <input type="checkbox" ${p.autoOpenLastWorld === true ? "checked" : ""} onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
           </label>
           <label class="pref-toggle-row">
             <span>
-              إظهار شريط تبديل العوالم السفلي السريع
-              <span class="pref-toggle-desc">مخفي افتراضياً لتحرير مساحة شاشة الهاتف والطابليت (يمكن التبديل دوماً من زر «تبديل العالم»)</span>
+              إظهار شريط تبديل المجالات السفلي السريع
+              <span class="pref-toggle-desc">مخفي افتراضياً لتحرير مساحة شاشة الهاتف والطابليت (يمكن التبديل دوماً من زر «تبديل المجال»)</span>
             </span>
             <input type="checkbox" ${p.showDomainBottomDock === true ? "checked" : ""} onchange="updateUiPref('showDomainBottomDock', this.checked)" />
           </label>
@@ -66458,7 +66682,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </select>
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">العالم الافتراضي عند تفعيل التخطي لأول مرة</label>
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">المجال الافتراضي عند تفعيل التخطي لأول مرة</label>
             <select class="form-control" onchange="updateUiPref('defaultDomain', this.value)">
               <option value="all" ${p.defaultDomain === "all" ? "selected" : ""}>العرض الشامل</option>
               <option value="it_supplies" ${p.defaultDomain === "it_supplies" ? "selected" : ""}>الأدوات المعلوماتية</option>
@@ -66947,7 +67171,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { stats, activeFy } = computeWorkspacePortalMetrics();
     const fyLabel = activeFy && activeFy !== "all" ? `السنة المالية ${activeFy}` : "كامل السنوات";
     if (subEl) {
-      subEl.textContent = `المديرية الإقليمية للعدل بسطات — اختر العالم الميزانياتي للعمل بتركيز تام (${fyLabel})`;
+      subEl.textContent = `المديرية الإقليمية للعدل بسطات — اختر المجال الميزانياتي للعمل بتركيز تام (${fyLabel})`;
     }
 
     grid.innerHTML = PORTAL_WORLD_META.map(w => {
@@ -66967,7 +67191,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="ws-portal-card-desc">${escapeHtml(w.desc)}</div>
               </div>
             </div>
-            ${isCur ? `<span class="ws-portal-active-tag">العالم النشط</span>` : ""}
+            ${isCur ? `<span class="ws-portal-active-tag">المجال النشط</span>` : ""}
           </div>
           <div class="ws-portal-metrics">
             <div class="ws-portal-metric">
@@ -66995,7 +67219,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="ws-portal-card-icon" style="--world-accent:#2563eb;" aria-hidden="true">${allSch.iconSvg || ""}</span>
           <div>
             <div class="ws-portal-card-title">العرض الشامل — لوحة القيادة العليا</div>
-            <div class="ws-portal-card-desc">رؤية إدارية موحدة لجميع العوالم الميزانياتية الأربعة مع مقارنة شاملة</div>
+            <div class="ws-portal-card-desc">رؤية إدارية موحدة لجميع المجالات الميزانياتية الأربعة مع مقارنة شاملة</div>
           </div>
         </div>
         <div class="ws-portal-exec-stats tabular-nums">
@@ -67160,20 +67384,20 @@ document.addEventListener("DOMContentLoaded", () => {
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
 </div>
 <div class="ws-portal-title-group">
-<h2 id="workspace-portal-title">بوابة العوالم الأربعة للتدبير</h2>
-<p id="workspace-portal-subtitle">المديرية الإقليمية للعدل بسطات — اختر العالم الميزانياتي للعمل بتركيز تام</p>
+<h2 id="workspace-portal-title">بوابة المجالات الأربعة للتدبير</h2>
+<p id="workspace-portal-subtitle">المديرية الإقليمية للعدل بسطات — اختر المجال الميزانياتي للعمل بتركيز تام</p>
 </div>
 </div>
-<button type="button" id="workspace-portal-close-btn" class="ws-portal-close-btn" onclick="closeWorkspacePortal()" title="إغلاق البوابة والبقاء في العالم الحالي (Esc)" aria-label="إغلاق البوابة">&times;</button>
+<button type="button" id="workspace-portal-close-btn" class="ws-portal-close-btn" onclick="closeWorkspacePortal()" title="إغلاق البوابة والبقاء في المجال الحالي (Esc)" aria-label="إغلاق البوابة">&times;</button>
 </div>
 <div id="workspace-portal-cards-grid" class="ws-portal-grid"></div>
 <div id="workspace-portal-exec-slot"></div>
 <div class="ws-portal-footer">
 <label class="ws-portal-pref-toggle">
 <input type="checkbox" id="portal-auto-open-last-cb" onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
-<span>فتح آخر عالم تلقائياً (تخطي البوابة عند الدخول)</span>
+<span>فتح آخر مجال تلقائياً (تخطي البوابة عند الدخول)</span>
 </label>
-<span class="app-version-pill">v2027.4</span>
+<span class="app-version-pill">v2027.4.1</span>
 </div>
 </div>
 </div>
