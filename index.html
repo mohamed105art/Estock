@@ -11577,58 +11577,80 @@ textarea:focus-visible,
   flex-direction: column;
   gap: 6px;
 }
-.sidebar-domain-switcher-label {
-  font-size: 0.7rem;
-  font-weight: 800;
+.sidebar-active-world-card {
+  margin: 0 12px 10px 12px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 28%, var(--border-subtle));
+  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 7%, var(--bg-surface));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar-active-world-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.sidebar-active-world-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 15%, transparent);
+  color: var(--active-world-accent, #2563eb);
+  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 28%, transparent);
+}
+.sidebar-active-world-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.sidebar-active-world-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
   color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
 }
-.sidebar-domain-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-}
-.sidebar-domain-btn[data-domain="all"] {
-  grid-column: 1 / -1;
-}
-.sidebar-domain-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 8px;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-muted);
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  min-width: 0;
-  text-align: right;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-.sidebar-domain-btn svg {
-  flex-shrink: 0;
-}
-.sidebar-domain-btn span {
+.sidebar-active-world-name {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--text-main);
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.sidebar-domain-btn:hover {
-  border-color: var(--primary);
-  color: var(--text-main);
-}
-.sidebar-domain-btn.active {
+.sidebar-switch-world-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 36%, var(--border-subtle));
   background: var(--bg-card);
   color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.75rem;
   font-weight: 800;
-  border-color: var(--domain-accent, var(--primary));
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.sidebar-domain-btn.active svg {
-  color: var(--domain-accent, var(--primary));
+.sidebar-switch-world-btn:hover,
+.sidebar-switch-world-btn:focus-visible {
+  border-color: var(--active-world-accent, #2563eb);
+  color: var(--active-world-accent, #2563eb);
+  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 10%, var(--bg-card));
 }
 .topbar-domain-wrap {
   position: relative;
@@ -12134,6 +12156,26 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
   body:not(.hide-domain-bottom-dock) .back-to-top-btn {
     bottom: 80px !important;
   }
+  body.hide-domain-bottom-dock .app-container {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.hide-domain-bottom-dock .view-panel {
+    padding-bottom: 16px;
+  }
+  body.hide-domain-bottom-dock .settings-content-area {
+    padding-bottom: 20px;
+  }
+  body.hide-domain-bottom-dock #floating-cart-dock {
+    bottom: 18px !important;
+  }
+  body.hide-domain-bottom-dock #graceful-undo-bar {
+    bottom: 18px !important;
+  }
+  body.hide-domain-bottom-dock #scroll-to-top-btn,
+  body.hide-domain-bottom-dock .scroll-to-top-btn,
+  body.hide-domain-bottom-dock .back-to-top-btn {
+    bottom: 20px !important;
+  }
 }
 @media (max-width: 768px) {
   #domain-bottom-dock {
@@ -12188,6 +12230,26 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
   body:not(.hide-domain-bottom-dock) .back-to-top-btn {
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
+  body.hide-domain-bottom-dock .app-container {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.hide-domain-bottom-dock .view-panel {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  body.hide-domain-bottom-dock .settings-content-area {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  body.hide-domain-bottom-dock #floating-cart-dock {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.hide-domain-bottom-dock #graceful-undo-bar {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.hide-domain-bottom-dock #scroll-to-top-btn,
+  body.hide-domain-bottom-dock .scroll-to-top-btn,
+  body.hide-domain-bottom-dock .back-to-top-btn {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 @media print {
   #domain-bottom-dock,
@@ -12196,6 +12258,9 @@ body.hide-domain-bottom-dock #domain-bottom-dock {
   #sync-trust-strip,
   #topbar-domain-wrap,
   #topbar-fiscal-year-wrap,
+  #workspace-portal-overlay,
+  .world-scope-inline-bar,
+  #sidebar-active-world-card,
   #floating-cart-dock,
   #scroll-to-top-btn,
   #graceful-undo-bar,
@@ -13224,9 +13289,435 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* ============================================================================
+   v2027.4 BATCH B: WORKSPACE PORTAL, ACTIVE-WORLD IDENTITY & INLINE SCOPE BAR
+   ============================================================================ */
+:root,
+[data-active-world="all"] { --active-world-accent: #2563eb; }
+[data-active-world="it_supplies"] { --active-world-accent: #2563eb; }
+[data-active-world="copier_printing"] { --active-world-accent: #d97706; }
+[data-active-world="prints_media"] { --active-world-accent: #7c3aed; }
+[data-active-world="it_hardware"] { --active-world-accent: #059669; }
+
+body[data-active-world]:not([data-active-world="all"]) #app-header {
+  border-bottom-color: color-mix(in srgb, var(--active-world-accent) 34%, var(--border-subtle));
+}
+.topbar-world-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 32%, var(--border-subtle));
+  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 9%, var(--bg-surface));
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 192px;
+  min-width: 0;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.topbar-world-switcher-btn:hover,
+.topbar-world-switcher-btn:focus-visible {
+  border-color: var(--active-world-accent, #2563eb);
+  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 15%, var(--bg-surface));
+}
+.topbar-world-switcher-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--active-world-accent, #2563eb);
+  flex-shrink: 0;
+}
+.topbar-world-switcher-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.topbar-world-switcher-grid {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+@media (max-width: 640px) {
+  .topbar-world-switcher-btn {
+    height: 32px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 0.72rem;
+    max-width: 118px;
+  }
+  .topbar-world-switcher-grid {
+    display: none;
+  }
+}
+
+.world-scope-inline-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px 0;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--active-world-accent, #2563eb) 28%, var(--border-subtle));
+  background: color-mix(in srgb, var(--active-world-accent, #2563eb) 8%, var(--bg-surface));
+  font-size: 0.78rem;
+  color: var(--text-main);
+}
+.world-scope-inline-bar.is-visible {
+  display: flex;
+}
+.world-scope-inline-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.world-scope-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--active-world-accent, #2563eb);
+  flex-shrink: 0;
+}
+.world-scope-inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.world-scope-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.world-scope-inline-btn:hover {
+  border-color: var(--active-world-accent, #2563eb);
+  color: var(--active-world-accent, #2563eb);
+}
+
+/* WORKSPACE PORTAL OVERLAY (DUAL THEME — DARK & LIGHT, AUTH-SAFE & PRINT-SAFE) */
+body.auth-locked #workspace-portal-overlay {
+  display: none !important;
+}
+#workspace-portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top, 14px)) 14px max(14px, env(safe-area-inset-bottom, 14px));
+  background: color-mix(in srgb, var(--bg-body, #0b1120) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  direction: rtl;
+  box-sizing: border-box;
+}
+#workspace-portal-overlay.open {
+  display: flex;
+}
+.ws-portal-shell {
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: 0 22px 54px rgba(2, 6, 23, 0.32);
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ws-portal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ws-portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ws-portal-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--primary, #2563eb) 13%, transparent);
+  color: var(--primary, #2563eb);
+  border: 1px solid color-mix(in srgb, var(--primary, #2563eb) 28%, transparent);
+}
+.ws-portal-title-group h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.ws-portal-title-group p {
+  margin: 3px 0 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.ws-portal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.ws-portal-close-btn:hover {
+  color: var(--text-main);
+  border-color: var(--primary, #2563eb);
+}
+.ws-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ws-portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+.ws-portal-card:hover,
+.ws-portal-card:focus-visible {
+  border-color: var(--world-accent, #2563eb);
+  background: color-mix(in srgb, var(--world-accent, #2563eb) 6%, var(--bg-surface));
+  transform: translateY(-1px);
+  outline: none;
+}
+.ws-portal-card.is-current {
+  border-color: var(--world-accent, #2563eb);
+  background: color-mix(in srgb, var(--world-accent, #2563eb) 9%, var(--bg-surface));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--world-accent, #2563eb) 32%, transparent);
+}
+.ws-portal-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ws-portal-card-id {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.ws-portal-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--world-accent, #2563eb) 14%, transparent);
+  color: var(--world-accent, #2563eb);
+  border: 1px solid color-mix(in srgb, var(--world-accent, #2563eb) 28%, transparent);
+}
+.ws-portal-card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.ws-portal-card-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.ws-portal-card-desc {
+  margin-top: 3px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+.ws-portal-active-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--world-accent, #2563eb);
+  background: color-mix(in srgb, var(--world-accent, #2563eb) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--world-accent, #2563eb) 32%, transparent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ws-portal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.ws-portal-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.ws-portal-metric-val {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+.ws-portal-metric-val.is-alert {
+  color: #dc2626;
+}
+body.dark-mode .ws-portal-metric-val.is-alert,
+[data-theme="dark"] .ws-portal-metric-val.is-alert {
+  color: #f87171;
+}
+.ws-portal-metric-lbl {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ws-portal-exec-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #2563eb 30%, var(--border-subtle));
+  background: color-mix(in srgb, #2563eb 7%, var(--bg-surface));
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.ws-portal-exec-card:hover,
+.ws-portal-exec-card:focus-visible {
+  border-color: #2563eb;
+  background: color-mix(in srgb, #2563eb 12%, var(--bg-surface));
+  outline: none;
+}
+.ws-portal-exec-card.is-current {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+.ws-portal-exec-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-secondary, var(--text-muted));
+}
+.ws-portal-exec-stats strong {
+  color: var(--text-main);
+  font-weight: 900;
+}
+.ws-portal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.ws-portal-pref-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+}
+.ws-portal-pref-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary, #2563eb);
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .ws-portal-shell {
+    padding: 15px 14px 14px;
+    border-radius: 15px;
+    gap: 12px;
+  }
+  .ws-portal-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .ws-portal-card {
+    padding: 12px 13px;
+    gap: 9px;
+  }
+  .ws-portal-title-group h2 {
+    font-size: 1rem;
+  }
+}
 </style>
 </head>
-<body>
+<body class="hide-domain-bottom-dock">
 <div id="toast-container" class="toast-container" aria-live="polite"></div>
 <div id="centered-pill-toast" class="centered-pill-toast no-print" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
@@ -13256,6 +13747,22 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
 <polyline points="13 17 18 12 13 7"></polyline>
 <polyline points="6 17 11 12 6 7"></polyline>
 </svg>
+</button>
+</div>
+<div id="sidebar-active-world-card" class="sidebar-active-world-card no-print">
+<div class="sidebar-active-world-top">
+<span id="sidebar-active-world-icon" class="sidebar-active-world-icon" aria-hidden="true"></span>
+<div class="sidebar-active-world-meta">
+<span class="sidebar-active-world-kicker">
+<span>العالم النشط</span>
+<span id="sidebar-domain-count-chip" class="tabular-nums">0 مادة</span>
+</span>
+<span id="sidebar-active-world-name" class="sidebar-active-world-name">العرض الشامل</span>
+</div>
+</div>
+<button type="button" class="sidebar-switch-world-btn" id="sidebar-switch-world-btn" onclick="toggleSidebar(false); openWorkspacePortal();" title="فتح بوابة العوالم الأربعة للتبديل السريع">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+<span>تبديل العالم</span>
 </button>
 </div>
 <div class="sidebar-action-wrap" style="display: flex; flex-direction: column; gap: 8px;">
@@ -13342,7 +13849,7 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.3</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.4</span>
 </button>
 </div>
 </aside>
@@ -13372,6 +13879,13 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
 </div>
 <div class="header-end-box">
 <div class="topbar-header-group-start">
+<div class="topbar-domain-wrap no-print" id="topbar-domain-wrap">
+<button type="button" class="topbar-world-switcher-btn" id="topbar-domain-badge-btn" onclick="openWorkspacePortal()" title="تبديل العالم الميزانياتي (فتح بوابة العوالم)" aria-label="تبديل العالم الميزانياتي">
+<span id="topbar-domain-icon" class="topbar-world-switcher-icon" aria-hidden="true"></span>
+<span id="topbar-domain-label" class="topbar-world-switcher-label">الشامل</span>
+<span class="topbar-world-switcher-grid" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/></svg></span>
+</button>
+</div>
 <div class="topbar-fy-wrap no-print" id="topbar-fiscal-year-wrap">
 <button type="button" class="topbar-fy-btn" id="topbar-fiscal-year-btn" onclick="toggleTopbarFiscalYearMenu(event)" title="تبديل السنة المالية أو النطاق الزمني" aria-label="السنة المالية والنطاق الزمني">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -13418,7 +13932,7 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.3</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.4</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -13502,7 +14016,7 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.2</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.4</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -13913,6 +14427,16 @@ VIEW 2: تسليم جديد (issuance-view)
 <span>الطلبات المعلقة</span>
 <span id="issuance-pending-orders-badge" class="pending-orders-badge" style="display: none;">0</span>
 </button>
+</div>
+<div id="issuance-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق العالم النشط">
+<div class="world-scope-inline-start">
+<span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
+<span>أنت داخل عالم: <strong data-ws-scope-name>—</strong></span>
+</div>
+<div class="world-scope-inline-actions">
+<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل العالم</button>
+<button type="button" class="world-scope-inline-btn" onclick="setActiveWorkspaceDomain('all')">العرض الشامل</button>
+</div>
 </div>
 <!-- شريط تنبيه وضع تعديل اللائحة الجماعية -->
 <div id="collective-edit-mode-banner" class="collective-edit-banner">
@@ -14755,6 +15279,16 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </svg>
 <span class="btn-text">حذف المحدد</span>
 </button>
+</div>
+</div>
+<div id="history-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق العالم النشط في الأرشيف">
+<div class="world-scope-inline-start">
+<span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
+<span>أنت داخل عالم: <strong data-ws-scope-name>—</strong></span>
+</div>
+<div class="world-scope-inline-actions">
+<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل العالم</button>
+<button type="button" class="world-scope-inline-btn" onclick="setActiveWorkspaceDomain('all')">العرض الشامل</button>
 </div>
 </div>
 <div class="history-search-shell">
@@ -18387,7 +18921,10 @@ showQuickAlerts: false,
 showRecentOps: true,
 density: 'comfortable',
 defaultDomain: 'all',
-showMobileBottomNav: true,
+showMobileBottomNav: false,
+showDomainBottomDock: false,
+autoOpenLastWorld: false,
+lastActiveWorld: '',
 backupReminderDays: 7,
 muteInactiveLowStock: false,
 groupSimilarNotifications: true,
@@ -18398,6 +18935,11 @@ profObj.uiPrefs.density = profObj.uiPrefs.density === 'compact' ? 'compact' : 'c
 if (!['all', 'it_supplies', 'copier_printing', 'prints_media', 'it_hardware'].includes(profObj.uiPrefs.defaultDomain)) {
 profObj.uiPrefs.defaultDomain = 'all';
 }
+if (profObj.uiPrefs.lastActiveWorld && !['all', 'it_supplies', 'copier_printing', 'prints_media', 'it_hardware'].includes(profObj.uiPrefs.lastActiveWorld)) {
+profObj.uiPrefs.lastActiveWorld = '';
+}
+profObj.uiPrefs.showDomainBottomDock = profObj.uiPrefs.showDomainBottomDock === true;
+profObj.uiPrefs.autoOpenLastWorld = profObj.uiPrefs.autoOpenLastWorld === true;
 profObj.uiPrefs.backupReminderDays = Math.max(1, Math.min(90, parseInt(profObj.uiPrefs.backupReminderDays, 10) || 7));
 (dataObj.items || []).forEach(it => {
 if (!it) return;
@@ -18933,7 +19475,7 @@ const DOMAIN_SCHEMAS = {
     id: 'it_supplies',
     label: 'الأدوات المعلوماتية',
     shortLabel: 'المعلوماتية',
-    accent: '#0284c7',
+    accent: '#2563eb',
     iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="5.5" rx="1"/><line x1="10" y1="5" x2="10" y2="5.6"/><line x1="14" y1="5" x2="14" y2="5.6"/><path d="M5.5 8h13a1.5 1.5 0 0 1 1.5 1.5v7.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 17V9.5A1.5 1.5 0 0 1 5.5 8z"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="10.5" y1="16.5" x2="13.5" y2="16.5"/></svg>'
   },
   copier_printing: {
@@ -18947,7 +19489,7 @@ const DOMAIN_SCHEMAS = {
     id: 'prints_media',
     label: 'الطباعة والتشوير',
     shortLabel: 'الطباعة',
-    accent: '#6d28d9',
+    accent: '#7c3aed',
     iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>'
   },
   it_hardware: {
@@ -19202,6 +19744,8 @@ window.updateEditVoucherMixedGuardUI = updateEditVoucherMixedGuardUI;
 function updateWorkspaceDomainSwitcherUI() {
   const active = getActiveWorkspaceDomain();
   const sch = DOMAIN_SCHEMAS[active] || DOMAIN_SCHEMAS.all;
+  if (document.documentElement) document.documentElement.setAttribute('data-active-world', active);
+  if (document.body) document.body.setAttribute('data-active-world', active);
   const allItems = (typeof state !== 'undefined' && state && state.data && Array.isArray(state.data.items))
     ? state.data.items.filter(i => i && !i.isDeleted)
     : [];
@@ -19221,20 +19765,30 @@ function updateWorkspaceDomainSwitcherUI() {
       btn.title = `${domSch.label} (${counts[domId] || 0} مادة)`;
     }
   });
-  document.querySelectorAll('.sidebar-domain-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-domain') === active);
-  });
-  document.querySelectorAll('.topbar-domain-option').forEach(opt => {
-    opt.classList.toggle('active', opt.getAttribute('data-domain') === active);
-  });
   const topBtn = document.getElementById('topbar-domain-badge-btn');
   const topIcon = document.getElementById('topbar-domain-icon');
   const topLbl = document.getElementById('topbar-domain-label');
-  if (topBtn) topBtn.style.setProperty('--domain-accent', sch.accent);
+  if (topBtn) {
+    topBtn.style.setProperty('--domain-accent', sch.accent);
+    topBtn.title = `العالم النشط: ${sch.label} (${counts[active] || 0} مادة) — اضغط لتبديل العالم`;
+  }
   if (topIcon) topIcon.innerHTML = sch.iconSvg;
-  if (topLbl) topLbl.textContent = sch.shortLabel;
+  if (topLbl) topLbl.textContent = active === 'all' ? 'الشامل' : sch.shortLabel;
+  const sbIcon = document.getElementById('sidebar-active-world-icon');
+  const sbName = document.getElementById('sidebar-active-world-name');
   const sbCount = document.getElementById('sidebar-domain-count-chip');
+  if (sbIcon) sbIcon.innerHTML = sch.iconSvg;
+  if (sbName) sbName.textContent = sch.label;
   if (sbCount) sbCount.textContent = `${counts[active] || 0} مادة`;
+  ['issuance-world-scope-bar', 'history-world-scope-bar'].forEach(barId => {
+    const bar = document.getElementById(barId);
+    if (!bar) return;
+    bar.classList.toggle('is-visible', active !== 'all');
+    const ic = bar.querySelector('[data-ws-scope-icon]');
+    const nm = bar.querySelector('[data-ws-scope-name]');
+    if (ic) ic.innerHTML = sch.iconSvg;
+    if (nm) nm.textContent = sch.label;
+  });
   Object.keys(counts).forEach(k => {
     const el = document.getElementById(`dd-domain-count-${k}`);
     if (el) el.textContent = `${counts[k]} مادة`;
@@ -19455,6 +20009,15 @@ function setCategoryDomainAssignment(catName, newDomainId) {
 function setActiveWorkspaceDomain(domainId, silent = false) {
   const next = DOMAIN_SCHEMAS[domainId] ? domainId : 'all';
   window._activeWorkspaceDomain = next;
+  try { localStorage.setItem('dpj_last_active_world_v2027', next); } catch (e) {}
+  if (!silent && typeof state !== 'undefined' && state && state.profile) {
+    if (!state.profile.uiPrefs || typeof state.profile.uiPrefs !== 'object') state.profile.uiPrefs = {};
+    if (state.profile.uiPrefs.lastActiveWorld !== next) {
+      state.profile.uiPrefs.lastActiveWorld = next;
+      state.profile.uiPrefs.updatedAt = new Date().toISOString();
+      if (typeof persistAll === 'function') persistAll(true);
+    }
+  }
   if (next === 'all') {
     window._issuanceAllowMixedDomains = false;
     window._bulkAllowMixedDomains = false;
@@ -63434,14 +63997,20 @@ document.addEventListener("DOMContentLoaded", () => {
   window.exportDataExcel = exportDataExcel;
   window.exportHistoryTableExcel = exportDataExcel;
 
-  // Filtered Inventory Table Export (.xlsx)
+  // Filtered & World-Scoped Inventory Table Export (.xlsx)
   exportInventoryTableExcel = function() {
     const critThresh = typeof safeNum === "function" ? safeNum(state.profile?.invThresholds?.critical, 30) : 30;
     const limThresh = typeof safeNum === "function" ? safeNum(state.profile?.invThresholds?.limited, 100) : 100;
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const isSingleWorld = activeDom !== "all";
+    const domLabel = typeof getDomainLabelAr === "function" ? getDomainLabelAr(activeDom) : "العرض الشامل";
+    const domShort = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS[activeDom]?.shortLabel) || domLabel;
     const q = String((document.getElementById("inventory-search-input") && document.getElementById("inventory-search-input").value) || "").trim().toLowerCase();
     const cat = String((document.getElementById("inventory-cat-filter") && document.getElementById("inventory-cat-filter").value) || "");
-    const allItems = (state && state.data && state.data.items) || [];
+    const allItems = ((state && state.data && state.data.items) || []).filter(it => it && !it.isDeleted);
     const items = allItems.filter(it => {
+      const itDom = typeof resolveItemDomain === "function" ? resolveItemDomain(it) : "it_supplies";
+      if (isSingleWorld && itDom !== activeDom) return false;
       if (cat && it.category !== cat) return false;
       if (q) {
         const hay = `${it.name || ""} ${it.category || ""} ${it.id || ""}`.toLowerCase();
@@ -63458,18 +64027,43 @@ document.addEventListener("DOMContentLoaded", () => {
       if (st <= 0) statusTxt = "نفد من المخزون";
       else if (st <= critThresh) statusTxt = "رصيد حرج";
       else if (st <= limThresh) statusTxt = "رصيد محدود";
-      return [idx + 1, it.name || "", it.category || "", st, statusTxt];
+      if (isSingleWorld) {
+        return [idx + 1, it.name || "", it.category || "", st, statusTxt];
+      }
+      const itDomLabel = typeof getDomainLabelAr === "function" && typeof resolveItemDomain === "function"
+        ? getDomainLabelAr(resolveItemDomain(it))
+        : "";
+      return [idx + 1, it.name || "", it.category || "", itDomLabel, st, statusTxt];
     });
     const filterTag = (q || cat) ? " (المواد المفلترة حالياً)" : "";
+    const safeSheetName = (isSingleWorld ? `جرد ${domShort}` : "المخزون والجرد")
+      .replace(/[:\\/?*\[\]]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 31) || "المخزون والجرد";
+    const safeWorldFileSlug = domLabel.replace(/[^\u0600-\u06FFa-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    const filename = isSingleWorld
+      ? `جدول_الجرد_${safeWorldFileSlug}_سطات`
+      : "جدول_الجرد_الدوري_الشامل_للمخزون_سطات";
+    const title = isSingleWorld
+      ? `جدول الجرد الدوري لمخزون عالم: ${domLabel}${filterTag} — المديرية الإقليمية للعدل بسطات`
+      : `جدول الجرد الدوري الشامل للمخزون وأرصدة المستودع${filterTag} — المديرية الإقليمية للعدل بسطات`;
+    const headers = isSingleWorld
+      ? ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "الرصيد الحالي بالنظام", "مستوى التوفر"]
+      : ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "المجال / العالم", "الرصيد الحالي بالنظام", "مستوى التوفر"];
+    const footerRow = isSingleWorld
+      ? ["المجموع", `${items.length} مادة`, "", totalStock, ""]
+      : ["المجموع", `${items.length} مادة`, "", "كافة العوالم", totalStock, ""];
+
     exportWorkbookToXlsx({
-      filename: "جدول_الجرد_الدوري_للمخزون_سطات",
+      filename,
       sheets: [{
-        name: "المخزون والجرد",
-        title: `جدول الجرد الدوري للمخزون وأرصدة المستودع${filterTag} — المديرية الإقليمية للعدل بسطات`,
-        subtitle: `عدد المواد: ${items.length} مادة | الرصيد الإجمالي بالمستودع: ${totalStock} قطعة | تاريخ التصدير: ${new Date().toISOString().split("T")[0]}`,
-        headers: ["#", "بيان المادة والمواصفات (الاسم الرسمي الكامل)", "الصنف المعتمد", "الرصيد الحالي بالنظام", "مستوى التوفر"],
+        name: safeSheetName,
+        title,
+        subtitle: `النطاق: ${domLabel} | عدد المواد: ${items.length} مادة | الرصيد الإجمالي بالمستودع: ${totalStock} قطعة | تاريخ التصدير: ${new Date().toISOString().split("T")[0]}`,
+        headers,
         rows,
-        footerRow: ["المجموع", `${items.length} مادة`, "", totalStock, ""]
+        footerRow
       }]
     });
   };
@@ -64660,7 +65254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 650);
   });
   /* ============================================================================
-     PRE-RELEASE READ-ONLY DATA INTEGRITY AUDIT (v2027.1 — ZERO MUTATION)
+     PRE-RELEASE READ-ONLY DATA INTEGRITY AUDIT (v2027.4 — ZERO MUTATION)
      ============================================================================ */
   let _lastPreReleaseAuditReport = null;
 
@@ -65061,7 +65655,10 @@ document.addEventListener("DOMContentLoaded", () => {
     showRecentOps: true,
     density: "comfortable",
     defaultDomain: "all",
-    showMobileBottomNav: true,
+    showMobileBottomNav: false,
+    showDomainBottomDock: false,
+    autoOpenLastWorld: false,
+    lastActiveWorld: "",
     backupReminderDays: 7,
     muteInactiveLowStock: false,
     groupSimilarNotifications: true,
@@ -65071,6 +65668,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let _activeInsightsTab = "destinations";
   let _itemsSortOverrideByDomain = {};
   let _defaultDomainAppliedOnce = false;
+  let _portalAutoHandledOnce = false;
 
   const normalizeProcurementMode = (val, domainId = "") => {
     const raw = String(val || "").trim();
@@ -65098,6 +65696,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!["all", "it_supplies", "copier_printing", "prints_media", "it_hardware"].includes(merged.defaultDomain)) {
       merged.defaultDomain = "all";
     }
+    if (merged.lastActiveWorld && !["all", "it_supplies", "copier_printing", "prints_media", "it_hardware"].includes(merged.lastActiveWorld)) {
+      merged.lastActiveWorld = "";
+    }
+    merged.showDomainBottomDock = merged.showDomainBottomDock === true;
+    merged.autoOpenLastWorld = merged.autoOpenLastWorld === true;
     merged.backupReminderDays = Math.max(1, Math.min(90, parseInt(merged.backupReminderDays, 10) || 7));
     return merged;
   };
@@ -65715,7 +66318,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const applyUiPersonalizationPrefs = (isInitialBoot = false) => {
     const prefs = getUiPrefs();
     document.body.classList.toggle("density-compact", prefs.density === "compact");
-    const hideDock = prefs.showMobileBottomNav === false;
+    const hideDock = prefs.showDomainBottomDock !== true;
     document.body.classList.toggle("hide-mobile-bottom-nav", hideDock);
     document.body.classList.toggle("hide-domain-bottom-dock", hideDock);
 
@@ -65729,12 +66332,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (insightsCard) insightsCard.style.display = prefs.showInsights === false ? "none" : "";
     if (recentOps) recentOps.style.display = prefs.showRecentOps === false ? "none" : "";
 
+    const portalCb = document.getElementById("portal-auto-open-last-cb");
+    if (portalCb) portalCb.checked = prefs.autoOpenLastWorld === true;
+
     if (isInitialBoot && !_defaultDomainAppliedOnce) {
       _defaultDomainAppliedOnce = true;
-      if (prefs.defaultDomain && typeof setActiveWorkspaceDomain === "function") {
+      let savedLast = "";
+      try { savedLast = localStorage.getItem("dpj_last_active_world_v2027") || ""; } catch (e) {}
+      const preferredStart = prefs.autoOpenLastWorld
+        ? (prefs.lastActiveWorld || savedLast || prefs.defaultDomain || "all")
+        : (prefs.defaultDomain || "all");
+      if (preferredStart && typeof setActiveWorkspaceDomain === "function") {
         const curDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
-        if (curDom !== prefs.defaultDomain) {
-          setActiveWorkspaceDomain(prefs.defaultDomain, true);
+        if (curDom !== preferredStart) {
+          setActiveWorkspaceDomain(preferredStart, true);
+        } else if (typeof updateWorkspaceDomainSwitcherUI === "function") {
+          updateWorkspaceDomainSwitcherUI();
         }
       }
     }
@@ -65822,7 +66435,21 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="personalization-card">
-          <h4 class="personalization-card-title">2. كثافة العرض، المجال الافتراضي وشريط المجالات</h4>
+          <h4 class="personalization-card-title">2. بوابة العوالم، كثافة العرض والشريط السفلي</h4>
+          <label class="pref-toggle-row">
+            <span>
+              فتح آخر عالم تلقائياً (تخطي البوابة عند الدخول)
+              <span class="pref-toggle-desc">عند إيقاف هذا الخيار تظهر بوابة العوالم الأربعة فور تسجيل الدخول لاختيار مجال العمل</span>
+            </span>
+            <input type="checkbox" ${p.autoOpenLastWorld === true ? "checked" : ""} onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
+          </label>
+          <label class="pref-toggle-row">
+            <span>
+              إظهار شريط تبديل العوالم السفلي السريع
+              <span class="pref-toggle-desc">مخفي افتراضياً لتحرير مساحة شاشة الهاتف والطابليت (يمكن التبديل دوماً من زر «تبديل العالم»)</span>
+            </span>
+            <input type="checkbox" ${p.showDomainBottomDock === true ? "checked" : ""} onchange="updateUiPref('showDomainBottomDock', this.checked)" />
+          </label>
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">كثافة العرض (Display Density)</label>
             <select class="form-control" onchange="updateUiPref('density', this.value)">
@@ -65831,7 +66458,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </select>
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">المجال الميزانياتي الافتراضي عند فتح التطبيق</label>
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">العالم الافتراضي عند تفعيل التخطي لأول مرة</label>
             <select class="form-control" onchange="updateUiPref('defaultDomain', this.value)">
               <option value="all" ${p.defaultDomain === "all" ? "selected" : ""}>العرض الشامل</option>
               <option value="it_supplies" ${p.defaultDomain === "it_supplies" ? "selected" : ""}>الأدوات المعلوماتية</option>
@@ -65840,13 +66467,6 @@ document.addEventListener("DOMContentLoaded", () => {
               <option value="it_hardware" ${p.defaultDomain === "it_hardware" ? "selected" : ""}>العتاد المعلوماتي</option>
             </select>
           </div>
-          <label class="pref-toggle-row">
-            <span>
-              إظهار شريط المجالات السفلي الدائم
-              <span class="pref-toggle-desc">الشريط العائم الموحد للتبديل الفوري بين المجالات الخمسة (حاسوب وهاتف)</span>
-            </span>
-            <input type="checkbox" ${p.showMobileBottomNav !== false ? "checked" : ""} onchange="updateUiPref('showMobileBottomNav', this.checked)" />
-          </label>
         </div>
 
         <div class="personalization-card">
@@ -66216,12 +66836,229 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof updateDashboardDualCardsMetrics === "function") updateDashboardDualCardsMetrics = _wrappedDualMetrics;
   }
 
+  /* === v2027.4 WORKSPACE PORTAL CONTROLLER (4 ISOLATED WORLDS + EXECUTIVE OVERVIEW) === */
+  const PORTAL_WORLD_META = [
+    {
+      id: "it_supplies",
+      title: "الأدوات المعلوماتية",
+      desc: "طونير ودروم الطابعات، الأدوات المعلوماتية والتخزين",
+      accent: "#2563eb",
+      midKind: "alerts"
+    },
+    {
+      id: "copier_printing",
+      title: "مواد الطبع",
+      desc: "طونير ودروم آلات النسخ الكبرى والفاكس",
+      accent: "#d97706",
+      midKind: "alerts"
+    },
+    {
+      id: "prints_media",
+      title: "الطباعة والتشوير",
+      desc: "المطبوعات، الكتب، الشواهد واللافتات الإدارية",
+      accent: "#7c3aed",
+      midKind: "categories"
+    },
+    {
+      id: "it_hardware",
+      title: "العتاد المعلوماتي",
+      desc: "الحواسيب المكتبية والمحمولة، الطابعات والماسحات",
+      accent: "#059669",
+      midKind: "alerts"
+    }
+  ];
+
+  const isAppUnlockedForPortal = () => {
+    if (!document.body || document.body.classList.contains("auth-locked")) return false;
+    const gate = document.getElementById("auth-gate-overlay");
+    if (gate) {
+      const st = gate.style.display;
+      if (st && st !== "none") return false;
+      try {
+        if (getComputedStyle(gate).display !== "none") return false;
+      } catch (e) {}
+    }
+    return window._isSessionAuthenticated === true || Boolean(window._currentAuthUser);
+  };
+
+  const computeWorkspacePortalMetrics = () => {
+    const critThresh = typeof safeNum === "function" ? safeNum(state?.profile?.invThresholds?.critical, 30) : 30;
+    const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
+    const items = (state?.data?.items || []).filter(i => i && !i.isDeleted);
+    const allTxs = (state?.data?.transactions || []).filter(t => t && !t.isDeleted);
+    const fyTxs = activeFy === "all"
+      ? allTxs
+      : allTxs.filter(t => {
+          if (typeof doesTransactionMatchActiveFiscalYear === "function") return doesTransactionMatchActiveFiscalYear(t);
+          return String(t.date || "").includes(activeFy);
+        });
+
+    const stats = {
+      all: { items: 0, alerts: 0, vouchers: fyTxs.length, cats: new Set() },
+      it_supplies: { items: 0, alerts: 0, vouchers: 0, cats: new Set() },
+      copier_printing: { items: 0, alerts: 0, vouchers: 0, cats: new Set() },
+      prints_media: { items: 0, alerts: 0, vouchers: 0, cats: new Set() },
+      it_hardware: { items: 0, alerts: 0, vouchers: 0, cats: new Set() }
+    };
+
+    items.forEach(it => {
+      const dom = typeof resolveItemDomain === "function" ? resolveItemDomain(it) : "it_supplies";
+      const bucket = stats[dom] || stats.it_supplies;
+      const st = Number(it.stock) || 0;
+      const isCrit = st <= critThresh;
+      stats.all.items++;
+      bucket.items++;
+      if (it.category) {
+        stats.all.cats.add(it.category);
+        bucket.cats.add(it.category);
+      }
+      if (isCrit) {
+        stats.all.alerts++;
+        bucket.alerts++;
+      }
+    });
+
+    fyTxs.forEach(tx => {
+      if (typeof getTransactionDomainBreakdown === "function") {
+        const bd = getTransactionDomainBreakdown(tx);
+        (bd.domains || []).forEach(d => {
+          if (stats[d]) stats[d].vouchers++;
+        });
+      } else {
+        const d = tx.domainId || "it_supplies";
+        if (stats[d]) stats[d].vouchers++;
+      }
+    });
+
+    return { stats, activeFy };
+  };
+
+  const renderWorkspacePortalCards = () => {
+    const grid = document.getElementById("workspace-portal-cards-grid");
+    const execSlot = document.getElementById("workspace-portal-exec-slot");
+    const subEl = document.getElementById("workspace-portal-subtitle");
+    const cb = document.getElementById("portal-auto-open-last-cb");
+    if (!grid || !execSlot) return;
+
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const prefs = getUiPrefs();
+    if (cb) cb.checked = prefs.autoOpenLastWorld === true;
+
+    const { stats, activeFy } = computeWorkspacePortalMetrics();
+    const fyLabel = activeFy && activeFy !== "all" ? `السنة المالية ${activeFy}` : "كامل السنوات";
+    if (subEl) {
+      subEl.textContent = `المديرية الإقليمية للعدل بسطات — اختر العالم الميزانياتي للعمل بتركيز تام (${fyLabel})`;
+    }
+
+    grid.innerHTML = PORTAL_WORLD_META.map(w => {
+      const sch = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS[w.id]) || {};
+      const st = stats[w.id] || { items: 0, alerts: 0, vouchers: 0, cats: new Set() };
+      const isCur = activeDom === w.id;
+      const midVal = w.midKind === "categories" ? st.cats.size : st.alerts;
+      const midLbl = w.midKind === "categories" ? "صنف نشط" : "تنبيه حرج";
+      const midAlertClass = (w.midKind === "alerts" && st.alerts > 0) ? " is-alert" : "";
+      return `
+        <button type="button" class="ws-portal-card${isCur ? " is-current" : ""}" data-world="${w.id}" style="--world-accent:${w.accent};" onclick="selectWorldFromPortal('${w.id}')">
+          <div class="ws-portal-card-head">
+            <div class="ws-portal-card-id">
+              <span class="ws-portal-card-icon" aria-hidden="true">${sch.iconSvg || ""}</span>
+              <div>
+                <div class="ws-portal-card-title">${escapeHtml(w.title)}</div>
+                <div class="ws-portal-card-desc">${escapeHtml(w.desc)}</div>
+              </div>
+            </div>
+            ${isCur ? `<span class="ws-portal-active-tag">العالم النشط</span>` : ""}
+          </div>
+          <div class="ws-portal-metrics">
+            <div class="ws-portal-metric">
+              <span class="ws-portal-metric-val tabular-nums">${st.items}</span>
+              <span class="ws-portal-metric-lbl">مادة نشطة</span>
+            </div>
+            <div class="ws-portal-metric">
+              <span class="ws-portal-metric-val tabular-nums${midAlertClass}">${midVal}</span>
+              <span class="ws-portal-metric-lbl">${midLbl}</span>
+            </div>
+            <div class="ws-portal-metric">
+              <span class="ws-portal-metric-val tabular-nums">${st.vouchers}</span>
+              <span class="ws-portal-metric-lbl">إشهاد (${activeFy === "all" ? "الكل" : escapeHtml(activeFy)})</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    const allSch = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS.all) || {};
+    const allSt = stats.all;
+    execSlot.innerHTML = `
+      <button type="button" class="ws-portal-exec-card${activeDom === "all" ? " is-current" : ""}" data-world="all" onclick="selectWorldFromPortal('all')">
+        <div class="ws-portal-card-id">
+          <span class="ws-portal-card-icon" style="--world-accent:#2563eb;" aria-hidden="true">${allSch.iconSvg || ""}</span>
+          <div>
+            <div class="ws-portal-card-title">العرض الشامل — لوحة القيادة العليا</div>
+            <div class="ws-portal-card-desc">رؤية إدارية موحدة لجميع العوالم الميزانياتية الأربعة مع مقارنة شاملة</div>
+          </div>
+        </div>
+        <div class="ws-portal-exec-stats tabular-nums">
+          <span><strong>${allSt.items}</strong> مادة</span>
+          <span><strong>${allSt.alerts}</strong> تنبيه حرج</span>
+          <span><strong>${allSt.vouchers}</strong> إشهاد</span>
+          ${activeDom === "all" ? `<span class="ws-portal-active-tag" style="--world-accent:#2563eb;">النشط</span>` : ""}
+        </div>
+      </button>
+    `;
+  };
+  window.renderWorkspacePortalCards = renderWorkspacePortalCards;
+
+  const openWorkspacePortal = (isAutoLaunch = false) => {
+    if (!isAppUnlockedForPortal()) return;
+    if (typeof closeAllTopbarMenus === "function") closeAllTopbarMenus();
+    const ov = document.getElementById("workspace-portal-overlay");
+    if (!ov) return;
+    renderWorkspacePortalCards();
+    ov.classList.add("open");
+    ov.dataset.launchMode = isAutoLaunch ? "auto" : "manual";
+  };
+  window.openWorkspacePortal = openWorkspacePortal;
+
+  const closeWorkspacePortal = () => {
+    const ov = document.getElementById("workspace-portal-overlay");
+    if (ov) ov.classList.remove("open");
+  };
+  window.closeWorkspacePortal = closeWorkspacePortal;
+
+  const selectWorldFromPortal = (worldId) => {
+    closeWorkspacePortal();
+    if (typeof setActiveWorkspaceDomain === "function") {
+      setActiveWorkspaceDomain(worldId, false);
+    }
+  };
+  window.selectWorldFromPortal = selectWorldFromPortal;
+
+  const maybeOpenWorkspacePortalAfterAuth = () => {
+    if (_portalAutoHandledOnce) return;
+    if (!isAppUnlockedForPortal()) return;
+    _portalAutoHandledOnce = true;
+    const prefs = getUiPrefs();
+    if (prefs.autoOpenLastWorld === true) {
+      let savedLast = "";
+      try { savedLast = localStorage.getItem("dpj_last_active_world_v2027") || ""; } catch (e) {}
+      const target = prefs.lastActiveWorld || savedLast || prefs.defaultDomain || "all";
+      if (typeof setActiveWorkspaceDomain === "function") {
+        setActiveWorkspaceDomain(target, true);
+      }
+      return;
+    }
+    openWorkspacePortal(true);
+  };
+  window.maybeOpenWorkspacePortalAfterAuth = maybeOpenWorkspacePortalAfterAuth;
+
   if (typeof window.refreshAllViewsAfterAuth === "function") {
     const _prevRefreshAfterAuth = window.refreshAllViewsAfterAuth;
     const _wrappedRefreshAfterAuth = function() {
       const res = _prevRefreshAfterAuth.apply(this, arguments);
       applyUiPersonalizationPrefs(true);
       refreshBatchBDashboard();
+      setTimeout(() => maybeOpenWorkspacePortalAfterAuth(), 90);
       return res;
     };
     window.refreshAllViewsAfterAuth = _wrappedRefreshAfterAuth;
@@ -66273,13 +67110,18 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape") closeQuickItemSheet();
+      if (ev.key === "Escape") {
+        closeWorkspacePortal();
+        closeQuickItemSheet();
+      }
     });
     setTimeout(() => {
       applyUiPersonalizationPrefs(true);
       refreshBatchBDashboard();
       updateSettingsCatalogBridgeCounts();
-    }, 60);
+      if (typeof updateWorkspaceDomainSwitcherUI === "function") updateWorkspaceDomainSwitcherUI();
+      maybeOpenWorkspacePortalAfterAuth();
+    }, 80);
   });
 })();
 </script>
@@ -66310,5 +67152,30 @@ document.addEventListener("DOMContentLoaded", () => {
 <span class="domain-dock-label-short">العتاد</span>
 </button>
 </nav>
+<div id="workspace-portal-overlay" class="no-print" role="dialog" aria-modal="true" aria-labelledby="workspace-portal-title" onclick="if(event.target===this) closeWorkspacePortal()">
+<div class="ws-portal-shell" onclick="event.stopPropagation()">
+<div class="ws-portal-header">
+<div class="ws-portal-brand">
+<div class="ws-portal-emblem" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+</div>
+<div class="ws-portal-title-group">
+<h2 id="workspace-portal-title">بوابة العوالم الأربعة للتدبير</h2>
+<p id="workspace-portal-subtitle">المديرية الإقليمية للعدل بسطات — اختر العالم الميزانياتي للعمل بتركيز تام</p>
+</div>
+</div>
+<button type="button" id="workspace-portal-close-btn" class="ws-portal-close-btn" onclick="closeWorkspacePortal()" title="إغلاق البوابة والبقاء في العالم الحالي (Esc)" aria-label="إغلاق البوابة">&times;</button>
+</div>
+<div id="workspace-portal-cards-grid" class="ws-portal-grid"></div>
+<div id="workspace-portal-exec-slot"></div>
+<div class="ws-portal-footer">
+<label class="ws-portal-pref-toggle">
+<input type="checkbox" id="portal-auto-open-last-cb" onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
+<span>فتح آخر عالم تلقائياً (تخطي البوابة عند الدخول)</span>
+</label>
+<span class="app-version-pill">v2027.4</span>
+</div>
+</div>
+</div>
 </body>
 </html>
