@@ -13663,16 +13663,181 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 }
 
 /* ============================================================================
-   v2027.4.1 SURGICAL POLISH: TINTED PORTAL CARDS, HEADER SYNC ICON ONLY,
-   HARMONIZED 5-ROW DASHBOARD GRID & 50/50 DUAL-COLOR ISSUANCE SWITCHER
+   v2027.5 ARCHITECTURAL POLISH: COMPACT CENTERED PORTAL WITH FULL-HEIGHT
+   SYMMETRIC RIGHT ICON, ZERO-ORPHAN AUTO-BALANCED DASHBOARD, 100% DONUT
+   DETAIL BAR, 3-MODE UNIFIED ISSUANCE SWITCHER & iOS DATE LTR FIX
    ============================================================================ */
 
-/* 1. Tinted Domain Portal Cards (Dark & Light) + Larger Crisp Titles */
+/* 1. Compact Centered Domain Portal + Full-Height Symmetric Right Icon (Dark & Light) */
+#workspace-portal-overlay {
+  padding: max(8px, env(safe-area-inset-top, 8px)) 10px max(8px, env(safe-area-inset-bottom, 8px)) !important;
+}
+.ws-portal-shell {
+  max-width: 860px !important;
+  max-height: calc(100dvh - 16px) !important;
+  padding: clamp(12px, 2vh, 18px) clamp(12px, 2.2vw, 20px) !important;
+  gap: clamp(8px, 1.35vh, 12px) !important;
+  border-radius: 16px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.ws-portal-shell::-webkit-scrollbar {
+  width: 5px;
+}
+.ws-portal-shell::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ws-portal-shell::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+.ws-portal-header {
+  align-items: center !important;
+  padding-bottom: clamp(7px, 1.1vh, 10px) !important;
+  gap: 10px !important;
+}
+.ws-portal-emblem {
+  width: clamp(32px, 5vw, 38px) !important;
+  height: clamp(32px, 5vw, 38px) !important;
+  border-radius: 10px !important;
+}
+.ws-portal-title-group h2 {
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem) !important;
+  line-height: 1.2 !important;
+}
+.ws-portal-title-group p {
+  margin-top: 2px !important;
+  font-size: clamp(0.7rem, 1.7vw, 0.76rem) !important;
+  line-height: 1.3 !important;
+}
+.ws-portal-close-btn {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+  font-size: 1.15rem !important;
+}
+.ws-portal-grid {
+  gap: clamp(8px, 1.2vh, 11px) !important;
+}
+.ws-portal-card,
+.ws-portal-exec-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(10px, 1.8vw, 14px) !important;
+  padding: clamp(9px, 1.25vh, 12px) !important;
+  border-radius: 13px !important;
+  min-height: 0 !important;
+}
+.ws-portal-card-icon-box {
+  align-self: stretch !important;
+  aspect-ratio: 1 / 1;
+  width: clamp(54px, 12vw, 66px);
+  min-width: 52px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--world-accent, #2563eb) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--world-accent, #2563eb) 32%, transparent);
+  color: var(--world-accent, #2563eb);
+}
+.ws-portal-card-icon-box.is-exec {
+  width: clamp(46px, 10vw, 54px);
+  min-width: 44px;
+}
+.ws-portal-card-icon-box .ws-portal-card-icon {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-portal-card-icon-box .ws-portal-card-icon svg {
+  width: clamp(22px, 4.5vw, 26px) !important;
+  height: clamp(22px, 4.5vw, 26px) !important;
+}
+.ws-portal-card-icon-box.is-exec .ws-portal-card-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+.ws-portal-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.ws-portal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
 .ws-portal-card-title {
-  font-size: 1.18rem;
-  font-weight: 800;
-  line-height: 1.3;
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem) !important;
+  font-weight: 850 !important;
+  line-height: 1.24 !important;
   letter-spacing: -0.01em;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ws-portal-card-desc {
+  margin-top: 0 !important;
+  font-size: clamp(0.69rem, 1.65vw, 0.74rem) !important;
+  color: var(--text-muted);
+  line-height: 1.32 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ws-portal-inline-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+  padding-top: 5px;
+  border-top: 1px solid color-mix(in srgb, var(--world-accent, #2563eb) 18%, var(--border-subtle));
+  font-size: clamp(0.71rem, 1.75vw, 0.77rem);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.ws-portal-stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+.ws-portal-stat-chip strong {
+  color: var(--text-main);
+  font-weight: 900;
+  font-size: clamp(0.78rem, 1.9vw, 0.85rem);
+}
+.ws-portal-stat-chip.is-alert,
+.ws-portal-stat-chip.is-alert strong {
+  color: #dc2626;
+}
+body.dark-mode .ws-portal-stat-chip.is-alert,
+body.dark-mode .ws-portal-stat-chip.is-alert strong,
+[data-theme="dark"] .ws-portal-stat-chip.is-alert,
+[data-theme="dark"] .ws-portal-stat-chip.is-alert strong {
+  color: #f87171;
+}
+.ws-portal-stat-sep {
+  opacity: 0.45;
+  font-weight: 900;
 }
 .ws-portal-card[data-world="it_supplies"] {
   background: rgba(37, 99, 235, 0.11);
@@ -13726,13 +13891,40 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   background: rgba(5, 150, 105, 0.075);
   border-color: rgba(5, 150, 105, 0.28);
 }
-.ws-portal-card.is-current {
+.ws-portal-card.is-current,
+.ws-portal-exec-card.is-current {
   border-width: 1.5px;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--world-accent, #2563eb) 28%, transparent);
 }
+.ws-portal-footer {
+  padding-top: 7px !important;
+  gap: 8px !important;
+}
+.ws-portal-pref-toggle {
+  font-size: clamp(0.71rem, 1.7vw, 0.77rem) !important;
+}
 @media (max-width: 640px) {
-  .ws-portal-card-title {
-    font-size: 1.06rem;
+  .ws-portal-grid {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+  }
+  .ws-portal-card,
+  .ws-portal-exec-card {
+    padding: 8px 9px !important;
+    gap: 10px !important;
+  }
+  .ws-portal-card-icon-box {
+    width: 52px !important;
+    min-width: 52px !important;
+  }
+  .ws-portal-card-icon-box.is-exec {
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+  .ws-portal-inline-stats {
+    margin-top: 2px;
+    padding-top: 4px;
+    gap: 4px;
   }
 }
 
@@ -13759,11 +13951,11 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   animation: headerSyncRingPulse 1.1s ease-in-out infinite;
 }
 
-/* 3. Harmonized 5-Row Dashboard Grid (Desktop/Tablet: 4 -> 1(100%) -> 2 -> 2 -> 2 | Mobile: 2x2 -> 1 col) */
+/* 3. Harmonized Zero-Orphan Auto-Balanced Dashboard Grid + Strict Empty Hiding */
 #dashboard-view .dashboard-container {
   display: flex !important;
   flex-direction: column !important;
-  gap: 18px !important;
+  gap: 16px !important;
 }
 #dashboard-view .dashboard-header-bar {
   margin-bottom: 0 !important;
@@ -13771,7 +13963,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 #dashboard-view #dashboard-kpi-grid {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 18px !important;
+  gap: 16px !important;
   margin: 0 !important;
   align-items: stretch !important;
 }
@@ -13786,7 +13978,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   display: flex !important;
   flex-direction: column !important;
   grid-template-columns: none !important;
-  gap: 18px !important;
+  gap: 16px !important;
   width: 100% !important;
   margin: 0 !important;
 }
@@ -13799,7 +13991,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 #dashboard-view .stats-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 18px !important;
+  gap: 16px !important;
   width: 100% !important;
   margin: 0 !important;
   align-items: stretch !important;
@@ -13819,7 +14011,7 @@ body.dark-mode .ws-portal-metric-val.is-alert,
 #dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 18px !important;
+  gap: 16px !important;
   width: 100% !important;
   margin: 0 !important;
   align-items: stretch !important;
@@ -13832,10 +14024,18 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
+#dashboard-view [data-empty="true"],
+#dashboard-view [data-empty-grid="true"] {
+  display: none !important;
+}
+#dashboard-view .stats-grid > .glass-box.is-span-full,
+#dashboard-view #dashboard-recent-ops-grid > .operations-box.is-span-full {
+  grid-column: 1 / -1 !important;
+}
 @media (max-width: 1099px) and (min-width: 768px) {
   #dashboard-view #dashboard-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 18px !important;
+    gap: 16px !important;
   }
 }
 @media (max-width: 767px) {
@@ -13855,13 +14055,98 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   }
 }
 
-/* 4. Full-Width 50% / 50% Dual-Color Issuance Top Switcher Bar */
+/* 3b. Non-Clipping Donut Bottom Detail Bar + Crisp Ellipsis Recent Ops Cards */
+#dashboard-view .donut-bottom-detail-bar {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 8px 11px !important;
+  white-space: normal !important;
+}
+.donut-detail-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+.donut-detail-name-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.donut-detail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.donut-detail-name {
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.38;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.donut-detail-val {
+  font-size: 0.8rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1.38;
+}
+.donut-remainder-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+}
+.donut-rem-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 2px 7px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.donut-rem-chip.is-more {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+#dashboard-view .op-item {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+#dashboard-view .op-title,
+#dashboard-view .op-subtitle {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* 4. Unified 3-Mode Semantic-Color Distribution Top Switcher Bar (Eliminates Stacked Duplicate Bar) */
 #unified-section-subnav.is-visible[data-subnav-group="distribution"] {
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
   width: 100% !important;
-  padding: 7px !important;
+  padding: 6px !important;
   box-sizing: border-box !important;
   overflow: visible !important;
 }
@@ -13870,9 +14155,9 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   min-width: 0 !important;
   height: auto !important;
   min-height: 44px !important;
-  padding: 9px 14px !important;
+  padding: 8px 10px !important;
   justify-content: center !important;
-  font-size: 0.87rem !important;
+  font-size: 0.83rem !important;
   font-weight: 800 !important;
   border-radius: 10px !important;
   white-space: nowrap !important;
@@ -13880,25 +14165,47 @@ body.dark-mode .ws-portal-metric-val.is-alert,
   text-overflow: ellipsis !important;
   transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
 }
-#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"] {
+/* Mode 1: Individual Voucher — Royal Blue */
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-individual"] {
   background: rgba(37, 99, 235, 0.09);
   border: 1.5px solid rgba(59, 130, 246, 0.34);
   color: #1d4ed8;
 }
-[data-theme="dark"] #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"],
-body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"] {
+[data-theme="dark"] #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-individual"],
+body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-individual"] {
   color: #93c5fd;
 }
-#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"]:hover {
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-individual"]:hover {
   background: rgba(37, 99, 235, 0.16);
   border-color: rgba(59, 130, 246, 0.58);
 }
-#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-view"].active {
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-individual"].active {
   background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
   border-color: #2563eb !important;
   color: #ffffff !important;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.28) !important;
 }
+/* Mode 2: Collective Signatures List — Royal Indigo/Violet */
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-collective"] {
+  background: rgba(124, 58, 237, 0.09);
+  border: 1.5px solid rgba(139, 92, 246, 0.34);
+  color: #6d28d9;
+}
+[data-theme="dark"] #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-collective"],
+body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-collective"] {
+  color: #c4b5fd;
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-collective"]:hover {
+  background: rgba(124, 58, 237, 0.16);
+  border-color: rgba(139, 92, 246, 0.58);
+}
+#unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="issuance-collective"].active {
+  background: linear-gradient(135deg, #6d28d9, #7c3aed) !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(124, 58, 237, 0.28) !important;
+}
+/* Mode 3: Bulk Multi-Entity Campaign — Emerald */
 #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab[data-subnav-id="bulk-distribution-view"] {
   background: rgba(5, 150, 105, 0.09);
   border: 1.5px solid rgba(16, 185, 129, 0.34);
@@ -13916,29 +14223,45 @@ body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unifie
   background: linear-gradient(135deg, #047857, #059669) !important;
   border-color: #059669 !important;
   color: #ffffff !important;
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28) !important;
+  box-shadow: 0 5px 14px rgba(5, 150, 105, 0.28) !important;
 }
-@media (max-width: 520px) {
-  #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab {
-    font-size: 0.78rem !important;
-    padding: 8px 8px !important;
-    min-height: 42px !important;
+@media (max-width: 600px) {
+  #unified-section-subnav.is-visible[data-subnav-group="distribution"] {
     gap: 5px !important;
+    padding: 5px !important;
+  }
+  #unified-section-subnav[data-subnav-group="distribution"] .unified-subnav-tab {
+    flex-direction: column !important;
+    gap: 3px !important;
+    font-size: 0.7rem !important;
+    line-height: 1.2 !important;
+    padding: 7px 4px !important;
+    min-height: 48px !important;
+    white-space: normal !important;
+    text-align: center !important;
   }
 }
-/* Keep internal voucher format tabs cleanly subordinate to the top 50/50 mode switcher */
+/* Hide redundant stacked internal issuance switcher now that all 3 modes live cleanly in the unified top bar */
 #issuance-mode-switch-bar.issuance-mode-switch {
-  padding: 4px !important;
-  border-radius: 10px !important;
-  background: var(--bg-muted) !important;
-  border: 1px solid var(--border-subtle) !important;
-  gap: 6px !important;
+  display: none !important;
 }
-#issuance-mode-switch-bar .issuance-mode-btn {
-  min-height: 35px !important;
+/* Condense issuance domain indicator into a slim, unobtrusive bar */
+#issuance-world-scope-bar.world-scope-inline-bar {
+  padding: 6px 11px !important;
+  min-height: 34px !important;
   font-size: 0.78rem !important;
-  font-weight: 700 !important;
-  border-radius: 8px !important;
+  margin-bottom: 10px !important;
+}
+/* 5. iOS Safari / RTL Safe Date Input Rendering (Prevents Reversed DD/MM/YYYY) */
+input[type="date"],
+.issuance-form-container input[type="date"].form-control {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: right !important;
 }
 </style>
 </head>
@@ -14062,7 +14385,7 @@ body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unifie
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.4.1</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار جاهزية 2027">v2027.5</span>
 </button>
 </div>
 </aside>
@@ -14145,7 +14468,7 @@ body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unifie
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.4.1</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.5</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -14229,7 +14552,7 @@ body.dark-mode #unified-section-subnav[data-subnav-group="distribution"] .unifie
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.4.1</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.5</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -14633,9 +14956,11 @@ VIEW 2: تسليم جديد (issuance-view)
 <div class="card-subtitle">إصدار إشهاد تسليم وخصم المخزون</div>
 </div>
 <button type="button" id="btn-pending-orders-bell" class="btn-pending-orders-bell" onclick="openPendingOrdersModal()" title="الطلبات المعلقة">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+<path d="M9 12h6"></path>
+<path d="M9 16h6"></path>
 </svg>
 <span>الطلبات المعلقة</span>
 <span id="issuance-pending-orders-badge" class="pending-orders-badge" style="display: none;">0</span>
@@ -14645,10 +14970,6 @@ VIEW 2: تسليم جديد (issuance-view)
 <div class="world-scope-inline-start">
 <span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
 <span>المجال النشط: <strong data-ws-scope-name>—</strong></span>
-</div>
-<div class="world-scope-inline-actions">
-<button type="button" class="world-scope-inline-btn" onclick="openWorkspacePortal()">تبديل المجال</button>
-<button type="button" class="world-scope-inline-btn" onclick="setActiveWorkspaceDomain('all')">العرض الشامل</button>
 </div>
 </div>
 <!-- شريط تنبيه وضع تعديل اللائحة الجماعية -->
@@ -14679,7 +15000,7 @@ VIEW 2: تسليم جديد (issuance-view)
 <div id="issuance-individual-top-grid" class="issuance-top-grid">
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" for="voucher-date-input"><span class="req-star">*</span> تاريخ التسليم</label>
-<input type="date" id="voucher-date-input" class="form-control" required />
+<input type="date" id="voucher-date-input" class="form-control" dir="ltr" required />
 </div>
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" for="voucher-dest-select"><span class="req-star">*</span> الجهة</label>
@@ -14709,7 +15030,7 @@ VIEW 2: تسليم جديد (issuance-view)
 <div class="issuance-top-grid">
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" for="collective-date-input"><span class="req-star">*</span> تاريخ التوزيع</label>
-<input type="date" id="collective-date-input" class="form-control" onchange="onCollectiveDateChange(this.value)" />
+<input type="date" id="collective-date-input" class="form-control" dir="ltr" onchange="onCollectiveDateChange(this.value)" />
 </div>
 <div class="form-group" style="margin-bottom: 0;">
 <label class="form-label" for="collective-entity-select"><span class="req-star">*</span> الجهة الرئيسية</label>
@@ -17125,7 +17446,7 @@ VIEW 9: عملية التوزيع (Bulk Distribution Run)
 <label for="bulk-run-date" class="badge-pill secondary bulk-date-picker-pill" title="انقر لتعديل تاريخ عملية التوزيع (سابق أو مقبل)">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
 <span style="font-size:0.8rem;opacity:0.82;white-space:nowrap;">تاريخ التوزيع:</span>
-<input type="date" id="bulk-run-date" class="tabular-nums" aria-label="تاريخ عملية التوزيع" onchange="onBulkRunDateChange(this.value)" oninput="onBulkRunDateChange(this.value)" />
+<input type="date" id="bulk-run-date" class="tabular-nums" dir="ltr" aria-label="تاريخ عملية التوزيع" onchange="onBulkRunDateChange(this.value)" oninput="onBulkRunDateChange(this.value)" />
 <span id="bulk-header-date-pill" style="display:none;">2026-10-30</span>
 </label>
 <button type="button" class="empty-basket-btn" onclick="resetBulkDistributionRun()">
@@ -19363,17 +19684,31 @@ const VIEW_GROUP_CONFIG = {
     mobileNavKey: 'distribution',
     tabs: [
       {
-        id: 'issuance-view',
-        label: 'تسليم عادي (فردي)',
-        action: () => switchTab('issuance-view'),
-        icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
+        id: 'issuance-individual',
+        label: 'إشهاد فردي لجهة',
+        action: () => {
+          window._activeIssuanceMode = 'individual';
+          switchTab('issuance-view');
+          if (typeof setIssuanceMode === 'function') setIssuanceMode('individual');
+        },
+        icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+      },
+      {
+        id: 'issuance-collective',
+        label: 'لائحة توقيعات جماعية',
+        action: () => {
+          window._activeIssuanceMode = 'collective';
+          switchTab('issuance-view');
+          if (typeof setIssuanceMode === 'function') setIssuanceMode('collective');
+        },
+        icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
       },
       {
         id: 'bulk-distribution-view',
-        label: 'توزيع جماعي / عبر لائحة',
+        label: 'حملة توزيع لعدة جهات',
         badgeId: 'subnav-badge-bulk',
         action: () => switchTab('bulk-distribution-view'),
-        icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>'
+        icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>'
       }
     ]
   },
@@ -19447,7 +19782,11 @@ function renderUnifiedSectionSubNav(viewId) {
     return;
   }
   const grp = VIEW_GROUP_CONFIG[grpKey];
-  const activeKey = viewId === 'inventory-view' ? ('inv-' + (window._activeInventorySubTab || 'stock')) : viewId;
+  const activeKey = viewId === 'inventory-view'
+    ? ('inv-' + (window._activeInventorySubTab || 'stock'))
+    : (viewId === 'issuance-view'
+      ? (window._activeIssuanceMode === 'collective' ? 'issuance-collective' : 'issuance-individual')
+      : viewId);
   nav.dataset.subnavGroup = grpKey;
   nav.innerHTML = '';
   let activeBtn = null;
@@ -19474,13 +19813,17 @@ function syncUnifiedSubNavBadges() {
     const scopedTxs = typeof getScopedTransactions === 'function'
       ? getScopedTransactions()
       : ((state && state.data && Array.isArray(state.data.transactions)) ? state.data.transactions.filter(t => t && !t.isDeleted) : []);
+    const actDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
     const pendingOrders = (state && state.data && Array.isArray(state.data.orders))
       ? state.data.orders.filter(o => {
           if (!o || o.isDeleted || (o.status && o.status !== 'pending')) return false;
           if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o)) return false;
-          const actDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
-          if (actDom !== 'all' && Array.isArray(o.items) && o.items.length > 0) {
-            return o.items.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li));
+          if (typeof window.doesOrderMatchDomain === 'function') return window.doesOrderMatchDomain(o, actDom);
+          if (actDom !== 'all') {
+            if (Array.isArray(o.items) && o.items.length > 0) {
+              return o.items.some(li => typeof resolveItemDomain === 'function' ? resolveItemDomain(li) === actDom : true);
+            }
+            return o.domainId === actDom;
           }
           return true;
         }).length
@@ -22362,18 +22705,84 @@ bar.innerHTML = '';
 return;
 }
 }
+const entryMeta = (container && container._donutEntryMeta && container._donutEntryMeta[name]) || null;
+const displayHtml = (entryMeta && entryMeta.displayHtml) ? entryMeta.displayHtml : escapeHtml(name);
+const isRemainder = Boolean(entryMeta && entryMeta.isRemainder);
+const remList = (isRemainder && Array.isArray(entryMeta.remainingList)) ? entryMeta.remainingList : [];
+const remPreview = remList.length > 0
+  ? `<div class="donut-remainder-preview">${remList.slice(0, 4).map(r => `<span class="donut-rem-chip"><bdi dir="auto">${escapeHtml(r.name)}</bdi> <bdi dir="ltr">(${r.count})</bdi></span>`).join('')}${remList.length > 4 ? `<span class="donut-rem-chip is-more">+${remList.length - 4} أخرى</span>` : ''}</div>`
+  : '';
 bar.innerHTML = `
-<div style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; overflow: hidden; white-space: nowrap; line-height: 1.3;">
-<div style="display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-<span style="width: 8px; height: 8px; border-radius: 50%; background-color: ${color}; flex-shrink: 0;"></span>
-<strong style="color: var(--text-main); font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(name)}">${escapeHtml(name)}</strong>
+<div class="donut-detail-row">
+<div class="donut-detail-name-wrap">
+<span class="donut-detail-dot" style="background-color: ${color};"></span>
+<strong class="donut-detail-name" dir="auto" title="${escapeHtml(name)}">${displayHtml}</strong>
 </div>
-<div style="font-size: 0.8rem; font-weight: 800; color: ${color}; flex-shrink: 0; white-space: nowrap;">
-${count} <span style="opacity: 0.85; font-size: 0.72rem;">(${pct}%)</span>
+<div class="donut-detail-val tabular-nums" style="color: ${color};">
+<bdi dir="ltr">${count} (${pct}%)</bdi>
 </div>
 </div>
+${remPreview}
 `;
 }
+window.formatArabicCount = function(n, singular, dual, plural3to10, singularAcc) {
+const num = Math.max(0, Number(n) || 0);
+const acc = singularAcc || singular;
+if (num === 0) return `0 ${singular}`;
+if (num === 1) return singular === 'مادة' ? 'مادة واحدة' : `1 ${singular}`;
+if (num === 2) return dual || `2 ${plural3to10}`;
+if (num >= 3 && num <= 10) return `${num} ${plural3to10}`;
+return `${num} ${acc}`;
+};
+window.doesOrderMatchDomain = function(order, domainId) {
+if (!order || order.isDeleted) return false;
+const dom = domainId || (typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all');
+if (dom === 'all') return true;
+if (Array.isArray(order.items) && order.items.length > 0) {
+return order.items.some(li => {
+if (!li) return false;
+return typeof resolveItemDomain === 'function' ? resolveItemDomain(li) === dom : true;
+});
+}
+return order.domainId === dom;
+};
+window.syncDashboardAutoBalancedGrid = function() {
+const gridIds = ['dashboard-analytics-charts-grid', 'dashboard-recent-ops-grid'];
+gridIds.forEach(gridId => {
+const grid = document.getElementById(gridId);
+if (!grid) return;
+if (gridId === 'dashboard-recent-ops-grid' && typeof getUiPrefs === 'function') {
+const prefs = getUiPrefs();
+if (prefs && prefs.showRecentOps === false) {
+grid.style.display = 'none';
+return;
+}
+}
+const cards = Array.from(grid.children).filter(el => el && (el.classList.contains('glass-box') || el.classList.contains('operations-box')));
+const visibleCards = [];
+cards.forEach(card => {
+card.classList.remove('is-span-full');
+if (card.dataset.empty !== 'true') visibleCards.push(card);
+});
+if (visibleCards.length === 0) {
+grid.dataset.emptyGrid = 'true';
+} else {
+delete grid.dataset.emptyGrid;
+if (visibleCards.length % 2 === 1) {
+visibleCards[visibleCards.length - 1].classList.add('is-span-full');
+}
+}
+});
+};
+window.selectDonutEntryByIndex = function(containerId, idx, highlightOn) {
+const container = document.getElementById(containerId);
+if (!container || !Array.isArray(container._donutEntries)) return;
+const e = container._donutEntries[idx];
+if (!e) return;
+setDonutChartBottomLabel(containerId, e.name, e.count, e.unit, e.pctDisplay, e.color);
+highlightChartSlice(e.sliceId, highlightOn !== false);
+highlightChartLegendItem(e.sliceId, highlightOn !== false);
+};
 function resetDonutChartToDefault(containerId) {
 const container = document.getElementById(containerId);
 if (!container || !container._defaultDonutData) return;
@@ -22420,33 +22829,57 @@ let acc = 0;
 const r = 15.915494309;
 const activeEntries = entries.filter(e => e.count > 0);
 const listToRender = activeEntries.length > 0 ? activeEntries : entries;
+const sumCounts = listToRender.reduce((s, e) => s + (Number(e.count) || 0), 0);
 let svgSlices = '';
 let legendHtml = '';
 let firstSliceId = '';
+container._donutEntryMeta = {};
+container._donutEntries = [];
 listToRender.forEach((e, idx) => {
-const pctVal = total > 0 ? ((e.count / effectiveTotal) * 100) : (100 / (listToRender.length || 1));
-const pctDisplay = total > 0 ? Math.round(pctVal) : 0;
+const isLast = (idx === listToRender.length - 1);
+let pctVal = total > 0 ? ((e.count / effectiveTotal) * 100) : (100 / (listToRender.length || 1));
+if (isLast && total > 0 && sumCounts >= total - 0.001) {
+pctVal = Math.max(0, 100 - acc);
+}
+const pctDisplay = total > 0 ? Math.max(e.count > 0 ? 1 : 0, Math.round((e.count / effectiveTotal) * 100)) : 0;
 const sliceId = 'slice-' + Math.random().toString(36).substr(2, 9);
 const offset = 100 - acc;
 acc += pctVal;
 const isFirst = (idx === 0);
 if (isFirst) firstSliceId = sliceId;
+container._donutEntryMeta[e.name] = {
+displayHtml: e.displayHtml || escapeHtml(e.name),
+isRemainder: Boolean(e.isRemainder),
+remainingList: e.remainingList || []
+};
+container._donutEntries.push({
+name: e.name,
+count: e.count,
+unit: unit,
+pctDisplay: pctDisplay,
+color: e.color,
+sliceId: sliceId
+});
+const labelRenderHtml = e.displayHtml || escapeHtml(e.name);
+const remainderClass = e.isRemainder ? ' is-remainder-slice' : '';
 svgSlices += `
 <circle cx="21" cy="21" r="${r}" fill="transparent" stroke="${e.color}" stroke-width="6"
-stroke-dasharray="${pctVal} ${100 - pctVal}" stroke-dashoffset="${offset}"
-class="donut-slice" data-slice-id="${sliceId}" data-name="${escapeHtml(e.name)}" data-count="${e.count}" data-pct="${pctDisplay}" data-unit="${escapeHtml(unit)}"
+stroke-dasharray="${pctVal} ${Math.max(0, 100 - pctVal)}" stroke-dashoffset="${offset}"
+class="donut-slice${remainderClass}" data-slice-id="${sliceId}" data-name="${escapeHtml(e.name)}" data-count="${e.count}" data-pct="${pctDisplay}" data-unit="${escapeHtml(unit)}"
 style="cursor: pointer; transition: stroke-width 0.2s ease, filter 0.2s ease; outline: none;"
-onmouseenter="setDonutChartBottomLabel('${containerId}', '${escapeHtml(e.name)}', '${e.count}', '${escapeHtml(unit)}', '${pctDisplay}', '${e.color}'); highlightChartSlice('${sliceId}', true); highlightChartLegendItem('${sliceId}', true);"
+onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-ontouchstart="setDonutChartBottomLabel('${containerId}', '${escapeHtml(e.name)}', '${e.count}', '${escapeHtml(unit)}', '${pctDisplay}', '${e.color}'); highlightChartSlice('${sliceId}', true); highlightChartLegendItem('${sliceId}', true);">
+onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
+ontouchstart="selectDonutEntryByIndex('${containerId}', ${idx}, true)">
 </circle>
 `;
 legendHtml += `
-<div class="legend-item" data-legend-id="${sliceId}"
-onmouseenter="setDonutChartBottomLabel('${containerId}', '${escapeHtml(e.name)}', '${e.count}', '${escapeHtml(unit)}', '${pctDisplay}', '${e.color}'); highlightChartSlice('${sliceId}', true);"
-onmouseleave="resetDonutChartToDefault('${containerId}');">
+<div class="legend-item${remainderClass}" data-legend-id="${sliceId}"
+onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
+onmouseleave="resetDonutChartToDefault('${containerId}');"
+onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true)">
 <span class="legend-color-dot" style="background-color: ${e.color}; box-shadow: 0 0 6px ${e.color}66;"></span>
-<span class="legend-label" dir="auto" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</span>
+<span class="legend-label" dir="auto" title="${escapeHtml(e.name)}">${labelRenderHtml}</span>
 <span class="legend-val tabular-nums" dir="ltr">${e.count} (${pctDisplay}%)</span>
 </div>
 `;
@@ -22491,12 +22924,13 @@ container.innerHTML = `
 ${entries.map(e => {
 const pct = total > 0 ? Math.round((e.count / effectiveTotal) * 100) : 0;
 const barWidth = Math.min(100, Math.max(6, Math.round((e.count / effectiveMax) * 100)));
+const nameHtml = e.displayHtml || escapeHtml(e.name);
 return `
 <div class="progress-item">
 <div class="prog-info">
 <span class="prog-label-wrapper" title="${escapeHtml(e.name)}">
 <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${e.color};flex-shrink:0;"></span>
-<span dir="auto">${escapeHtml(e.name)}</span>
+<span dir="auto">${nameHtml}</span>
 </span>
 <span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">(${pct}%)</span></span>
 </div>
@@ -22523,28 +22957,55 @@ return true;
 function renderDestChart(txsList) {
 const container = document.getElementById('dashboard-dest-chart-container');
 if (!container || isElementInsideHiddenLegacyBlock(container)) return;
+const box = document.getElementById('box-chart-dest');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const destCounts = {};
 txs.forEach(t => {
 const dest = t.destination || 'أخرى';
 destCounts[dest] = (destCounts[dest] || 0) + 1;
 });
-const entries = Object.keys(state.data.destinations || {}).map((d, idx) => ({
-name: d,
-count: destCounts[d] || 0,
+const allDestNames = Array.from(new Set([...Object.keys(state.data.destinations || {}), ...Object.keys(destCounts)]));
+const allNonZero = allDestNames.map(d => ({ name: d, count: destCounts[d] || 0 }))
+  .filter(e => e.count > 0)
+  .sort((a, b) => b.count - a.count);
+const totalOps = txs.length || 0;
+if (totalOps === 0 || allNonZero.length === 0) {
+if (box) box.dataset.empty = 'true';
+container.innerHTML = '';
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
+return;
+}
+if (box) delete box.dataset.empty;
+const topEntries = allNonZero.slice(0, 6).map((item, idx) => ({
+name: item.name,
+count: item.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-compass'
-})).sort((a, b) => b.count - a.count);
-const totalOps = txs.length || 0;
+}));
+const restEntries = allNonZero.slice(6);
+const topSum = topEntries.reduce((s, e) => s + e.count, 0);
+const remainder = Math.max(0, totalOps - topSum);
+const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
+const donutEntries = remainder > 0
+  ? [...topEntries, {
+      name: `باقي الجهات (${window.formatArabicCount(restEntries.length, 'جهة', 'جهتان', 'جهات', 'جهة')})`,
+      count: remainder,
+      color: isDarkTheme ? '#64748b' : '#94a3b8',
+      isRemainder: true,
+      remainingList: restEntries
+    }]
+  : topEntries;
 if (dashboardChartModes.dest === 'circle') {
-renderSplitDonutChart(container, totalOps, 'إشهاد', entries);
+renderSplitDonutChart(container, totalOps, 'إشهاد', donutEntries);
 } else {
-renderUnifiedBarChart(container, entries, totalOps, 'إشهاد', entries[0]?.count);
+renderUnifiedBarChart(container, topEntries, totalOps, 'إشهاد', topEntries[0]?.count);
 }
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
 function renderTopItemsChart(txsList) {
 const container = document.getElementById('dashboard-top-items-container');
 if (!container || isElementInsideHiddenLegacyBlock(container)) return;
+const box = document.getElementById('box-chart-items');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const itemTotals = {};
 let totalAllDistributions = 0;
@@ -22557,29 +23018,49 @@ itemTotals[itemName] = (itemTotals[itemName] || 0) + q;
 totalAllDistributions += q;
 });
 });
-const sorted = Object.keys(itemTotals).map(name => ({
+const allSorted = Object.keys(itemTotals).map(name => ({
 name: name,
-total: itemTotals[name]
-})).sort((a, b) => b.total - a.total).slice(0, 6);
-if (sorted.length === 0) {
-container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 20px;">لا توجد مواد مسحوبة في هذه الفترة</div>';
+count: itemTotals[name]
+})).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
+if (allSorted.length === 0 || totalAllDistributions === 0) {
+if (box) box.dataset.empty = 'true';
+container.innerHTML = '';
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 return;
 }
-const entries = sorted.map((item, idx) => ({
+if (box) delete box.dataset.empty;
+const topSorted = allSorted.slice(0, 6);
+const restSorted = allSorted.slice(6);
+const entries = topSorted.map((item, idx) => ({
 name: item.name,
-count: item.total,
+displayHtml: typeof formatItemDisplayHtml === 'function' ? formatItemDisplayHtml(item.name) : escapeHtml(item.name),
+count: item.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-folder'
 }));
+const topSum = entries.reduce((s, e) => s + e.count, 0);
+const remainder = Math.max(0, totalAllDistributions - topSum);
+const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
+const donutEntries = remainder > 0
+  ? [...entries, {
+      name: `باقي المواد (${window.formatArabicCount(restSorted.length, 'مادة', 'مادتان', 'مواد', 'مادة')})`,
+      count: remainder,
+      color: isDarkTheme ? '#64748b' : '#94a3b8',
+      isRemainder: true,
+      remainingList: restSorted
+    }]
+  : entries;
 if (dashboardChartModes.items === 'circle') {
-renderSplitDonutChart(container, totalAllDistributions, 'قطعة', entries);
+renderSplitDonutChart(container, totalAllDistributions, 'قطعة', donutEntries);
 } else {
-renderUnifiedBarChart(container, entries, totalAllDistributions, 'قطعة', sorted[0]?.total);
+renderUnifiedBarChart(container, entries, totalAllDistributions, 'قطعة', topSorted[0]?.count);
 }
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
 function renderRecipientsChart(txsList) {
 const container = document.getElementById('dashboard-recipients-chart-container');
 if (!container || isElementInsideHiddenLegacyBlock(container)) return;
+const box = document.getElementById('box-chart-recipients');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const recipientTotals = {};
 let totalPieces = 0;
@@ -22589,29 +23070,48 @@ const q = (t.items || []).reduce((s, it) => s + Math.max(0, sanitize(it && it.qt
 recipientTotals[name] = (recipientTotals[name] || 0) + q;
 totalPieces += q;
 });
-const sorted = Object.keys(recipientTotals).map(name => ({
+const allSorted = Object.keys(recipientTotals).map(name => ({
 name: name,
-total: recipientTotals[name]
-})).sort((a, b) => b.total - a.total).slice(0, 6);
-if (sorted.length === 0) {
-container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 20px;">لا يوجد مستفيدون مسجلون في هذه الفترة</div>';
+count: recipientTotals[name]
+})).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
+if (allSorted.length === 0 || totalPieces === 0) {
+if (box) box.dataset.empty = 'true';
+container.innerHTML = '';
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 return;
 }
-const entries = sorted.map((rec, idx) => ({
+if (box) delete box.dataset.empty;
+const topSorted = allSorted.slice(0, 6);
+const restSorted = allSorted.slice(6);
+const entries = topSorted.map((rec, idx) => ({
 name: rec.name,
-count: rec.total,
+count: rec.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-user'
 }));
+const topSum = entries.reduce((s, e) => s + e.count, 0);
+const remainder = Math.max(0, totalPieces - topSum);
+const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
+const donutEntries = remainder > 0
+  ? [...entries, {
+      name: `باقي المستفيدين (${window.formatArabicCount(restSorted.length, 'مستفيد', 'مستفيدان', 'مستفيدين', 'مستفيداً')})`,
+      count: remainder,
+      color: isDarkTheme ? '#64748b' : '#94a3b8',
+      isRemainder: true,
+      remainingList: restSorted
+    }]
+  : entries;
 if (dashboardChartModes.recipients === 'circle') {
-renderSplitDonutChart(container, totalPieces, 'قطعة', entries);
+renderSplitDonutChart(container, totalPieces, 'قطعة', donutEntries);
 } else {
-renderUnifiedBarChart(container, entries, totalPieces, 'قطعة', sorted[0]?.total);
+renderUnifiedBarChart(container, entries, totalPieces, 'قطعة', topSorted[0]?.count);
 }
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
 function renderCategoriesChart(txsList) {
 const container = document.getElementById('dashboard-categories-chart-container');
 if (!container || isElementInsideHiddenLegacyBlock(container)) return;
+const box = document.getElementById('box-chart-categories');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const catTotals = {};
 let totalAll = 0;
@@ -22624,31 +23124,57 @@ catTotals[cat] = (catTotals[cat] || 0) + q;
 totalAll += q;
 });
 });
-const entries = Object.keys(catTotals).map((cat, idx) => ({
+const allSorted = Object.keys(catTotals).map(cat => ({
 name: cat,
-count: catTotals[cat],
-color: DASH_PALETTE[idx % DASH_PALETTE.length],
-icon: 'fa-solid fa-bookmark'
-})).sort((a, b) => b.count - a.count).slice(0, 6);
-if (entries.length === 0) {
-container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 20px;">لا توجد أصناف موزعة في هذه الفترة</div>';
+count: catTotals[cat]
+})).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
+if (allSorted.length === 0 || totalAll === 0) {
+if (box) box.dataset.empty = 'true';
+container.innerHTML = '';
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 return;
 }
+if (box) delete box.dataset.empty;
+const topSorted = allSorted.slice(0, 6);
+const restSorted = allSorted.slice(6);
+const entries = topSorted.map((item, idx) => ({
+name: item.name,
+count: item.count,
+color: DASH_PALETTE[idx % DASH_PALETTE.length],
+icon: 'fa-solid fa-bookmark'
+}));
+const topSum = entries.reduce((s, e) => s + e.count, 0);
+const remainder = Math.max(0, totalAll - topSum);
+const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
+const donutEntries = remainder > 0
+  ? [...entries, {
+      name: `أصناف أخرى (${window.formatArabicCount(restSorted.length, 'صنف', 'صنفان', 'أصناف', 'صنفاً')})`,
+      count: remainder,
+      color: isDarkTheme ? '#64748b' : '#94a3b8',
+      isRemainder: true,
+      remainingList: restSorted
+    }]
+  : entries;
 if (dashboardChartModes.categories === 'circle') {
-renderSplitDonutChart(container, totalAll, 'قطعة', entries);
+renderSplitDonutChart(container, totalAll, 'قطعة', donutEntries);
 } else {
 renderUnifiedBarChart(container, entries, totalAll, 'قطعة', entries[0]?.count);
 }
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
 function renderRecentTransactions(txsList) {
 const container = document.getElementById('dashboard-recent-txs');
 if (!container) return;
-const txs = txsList || state.data.transactions;
+const box = container.closest('.operations-box');
+const txs = txsList || (typeof getScopedTransactions === 'function' ? getScopedTransactions() : state.data.transactions);
 const recent = (txs || []).slice(0, 3);
 if (recent.length === 0) {
-container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 20px;">لا توجد عمليات مسجلة حديثاً في هذا النطاق</div>';
+if (box) box.dataset.empty = 'true';
+container.innerHTML = '';
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 return;
 }
+if (box) delete box.dataset.empty;
 container.innerHTML = recent.map(t => {
 const recName = escapeHtml(safeText(t.recipient, 'غير محدد'));
 const destName = escapeHtml(safeText(t.destination, 'غير محدد'));
@@ -22660,20 +23186,31 @@ return `
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
 </button>
 <div class="op-subtitle" title="${destName}">${destName}</div>
-<div class="op-date tabular-nums">${dateStr}</div>
+<div class="op-date tabular-nums"><bdi dir="ltr">${dateStr}</bdi></div>
 </div>
 `;
 }).join('');
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
 function renderRecentOrders() {
 const container = document.getElementById('dashboard-recent-orders');
 if (!container) return;
-const orders = Array.isArray(state.data.orders) ? state.data.orders : [];
+const box = container.closest('.operations-box');
+const activeDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
+const activeFy = typeof getActiveFiscalYear === 'function' ? getActiveFiscalYear() : 'all';
+const orders = (Array.isArray(state.data.orders) ? state.data.orders : []).filter(o => {
+if (!o || o.isDeleted) return false;
+if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o, activeFy)) return false;
+return typeof window.doesOrderMatchDomain === 'function' ? window.doesOrderMatchDomain(o, activeDom) : true;
+});
 const recent = [...orders].reverse().slice(0, 3);
 if (recent.length === 0) {
-container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 20px;">لا توجد طلبات مسجلة في النظام حتى الآن</div>';
+if (box) box.dataset.empty = 'true';
+container.innerHTML = '';
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 return;
 }
+if (box) delete box.dataset.empty;
 container.innerHTML = recent.map(ord => {
 const recName = escapeHtml(safeText(ord.recipient || ord.requester, 'غير محدد'));
 const destName = escapeHtml(safeText(ord.destination, 'غير محدد'));
@@ -22691,10 +23228,11 @@ return `
 </svg>
 </button>
 <div class="op-subtitle" title="${destName}">${destName}</div>
-<div class="op-date tabular-nums">${dateStr}</div>
+<div class="op-date tabular-nums"><bdi dir="ltr">${dateStr}</bdi></div>
 </div>
 `;
 }).join('');
+if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
 /* --- PENDING ORDERS BELL & CONVERSION MODAL --- */
 function updatePendingOrdersBell() {
@@ -61985,6 +62523,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function setIssuanceMode(mode) {
     const nextMode = mode === "collective" ? "collective" : "individual";
     cState.mode = nextMode;
+    window._activeIssuanceMode = nextMode;
 
     const btnInd = document.getElementById("btn-issuance-mode-individual");
     const btnCol = document.getElementById("btn-issuance-mode-collective");
@@ -62002,6 +62541,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnCol) {
       btnCol.classList.toggle("active", nextMode === "collective");
       btnCol.setAttribute("aria-selected", nextMode === "collective" ? "true" : "false");
+    }
+    const distSubnav = document.getElementById("unified-section-subnav");
+    if (distSubnav && distSubnav.dataset.subnavGroup === "distribution") {
+      const targetTabId = nextMode === "collective" ? "issuance-collective" : "issuance-individual";
+      distSubnav.querySelectorAll(".unified-subnav-tab").forEach(tabBtn => {
+        tabBtn.classList.toggle("active", tabBtn.dataset.subnavId === targetTabId);
+      });
     }
 
     if (indTopGrid) indTopGrid.style.display = nextMode === "individual" ? "" : "none";
@@ -62810,7 +63356,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
           <span class="badge badge-primary tabular-nums">${recCount} مستفيد</span>
-          <span class="badge badge-subtle tabular-nums">${itemsCount} مواد بالسلة</span>
+          <span class="badge badge-subtle tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(itemsCount, 'مادة', 'مادتان', 'مواد', 'مادة') : `${itemsCount} مواد`} بالسلة</span>
           <span class="badge badge-subtle tabular-nums" style="font-weight: 900;">الإجمالي: ${calc.grandTotalUnits} قطعة</span>
         </div>
       </div>
@@ -64737,7 +65283,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (labelEl) labelEl.textContent = `للمستفيد/الجهة: ${targetName}`;
     if (badgeEl) {
       badgeEl.style.display = "inline-flex";
-      badgeEl.textContent = `${topItems.length} مواد`;
+      badgeEl.textContent = typeof window.formatArabicCount === "function"
+        ? window.formatArabicCount(topItems.length, "مادة", "مادتان", "مواد", "مادة")
+        : `${topItems.length} مواد`;
     }
 
     if (topItems.length === 0) {
@@ -65646,7 +66194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.4.1",
+      version: "v2027.5",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -65942,29 +66490,81 @@ document.addEventListener("DOMContentLoaded", () => {
     if (fy && fy !== "all") return `السنة المالية ${fy}`;
     const badgeEl = document.getElementById("dashboard-period-badge");
     const txt = (badgeEl?.textContent || "").trim();
-    return (txt || "كامل البيانات").replace(/\s*\((\d{4}\s*[–—-]\s*\d{4})\)\s*/g, " $1").trim();
+    const cleaned = (txt || "كامل البيانات")
+      .replace(/[()]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/\s*(\d{4}\s*[–—-]\s*\d{4})/, " • $1");
+    return cleaned || "كامل البيانات";
   };
 
-  const getScopedDashboardData = () => {
-    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
-    const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
+  const computeDomainSummaryMetrics = (domainId = "all", fiscalYearOverride = null) => {
+    const dom = domainId || "all";
+    const activeFy = fiscalYearOverride !== null
+      ? fiscalYearOverride
+      : (typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all");
     const allItems = (state?.data?.items || []).filter(it => it && !it.isDeleted);
-    const domainItems = activeDom === "all"
+    const domainItems = dom === "all"
       ? allItems
-      : allItems.filter(it => typeof resolveItemDomain === "function" ? resolveItemDomain(it) === activeDom : true);
+      : allItems.filter(it => typeof resolveItemDomain === "function" ? resolveItemDomain(it) === dom : true);
+    const activeNonObsolete = domainItems.filter(it => !(typeof isItemDisabledOrObsolete === "function" && isItemDisabledOrObsolete(it)));
+
+    let goodCount = 0;
+    let criticalCount = 0;
+    let zeroCount = 0;
+    let totalStockUnits = 0;
+    const cats = new Set();
+
+    activeNonObsolete.forEach(it => {
+      const st = Math.max(0, Number(it.stock) || 0);
+      totalStockUnits += st;
+      if (st === 0) zeroCount++;
+      if (it.category) cats.add(it.category);
+      const lvl = typeof getItemAvailabilityLevel === "function"
+        ? getItemAvailabilityLevel(it)
+        : (st <= 10 ? "critical" : "good");
+      if (lvl === "critical") criticalCount++;
+      else goodCount++;
+    });
 
     const rawTxs = (state?.data?.transactions || []).filter(tx => tx && !tx.isDeleted);
     const yearFilteredTxs = rawTxs.filter(tx => typeof doesTxMatchActiveFiscalYear === "function" ? doesTxMatchActiveFiscalYear(tx, activeFy) : true);
     const scopedTxs = typeof getScopedTransactions === "function"
-      ? getScopedTransactions(rawTxs, { domainId: activeDom, fiscalYear: activeFy })
+      ? getScopedTransactions(rawTxs, { domainId: dom, fiscalYear: activeFy })
       : yearFilteredTxs;
+
+    return {
+      domainId: dom,
+      activeFy,
+      allItems,
+      domainItems,
+      activeNonObsolete,
+      itemsCount: activeNonObsolete.length,
+      goodCount,
+      criticalCount,
+      zeroCount,
+      lowOnlyCount: Math.max(0, criticalCount - zeroCount),
+      totalStockUnits,
+      categoriesCount: cats.size,
+      rawTxs,
+      yearFilteredTxs,
+      scopedTxs,
+      vouchersCount: scopedTxs.length
+    };
+  };
+  window.computeDomainSummaryMetrics = computeDomainSummaryMetrics;
+
+  const getScopedDashboardData = () => {
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
+    const summary = computeDomainSummaryMetrics(activeDom, activeFy);
 
     const domainTxs = [];
     let totalUnits = 0;
     let totalLines = 0;
-    const itemById = new Map(allItems.map(it => [it.id, it]));
+    const itemById = new Map(summary.allItems.map(it => [it.id, it]));
 
-    scopedTxs.forEach(tx => {
+    summary.scopedTxs.forEach(tx => {
       const matchedLines = Array.isArray(tx.items) ? tx.items : [];
       let txUnits = 0;
       matchedLines.forEach(li => {
@@ -65979,9 +66579,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const openOrders = (state?.data?.orders || []).filter(o => {
       if (!o || o.isDeleted || o.status === "converted") return false;
       if (typeof doesOrderMatchActiveFiscalYear === "function" && !doesOrderMatchActiveFiscalYear(o, activeFy)) return false;
-      if (activeDom !== "all" && Array.isArray(o.items) && o.items.length > 0) {
-        return o.items.some(li => typeof doesItemMatchActiveDomain !== "function" || doesItemMatchActiveDomain(li));
-      }
+      if (typeof window.doesOrderMatchDomain === "function") return window.doesOrderMatchDomain(o, activeDom);
       return true;
     });
     const devices = Array.isArray(state?.data?.devicePark?.devices) ? state.data.devicePark.devices : [];
@@ -65990,12 +66588,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return {
       activeDom,
       activeFy,
-      allItems,
-      domainItems,
+      summary,
+      allItems: summary.allItems,
+      domainItems: summary.domainItems,
       itemById,
-      allTxsCount: yearFilteredTxs.length,
+      allTxsCount: summary.yearFilteredTxs.length,
       domainTxs,
-      totalVouchers: domainTxs.length,
+      totalVouchers: summary.vouchersCount,
       totalUnits,
       totalLines,
       openOrders,
@@ -66041,20 +66640,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.getElementById("dashboard-kpi-grid")) return;
     const sc = getScopedDashboardData();
     const activeDom = sc.activeDom;
-
-    const activeNonObsolete = sc.domainItems.filter(it => !(typeof isItemDisabledOrObsolete === "function" && isItemDisabledOrObsolete(it)));
-    let goodCount = 0;
-    let criticalCount = 0;
-    let zeroCount = 0;
-    let totalStockUnits = 0;
-    activeNonObsolete.forEach(it => {
-      const st = Math.max(0, Number(it.stock) || 0);
-      totalStockUnits += st;
-      if (st === 0) zeroCount++;
-      const lvl = typeof getItemAvailabilityLevel === "function" ? getItemAvailabilityLevel(it) : (st <= 10 ? "critical" : "good");
-      if (lvl === "critical") criticalCount++;
-      else goodCount++;
-    });
+    const sm = sc.summary;
+    const activeNonObsolete = sm.activeNonObsolete;
+    const goodCount = sm.goodCount;
+    const criticalCount = sm.criticalCount;
+    const zeroCount = sm.zeroCount;
+    const lowOnlyCount = sm.lowOnlyCount;
+    const totalStockUnits = sm.totalStockUnits;
+    const fmtCnt = typeof window.formatArabicCount === "function"
+      ? window.formatArabicCount
+      : (n, s) => `${n} ${s}`;
 
     const destCounts = new Map();
     sc.domainTxs.forEach(e => {
@@ -66072,7 +66667,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const monthlyRate = monthsSpan > 0 ? Math.round((sc.totalUnits / monthsSpan) * 10) / 10 : 0;
     const avgPerVoucher = sc.totalVouchers > 0 ? Math.round((sc.totalUnits / sc.totalVouchers) * 10) / 10 : 0;
     const totalParkUnits = sc.allocs.reduce((s, a) => s + Math.max(0, Number(a?.qty) || 0), 0);
-    const lowOnlyCount = Math.max(0, criticalCount - zeroCount);
     const hasFieldAllocations = sc.allocs.length > 0 && totalParkUnits > 0;
     const shortageTone = (criticalCount > 0 || zeroCount > 0) ? "crimson" : "purple";
 
@@ -66084,7 +66678,7 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "إجمالي الإشهادات",
           value: sc.totalVouchers.toLocaleString("en-US"),
           meta: `النطاق: ${sc.timeframeLabel}`,
-          footer: `من أصل ${sc.allTxsCount} إشهاد • ${sc.openOrders.length} طلب مفتوح`,
+          footer: `من أصل ${sc.allTxsCount} إشهاد • ${fmtCnt(sc.openOrders.length, "طلب مفتوح", "طلبان مفتوحان", "طلبات مفتوحة", "طلباً مفتوحاً")}`,
           onClick: () => switchTab("history-view")
         },
         {
@@ -66099,14 +66693,14 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: shortageTone,
           title: "حالة المخزون والتنبيهات",
           value: criticalCount > 0 ? `${criticalCount} حرجة` : `${goodCount} متوفرة`,
-          meta: `منها ${zeroCount} نافدة و${lowOnlyCount} منخفضة • ${goodCount} متوفرة (إجمالي ${activeNonObsolete.length})`,
+          meta: `منها ${zeroCount} نافدة و${lowOnlyCount} منخفضة • ${goodCount} متوفرة • إجمالي ${activeNonObsolete.length}`,
           footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
           onClick: () => openInventoryFilteredByStatus(criticalCount > 0 ? "critical" : "")
         },
         {
           tone: "emerald",
           title: "الجهات المستفيدة وحظيرة الأجهزة",
-          value: `${uniqueDests} جهة`,
+          value: fmtCnt(uniqueDests, "جهة", "جهتان", "جهات", "جهة"),
           meta: `${sc.devices.length} موديل مُعرَّف بالدليل`,
           footer: hasFieldAllocations
             ? `حظيرة الأجهزة: ${totalParkUnits} جهاز مخصّص ميدانياً`
@@ -66121,7 +66715,7 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: "royal-blue",
           title: "إشهادات الأدوات المعلوماتية",
           value: sc.totalVouchers.toLocaleString("en-US"),
-          meta: `من أصل ${sc.allTxsCount} إشهاد (${sc.timeframeLabel})`,
+          meta: `من أصل ${sc.allTxsCount} إشهاد • ${sc.timeframeLabel}`,
           footer: `متوسط ${avgPerVoucher} وحدة لكل إشهاد`,
           onClick: () => switchTab("history-view")
         },
@@ -66130,23 +66724,23 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "الوحدات المسلّمة ومعدل التوزيع",
           value: sc.totalUnits.toLocaleString("en-US"),
           meta: `معدل السحب: ${monthlyRate} وحدة / شهر`,
-          footer: monthsSpan > 0 ? `عبر ${monthsSpan} شهر نشاط مسجّل` : `لا توجد حركات مسجّلة في ${sc.timeframeLabel}`,
+          footer: monthsSpan > 0 ? `عبر ${monthsSpan} شهر نشاط مسجّل` : `لا توجد حركات مسجّلة • ${sc.timeframeLabel}`,
           onClick: () => switchTab("ai-insights-view")
         },
         {
           tone: shortageTone,
           title: "حالة مخزون الأدوات المعلوماتية",
           value: criticalCount > 0 ? `${criticalCount} حرجة` : `${goodCount} متوفرة`,
-          meta: `منها ${zeroCount} نافدة و${lowOnlyCount} منخفضة • ${goodCount} متوفرة (إجمالي ${activeNonObsolete.length})`,
+          meta: `منها ${zeroCount} نافدة و${lowOnlyCount} منخفضة • ${goodCount} متوفرة • إجمالي ${activeNonObsolete.length}`,
           footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
           onClick: () => openInventoryFilteredByStatus(criticalCount > 0 ? "critical" : "")
         },
         {
           tone: "emerald",
           title: "أعلى الجهات طلباً بالمجال",
-          value: topDestCount > 0 ? `${topDestCount} إشهاد (${topPct}%)` : "0 إشهاد",
+          value: topDestCount > 0 ? `${topDestCount} إشهاد • ${topPct}%` : "0 إشهاد",
           meta: topDestName,
-          footer: `الجهات المستفيدة (${sc.timeframeLabel}): ${uniqueDests} جهة`,
+          footer: `الجهات المستفيدة: ${fmtCnt(uniqueDests, "جهة", "جهتان", "جهات", "جهة")} • ${sc.timeframeLabel}`,
           onClick: () => switchTab("history-view")
         }
       ];
@@ -66164,8 +66758,8 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: "royal-blue",
           title: "إشهادات مواد الطبع وآلات النسخ",
           value: sc.totalVouchers.toLocaleString("en-US"),
-          meta: `من أصل ${sc.allTxsCount} إشهاد (${sc.timeframeLabel})`,
-          footer: `عبر ${uniqueDests} جهة مستفيدة خلال الفترة`,
+          meta: `من أصل ${sc.allTxsCount} إشهاد • ${sc.timeframeLabel}`,
+          footer: `عبر ${fmtCnt(uniqueDests, "جهة مستفيدة", "جهتين مستفيدتين", "جهات مستفيدة", "جهة مستفيدة")} خلال الفترة`,
           onClick: () => switchTab("history-view")
         },
         {
@@ -66180,7 +66774,7 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: shortageTone,
           title: "حالة مخزون مواد الطبع والنسخ",
           value: criticalCount > 0 ? `${criticalCount} حرجة` : `${goodCount} متوفرة`,
-          meta: `منها ${zeroCount} نافدة و${lowOnlyCount} منخفضة • ${goodCount} متوفرة (إجمالي ${activeNonObsolete.length})`,
+          meta: `منها ${zeroCount} نافدة و${lowOnlyCount} منخفضة • ${goodCount} متوفرة • إجمالي ${activeNonObsolete.length}`,
           footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} وحدة`,
           onClick: () => openInventoryFilteredByStatus(criticalCount > 0 ? "critical" : "")
         },
@@ -66188,13 +66782,13 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: "emerald",
           title: "آلات النسخ بحظيرة الأجهزة",
           value: copierUnits > 0 ? `${copierUnits} آلة` : `${copierModelsCount || sc.devices.length} موديل`,
-          meta: copierUnits > 0 ? `موزّعة على ${copierDests} جهة / مصلحة` : `موديلات مُعرَّفة بالدليل القياسي`,
+          meta: copierUnits > 0 ? `موزّعة على ${fmtCnt(copierDests, "جهة", "جهتين", "جهات", "جهة")}` : `موديلات مُعرَّفة بالدليل القياسي`,
           footer: copierUnits > 0 ? `الحظيرة الحالية المسجّلة بالمجال` : `لم يُجرَ جرد التوزيع الميداني بعد — انقر للبدء`,
           onClick: () => switchTab("devices-view")
         }
       ];
     } else if (activeDom === "prints_media") {
-      const activePrintCats = new Set(activeNonObsolete.map(it => it.category).filter(Boolean)).size;
+      const activePrintCats = sm.categoriesCount;
       const poVouchers = sc.domainTxs.filter(e => normalizeProcurementMode(e.tx?.procurementMode, "prints_media") === "purchase_order").length;
       cards = [
         {
@@ -66216,22 +66810,21 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           tone: "purple",
           title: "أصناف الطباعة والتشوير النشطة",
-          value: `${activePrintCats} صنف`,
-          meta: `${activeNonObsolete.length} مطبوع مسجّل (${zeroCount} نافد • ${goodCount} متوفر)`,
+          value: fmtCnt(activePrintCats, "صنف", "صنفان", "أصناف", "صنفاً"),
+          meta: `${activeNonObsolete.length} مطبوع مسجّل • ${zeroCount} نافد • ${goodCount} متوفر`,
           footer: `الرصيد الحالي بالمخزن: ${totalStockUnits.toLocaleString("en-US")} نسخة`,
           onClick: () => openInventoryUnifiedTab("stock")
         },
         {
           tone: "emerald",
           title: "الجهات المستفيدة وسندات الطلب",
-          value: `${uniqueDests} جهة`,
+          value: fmtCnt(uniqueDests, "جهة", "جهتان", "جهات", "جهة"),
           meta: `مسطرة سند الطلب: ${poVouchers} من ${sc.totalVouchers} عملية`,
-          footer: `سند طلب (Bon de commande) كخيار افتراضي`,
+          footer: `سند طلب كخيار افتراضي للمجال`,
           onClick: () => switchTab("history-view")
         }
       ];
     } else {
-      // it_hardware
       let tenderItems = 0;
       let poItems = 0;
       activeNonObsolete.forEach(it => {
@@ -66241,13 +66834,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       const hwLinkedAllocs = sc.allocs.filter(a => a && (a.serialNumber || a.inventoryTag || /حاسوب|طابع|ماسح|عتاد/i.test(`${a.deviceModelFallback || ""} ${a.notes || ""}`)));
       const hwSerialCount = sc.allocs.filter(a => a && (a.serialNumber || a.inventoryTag)).length + activeNonObsolete.filter(it => it.serialNumber || it.inventoryNumber).length;
-      const hwCats = new Set(activeNonObsolete.map(it => it.category).filter(Boolean)).size;
+      const hwCats = sm.categoriesCount;
       cards = [
         {
           tone: "royal-blue",
           title: "إجمالي العتاد المسلّم",
           value: `${sc.totalUnits.toLocaleString("en-US")} وحدة`,
-          meta: `عبر ${sc.totalVouchers} إشهاد (${sc.timeframeLabel})`,
+          meta: `عبر ${sc.totalVouchers} إشهاد • ${sc.timeframeLabel}`,
           footer: `توزيع الحواسيب، الطابعات والماسحات`,
           onClick: () => switchTab("history-view")
         },
@@ -66255,8 +66848,8 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: "amber",
           title: "العتاد الجاهز بالمخزن",
           value: `${totalStockUnits.toLocaleString("en-US")} وحدة`,
-          meta: `${activeNonObsolete.length} مرجع عتاد ضمن ${hwCats} أصناف`,
-          footer: `الرصيد الحالي بالمخزن (جاهز للتخصيص)`,
+          meta: `${activeNonObsolete.length} مرجع عتاد ضمن ${fmtCnt(hwCats, "صنف", "صنفين", "أصناف", "صنفاً")}`,
+          footer: `الرصيد الحالي بالمخزن • جاهز للتخصيص`,
           onClick: () => openInventoryUnifiedTab("stock")
         },
         {
@@ -66271,7 +66864,7 @@ document.addEventListener("DOMContentLoaded", () => {
           tone: "emerald",
           title: "العتاد المربوط بحظيرة الأجهزة",
           value: hasFieldAllocations ? `${hwLinkedAllocs.length} تخصيص` : `${sc.devices.length} موديل`,
-          meta: hasFieldAllocations ? `موثق برقم تسلسلي (S/N) أو جرد: ${hwSerialCount}` : `لم يُجرَ جرد التوزيع الميداني بعد`,
+          meta: hasFieldAllocations ? `موثق برقم تسلسلي أو جرد: ${hwSerialCount}` : `لم يُجرَ جرد التوزيع الميداني بعد`,
           footer: hasFieldAllocations ? `إجمالي حظيرة الأجهزة: ${totalParkUnits} وحدة` : `${sc.devices.length} موديل مُعرَّف بالدليل — انقر للجرد`,
           onClick: () => switchTab("devices-view")
         }
@@ -66982,7 +67575,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="repeat-last-delivery-title">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
           <span>آخر تسليم لـ ${escapeHtml(dest)}:</span>
-          <span class="badge badge-subtle tabular-nums" style="font-size:0.7rem;"><bdi dir="ltr">${escapeHtml(dateStr)}</bdi> • ${candidate.items.length} مواد (${totalUnits} وحدة)</span>
+          <span class="badge badge-subtle tabular-nums" style="font-size:0.7rem;"><bdi dir="ltr">${escapeHtml(dateStr)}</bdi> • ${typeof window.formatArabicCount === "function" ? window.formatArabicCount(candidate.items.length, "مادة", "مادتان", "مواد", "مادة") : `${candidate.items.length} مواد`} (${totalUnits} وحدة)</span>
         </div>
         <div class="repeat-last-delivery-preview" title="${escapeHtml(previewNames)}"><bdi dir="auto">${escapeHtml(previewNames)}${moreTxt}</bdi></div>
       </div>
@@ -67017,10 +67610,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (typeof renderCartTable === "function") renderCartTable();
     if (typeof showToast === "function") {
+      const addedLabel = typeof window.formatArabicCount === "function"
+        ? window.formatArabicCount(addedCount, "مادة", "مادتين", "مواد", "مادة")
+        : `${addedCount} مواد`;
       if (zeroStockWarn > 0) {
-        showToast(`تمت تعبئة ${addedCount} مواد في السلة (تنبيه: ${zeroStockWarn} منها رصيدها أقل من الكمية المطلوبة — مسموح بالمتابعة)`, "warning");
+        showToast(`تمت تعبئة ${addedLabel} في السلة (تنبيه: ${zeroStockWarn} منها رصيدها أقل من الكمية المطلوبة — مسموح بالمتابعة)`, "warning");
       } else {
-        showToast(`تمت تعبئة ${addedCount} مواد من آخر تسليم في السلة ✓`, "success");
+        showToast(`تمت تعبئة ${addedLabel} من آخر تسليم في السلة ✓`, "success");
       }
     }
   };
@@ -67033,6 +67629,13 @@ document.addEventListener("DOMContentLoaded", () => {
       renderDashboardQuickAlertsStrip();
       renderUnifiedSegmentedInsights();
       updateSettingsCatalogBridgeCounts();
+      if (typeof window.syncDashboardAutoBalancedGrid === "function") {
+        window.syncDashboardAutoBalancedGrid();
+      }
+      const portalOv = document.getElementById("workspace-portal-overlay");
+      if (portalOv && portalOv.classList.contains("open")) {
+        renderWorkspacePortalCards();
+      }
     } catch (e) {
       console.warn("Batch B dashboard refresh warning:", e);
     }
@@ -67060,7 +67663,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof updateDashboardDualCardsMetrics === "function") updateDashboardDualCardsMetrics = _wrappedDualMetrics;
   }
 
-  /* === v2027.4 WORKSPACE PORTAL CONTROLLER (4 ISOLATED WORLDS + EXECUTIVE OVERVIEW) === */
+  /* === v2027.5 WORKSPACE PORTAL CONTROLLER (UNIFIED SINGLE-SOURCE METRICS & COMPACT CARDS) === */
   const PORTAL_WORLD_META = [
     {
       id: "it_supplies",
@@ -67106,54 +67709,18 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const computeWorkspacePortalMetrics = () => {
-    const critThresh = typeof safeNum === "function" ? safeNum(state?.profile?.invThresholds?.critical, 30) : 30;
     const activeFy = typeof getActiveFiscalYear === "function" ? getActiveFiscalYear() : "all";
-    const items = (state?.data?.items || []).filter(i => i && !i.isDeleted);
-    const allTxs = (state?.data?.transactions || []).filter(t => t && !t.isDeleted);
-    const fyTxs = activeFy === "all"
-      ? allTxs
-      : allTxs.filter(t => {
-          if (typeof doesTransactionMatchActiveFiscalYear === "function") return doesTransactionMatchActiveFiscalYear(t);
-          return String(t.date || "").includes(activeFy);
-        });
-
-    const stats = {
-      all: { items: 0, alerts: 0, vouchers: fyTxs.length, cats: new Set() },
-      it_supplies: { items: 0, alerts: 0, vouchers: 0, cats: new Set() },
-      copier_printing: { items: 0, alerts: 0, vouchers: 0, cats: new Set() },
-      prints_media: { items: 0, alerts: 0, vouchers: 0, cats: new Set() },
-      it_hardware: { items: 0, alerts: 0, vouchers: 0, cats: new Set() }
-    };
-
-    items.forEach(it => {
-      const dom = typeof resolveItemDomain === "function" ? resolveItemDomain(it) : "it_supplies";
-      const bucket = stats[dom] || stats.it_supplies;
-      const st = Number(it.stock) || 0;
-      const isCrit = st <= critThresh;
-      stats.all.items++;
-      bucket.items++;
-      if (it.category) {
-        stats.all.cats.add(it.category);
-        bucket.cats.add(it.category);
-      }
-      if (isCrit) {
-        stats.all.alerts++;
-        bucket.alerts++;
-      }
+    const domainKeys = ["all", "it_supplies", "copier_printing", "prints_media", "it_hardware"];
+    const stats = {};
+    domainKeys.forEach(domKey => {
+      const sm = computeDomainSummaryMetrics(domKey, activeFy);
+      stats[domKey] = {
+        items: sm.itemsCount,
+        alerts: sm.criticalCount,
+        vouchers: sm.vouchersCount,
+        catsCount: sm.categoriesCount
+      };
     });
-
-    fyTxs.forEach(tx => {
-      if (typeof getTransactionDomainBreakdown === "function") {
-        const bd = getTransactionDomainBreakdown(tx);
-        (bd.domains || []).forEach(d => {
-          if (stats[d]) stats[d].vouchers++;
-        });
-      } else {
-        const d = tx.domainId || "it_supplies";
-        if (stats[d]) stats[d].vouchers++;
-      }
-    });
-
     return { stats, activeFy };
   };
 
@@ -67171,40 +67738,33 @@ document.addEventListener("DOMContentLoaded", () => {
     const { stats, activeFy } = computeWorkspacePortalMetrics();
     const fyLabel = activeFy && activeFy !== "all" ? `السنة المالية ${activeFy}` : "كامل السنوات";
     if (subEl) {
-      subEl.textContent = `المديرية الإقليمية للعدل بسطات — اختر المجال الميزانياتي للعمل بتركيز تام (${fyLabel})`;
+      subEl.textContent = `المديرية الإقليمية للعدل بسطات • ${fyLabel}`;
     }
 
     grid.innerHTML = PORTAL_WORLD_META.map(w => {
       const sch = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS[w.id]) || {};
-      const st = stats[w.id] || { items: 0, alerts: 0, vouchers: 0, cats: new Set() };
+      const st = stats[w.id] || { items: 0, alerts: 0, vouchers: 0, catsCount: 0 };
       const isCur = activeDom === w.id;
-      const midVal = w.midKind === "categories" ? st.cats.size : st.alerts;
-      const midLbl = w.midKind === "categories" ? "صنف نشط" : "تنبيه حرج";
+      const midVal = w.midKind === "categories" ? st.catsCount : st.alerts;
+      const midLbl = w.midKind === "categories" ? "صنف" : "حرج";
       const midAlertClass = (w.midKind === "alerts" && st.alerts > 0) ? " is-alert" : "";
       return `
         <button type="button" class="ws-portal-card${isCur ? " is-current" : ""}" data-world="${w.id}" style="--world-accent:${w.accent};" onclick="selectWorldFromPortal('${w.id}')">
-          <div class="ws-portal-card-head">
-            <div class="ws-portal-card-id">
-              <span class="ws-portal-card-icon" aria-hidden="true">${sch.iconSvg || ""}</span>
-              <div>
-                <div class="ws-portal-card-title">${escapeHtml(w.title)}</div>
-                <div class="ws-portal-card-desc">${escapeHtml(w.desc)}</div>
-              </div>
-            </div>
-            ${isCur ? `<span class="ws-portal-active-tag">المجال النشط</span>` : ""}
+          <div class="ws-portal-card-icon-box" aria-hidden="true">
+            <span class="ws-portal-card-icon">${sch.iconSvg || ""}</span>
           </div>
-          <div class="ws-portal-metrics">
-            <div class="ws-portal-metric">
-              <span class="ws-portal-metric-val tabular-nums">${st.items}</span>
-              <span class="ws-portal-metric-lbl">مادة نشطة</span>
+          <div class="ws-portal-card-body">
+            <div class="ws-portal-card-top">
+              <div class="ws-portal-card-title">${escapeHtml(w.title)}</div>
+              ${isCur ? `<span class="ws-portal-active-tag">النشط</span>` : ""}
             </div>
-            <div class="ws-portal-metric">
-              <span class="ws-portal-metric-val tabular-nums${midAlertClass}">${midVal}</span>
-              <span class="ws-portal-metric-lbl">${midLbl}</span>
-            </div>
-            <div class="ws-portal-metric">
-              <span class="ws-portal-metric-val tabular-nums">${st.vouchers}</span>
-              <span class="ws-portal-metric-lbl">إشهاد (${activeFy === "all" ? "الكل" : escapeHtml(activeFy)})</span>
+            <div class="ws-portal-card-desc">${escapeHtml(w.desc)}</div>
+            <div class="ws-portal-inline-stats tabular-nums">
+              <span class="ws-portal-stat-chip"><strong>${st.items}</strong> مادة</span>
+              <span class="ws-portal-stat-sep" aria-hidden="true">•</span>
+              <span class="ws-portal-stat-chip${midAlertClass}"><strong>${midVal}</strong> ${midLbl}</span>
+              <span class="ws-portal-stat-sep" aria-hidden="true">•</span>
+              <span class="ws-portal-stat-chip"><strong>${st.vouchers}</strong> إشهاد</span>
             </div>
           </div>
         </button>
@@ -67214,19 +67774,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const allSch = (typeof DOMAIN_SCHEMAS !== "undefined" && DOMAIN_SCHEMAS.all) || {};
     const allSt = stats.all;
     execSlot.innerHTML = `
-      <button type="button" class="ws-portal-exec-card${activeDom === "all" ? " is-current" : ""}" data-world="all" onclick="selectWorldFromPortal('all')">
-        <div class="ws-portal-card-id">
-          <span class="ws-portal-card-icon" style="--world-accent:#2563eb;" aria-hidden="true">${allSch.iconSvg || ""}</span>
-          <div>
-            <div class="ws-portal-card-title">العرض الشامل — لوحة القيادة العليا</div>
-            <div class="ws-portal-card-desc">رؤية إدارية موحدة لجميع المجالات الميزانياتية الأربعة مع مقارنة شاملة</div>
-          </div>
+      <button type="button" class="ws-portal-exec-card${activeDom === "all" ? " is-current" : ""}" data-world="all" style="--world-accent:#2563eb;" onclick="selectWorldFromPortal('all')">
+        <div class="ws-portal-card-icon-box is-exec" aria-hidden="true">
+          <span class="ws-portal-card-icon">${allSch.iconSvg || ""}</span>
         </div>
-        <div class="ws-portal-exec-stats tabular-nums">
-          <span><strong>${allSt.items}</strong> مادة</span>
-          <span><strong>${allSt.alerts}</strong> تنبيه حرج</span>
-          <span><strong>${allSt.vouchers}</strong> إشهاد</span>
-          ${activeDom === "all" ? `<span class="ws-portal-active-tag" style="--world-accent:#2563eb;">النشط</span>` : ""}
+        <div class="ws-portal-card-body">
+          <div class="ws-portal-card-top">
+            <div class="ws-portal-card-title">العرض الشامل — لوحة القيادة العليا</div>
+            ${activeDom === "all" ? `<span class="ws-portal-active-tag">النشط</span>` : ""}
+          </div>
+          <div class="ws-portal-inline-stats tabular-nums">
+            <span class="ws-portal-stat-chip"><strong>${allSt.items}</strong> مادة</span>
+            <span class="ws-portal-stat-sep" aria-hidden="true">•</span>
+            <span class="ws-portal-stat-chip${allSt.alerts > 0 ? " is-alert" : ""}"><strong>${allSt.alerts}</strong> حرج</span>
+            <span class="ws-portal-stat-sep" aria-hidden="true">•</span>
+            <span class="ws-portal-stat-chip"><strong>${allSt.vouchers}</strong> إشهاد</span>
+          </div>
         </div>
       </button>
     `;
@@ -67282,6 +67845,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const res = _prevRefreshAfterAuth.apply(this, arguments);
       applyUiPersonalizationPrefs(true);
       refreshBatchBDashboard();
+      const portalOv = document.getElementById("workspace-portal-overlay");
+      if (portalOv && portalOv.classList.contains("open")) {
+        renderWorkspacePortalCards();
+      }
       setTimeout(() => maybeOpenWorkspacePortalAfterAuth(), 90);
       return res;
     };
@@ -67397,7 +67964,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <input type="checkbox" id="portal-auto-open-last-cb" onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
 <span>فتح آخر مجال تلقائياً (تخطي البوابة عند الدخول)</span>
 </label>
-<span class="app-version-pill">v2027.4.1</span>
+<span class="app-version-pill">v2027.5</span>
 </div>
 </div>
 </div>
