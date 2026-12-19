@@ -21,10 +21,13 @@ Object.defineProperty(window, 'localStorage', { value: shim, configurable: true,
 } catch (err) {}
 }
 try {
-var t = localStorage.getItem('theme') || 'dark';
+var savedTheme = localStorage.getItem('theme');
+var t = (savedTheme === 'light') ? 'light' : 'dark';
 document.documentElement.setAttribute('data-theme', t);
 if (t === 'dark') {
 document.documentElement.classList.add('dark-mode');
+} else {
+document.documentElement.classList.remove('dark-mode');
 }
 } catch (e2) {
 document.documentElement.setAttribute('data-theme', 'dark');
@@ -10725,11 +10728,13 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
 }
 @media (max-width: 768px) {
   #app-header #theme-toggle-btn {
-    display: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
   #app-header {
-    padding: 0 10px !important;
-    gap: 8px !important;
+    padding: 0 8px !important;
+    gap: 6px !important;
   }
   #app-header .header-start-box {
     display: flex !important;
@@ -10749,7 +10754,15 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
     flex: 1 1 auto !important;
     width: auto !important;
     justify-content: space-between !important;
-    gap: 6px !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+  #app-header .topbar-header-group-end {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
   }
   #app-header .header-sidebar-toggle-btn,
   #app-header .header-app-logo-badge,
@@ -10761,6 +10774,7 @@ table.data-table.mobile-card-table tbody tr.collapsed:not(.inventory-group-heade
     height: 36px !important;
     min-width: 36px !important;
     min-height: 36px !important;
+    padding: 0 !important;
   }
   #app-header #page-breadcrumb-current {
     font-size: 0.92rem !important;
@@ -14016,6 +14030,14 @@ body.dark-mode .ws-portal-stat-chip.is-alert strong,
   margin: 0 !important;
   align-items: stretch !important;
 }
+#dashboard-view #dashboard-recent-ops-grid[data-visible-count="1"],
+#dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid[data-visible-count="1"] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#dashboard-view #dashboard-recent-ops-grid[data-visible-count="2"],
+#dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid[data-visible-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
 #dashboard-view #dashboard-recent-ops-grid > .operations-box {
   height: 100% !important;
   margin: 0 !important;
@@ -14025,12 +14047,18 @@ body.dark-mode .ws-portal-stat-chip.is-alert strong,
   box-sizing: border-box !important;
 }
 #dashboard-view [data-empty="true"],
-#dashboard-view [data-empty-grid="true"] {
+#dashboard-view [data-empty-grid="true"],
+#dashboard-view .stats-grid[data-empty-grid="true"],
+#dashboard-view .stats-grid > .glass-box[data-empty="true"],
+#dashboard-view #dashboard-recent-ops-grid[data-empty-grid="true"],
+#dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid[data-empty-grid="true"],
+#dashboard-view #dashboard-recent-ops-grid > .operations-box[data-empty="true"] {
   display: none !important;
 }
 #dashboard-view .stats-grid > .glass-box.is-span-full,
 #dashboard-view #dashboard-recent-ops-grid > .operations-box.is-span-full {
   grid-column: 1 / -1 !important;
+  width: 100% !important;
 }
 @media (max-width: 1099px) and (min-width: 768px) {
   #dashboard-view #dashboard-kpi-grid {
@@ -14049,8 +14077,10 @@ body.dark-mode .ws-portal-stat-chip.is-alert strong,
   }
   #dashboard-view .stats-grid,
   #dashboard-view #dashboard-recent-ops-grid,
-  #dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid {
-    grid-template-columns: 1fr !important;
+  #dashboard-view #dashboard-recent-ops-grid[data-visible-count="2"],
+  #dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid,
+  #dashboard-view .dashboard-main-split-grid > #dashboard-recent-ops-grid[data-visible-count="2"] {
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 12px !important;
   }
 }
@@ -16060,21 +16090,58 @@ body.dark-mode .ss-hw-tag {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+#dashboard-unified-insights-card .v27-insights-title-inline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#dashboard-unified-insights-card .unified-insights-title {
+  margin: 0 !important;
+  font-size: 0.94rem !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  line-height: 1.25 !important;
+}
+#dashboard-unified-insights-card .v27-insights-title-sep {
+  color: var(--text-muted);
+  opacity: 0.55;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+}
+#dashboard-unified-insights-card .unified-insights-sub {
+  margin: 0 !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  color: var(--text-muted) !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  line-height: 1.25 !important;
 }
 .v27-sort-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 10px;
   border: 1px solid rgba(37, 99, 235, 0.32);
   background: rgba(37, 99, 235, 0.08);
   color: #2563eb;
   font-family: inherit;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -16093,32 +16160,38 @@ body.dark-mode .v27-sort-toggle-btn {
 #dashboard-unified-insights-card .v27-insights-linear-tabs {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 4px;
   border-bottom: 1.5px solid var(--border-subtle);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 #dashboard-unified-insights-card .v27-insights-linear-tabs::-webkit-scrollbar {
   display: none;
 }
 #dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn {
   position: relative;
-  flex: 1 1 0;
+  flex: 1 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 8px 8px 9px 8px;
+  padding: 7px 9px 8px 9px;
   border: none !important;
   border-radius: 8px 8px 0 0 !important;
   background: transparent !important;
   color: var(--text-muted) !important;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: none !important;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn svg {
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 #dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn:hover {
   color: var(--text-main) !important;
@@ -16143,8 +16216,17 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
   background: #2563eb;
   box-shadow: 0 -1px 8px rgba(37, 99, 235, 0.5);
 }
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn[data-insight-tab="destinations"].active svg {
+  color: #3b82f6;
+}
 #dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn[data-insight-tab="items"].active svg {
   color: #d97706;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn[data-insight-tab="recipients"].active svg {
+  color: #10b981;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn[data-insight-tab="categories_procurement"].active svg {
+  color: #8b5cf6;
 }
 /* Mobile & Desktop BiDi discipline on Insight Rows */
 #dashboard-unified-insights-card .insight-bar-top {
@@ -16191,40 +16273,59 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
   align-items: center;
   justify-content: space-between;
   flex-direction: row-reverse;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-width: 0;
+}
+#dashboard-analytics-charts-grid .box-title-wrapper {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+#dashboard-analytics-charts-grid .box-title {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 #dashboard-analytics-charts-grid .control-btns {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 10px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border-subtle);
-  flex-shrink: 0;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 2px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: 10px !important;
+  background: var(--bg-muted) !important;
+  border: 1px solid var(--border-subtle) !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
 }
 #dashboard-analytics-charts-grid .control-btns .ctrl-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
   width: auto !important;
-  height: 28px !important;
+  min-width: 62px !important;
+  height: 26px !important;
+  min-height: 26px !important;
   padding: 0 9px !important;
   border-radius: 8px !important;
   border: none !important;
   background: transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
 }
 #dashboard-analytics-charts-grid .control-btns .ctrl-btn.active {
   background: var(--bg-surface) !important;
   color: #2563eb !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
 }
 #dashboard-analytics-charts-grid .prog-info {
   display: flex;
@@ -17969,7 +18070,51 @@ html, body, #app-main, .app-container, .view-panel {
   flex-shrink: 0;
 }
 
-/* 4. Strict Single-Line Chart Labels, Bounded Selected-Item Detail Bar & KPI Alignment */
+/* 4. Strict Single-Line Chart Labels, Bounded Selected-Item Detail Bar, KPI Header Icons & Light-Mode Contrast */
+:root[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-muted: #e8eef5;
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-subtle: #cbd5e1;
+  --border-strong: #94a3b8;
+}
+:root[data-theme="light"] #app-header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+:root[data-theme="light"] #dashboard-view .glass-box,
+:root[data-theme="light"] #dashboard-view .operations-box,
+:root[data-theme="light"] #dashboard-view .unified-insights-card,
+:root[data-theme="light"] .card {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+}
+:root[data-theme="light"] #dashboard-view .donut-bottom-detail-bar,
+:root[data-theme="light"] .donut-bottom-detail-bar {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+:root[data-theme="light"] #dashboard-analytics-charts-grid .control-btns {
+  background: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+:root[data-theme="light"] #dashboard-analytics-charts-grid .control-btns .ctrl-btn {
+  color: #334155 !important;
+}
+:root[data-theme="light"] #dashboard-analytics-charts-grid .control-btns .ctrl-btn.active {
+  background: #ffffff !important;
+  color: #0f4c81 !important;
+}
+:root[data-theme="light"] #theme-toggle-btn {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
 #dashboard-view #dashboard-kpi-grid .metric-card.kpi-card {
   display: flex !important;
   flex-direction: column !important;
@@ -17977,6 +18122,34 @@ html, body, #app-main, .app-container, .view-panel {
   border-radius: var(--v29-radius-card) !important;
   min-width: 0 !important;
   overflow: hidden !important;
+}
+#dashboard-view #dashboard-kpi-grid .card-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  margin-bottom: 4px !important;
+}
+#dashboard-view #dashboard-kpi-grid .kpi-header-icon-badge {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+#dashboard-view #dashboard-kpi-grid .card-value {
+  font-size: clamp(1.32rem, 2.2vw, 1.95rem) !important;
+  line-height: 1.18 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  max-width: 100% !important;
 }
 #dashboard-view #dashboard-kpi-grid .card-title,
 #dashboard-view #dashboard-kpi-grid .kpi-sub-meta,
@@ -17986,6 +18159,55 @@ html, body, #app-main, .app-container, .view-panel {
   text-overflow: ellipsis !important;
   min-width: 0 !important;
   max-width: 100% !important;
+}
+
+/* Zero Layout Shift Chart Body + Unified Parity between Bars & Donut */
+#dashboard-analytics-charts-grid > .glass-box .chart-content {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: 300px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#dashboard-analytics-charts-grid > .glass-box .progress-list,
+#dashboard-analytics-charts-grid > .glass-box .circular-view {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+#dashboard-analytics-charts-grid > .glass-box .progress-list {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+}
+#dashboard-analytics-charts-grid > .glass-box .progress-item.is-selectable {
+  cursor: pointer !important;
+  padding: 5px 7px !important;
+  margin: 0 -7px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+#dashboard-analytics-charts-grid > .glass-box .progress-item.is-selectable:hover {
+  background: color-mix(in srgb, var(--primary, #2563eb) 7%, transparent) !important;
+}
+#dashboard-analytics-charts-grid > .glass-box .progress-item.is-selectable.is-selected {
+  background: color-mix(in srgb, var(--primary, #2563eb) 11%, transparent) !important;
+  border-color: color-mix(in srgb, var(--primary, #2563eb) 36%, var(--border-subtle)) !important;
+}
+#dashboard-analytics-charts-grid > .glass-box .legend-item.is-selected,
+#dashboard-analytics-charts-grid > .glass-box .legend-item.highlighted {
+  background: color-mix(in srgb, var(--primary, #2563eb) 11%, transparent) !important;
+  border-radius: 8px !important;
+}
+@media (max-width: 767px) {
+  #dashboard-analytics-charts-grid > .glass-box .chart-content {
+    min-height: 282px !important;
+  }
 }
 
 /* Single-line chart labels (Unified Insights, Bar Charts & Donut Legends) */
@@ -18026,18 +18248,20 @@ html, body, #app-main, .app-container, .view-panel {
   white-space: nowrap !important;
 }
 
-/* Fix Bottom Selected-Item Detail Bar (Strictly Contained + Crisp Vertical Divider) */
+/* Fix Bottom Selected-Item Detail Bar (Strictly Contained + Crisp Vertical Divider in BOTH Bars & Donut) */
 #dashboard-view .donut-bottom-detail-bar,
 .donut-bottom-detail-bar {
   width: 100% !important;
   max-width: 100% !important;
+  min-height: 38px !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
   padding: 8px 11px !important;
   border-radius: 12px !important;
   border: 1px solid var(--border-subtle) !important;
   background: var(--bg-muted) !important;
-  margin-top: 8px !important;
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
 }
 .v29-donut-detail-inner {
   display: flex;
@@ -18070,7 +18294,7 @@ html, body, #app-main, .app-container, .view-panel {
 .v29-donut-detail-vdiv {
   width: 1px;
   height: 18px;
-  background: var(--border-subtle);
+  background: var(--border-strong, var(--border-subtle));
   flex-shrink: 0;
 }
 .v29-donut-detail-stat-col {
@@ -18560,7 +18784,10 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="metric-card kpi-card card-1" id="kpi-slot-1" onclick="switchTab('history-view')" title="النقر لعرض التفاصيل">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-slot-1-title">إجمالي الإشهادات</span></div>
+<div class="card-header">
+<span class="kpi-header-icon-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
+<span class="card-title" id="kpi-slot-1-title">إجمالي الإشهادات</span>
+</div>
 <div class="card-value tabular-nums" id="kpi-slot-1-value">0</div>
 <div class="kpi-sub-meta tabular-nums" id="kpi-slot-1-meta">—</div>
 </div>
@@ -18569,7 +18796,10 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="metric-card kpi-card card-2" id="kpi-slot-2" onclick="switchTab('history-view')" title="النقر لعرض التفاصيل">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-slot-2-title">إجمالي القطع المسلّمة</span></div>
+<div class="card-header">
+<span class="kpi-header-icon-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
+<span class="card-title" id="kpi-slot-2-title">إجمالي القطع المسلّمة</span>
+</div>
 <div class="card-value tabular-nums" id="kpi-slot-2-value">0</div>
 <div class="kpi-sub-meta tabular-nums" id="kpi-slot-2-meta">—</div>
 </div>
@@ -18578,7 +18808,10 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="metric-card kpi-card card-4" id="kpi-slot-3" onclick="openInventoryFilteredByStatus('critical')" title="النقر لعرض حالة المخزون">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-slot-3-title">حالة المخزون</span></div>
+<div class="card-header">
+<span class="kpi-header-icon-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+<span class="card-title" id="kpi-slot-3-title">حالة المخزون</span>
+</div>
 <div class="card-value tabular-nums" id="kpi-slot-3-value">0</div>
 <div class="kpi-sub-meta tabular-nums" id="kpi-slot-3-meta">—</div>
 </div>
@@ -18587,7 +18820,10 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="metric-card kpi-card card-6" id="kpi-slot-4" onclick="switchTab('devices-view')" title="النقر لعرض التفاصيل">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-slot-4-title">الجهات المستفيدة والحظيرة</span></div>
+<div class="card-header">
+<span class="kpi-header-icon-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="18"></line><line x1="15" y1="22" x2="15" y2="18"></line><line x1="9" y1="7" x2="9.01" y2="7"></line><line x1="15" y1="7" x2="15.01" y2="7"></line><line x1="9" y1="12" x2="9.01" y2="12"></line><line x1="15" y1="12" x2="15.01" y2="12"></line></svg></span>
+<span class="card-title" id="kpi-slot-4-title">الجهات المستفيدة والحظيرة</span>
+</div>
 <div class="card-value tabular-nums" id="kpi-slot-4-value">0</div>
 <div class="kpi-sub-meta tabular-nums" id="kpi-slot-4-meta">—</div>
 </div>
@@ -18606,9 +18842,10 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="dashboard-main-split-grid">
 <section id="dashboard-unified-insights-card" class="unified-insights-card" aria-label="التحليل التوزيعي الموحّد">
 <div class="v27-insights-header-top">
-<div style="min-width:0;">
+<div class="v27-insights-title-inline">
 <h3 class="unified-insights-title" id="unified-insights-heading">التحليل التوزيعي الموحّد</h3>
-<div class="unified-insights-sub" id="unified-insights-subheading">أعلى 6 نتائج حسب المجال والفترة الزمنية المختارة</div>
+<span class="v27-insights-title-sep" aria-hidden="true">•</span>
+<span class="unified-insights-sub" id="unified-insights-subheading">أعلى 6 نتائج حسب المجال والفترة</span>
 </div>
 <button type="button" id="unified-insights-items-sort-toggle" class="v27-sort-toggle-btn" style="display:none;" onclick="toggleUnifiedInsightsItemsSort()" title="تبديل معيار ترتيب المواد بين الإشهادات والقطع">
 <span aria-hidden="true">⇅</span>
@@ -18616,13 +18853,22 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </button>
 </div>
 <div class="v27-insights-linear-tabs" role="tablist" aria-label="أبعاد التحليل">
-<button type="button" class="insights-tab-btn active" data-insight-tab="destinations" onclick="setUnifiedInsightsTab('destinations')">الجهات</button>
+<button type="button" class="insights-tab-btn active" data-insight-tab="destinations" onclick="setUnifiedInsightsTab('destinations')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="18"/><line x1="15" y1="22" x2="15" y2="18"/><line x1="9" y1="7" x2="9.01" y2="7"/><line x1="15" y1="7" x2="15.01" y2="7"/><line x1="9" y1="12" x2="9.01" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
+<span>الجهات</span>
+</button>
 <button type="button" class="insights-tab-btn" data-insight-tab="items" onclick="setUnifiedInsightsTab('items')">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
 <span>المواد</span>
 </button>
-<button type="button" class="insights-tab-btn" data-insight-tab="recipients" onclick="setUnifiedInsightsTab('recipients')">المستفيدون</button>
-<button type="button" class="insights-tab-btn" data-insight-tab="categories_procurement" onclick="setUnifiedInsightsTab('categories_procurement')">الأصناف</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="recipients" onclick="setUnifiedInsightsTab('recipients')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+<span>المستفيدون</span>
+</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="categories_procurement" onclick="setUnifiedInsightsTab('categories_procurement')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+<span>الأصناف</span>
+</button>
 </div>
 <div id="unified-insights-items-sort-bar" class="insights-sort-bar" style="display:none !important;" aria-hidden="true">
 <button type="button" class="insights-sort-btn active" data-items-sort="vouchers" onclick="setUnifiedInsightsItemsSort('vouchers')">بالإشهادات</button>
@@ -23949,23 +24195,39 @@ sidebar.classList.remove('open');
 backdrop.classList.remove('open');
 document.body.classList.remove('sidebar-is-open');
 }
+window.syncThemeToggleUI = function() {
+const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+const current = (document.documentElement.getAttribute('data-theme') || (saved === 'light' ? 'light' : 'dark')) === 'light' ? 'light' : 'dark';
+document.documentElement.setAttribute('data-theme', current);
+if (current === 'dark') {
+document.documentElement.classList.add('dark-mode');
+} else {
+document.documentElement.classList.remove('dark-mode');
+}
+const sunEl = document.getElementById('theme-icon-sun');
+const moonEl = document.getElementById('theme-icon-moon');
+if (sunEl) sunEl.style.display = current === 'dark' ? 'block' : 'none';
+if (moonEl) moonEl.style.display = current === 'dark' ? 'none' : 'block';
+const toggleBtn = document.getElementById('theme-toggle-btn');
+if (toggleBtn) {
+toggleBtn.title = current === 'dark' ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+toggleBtn.setAttribute('aria-label', toggleBtn.title);
+}
+if (typeof updateHeaderDropdownThemeLabel === 'function') updateHeaderDropdownThemeLabel();
+};
 function toggleTheme() {
 const current = document.documentElement.getAttribute('data-theme') || 'dark';
 const target = current === 'dark' ? 'light' : 'dark';
 document.documentElement.setAttribute('data-theme', target);
-const sunEl = document.getElementById('theme-icon-sun');
-const moonEl = document.getElementById('theme-icon-moon');
-if (target === 'dark') {
-document.documentElement.classList.add('dark-mode');
-if (sunEl) sunEl.style.display = 'block';
-if (moonEl) moonEl.style.display = 'none';
-} else {
-document.documentElement.classList.remove('dark-mode');
-if (sunEl) sunEl.style.display = 'none';
-if (moonEl) moonEl.style.display = 'block';
-}
 localStorage.setItem(STORAGE_KEYS.THEME, target);
-if (typeof updateHeaderDropdownThemeLabel === 'function') updateHeaderDropdownThemeLabel();
+if (typeof window.syncThemeToggleUI === 'function') window.syncThemeToggleUI();
+}
+if (document.readyState !== 'loading') {
+window.syncThemeToggleUI();
+} else {
+document.addEventListener('DOMContentLoaded', () => {
+if (typeof window.syncThemeToggleUI === 'function') window.syncThemeToggleUI();
+});
 }
 window._activeInventorySubTab = 'stock';
 const VIEW_GROUP_CONFIG = {
@@ -27134,18 +27396,72 @@ const raw = String(rawName || '').replace(/\s+/g, ' ').trim();
 if (!raw) return '—';
 if (isRemainder) return raw;
 let clean = raw
-  .replace(/\s*\([^)]*\)/g, ' ')
-  .replace(/\b(?:pour|pour\s+imprimante|imprimante|photocopieur(?:\s+multifonction)?|multifonction|laserjet|color\s*laserjet|m\d{3,4}[a-z]*|hp\s+laserjet|canon\s+i-?sensys|kyocera|ricoh|konica|brother|epson|lexmark|sharp|toshiba|samsung|xerox)\b[\s\S]*$/i, '')
-  .replace(/\s*[-–—|\/]\s*(?:noir|black|cyan|magenta|jaune|yellow|couleur|color|أسود|أزرق|أصفر|أحمر|ملون)\b.*$/i, '')
-  .replace(/\b(?:noir|black|cyan|magenta|jaune|yellow|أسود|أزرق|أصفر|أحمر)\b/gi, '')
-  .replace(/\s*[-–—|\/,:]+\s*$/g, '')
+  .replace(/\s*[-–—|]\s*(?:pour\s+)?(?:imprimante|photocopieur(?:\s+multifonction)?|multifonction|fax|scanner)\b[\s\S]*$/i, '')
+  .replace(/\s+\bpour\s+(?:imprimante|photocopieur(?:\s+multifonction)?|multifonction|laserjet|fax|hp|canon|brother|samsung|kyocera|ricoh|epson|lexmark|xerox|sharp|toshiba)[\s\S]*$/i, '')
+  .replace(/\s+(?:للطابعة|لآلة\s+النسخ|لجهاز\s+الفاكس)[\s\S]*$/i, '')
+  .replace(/\s*[-–—|]\s*(?:noir|black|cyan|magenta|jaune|yellow|couleur|color|أسود|أزرق|أصفر|أحمر|ملون)\s*$/i, '')
+  .replace(/\s*\(\s*(?:noir|black|cyan|magenta|jaune|yellow|أسود|أزرق|أصفر|أحمر)\s*\)/gi, '')
+  .replace(/\s*[-–—|,:]+\s*$/g, '')
   .replace(/\s+/g, ' ')
   .trim();
 if (clean.length < 3) {
-  clean = raw.replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  clean = raw.replace(/\s+/g, ' ').trim();
 }
-const maxLen = 30;
+const maxLen = 48;
 return clean.length > maxLen ? (clean.slice(0, maxLen - 1).trim() + '…') : clean;
+};
+window.formatSmartEntityChartLabel = function(rawName, isRemainder = false) {
+const raw = String(rawName || '').replace(/\s+/g, ' ').trim();
+if (!raw) return '—';
+if (isRemainder) return raw;
+let s = raw
+  .replace(/^(?:السيد|السيدة|الأستاذ|الأستاذة|ذ\.|ذ\/)\s+/u, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+if (/المديرية\s+الإقليمية/u.test(s)) {
+  const cityM = s.match(/(?:ب|في\s+)(سطات|برشيد|ابن\s+أحمد|بنسليمان)/u);
+  const roleM = s.match(/مصلحة\s+([^\s]+(?:\s+[^\s]+)?)/u);
+  if (roleM) return `المديرية • ${roleM[1]}`;
+  return cityM ? `المديرية الإقليمية • ${cityM[1]}` : 'المديرية الإقليمية • سطات';
+}
+let role = '';
+if (/كتابة\s+النيابة\s+العامة/u.test(s)) role = 'النيابة العامة';
+else if (/كتابة\s+الضبط/u.test(s)) role = 'كتابة الضبط';
+else if (/الوكيل\s+العام/u.test(s)) role = 'الوكيل العام';
+else if (/نائب\s+وكيل\s+الملك/u.test(s)) role = 'نائب وكيل الملك';
+else if (/وكيل\s+الملك/u.test(s)) role = 'وكيل الملك';
+else if (/الرئيس\s+الأول/u.test(s)) role = 'الرئيس الأول';
+else if (/رئيس\s+المحكمة/u.test(s)) role = 'رئيس المحكمة';
+else if (/قاضي\s+(?:التوثيق|مقيم|الأسرة|التحقيق|الأحداث)/u.test(s)) {
+  const qm = s.match(/(قاضي\s+(?:التوثيق|مقيم|الأسرة|التحقيق|الأحداث))/u);
+  role = qm ? qm[1] : '';
+} else if (/مصلحة\s+([^\s]+(?:\s+[^\s]+)?)/u.test(s)) {
+  const mm = s.match(/مصلحة\s+([^\s]+(?:\s+[^\s]+)?)/u);
+  if (mm) role = mm[1];
+}
+let court = '';
+const cityList = '(?:سطات|برشيد|ابن\\s*أحمد|بن\\s*أحمد|بنسليمان|البروج|الكارة|أولاد\\s*سعيد|أولاد\\s*عبو|أولاد\\s*مراح|الدروة|سيدي\\s*حجاج|رأس\\s*العين|ثلاثاء\\s*لولاد)';
+const cityRegex = new RegExp(`(?:ب|في\\s+|ل)?(${cityList})`, 'u');
+const cityMatch = s.match(cityRegex);
+const city = cityMatch ? cityMatch[1].replace(/\s+/g, ' ').trim() : '';
+if (/الاستئناف/u.test(s)) court = city ? `استئناف ${city}` : 'محكمة الاستئناف';
+else if (/الابتدائية/u.test(s)) court = city ? `ابتدائية ${city}` : 'المحكمة الابتدائية';
+else if (/المركز\s+القضائي/u.test(s)) court = city ? `مركز ${city}` : 'المركز القضائي';
+else if (/قضاء\s+الأسرة/u.test(s)) court = city ? `قضاء الأسرة ${city}` : 'قضاء الأسرة';
+else if (city) court = city;
+if (role && court) return `${role} • ${court}`;
+if (court) return court;
+if (role) return role;
+return s.length > 34 ? (s.slice(0, 33).trim() + '…') : s;
+};
+window.formatChartCountWithUnit = function(count, unit) {
+const n = Math.max(0, Math.floor(Number(count) || 0));
+const u = String(unit || '').trim();
+if (typeof window.formatArabicCount === 'function') {
+  if (u === 'قطعة' || u === 'قطع' || u === 'وحدة') return window.formatArabicCount(n, 'piece');
+  if (u === 'إشهاد' || u === 'إشهادات') return window.formatArabicCount(n, 'voucher');
+}
+return `${n.toLocaleString('en-US')} ${u}`.trim();
 };
 function setDonutChartBottomLabel(containerId, name, count, unit, pct, color) {
 const bar = document.getElementById(`donut-bottom-detail-${containerId}`);
@@ -27166,19 +27482,22 @@ return;
 }
 const entryMeta = (container && container._donutEntryMeta && container._donutEntryMeta[name]) || null;
 const isRemainder = Boolean(entryMeta && entryMeta.isRemainder);
-const shortLabel = (entryMeta && entryMeta.shortLabel)
-  ? entryMeta.shortLabel
-  : (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(name, isRemainder) : name);
+const displayLabel = isRemainder
+  ? name
+  : ((entryMeta && entryMeta.previewLabel) ? entryMeta.previewLabel : (entryMeta && entryMeta.shortLabel ? entryMeta.shortLabel : name));
 const dotCol = color || '#38bdf8';
+const formattedCount = typeof window.formatChartCountWithUnit === 'function'
+  ? window.formatChartCountWithUnit(count, unit)
+  : `${count} ${unit}`;
 bar.innerHTML = `
 <div class="v29-donut-detail-inner">
   <div class="v29-donut-detail-name-col" title="${escapeHtml(name)}">
     <span style="width:9px;height:9px;border-radius:50%;background:${dotCol};flex-shrink:0;display:inline-block;"></span>
-    <span class="v29-donut-detail-name" dir="auto">${escapeHtml(shortLabel)}</span>
+    <span class="v29-donut-detail-name" dir="auto">${escapeHtml(displayLabel)}</span>
   </div>
   <span class="v29-donut-detail-vdiv" aria-hidden="true"></span>
   <div class="v29-donut-detail-stat-col tabular-nums">
-    <span style="color:${dotCol};">${count} ${escapeHtml(unit)}</span>
+    <span style="color:${dotCol};"><bdi dir="ltr">${escapeHtml(formattedCount)}</bdi></span>
     <span class="v29-donut-detail-pct"><bdi dir="ltr">(${pct}%)</bdi></span>
   </div>
 </div>
@@ -27245,6 +27564,8 @@ if (!grid) return;
 if (gridId === 'dashboard-recent-ops-grid' && typeof getUiPrefs === 'function') {
 const prefs = getUiPrefs();
 if (prefs && prefs.showRecentOps === false) {
+grid.dataset.emptyGrid = 'true';
+grid.dataset.visibleCount = '0';
 grid.style.display = 'none';
 return;
 }
@@ -27253,30 +27574,64 @@ const cards = Array.from(grid.children).filter(el => el && (el.classList.contain
 const visibleCards = [];
 cards.forEach(card => {
 card.classList.remove('is-span-full');
-if (card.dataset.empty !== 'true') visibleCards.push(card);
+const isEmpty = card.dataset.empty === 'true';
+card.style.display = isEmpty ? 'none' : '';
+if (!isEmpty) visibleCards.push(card);
 });
+grid.dataset.visibleCount = String(visibleCards.length);
 if (visibleCards.length === 0) {
 grid.dataset.emptyGrid = 'true';
+grid.style.display = 'none';
 } else {
 delete grid.dataset.emptyGrid;
+grid.style.display = '';
 if (visibleCards.length % 2 === 1) {
 visibleCards[visibleCards.length - 1].classList.add('is-span-full');
 }
 }
 });
 };
-window.selectDonutEntryByIndex = function(containerId, idx, highlightOn) {
+window.selectDonutEntryByIndex = function(containerId, idx, highlightOn, pinSelection) {
 const container = document.getElementById(containerId);
 if (!container || !Array.isArray(container._donutEntries)) return;
 const e = container._donutEntries[idx];
 if (!e) return;
+if (pinSelection) container._pinnedDonutIndex = idx;
 setDonutChartBottomLabel(containerId, e.name, e.count, e.unit, e.pctDisplay, e.color);
+if (typeof highlightDonutIndex === 'function') {
+highlightDonutIndex(containerId, idx, highlightOn !== false);
+} else {
 highlightChartSlice(e.sliceId, highlightOn !== false);
 highlightChartLegendItem(e.sliceId, highlightOn !== false);
+}
+};
+window.selectBarChartEntryByIndex = function(containerId, idx, pinSelection) {
+const container = document.getElementById(containerId);
+if (!container || !Array.isArray(container._barEntries)) return;
+const e = container._barEntries[idx];
+if (!e) return;
+if (pinSelection) container._pinnedBarIndex = idx;
+container.querySelectorAll('.progress-item.is-selectable').forEach((row, rIdx) => {
+row.classList.toggle('is-selected', rIdx === idx);
+});
+setDonutChartBottomLabel(containerId, e.name, e.count, e.unit, e.pctDisplay, e.color);
+};
+window.resetBarChartToPinned = function(containerId) {
+const container = document.getElementById(containerId);
+if (!container || !Array.isArray(container._barEntries) || container._barEntries.length === 0) return;
+const pinIdx = typeof container._pinnedBarIndex === 'number' && container._barEntries[container._pinnedBarIndex]
+  ? container._pinnedBarIndex
+  : 0;
+window.selectBarChartEntryByIndex(containerId, pinIdx, false);
 };
 function resetDonutChartToDefault(containerId) {
 const container = document.getElementById(containerId);
 if (!container || !container._defaultDonutData) return;
+if (typeof container._pinnedDonutIndex === 'number' && Array.isArray(container._donutEntries) && container._donutEntries[container._pinnedDonutIndex]) {
+const p = container._donutEntries[container._pinnedDonutIndex];
+setDonutChartBottomLabel(containerId, p.name, p.count, p.unit, p.pctDisplay, p.color);
+return;
+}
 const d = container._defaultDonutData;
 setDonutChartBottomLabel(containerId, d.name, d.count, d.unit, d.pct, d.color);
 container.querySelectorAll('.donut-slice').forEach(s => {
@@ -27286,7 +27641,7 @@ s.style.filter = 'none';
 s.classList.remove('active');
 });
 container.querySelectorAll('.legend-item').forEach(l => {
-l.classList.remove('highlighted');
+l.classList.remove('highlighted', 'is-selected');
 });
 }
 function highlightChartLegendItem(sliceId, isHighlight) {
@@ -27330,6 +27685,7 @@ let legendHtml = '';
 let firstSliceId = '';
 container._donutEntryMeta = {};
 container._donutEntries = [];
+container._pinnedDonutIndex = 0;
 listToRender.forEach((e, idx) => {
 const isLast = (idx === listToRender.length - 1);
 let pctVal = total > 0 ? ((e.count / effectiveTotal) * 100) : (100 / (listToRender.length || 1));
@@ -27343,15 +27699,18 @@ acc += pctVal;
 const isFirst = (idx === 0);
 if (isFirst) firstSliceId = sliceId;
 const shortLabel = e.shortLabel || (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(e.name, Boolean(e.isRemainder)) : e.name);
+const previewLabel = e.previewLabel || e.name || shortLabel;
 container._donutEntryMeta[e.name] = {
 displayHtml: escapeHtml(shortLabel),
 shortLabel: shortLabel,
+previewLabel: previewLabel,
 isRemainder: Boolean(e.isRemainder),
 remainingList: e.remainingList || []
 };
 container._donutEntries.push({
 name: e.name,
 shortLabel: shortLabel,
+previewLabel: previewLabel,
 count: e.count,
 unit: unit,
 pctDisplay: pctDisplay,
@@ -27364,17 +27723,17 @@ svgSlices += `
 stroke-dasharray="${pctVal} ${Math.max(0, 100 - pctVal)}" stroke-dashoffset="${offset}"
 class="donut-slice${remainderClass}" data-slice-id="${sliceId}" data-name="${escapeHtml(e.name)}" data-count="${e.count}" data-pct="${pctDisplay}" data-unit="${escapeHtml(unit)}"
 style="cursor: pointer; transition: stroke-width 0.2s ease, filter 0.2s ease; outline: none;"
-onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
+onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true, false)"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
-ontouchstart="selectDonutEntryByIndex('${containerId}', ${idx}, true)">
+onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true, true)"
+ontouchstart="selectDonutEntryByIndex('${containerId}', ${idx}, true, true)">
 </circle>
 `;
 legendHtml += `
-<div class="legend-item${remainderClass}" data-legend-id="${sliceId}"
-onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
+<div class="legend-item${remainderClass}${isFirst ? ' is-selected' : ''}" data-legend-id="${sliceId}"
+onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true, false)"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true)">
+onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true, true)">
 <span class="legend-color-dot" style="background-color: ${e.color}; box-shadow: 0 0 6px ${e.color}66;"></span>
 <span class="legend-label" dir="auto" title="${escapeHtml(e.name)}">${escapeHtml(shortLabel)}</span>
 <span class="legend-val tabular-nums"><bdi dir="ltr">${e.count} (${pctDisplay}%)</bdi></span>
@@ -27414,36 +27773,80 @@ setDonutChartBottomLabel(containerId, top.name, top.count, unit, topPct, top.col
 }
 }
 function renderUnifiedBarChart(container, entries, total, unit, maxVal) {
+const containerId = container.id || ('chart-bar-' + Math.random().toString(36).substr(2, 6));
+container.id = containerId;
 const effectiveTotal = total || 1;
+const activeEntries = (entries || []).filter(e => e.count > 0);
+const baseList = activeEntries.length > 0 ? activeEntries : (entries || []);
 const orderedEntries = [
-  ...entries.filter(e => !e.isRemainder).sort((a, b) => (b.count || 0) - (a.count || 0)),
-  ...entries.filter(e => e.isRemainder)
+  ...baseList.filter(e => !e.isRemainder).sort((a, b) => (b.count || 0) - (a.count || 0)),
+  ...baseList.filter(e => e.isRemainder)
 ];
 const nonRemMax = orderedEntries.find(e => !e.isRemainder)?.count || orderedEntries[0]?.count || 1;
 const effectiveMax = maxVal || nonRemMax;
-container.innerHTML = `
-<div class="progress-list">
-${orderedEntries.map(e => {
-const pct = total > 0 ? Math.round((e.count / effectiveTotal) * 100) : 0;
-const barWidth = Math.min(100, Math.max(6, Math.round((e.count / effectiveMax) * 100)));
+container._donutEntryMeta = {};
+container._barEntries = [];
+container._pinnedBarIndex = 0;
+const rowsHtml = orderedEntries.map((e, idx) => {
+const pct = total > 0 ? Math.max(e.count > 0 ? 1 : 0, Math.round((e.count / effectiveTotal) * 100)) : 0;
+const barWidth = e.isRemainder
+  ? Math.min(100, Math.max(6, pct))
+  : Math.min(100, Math.max(6, Math.round((e.count / effectiveMax) * 100)));
 const shortLabel = e.shortLabel || (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(e.name, Boolean(e.isRemainder)) : e.name);
+const previewLabel = e.previewLabel || e.name || shortLabel;
+container._donutEntryMeta[e.name] = {
+shortLabel: shortLabel,
+previewLabel: previewLabel,
+isRemainder: Boolean(e.isRemainder),
+remainingList: e.remainingList || []
+};
+container._barEntries.push({
+name: e.name,
+shortLabel: shortLabel,
+previewLabel: previewLabel,
+count: e.count,
+unit: unit,
+pctDisplay: pct,
+color: e.color
+});
+const countWithUnit = typeof window.formatChartCountWithUnit === 'function'
+  ? window.formatChartCountWithUnit(e.count, unit)
+  : `${e.count} ${unit}`;
 return `
-<div class="progress-item${e.isRemainder ? ' is-remainder-row' : ''}">
+<div class="progress-item is-selectable${e.isRemainder ? ' is-remainder-row' : ''}${idx === 0 ? ' is-selected' : ''}" data-bar-index="${idx}"
+onclick="selectBarChartEntryByIndex('${containerId}', ${idx}, true)"
+onmouseenter="selectBarChartEntryByIndex('${containerId}', ${idx}, false)"
+onmouseleave="resetBarChartToPinned('${containerId}')">
 <div class="prog-info">
 <span class="prog-label-wrapper" title="${escapeHtml(e.name)}">
 <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${e.color};flex-shrink:0;"></span>
 <span dir="auto">${escapeHtml(shortLabel)}</span>
 </span>
-<span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <bdi dir="ltr">(${pct}%)</bdi></span>
+<span class="prog-val tabular-nums bidi-nowrap"><bdi dir="ltr">${escapeHtml(countWithUnit)} (${pct}%)</bdi></span>
 </div>
 <div class="prog-track">
 <div class="prog-fill" style="--target-width: ${barWidth}%; background-color: ${e.color}; box-shadow: 0 0 8px ${e.color}66;"></div>
 </div>
 </div>
 `;
-}).join('')}
+}).join('');
+container.innerHTML = `
+<div class="progress-list">
+${rowsHtml}
 </div>
+<div class="donut-bottom-detail-bar" id="donut-bottom-detail-${containerId}"></div>
 `;
+if (container._barEntries.length > 0) {
+const top = container._barEntries[0];
+container._defaultDonutData = {
+name: top.name,
+count: top.count,
+unit: unit,
+pct: top.pctDisplay,
+color: top.color
+};
+setDonutChartBottomLabel(containerId, top.name, top.count, unit, top.pctDisplay, top.color);
+}
 }
 const DASH_PALETTE = ['#10BBC3', '#FEA24F', '#068187', '#A60E35', '#6A1B9A', '#108AB1', '#3B82F6', '#10B981', '#EC4899', '#F59E0B'];
 function isElementInsideHiddenLegacyBlock(el) {
@@ -27463,7 +27866,7 @@ const box = document.getElementById('box-chart-dest');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const destCounts = {};
 txs.forEach(t => {
-const dest = t.destination || 'أخرى';
+const dest = String(t.destination || 'غير محدد').trim() || 'غير محدد';
 destCounts[dest] = (destCounts[dest] || 0) + 1;
 });
 const allDestNames = Array.from(new Set([...Object.keys(state.data.destinations || {}), ...Object.keys(destCounts)]));
@@ -27480,6 +27883,8 @@ return;
 if (box) delete box.dataset.empty;
 const topEntries = allNonZero.slice(0, 6).map((item, idx) => ({
 name: item.name,
+shortLabel: typeof window.formatSmartEntityChartLabel === 'function' ? window.formatSmartEntityChartLabel(item.name, false) : item.name,
+previewLabel: item.name,
 count: item.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-compass'
@@ -27488,9 +27893,11 @@ const restEntries = allNonZero.slice(6);
 const topSum = topEntries.reduce((s, e) => s + e.count, 0);
 const remainder = Math.max(0, totalOps - topSum);
 const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
-const donutEntries = remainder > 0
+const chartEntries = remainder > 0
   ? [...topEntries, {
-      name: `باقي الجهات (${window.formatArabicCount(restEntries.length, 'جهة', 'جهتان', 'جهات', 'جهة')})`,
+      name: `الباقي (${window.formatArabicCount(restEntries.length, 'جهة', 'جهتان', 'جهات', 'جهة')})`,
+      shortLabel: `الباقي (${restEntries.length})`,
+      previewLabel: `الباقي (${window.formatArabicCount(restEntries.length, 'جهة', 'جهتان', 'جهات', 'جهة')})`,
       count: remainder,
       color: isDarkTheme ? '#64748b' : '#94a3b8',
       isRemainder: true,
@@ -27498,9 +27905,9 @@ const donutEntries = remainder > 0
     }]
   : topEntries;
 if (dashboardChartModes.dest === 'circle') {
-renderSplitDonutChart(container, totalOps, 'إشهاد', donutEntries);
+renderSplitDonutChart(container, totalOps, 'إشهاد', chartEntries);
 } else {
-renderUnifiedBarChart(container, topEntries, totalOps, 'إشهاد', topEntries[0]?.count);
+renderUnifiedBarChart(container, chartEntries, totalOps, 'إشهاد', topEntries[0]?.count);
 }
 if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
@@ -27509,21 +27916,25 @@ const container = document.getElementById('dashboard-top-items-container');
 if (!container || isElementInsideHiddenLegacyBlock(container)) return;
 const box = document.getElementById('box-chart-items');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
-const itemTotals = {};
+const itemById = new Map((state?.data?.items || []).filter(Boolean).map(it => [it.id, it]));
+const itemMap = new Map();
 let totalAllDistributions = 0;
 txs.forEach(t => {
 (t.items || []).forEach(it => {
 if (!it) return;
-const itemName = safeText(it.name, 'مادة غير محددة');
-const q = Math.max(0, sanitize(it.qty !== undefined ? it.qty : 1));
-itemTotals[itemName] = (itemTotals[itemName] || 0) + q;
+const ref = itemById.get(it.id) || it;
+const canonicalName = safeText(ref?.name || it?.name || ref?.shortRef, 'مادة غير محددة');
+const mapKey = String(ref?.id || it?.id || canonicalName).trim();
+const q = Math.max(0, Number(it.qty !== undefined ? it.qty : 0) || 0);
+if (q <= 0) return;
+if (!itemMap.has(mapKey)) {
+itemMap.set(mapKey, { name: canonicalName, count: 0 });
+}
+itemMap.get(mapKey).count += q;
 totalAllDistributions += q;
 });
 });
-const allSorted = Object.keys(itemTotals).map(name => ({
-name: name,
-count: itemTotals[name]
-})).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
+const allSorted = Array.from(itemMap.values()).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
 if (allSorted.length === 0 || totalAllDistributions === 0) {
 if (box) box.dataset.empty = 'true';
 container.innerHTML = '';
@@ -27538,6 +27949,7 @@ const shortLbl = typeof window.formatShortChartItemLabel === 'function' ? window
 return {
 name: item.name,
 shortLabel: shortLbl,
+previewLabel: shortLbl,
 displayHtml: escapeHtml(shortLbl),
 count: item.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
@@ -27547,9 +27959,11 @@ icon: 'fa-solid fa-folder'
 const topSum = entries.reduce((s, e) => s + e.count, 0);
 const remainder = Math.max(0, totalAllDistributions - topSum);
 const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
-const donutEntries = remainder > 0
+const chartEntries = remainder > 0
   ? [...entries, {
-      name: `باقي المواد (${window.formatArabicCount(restSorted.length, 'مادة', 'مادتان', 'مواد', 'مادة')})`,
+      name: `الباقي (${window.formatArabicCount(restSorted.length, 'مادة', 'مادتان', 'مواد', 'مادة')})`,
+      shortLabel: `الباقي (${restSorted.length})`,
+      previewLabel: `الباقي (${window.formatArabicCount(restSorted.length, 'مادة', 'مادتان', 'مواد', 'مادة')})`,
       count: remainder,
       color: isDarkTheme ? '#64748b' : '#94a3b8',
       isRemainder: true,
@@ -27557,9 +27971,9 @@ const donutEntries = remainder > 0
     }]
   : entries;
 if (dashboardChartModes.items === 'circle') {
-renderSplitDonutChart(container, totalAllDistributions, 'قطعة', donutEntries);
+renderSplitDonutChart(container, totalAllDistributions, 'قطعة', chartEntries);
 } else {
-renderUnifiedBarChart(container, entries, totalAllDistributions, 'قطعة', topSorted[0]?.count);
+renderUnifiedBarChart(container, chartEntries, totalAllDistributions, 'قطعة', topSorted[0]?.count);
 }
 if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
@@ -27571,8 +27985,8 @@ const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
 const recipientTotals = {};
 let totalPieces = 0;
 txs.forEach(t => {
-const name = safeText(t.recipient, 'غير محدد');
-const q = (t.items || []).reduce((s, it) => s + Math.max(0, sanitize(it && it.qty !== undefined ? it.qty : 1)), 0);
+const name = String(t.recipient || 'غير محدد').trim() || 'غير محدد';
+const q = (t.items || []).reduce((s, it) => s + Math.max(0, Number(it && it.qty !== undefined ? it.qty : 0) || 0), 0);
 recipientTotals[name] = (recipientTotals[name] || 0) + q;
 totalPieces += q;
 });
@@ -27591,6 +28005,8 @@ const topSorted = allSorted.slice(0, 6);
 const restSorted = allSorted.slice(6);
 const entries = topSorted.map((rec, idx) => ({
 name: rec.name,
+shortLabel: typeof window.formatSmartEntityChartLabel === 'function' ? window.formatSmartEntityChartLabel(rec.name, false) : rec.name,
+previewLabel: rec.name,
 count: rec.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-user'
@@ -27598,9 +28014,11 @@ icon: 'fa-solid fa-user'
 const topSum = entries.reduce((s, e) => s + e.count, 0);
 const remainder = Math.max(0, totalPieces - topSum);
 const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
-const donutEntries = remainder > 0
+const chartEntries = remainder > 0
   ? [...entries, {
-      name: `باقي المستفيدين (${window.formatArabicCount(restSorted.length, 'مستفيد', 'مستفيدان', 'مستفيدين', 'مستفيداً')})`,
+      name: `الباقي (${window.formatArabicCount(restSorted.length, 'مستفيد', 'مستفيدان', 'مستفيدين', 'مستفيداً')})`,
+      shortLabel: `الباقي (${restSorted.length})`,
+      previewLabel: `الباقي (${window.formatArabicCount(restSorted.length, 'مستفيد', 'مستفيدان', 'مستفيدين', 'مستفيداً')})`,
       count: remainder,
       color: isDarkTheme ? '#64748b' : '#94a3b8',
       isRemainder: true,
@@ -27608,9 +28026,9 @@ const donutEntries = remainder > 0
     }]
   : entries;
 if (dashboardChartModes.recipients === 'circle') {
-renderSplitDonutChart(container, totalPieces, 'قطعة', donutEntries);
+renderSplitDonutChart(container, totalPieces, 'قطعة', chartEntries);
 } else {
-renderUnifiedBarChart(container, entries, totalPieces, 'قطعة', topSorted[0]?.count);
+renderUnifiedBarChart(container, chartEntries, totalPieces, 'قطعة', topSorted[0]?.count);
 }
 if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
@@ -27619,13 +28037,16 @@ const container = document.getElementById('dashboard-categories-chart-container'
 if (!container || isElementInsideHiddenLegacyBlock(container)) return;
 const box = document.getElementById('box-chart-categories');
 const txs = txsList || filterTransactionsByTimeframe(state.data.transactions);
+const itemById = new Map((state?.data?.items || []).filter(Boolean).map(it => [it.id, it]));
 const catTotals = {};
 let totalAll = 0;
 txs.forEach(t => {
 (t.items || []).forEach(it => {
 if (!it) return;
-const cat = safeText(it.category, 'أخرى');
-const q = Math.max(0, sanitize(it.qty !== undefined ? it.qty : 1));
+const ref = itemById.get(it.id) || it;
+const cat = String(ref?.category || it?.category || 'أصناف عامة').trim() || 'أصناف عامة';
+const q = Math.max(0, Number(it.qty !== undefined ? it.qty : 0) || 0);
+if (q <= 0) return;
 catTotals[cat] = (catTotals[cat] || 0) + q;
 totalAll += q;
 });
@@ -27645,6 +28066,8 @@ const topSorted = allSorted.slice(0, 6);
 const restSorted = allSorted.slice(6);
 const entries = topSorted.map((item, idx) => ({
 name: item.name,
+shortLabel: item.name,
+previewLabel: item.name,
 count: item.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-bookmark'
@@ -27652,9 +28075,11 @@ icon: 'fa-solid fa-bookmark'
 const topSum = entries.reduce((s, e) => s + e.count, 0);
 const remainder = Math.max(0, totalAll - topSum);
 const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
-const donutEntries = remainder > 0
+const chartEntries = remainder > 0
   ? [...entries, {
-      name: `أصناف أخرى (${window.formatArabicCount(restSorted.length, 'صنف', 'صنفان', 'أصناف', 'صنفاً')})`,
+      name: `الباقي (${window.formatArabicCount(restSorted.length, 'صنف', 'صنفان', 'أصناف', 'صنفاً')})`,
+      shortLabel: `الباقي (${restSorted.length})`,
+      previewLabel: `الباقي (${window.formatArabicCount(restSorted.length, 'صنف', 'صنفان', 'أصناف', 'صنفاً')})`,
       count: remainder,
       color: isDarkTheme ? '#64748b' : '#94a3b8',
       isRemainder: true,
@@ -27662,9 +28087,9 @@ const donutEntries = remainder > 0
     }]
   : entries;
 if (dashboardChartModes.categories === 'circle') {
-renderSplitDonutChart(container, totalAll, 'قطعة', donutEntries);
+renderSplitDonutChart(container, totalAll, 'قطعة', chartEntries);
 } else {
-renderUnifiedBarChart(container, entries, totalAll, 'قطعة', entries[0]?.count);
+renderUnifiedBarChart(container, chartEntries, totalAll, 'قطعة', entries[0]?.count);
 }
 if (typeof window.syncDashboardAutoBalancedGrid === 'function') window.syncDashboardAutoBalancedGrid();
 }
@@ -39262,19 +39687,22 @@ if (!bar) return;
 const container = document.getElementById(containerId);
 const meta = container && container._donutEntryMeta ? container._donutEntryMeta[name] : null;
 const isRem = Boolean(meta && meta.isRemainder);
-const shortLbl = (meta && meta.shortLabel)
-  ? meta.shortLabel
-  : (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(name, isRem) : name);
+const displayLbl = isRem
+  ? name
+  : ((meta && meta.previewLabel) ? meta.previewLabel : (meta && meta.shortLabel ? meta.shortLabel : (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(name, isRem) : name)));
 const dotCol = color || '#38bdf8';
+const formattedCount = typeof window.formatChartCountWithUnit === 'function'
+  ? window.formatChartCountWithUnit(count, unit)
+  : `${count} ${unit}`;
 bar.innerHTML = `
 <div class="v29-donut-detail-inner">
   <div class="v29-donut-detail-name-col" title="${escapeHtml(name)}">
     <span style="width:9px;height:9px;border-radius:50%;background:${dotCol};flex-shrink:0;display:inline-block;"></span>
-    <span class="v29-donut-detail-name" dir="auto">${escapeHtml(shortLbl)}</span>
+    <span class="v29-donut-detail-name" dir="auto">${escapeHtml(displayLbl)}</span>
   </div>
   <span class="v29-donut-detail-vdiv" aria-hidden="true"></span>
   <div class="v29-donut-detail-stat-col tabular-nums">
-    <span style="color:${dotCol};">${count} ${escapeHtml(unit)}</span>
+    <span style="color:${dotCol};"><bdi dir="ltr">${escapeHtml(formattedCount)}</bdi></span>
     <span class="v29-donut-detail-pct"><bdi dir="ltr">(${pct}%)</bdi></span>
   </div>
 </div>
@@ -39292,11 +39720,18 @@ s.classList.toggle('is-hovered', isMatch);
 legends.forEach(l => {
 const isMatch = active && String(l.getAttribute('data-index')) === String(idx);
 l.classList.toggle('is-hovered', isMatch);
+l.classList.toggle('is-selected', isMatch);
 });
 };
 resetDonutChartToDefault = function(containerId) {
 const container = document.getElementById(containerId);
 if (!container) return;
+if (typeof container._pinnedDonutIndex === 'number' && Array.isArray(container._donutEntries) && container._donutEntries[container._pinnedDonutIndex]) {
+const p = container._donutEntries[container._pinnedDonutIndex];
+highlightDonutIndex(containerId, container._pinnedDonutIndex, true);
+setDonutChartBottomLabel(containerId, p.name, p.count, p.unit, p.pctDisplay, p.color);
+return;
+}
 highlightDonutIndex(containerId, -1, false);
 const def = container._defaultDonutData;
 if (def) {
@@ -39318,33 +39753,38 @@ const listToRender = [
 let svgSlices = '';
 let legendHtml = '';
 container._donutEntryMeta = {};
+container._donutEntries = [];
+container._pinnedDonutIndex = 0;
 listToRender.forEach((e, idx) => {
 const pctVal = total > 0 ? ((e.count / effectiveTotal) * 100) : (100 / (listToRender.length || 1));
-const pctDisplay = total > 0 ? Math.round(pctVal) : 0;
+const pctDisplay = total > 0 ? Math.max(e.count > 0 ? 1 : 0, Math.round(pctVal)) : 0;
 const offset = 100 - acc;
 acc += pctVal;
 const isRem = Boolean(e.isRemainder);
 const shortLbl = e.shortLabel || (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(e.name, isRem) : e.name);
-container._donutEntryMeta[e.name] = { shortLabel: shortLbl, isRemainder: isRem, remainingList: e.remainingList || [] };
+const previewLbl = e.previewLabel || e.name || shortLbl;
+container._donutEntryMeta[e.name] = { shortLabel: shortLbl, previewLabel: previewLbl, isRemainder: isRem, remainingList: e.remainingList || [] };
+container._donutEntries.push({ name: e.name, shortLabel: shortLbl, previewLabel: previewLbl, count: e.count, unit: unit, pctDisplay: pctDisplay, color: e.color });
 const safeName = escapeHtml(e.name);
 const safeShort = escapeHtml(shortLbl);
 const safeUnit = escapeHtml(unit);
-const jsName = String(e.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 svgSlices += `
 <circle cx="21" cy="21" r="${r}" fill="none" stroke="${e.color}" stroke-width="6"
 stroke-dasharray="${pctVal} ${Math.max(0, 100 - pctVal)}" stroke-dashoffset="${offset}"
 class="donut-slice donut-segment${isRem ? ' is-remainder-slice' : ''}" data-index="${idx}"
 data-name="${safeName}" data-count="${e.count}" data-pct="${pctDisplay}" data-unit="${safeUnit}"
-onmouseenter="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');"
+style="cursor: pointer; outline: none;"
+onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true, false);"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-ontouchstart="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');">
+onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true, true);"
+ontouchstart="selectDonutEntryByIndex('${containerId}', ${idx}, true, true);">
 </circle>
 `;
 legendHtml += `
-<div class="legend-item${isRem ? ' is-remainder-slice' : ''}" data-index="${idx}"
-onmouseenter="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');"
+<div class="legend-item${isRem ? ' is-remainder-slice' : ''}${idx === 0 ? ' is-selected' : ''}" data-index="${idx}"
+onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true, false);"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-onclick="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');">
+onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true, true);">
 <span class="legend-color-dot" style="background-color: ${e.color};"></span>
 <span class="legend-label" dir="auto" title="${safeName}">${safeShort}</span>
 <span class="legend-val tabular-nums"><bdi dir="ltr">${e.count} (${pctDisplay}%)</bdi></span>
@@ -39370,7 +39810,7 @@ ${svgSlices || `<circle cx="21" cy="21" r="${r}" fill="none" stroke="rgba(255,25
 `;
 if (listToRender.length > 0) {
 const top = listToRender[0];
-const topPct = total > 0 ? Math.round((top.count / effectiveTotal) * 100) : 0;
+const topPct = total > 0 ? Math.max(top.count > 0 ? 1 : 0, Math.round((top.count / effectiveTotal) * 100)) : 0;
 container._defaultDonutData = {
 name: top.name,
 count: top.count,
@@ -72611,7 +73051,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (_activeInsightsTab === "destinations") {
       const map = new Map();
       sc.domainTxs.forEach(e => {
-        const k = String(e.tx?.destination || "غير محدد").trim();
+        const k = String(e.tx?.destination || "غير محدد").trim() || "غير محدد";
         map.set(k, (map.get(k) || 0) + 1);
       });
       totalDenom = sc.totalVouchers;
@@ -72624,7 +73064,7 @@ document.addEventListener("DOMContentLoaded", () => {
         e.lines.forEach(li => {
           const ref = sc.itemById.get(li.id) || li;
           const itemId = String(ref?.id || li?.id || "").trim();
-          const label = String(ref?.shortRef || ref?.name || li?.name || "مادة غير مسماة").trim();
+          const label = String(ref?.name || li?.name || ref?.shortRef || "مادة غير مسماة").trim();
           const mapKey = itemId || label;
           if (!map.has(mapKey)) {
             map.set(mapKey, { itemId, label, units: 0, voucherIds: new Set() });
@@ -72643,7 +73083,7 @@ document.addEventListener("DOMContentLoaded", () => {
           itemId: rec.itemId,
           label: rec.label,
           val: rec.voucherIds.size,
-          secondaryText: `${rec.units.toLocaleString("en-US")} ${rawUnitWord}`
+          secondaryText: typeof window.formatChartCountWithUnit === "function" ? window.formatChartCountWithUnit(rec.units, rawUnitWord) : `${rec.units.toLocaleString("en-US")} ${rawUnitWord}`
         }));
       } else {
         totalDenom = sc.totalUnits;
@@ -72652,18 +73092,25 @@ document.addEventListener("DOMContentLoaded", () => {
           itemId: rec.itemId,
           label: rec.label,
           val: rec.units,
-          secondaryText: `${rec.voucherIds.size} إشهاد`
+          secondaryText: typeof window.formatChartCountWithUnit === "function" ? window.formatChartCountWithUnit(rec.voucherIds.size, "إشهاد") : `${rec.voucherIds.size} إشهاد`
         }));
       }
     } else if (_activeInsightsTab === "recipients") {
       const map = new Map();
       sc.domainTxs.forEach(e => {
-        const k = String(e.tx?.recipient || "غير محدد").trim();
-        map.set(k, (map.get(k) || 0) + 1);
+        const k = String(e.tx?.recipient || "غير محدد").trim() || "غير محدد";
+        if (!map.has(k)) map.set(k, { vouchers: 0, units: 0 });
+        const rec = map.get(k);
+        rec.vouchers += 1;
+        rec.units += Math.max(0, Number(e.units) || 0);
       });
-      totalDenom = sc.totalVouchers;
-      unitWord = "إشهاد";
-      rows = Array.from(map.entries()).map(([label, val]) => ({ label, val }));
+      totalDenom = sc.totalUnits;
+      unitWord = "قطعة";
+      rows = Array.from(map.entries()).map(([label, rec]) => ({
+        label,
+        val: rec.units,
+        secondaryText: typeof window.formatChartCountWithUnit === "function" ? window.formatChartCountWithUnit(rec.vouchers, "إشهاد") : `${rec.vouchers} إشهاد`
+      }));
     } else {
       // categories_procurement
       const map = new Map();
@@ -72704,12 +73151,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const topRows = allSortedRows.slice(0, 6);
     const maxVal = topRows.length > 0 ? topRows[0].val : 1;
     const displayRows = [...topRows];
-    if (_activeInsightsTab === "items" && itemsSortMode === "units" && allSortedRows.length > 6) {
+    if (((_activeInsightsTab === "items" && itemsSortMode === "units") || _activeInsightsTab === "recipients" || _activeInsightsTab === "destinations" || (_activeInsightsTab === "categories_procurement" && sc.activeDom !== "it_hardware")) && allSortedRows.length > 6) {
       const remList = allSortedRows.slice(6);
       const remVal = remList.reduce((s, r) => s + r.val, 0);
       if (remVal > 0) {
         displayRows.push({
-          label: `باقي المواد (${remList.length})`,
+          label: `الباقي (${remList.length})`,
           val: remVal,
           isRemainder: true
         });
@@ -72718,10 +73165,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (subEl) {
       const tabTitleMap = {
-        destinations: "أعلى 6 جهات مستفيدة",
-        items: itemsSortMode === "vouchers" ? "أعلى 6 مواد نشاطاً (حسب الإشهادات)" : "أعلى 6 مواد توزيعاً (حسب القطع)",
-        recipients: "أعلى 6 مستفيدين تسلّماً",
-        categories_procurement: sc.activeDom === "it_hardware" ? "توزيع العتاد حسب مسطرة التموين" : "أعلى 6 أصناف حسب الكمية المسلّمة"
+        destinations: "أعلى 6 جهات",
+        items: itemsSortMode === "vouchers" ? "أعلى 6 مواد (بالإشهادات)" : "أعلى 6 مواد (بالقطع)",
+        recipients: "أعلى 6 مستفيدين (بالقطع)",
+        categories_procurement: sc.activeDom === "it_hardware" ? "توزيع العتاد حسب مسطرة التموين" : "أعلى 6 أصناف (بالقطع)"
       };
       subEl.innerHTML = formatBidiSafeHtml(`${tabTitleMap[_activeInsightsTab] || ""} • ${sc.timeframeLabel}`);
     }
@@ -72748,20 +73195,26 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       bodyEl.innerHTML = displayRows.map((r, i) => {
         const isRem = Boolean(r.isRemainder);
-        const pct = totalDenom > 0 ? Math.round((r.val / totalDenom) * 100) : 0;
+        const pct = totalDenom > 0 ? Math.max(r.val > 0 ? 1 : 0, Math.round((r.val / totalDenom) * 100)) : 0;
         const barW = isRem
           ? Math.max(4, Math.min(100, pct))
           : Math.max(4, Math.round((r.val / maxVal) * 100));
         const col = isRem ? "#94a3b8" : palette[i % palette.length];
-        const shortDisplay = (!isRem && _activeInsightsTab === "items" && typeof window.formatShortChartItemLabel === "function")
-          ? window.formatShortChartItemLabel(r.label, false)
-          : r.label;
+        let shortDisplay = r.label;
+        if (!isRem && _activeInsightsTab === "items" && typeof window.formatShortChartItemLabel === "function") {
+          shortDisplay = window.formatShortChartItemLabel(r.label, false);
+        } else if (!isRem && (_activeInsightsTab === "destinations" || _activeInsightsTab === "recipients") && typeof window.formatSmartEntityChartLabel === "function") {
+          shortDisplay = window.formatSmartEntityChartLabel(r.label, false);
+        }
         const safeLabel = (isTechLabel && !isRem) ? `<bdi dir="auto">${escapeHtml(shortDisplay)}</bdi>` : escapeHtml(shortDisplay);
         const clickableAttr = (_activeInsightsTab === "items" && r.itemId && !isRem)
           ? ` class="insight-bar-row is-clickable-item" onclick="openQuickItemSheet('${escapeHtml(r.itemId)}')" title="انقر لعرض البطاقة السريعة للمادة"`
           : ` class="insight-bar-row${isRem ? " is-remainder-row" : ""}"`;
-        const secSpan = r.secondaryText ? `<span class="insight-bar-sub-metric">• ${escapeHtml(r.secondaryText)}</span>` : "";
+        const secSpan = r.secondaryText ? `<span class="insight-bar-sub-metric">• <bdi dir="ltr">${escapeHtml(r.secondaryText)}</bdi></span>` : "";
         const rankTxt = isRem ? "…" : String(i + 1);
+        const mainCountText = typeof window.formatChartCountWithUnit === "function"
+          ? window.formatChartCountWithUnit(r.val, unitWord)
+          : `${r.val.toLocaleString("en-US")} ${unitWord}`;
         return `
           <div${clickableAttr}>
             <div class="insight-bar-top">
@@ -72770,7 +73223,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="insight-bar-label-text">${safeLabel}</span>
               </div>
               <div class="insight-bar-metric tabular-nums">
-                <span>${r.val.toLocaleString("en-US")} ${unitWord}</span>
+                <span dir="ltr"><bdi dir="ltr">${escapeHtml(mainCountText)}</bdi></span>
                 <span class="insight-bar-pct"><bdi dir="ltr">(${pct}%)</bdi></span>
                 ${secSpan}
               </div>
