@@ -17427,6 +17427,495 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
     width: 100%;
   }
 }
+
+/* ============================================================================
+   v2027.9-FINAL: DESIGN TOKENS, HEADER PARITY, SETTINGS HUB & CHARTS DISCIPLINE
+   ============================================================================ */
+:root {
+  --v29-radius-card: 16px;   /* rounded-2xl */
+  --v29-radius-ctrl: 12px;   /* rounded-xl */
+  --v29-radius-pill: 9999px; /* rounded-full (numeric/status badges only) */
+  --v29-header-ctrl-h: 36px; /* h-9 exact parity */
+}
+
+/* Mobile 375-430px Zero Horizontal Overflow Guarantee */
+html, body, #app-main, .app-container, .view-panel {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* 1. Unified Shape Discipline (No Mixed Shapes in Same Row) */
+.card,
+.glass-box,
+.operations-box,
+.metric-card,
+.unified-insights-card,
+.personalization-card,
+.accordion-box,
+.v27-stat-card,
+.v28-card {
+  border-radius: var(--v29-radius-card) !important;
+}
+
+.form-control,
+.btn,
+.v27-compact-btn,
+.v27-unified-search,
+.ctrl-btn,
+.insights-tab-btn,
+.v27-sort-toggle-btn,
+.topbar-world-switcher-btn,
+.topbar-fy-btn,
+.header-icon-only-btn,
+.theme-toggle-btn,
+.settings-nav-card,
+.v27-open-tab,
+.v28-ss-generate-btn {
+  border-radius: var(--v29-radius-ctrl) !important;
+}
+
+/* Compact numeric/status pills only */
+.header-notif-badge,
+.pending-orders-badge,
+.app-version-pill,
+.v29-settings-status-badge {
+  border-radius: var(--v29-radius-pill) !important;
+}
+
+/* 2. Exact Topbar Control Height Parity (Domain Switcher & Fiscal Year = 36px) */
+#topbar-domain-badge-btn.topbar-world-switcher-btn,
+#topbar-fiscal-year-btn.topbar-fy-btn {
+  height: var(--v29-header-ctrl-h) !important;
+  min-height: var(--v29-header-ctrl-h) !important;
+  max-height: var(--v29-header-ctrl-h) !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 0 11px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-radius: var(--v29-radius-ctrl) !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.topbar-header-group-start {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  #topbar-domain-badge-btn.topbar-world-switcher-btn,
+  #topbar-fiscal-year-btn.topbar-fy-btn {
+    height: var(--v29-header-ctrl-h) !important;
+    min-height: var(--v29-header-ctrl-h) !important;
+    max-height: var(--v29-header-ctrl-h) !important;
+    padding: 0 8px !important;
+    font-size: 0.74rem !important;
+    gap: 4px !important;
+  }
+  #topbar-domain-badge-btn.topbar-world-switcher-btn {
+    max-width: 132px !important;
+  }
+  #topbar-fiscal-year-btn.topbar-fy-btn .topbar-fy-prefix {
+    display: none !important;
+  }
+}
+
+/* 3. Settings Hub (#settings-view) Unified Header, Clean 1->7 Responsive Nav & Single-Line Entity Cards */
+.v29-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.v29-settings-header-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.v29-settings-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .v29-settings-status-badge {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.v29-settings-status-badge.is-syncing {
+  color: #d97706;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+.v29-settings-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Responsive Settings Navigation Strip (Zero Clipped Letters + Active Bottom Indicator on Mobile/Tablet) */
+#settings-view .settings-layout-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#settings-view .settings-nav-vertical {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 8px 2px;
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+#settings-view .settings-nav-vertical::-webkit-scrollbar {
+  height: 4px;
+}
+#settings-view .settings-nav-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  width: auto !important;
+  min-width: max-content;
+  padding: 8px 12px !important;
+  min-height: 40px;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-align: right;
+}
+#settings-view .settings-nav-card .settings-nav-icon {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#settings-view .settings-nav-card .settings-nav-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#settings-view .settings-nav-card .settings-nav-title {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  color: inherit;
+  line-height: 1.25;
+}
+#settings-view .settings-nav-card .settings-nav-desc {
+  display: none !important;
+}
+#settings-view .settings-nav-card.active {
+  background: color-mix(in srgb, var(--primary, #2563eb) 10%, var(--bg-surface)) !important;
+  border-color: color-mix(in srgb, var(--primary, #2563eb) 42%, var(--border-subtle)) !important;
+  color: var(--primary, #2563eb) !important;
+  box-shadow: inset 0 -2.5px 0 0 var(--primary, #2563eb) !important;
+}
+@media (min-width: 1024px) {
+  #settings-view .settings-layout-vertical {
+    display: grid !important;
+    grid-template-columns: 248px minmax(0, 1fr) !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+  #settings-view .settings-nav-vertical {
+    flex-direction: column !important;
+    overflow: visible !important;
+    max-width: 248px !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    gap: 5px !important;
+  }
+  #settings-view .settings-nav-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 11px !important;
+  }
+  #settings-view .settings-nav-card .settings-nav-title {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #settings-view .settings-nav-card.active {
+    box-shadow: inset 3px 0 0 0 var(--primary, #2563eb) !important;
+  }
+}
+
+/* Settings Destinations & Beneficiaries Single-Line Ellipsis Cards */
+.v29-dest-acc-header {
+  padding: 10px 12px;
+  background: var(--bg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  cursor: pointer;
+  user-select: none;
+  min-width: 0;
+}
+.v29-dest-acc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.v29-dest-acc-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v29-dest-acc-count {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.v29-dest-acc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.v29-recip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 7px;
+}
+@media (max-width: 520px) {
+  .v29-recip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.v29-recip-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.v29-recip-chip-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v29-recip-chip-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 4. Strict Single-Line Chart Labels, Bounded Selected-Item Detail Bar & KPI Alignment */
+#dashboard-view #dashboard-kpi-grid .metric-card.kpi-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border-radius: var(--v29-radius-card) !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+#dashboard-view #dashboard-kpi-grid .card-title,
+#dashboard-view #dashboard-kpi-grid .kpi-sub-meta,
+#dashboard-view #dashboard-kpi-grid .kpi-card-footer > span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Single-line chart labels (Unified Insights, Bar Charts & Donut Legends) */
+#dashboard-view .insight-bar-top,
+#dashboard-view .prog-info,
+#dashboard-view .legend-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+}
+#dashboard-view .insight-bar-label,
+#dashboard-view .prog-label-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+#dashboard-view .insight-bar-label-text,
+#dashboard-view .prog-label-wrapper > span:last-child,
+#dashboard-view .legend-label {
+  display: block !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  line-height: 1.35 !important;
+}
+#dashboard-view .insight-bar-metric,
+#dashboard-view .prog-val,
+#dashboard-view .legend-val {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Fix Bottom Selected-Item Detail Bar (Strictly Contained + Crisp Vertical Divider) */
+#dashboard-view .donut-bottom-detail-bar,
+.donut-bottom-detail-bar {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 8px 11px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-muted) !important;
+  margin-top: 8px !important;
+}
+.v29-donut-detail-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+}
+.v29-donut-detail-name-col {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.v29-donut-detail-name {
+  font-weight: 800;
+  color: var(--text-main);
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v29-donut-detail-vdiv {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+.v29-donut-detail-stat-col {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.v29-donut-detail-pct {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* 5. Single-Row Mobile Action Bars in Orders, Inventory & Archive */
+@media (max-width: 640px) {
+  #orders-view .v27-compact-header,
+  #inventory-view .v27-compact-header,
+  #history-view .v27-compact-header {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  #orders-view .v27-compact-header-actions,
+  #inventory-view .v27-compact-header-actions,
+  #history-view .v27-compact-header-actions {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+  #orders-view .v27-compact-btn,
+  #inventory-view .v27-compact-btn,
+  #history-view .v27-compact-btn {
+    white-space: nowrap !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+/* Compact System Integrity Box inside Settings */
+.v29-sys-integrity-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
 </style>
 </head>
 <body class="hide-domain-bottom-dock">
@@ -17562,7 +18051,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="إصدار المرحلة الثانية">v2027.8-phase2</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار النهائي الموحّد">v2027.9-final</span>
 </button>
 </div>
 </aside>
@@ -17645,7 +18134,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.8-phase2</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.9-final</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -17729,7 +18218,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.8-phase2</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.9-final</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -17875,11 +18364,11 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="metric-card kpi-card card-2" id="kpi-slot-2" onclick="switchTab('history-view')" title="النقر لعرض التفاصيل">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
 <div class="kpi-card-body">
-<div class="card-header"><span class="card-title" id="kpi-slot-2-title">إجمالي الوحدات المسلّمة</span></div>
+<div class="card-header"><span class="card-title" id="kpi-slot-2-title">إجمالي القطع المسلّمة</span></div>
 <div class="card-value tabular-nums" id="kpi-slot-2-value">0</div>
 <div class="kpi-sub-meta tabular-nums" id="kpi-slot-2-meta">—</div>
 </div>
-<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span id="kpi-slot-2-footer">وحدة مسلّمة</span></div>
+<div class="card-footer kpi-card-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span id="kpi-slot-2-footer">قطعة مسلّمة</span></div>
 </div>
 <div class="metric-card kpi-card card-4" id="kpi-slot-3" onclick="openInventoryFilteredByStatus('critical')" title="النقر لعرض حالة المخزون">
 <svg class="card-icon kpi-bg-icon" id="kpi-slot-3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
@@ -17916,7 +18405,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <h3 class="unified-insights-title" id="unified-insights-heading">التحليل التوزيعي الموحّد</h3>
 <div class="unified-insights-sub" id="unified-insights-subheading">أعلى 6 نتائج حسب المجال والفترة الزمنية المختارة</div>
 </div>
-<button type="button" id="unified-insights-items-sort-toggle" class="v27-sort-toggle-btn" style="display:none;" onclick="toggleUnifiedInsightsItemsSort()" title="تبديل معيار ترتيب المواد بين الإشهادات والوحدات">
+<button type="button" id="unified-insights-items-sort-toggle" class="v27-sort-toggle-btn" style="display:none;" onclick="toggleUnifiedInsightsItemsSort()" title="تبديل معيار ترتيب المواد بين الإشهادات والقطع">
 <span aria-hidden="true">⇅</span>
 <span id="unified-insights-sort-toggle-label">بالإشهادات</span>
 </button>
@@ -17932,7 +18421,7 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 <div id="unified-insights-items-sort-bar" class="insights-sort-bar" style="display:none !important;" aria-hidden="true">
 <button type="button" class="insights-sort-btn active" data-items-sort="vouchers" onclick="setUnifiedInsightsItemsSort('vouchers')">بالإشهادات</button>
-<button type="button" class="insights-sort-btn" data-items-sort="units" onclick="setUnifiedInsightsItemsSort('units')">بالوحدات</button>
+<button type="button" class="insights-sort-btn" data-items-sort="units" onclick="setUnifiedInsightsItemsSort('units')">بالقطع</button>
 </div>
 <div id="unified-insights-body" class="insights-bars-list"></div>
 <div class="unified-insights-footer">
@@ -20153,14 +20642,15 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 ==================================================================== -->
 <section id="settings-view" class="view-panel" style="display: none;">
 <div class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title">الإعدادات والإدارة</h2>
-<div class="card-subtitle">تنظيم الجهات والمستفيدين، الهوية البصرية وقوالب A4، النسخ الاحتياطي، الحساب والأمان، وإعدادات النظام</div>
-</div>
+<div class="v29-settings-header">
+<h2 class="v29-settings-header-title">الإعدادات</h2>
+<span id="settings-unified-sync-badge" class="v29-settings-status-badge" role="status" aria-live="polite" title="يتم حفظ التعديلات ومزامنتها تلقائياً">
+<span class="v29-settings-status-dot" aria-hidden="true"></span>
+<span id="settings-unified-sync-text">محفوظ تلقائياً • متزامن</span>
+</span>
 </div>
 <div class="settings-layout-vertical">
-<div class="settings-nav-vertical">
+<div class="settings-nav-vertical" role="tablist" aria-label="أقسام الإعدادات">
 <button type="button" class="settings-nav-card" id="settings-sub-tab-items" onclick="switchSettingsSubTab('items')">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -20446,8 +20936,18 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </button>
 <button type="button" class="btn btn-secondary" onclick="exportDataExcel()" title="تصدير جدول سجل العمليات والأرشيف إلى ملف Excel">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-تصدير السجل Excel
+<span>تصدير السجل Excel</span>
 </button>
+</div>
+<div class="v29-sys-integrity-box">
+<div style="font-weight:800;color:var(--text-main);margin-bottom:8px;">إدارة الكاش، المزامنة السحابية وفحص تطابق المجال النشط</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow();">مزامنة سحابية فورية</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="if(typeof pullLatestFromCloudNow==='function') pullLatestFromCloudNow();">سحب من السحابة</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="if(typeof clearLocalCacheAndPullFromCloud==='function') clearLocalCacheAndPullFromCloud();" style="color:var(--danger);border-color:rgba(239,68,68,0.4);">تفريغ الكاش وإعادة الجلب</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="if(typeof window.runActiveDomainIntegrityCheck==='function') window.runActiveDomainIntegrityCheck();">فحص تطابق المجال النشط</button>
+</div>
+<div id="v29-domain-integrity-result" style="margin-top:8px;color:var(--text-muted);font-size:0.76rem;display:none;"></div>
 </div>
 </div>
 <div class="card" style="margin-bottom: 0;">
@@ -26424,6 +26924,24 @@ if (typeof renderItemConsumptionChart === 'function') renderItemConsumptionChart
 renderRecentTransactions(filteredTxs);
 renderRecentOrders();
 }
+window.formatShortChartItemLabel = function(rawName, isRemainder = false) {
+const raw = String(rawName || '').replace(/\s+/g, ' ').trim();
+if (!raw) return '—';
+if (isRemainder) return raw;
+let clean = raw
+  .replace(/\s*\([^)]*\)/g, ' ')
+  .replace(/\b(?:pour|pour\s+imprimante|imprimante|photocopieur(?:\s+multifonction)?|multifonction|laserjet|color\s*laserjet|m\d{3,4}[a-z]*|hp\s+laserjet|canon\s+i-?sensys|kyocera|ricoh|konica|brother|epson|lexmark|sharp|toshiba|samsung|xerox)\b[\s\S]*$/i, '')
+  .replace(/\s*[-–—|\/]\s*(?:noir|black|cyan|magenta|jaune|yellow|couleur|color|أسود|أزرق|أصفر|أحمر|ملون)\b.*$/i, '')
+  .replace(/\b(?:noir|black|cyan|magenta|jaune|yellow|أسود|أزرق|أصفر|أحمر)\b/gi, '')
+  .replace(/\s*[-–—|\/,:]+\s*$/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+if (clean.length < 3) {
+  clean = raw.replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const maxLen = 30;
+return clean.length > maxLen ? (clean.slice(0, maxLen - 1).trim() + '…') : clean;
+};
 function setDonutChartBottomLabel(containerId, name, count, unit, pct, color) {
 const bar = document.getElementById(`donut-bottom-detail-${containerId}`);
 if (!bar) return;
@@ -26442,23 +26960,23 @@ return;
 }
 }
 const entryMeta = (container && container._donutEntryMeta && container._donutEntryMeta[name]) || null;
-const displayHtml = (entryMeta && entryMeta.displayHtml) ? entryMeta.displayHtml : escapeHtml(name);
 const isRemainder = Boolean(entryMeta && entryMeta.isRemainder);
-const remList = (isRemainder && Array.isArray(entryMeta.remainingList)) ? entryMeta.remainingList : [];
-const remPreview = remList.length > 0
-  ? `<div class="donut-remainder-preview">${remList.slice(0, 4).map(r => `<span class="donut-rem-chip"><bdi dir="auto">${escapeHtml(r.name)}</bdi> <bdi dir="ltr">(${r.count})</bdi></span>`).join('')}${remList.length > 4 ? `<span class="donut-rem-chip is-more">+${remList.length - 4} أخرى</span>` : ''}</div>`
-  : '';
+const shortLabel = (entryMeta && entryMeta.shortLabel)
+  ? entryMeta.shortLabel
+  : (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(name, isRemainder) : name);
+const dotCol = color || '#38bdf8';
 bar.innerHTML = `
-<div class="donut-detail-row">
-<div class="donut-detail-name-wrap">
-<span class="donut-detail-dot" style="background-color: ${color};"></span>
-<strong class="donut-detail-name" dir="auto" title="${escapeHtml(name)}">${displayHtml}</strong>
+<div class="v29-donut-detail-inner">
+  <div class="v29-donut-detail-name-col" title="${escapeHtml(name)}">
+    <span style="width:9px;height:9px;border-radius:50%;background:${dotCol};flex-shrink:0;display:inline-block;"></span>
+    <span class="v29-donut-detail-name" dir="auto">${escapeHtml(shortLabel)}</span>
+  </div>
+  <span class="v29-donut-detail-vdiv" aria-hidden="true"></span>
+  <div class="v29-donut-detail-stat-col tabular-nums">
+    <span style="color:${dotCol};">${count} ${escapeHtml(unit)}</span>
+    <span class="v29-donut-detail-pct"><bdi dir="ltr">(${pct}%)</bdi></span>
+  </div>
 </div>
-<div class="donut-detail-val tabular-nums" style="color: ${color};">
-<bdi dir="ltr">${count} (${pct}%)</bdi>
-</div>
-</div>
-${remPreview}
 `;
 }
 window.formatArabicCount = function(rawN, kindOrSingular, dual, plural3to10, singularAcc) {
@@ -26595,8 +27113,12 @@ container.id = containerId;
 const effectiveTotal = total || 1;
 let acc = 0;
 const r = 15.915494309;
-const activeEntries = entries.filter(e => e.count > 0);
-const listToRender = activeEntries.length > 0 ? activeEntries : entries;
+const activeEntries = (entries || []).filter(e => e.count > 0);
+const baseList = activeEntries.length > 0 ? activeEntries : (entries || []);
+const listToRender = [
+  ...baseList.filter(e => !e.isRemainder).sort((a, b) => (b.count || 0) - (a.count || 0)),
+  ...baseList.filter(e => e.isRemainder)
+];
 const sumCounts = listToRender.reduce((s, e) => s + (Number(e.count) || 0), 0);
 let svgSlices = '';
 let legendHtml = '';
@@ -26615,20 +27137,22 @@ const offset = 100 - acc;
 acc += pctVal;
 const isFirst = (idx === 0);
 if (isFirst) firstSliceId = sliceId;
+const shortLabel = e.shortLabel || (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(e.name, Boolean(e.isRemainder)) : e.name);
 container._donutEntryMeta[e.name] = {
-displayHtml: e.displayHtml || escapeHtml(e.name),
+displayHtml: escapeHtml(shortLabel),
+shortLabel: shortLabel,
 isRemainder: Boolean(e.isRemainder),
 remainingList: e.remainingList || []
 };
 container._donutEntries.push({
 name: e.name,
+shortLabel: shortLabel,
 count: e.count,
 unit: unit,
 pctDisplay: pctDisplay,
 color: e.color,
 sliceId: sliceId
 });
-const labelRenderHtml = e.displayHtml || escapeHtml(e.name);
 const remainderClass = e.isRemainder ? ' is-remainder-slice' : '';
 svgSlices += `
 <circle cx="21" cy="21" r="${r}" fill="transparent" stroke="${e.color}" stroke-width="6"
@@ -26647,8 +27171,8 @@ onmouseenter="selectDonutEntryByIndex('${containerId}', ${idx}, true)"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
 onclick="selectDonutEntryByIndex('${containerId}', ${idx}, true)">
 <span class="legend-color-dot" style="background-color: ${e.color}; box-shadow: 0 0 6px ${e.color}66;"></span>
-<span class="legend-label" dir="auto" title="${escapeHtml(e.name)}">${labelRenderHtml}</span>
-<span class="legend-val tabular-nums" dir="ltr">${e.count} (${pctDisplay}%)</span>
+<span class="legend-label" dir="auto" title="${escapeHtml(e.name)}">${escapeHtml(shortLabel)}</span>
+<span class="legend-val tabular-nums"><bdi dir="ltr">${e.count} (${pctDisplay}%)</bdi></span>
 </div>
 `;
 });
@@ -26687,7 +27211,7 @@ setDonutChartBottomLabel(containerId, top.name, top.count, unit, topPct, top.col
 function renderUnifiedBarChart(container, entries, total, unit, maxVal) {
 const effectiveTotal = total || 1;
 const orderedEntries = [
-  ...entries.filter(e => !e.isRemainder),
+  ...entries.filter(e => !e.isRemainder).sort((a, b) => (b.count || 0) - (a.count || 0)),
   ...entries.filter(e => e.isRemainder)
 ];
 const nonRemMax = orderedEntries.find(e => !e.isRemainder)?.count || orderedEntries[0]?.count || 1;
@@ -26697,13 +27221,13 @@ container.innerHTML = `
 ${orderedEntries.map(e => {
 const pct = total > 0 ? Math.round((e.count / effectiveTotal) * 100) : 0;
 const barWidth = Math.min(100, Math.max(6, Math.round((e.count / effectiveMax) * 100)));
-const nameHtml = e.displayHtml || escapeHtml(e.name);
+const shortLabel = e.shortLabel || (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(e.name, Boolean(e.isRemainder)) : e.name);
 return `
 <div class="progress-item${e.isRemainder ? ' is-remainder-row' : ''}">
 <div class="prog-info">
 <span class="prog-label-wrapper" title="${escapeHtml(e.name)}">
 <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${e.color};flex-shrink:0;"></span>
-<span dir="auto">${nameHtml}</span>
+<span dir="auto">${escapeHtml(shortLabel)}</span>
 </span>
 <span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <bdi dir="ltr">(${pct}%)</bdi></span>
 </div>
@@ -26804,13 +27328,17 @@ return;
 if (box) delete box.dataset.empty;
 const topSorted = allSorted.slice(0, 6);
 const restSorted = allSorted.slice(6);
-const entries = topSorted.map((item, idx) => ({
+const entries = topSorted.map((item, idx) => {
+const shortLbl = typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(item.name, false) : item.name;
+return {
 name: item.name,
-displayHtml: typeof formatItemDisplayHtml === 'function' ? formatItemDisplayHtml(item.name) : escapeHtml(item.name),
+shortLabel: shortLbl,
+displayHtml: escapeHtml(shortLbl),
 count: item.count,
 color: DASH_PALETTE[idx % DASH_PALETTE.length],
 icon: 'fa-solid fa-folder'
-}));
+};
+});
 const topSum = entries.reduce((s, e) => s + e.count, 0);
 const remainder = Math.max(0, totalAllDistributions - topSum);
 const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
@@ -29358,7 +29886,7 @@ if (isExpanded) {
       <div class="v27-inv-card-stock-row">
         <button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${escapeHtml(item.id)}')">
           <span class="tabular-nums">${itemStock}</span>
-          <span style="font-size:0.68rem;font-weight:700;opacity:0.85;">وحدة</span>
+          <span style="font-size:0.68rem;font-weight:700;opacity:0.85;">قطعة</span>
         </button>
         <div>${statusBadge}</div>
       </div>
@@ -29382,9 +29910,9 @@ html += `
 <td class="col-compact" data-label="الصنف"><span class="badge badge-subtle inventory-item-cat">${escapeHtml(item.category)}</span></td>
 <td class="col-compact" data-label="الرصيد بالنظام" style="text-align: center;">
 <div class="inv-stock-cell-stack">
-<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${item.id}')" title="الرصيد الحالي (${itemStock} وحدة) — انقر لتعديل الكمية">
+<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${item.id}')" title="الرصيد الحالي (${itemStock} قطعة) — انقر لتعديل الكمية">
 <span>${itemStock}</span>
-<span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">وحدة</span>
+<span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">قطعة</span>
 </button>
 ${openingChipHtml}
 </div>
@@ -29407,7 +29935,7 @@ mobileGroupsHtml += `
         <span>${isExpanded ? '▼' : '◀'}</span>
         <span>${catAttrEsc}</span>
       </span>
-      <span class="badge badge-subtle tabular-nums" style="flex-shrink:0;font-size:0.71rem;">${itemsInGroup.length} • ${totalCatStock} وحدة</span>
+      <span class="badge badge-subtle tabular-nums" style="flex-shrink:0;font-size:0.71rem;">${itemsInGroup.length} • ${totalCatStock} قطعة</span>
     </button>
     ${isExpanded ? mobileCatCardsHtml : ''}
   </div>
@@ -30826,22 +31354,26 @@ function renderSettingsDests() {
 const container = document.getElementById('settings-destinations-accordion');
 if (!container) return;
 if (!state.expandedSettingsDests) state.expandedSettingsDests = {};
+const fmtRecipCount = (n) => (typeof window.formatArabicCount === 'function')
+  ? window.formatArabicCount(n, 'مستفيد', 'مستفيدان', 'مستفيدين', 'مستفيداً')
+  : `${n} مستفيد`;
 let html = '';
 for (const destName in state.data.destinations) {
 const persons = Array.isArray(state.data.destinations[destName]) ? state.data.destinations[destName] : [];
 const destEsc = escapeHtml(destName);
-const isExpanded = state.expandedSettingsDests[destName] !== false; // مفتوح افتراضياً مع قابلية الطي والتوسيع بنقرة واحدة
+const isExpanded = state.expandedSettingsDests[destName] !== false;
 html += `
 <div class="accordion-box">
-<div style="padding: 10px 14px; background: var(--bg-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; cursor: pointer; user-select: none;"
+<div class="v29-dest-acc-header"
 data-dest-name="${destEsc}"
 onclick="toggleSettingsDestGroup(this.getAttribute('data-dest-name'))"
-title="انقر لطي أو توسيع قائمة المستفيدين التابعين لـ: ${destEsc}">
-<div style="display: flex; align-items: center; gap: 8px;">
-<span class="inv-cat-chevron" style="transform: ${isExpanded ? 'rotate(0deg)' : 'rotate(90deg)'}; background: ${isExpanded ? 'var(--primary)' : 'var(--primary-soft)'}; color: ${isExpanded ? '#fff' : 'var(--primary)'};">▼</span>
-<strong style="font-size: 0.92rem; color: var(--text-main);">${destEsc} <span class="badge badge-subtle" style="margin-inline-start: 6px;">${persons.length} مستفيد معتمد</span></strong>
+title="${destEsc}">
+<div class="v29-dest-acc-title-wrap">
+<span class="inv-cat-chevron" style="transform: ${isExpanded ? 'rotate(0deg)' : 'rotate(90deg)'}; background: ${isExpanded ? 'var(--primary)' : 'var(--primary-soft)'}; color: ${isExpanded ? '#fff' : 'var(--primary)'}; flex-shrink:0;">▼</span>
+<strong class="v29-dest-acc-name" title="${destEsc}">${destEsc}</strong>
+<span class="v29-dest-acc-count tabular-nums">· ${fmtRecipCount(persons.length)}</span>
 </div>
-<div style="display: inline-flex; align-items: center; gap: 6px;" onclick="event.stopPropagation();">
+<div class="v29-dest-acc-actions" onclick="event.stopPropagation();">
 <button type="button" class="btn-icon" onclick="editDestinationName('${destEsc}')" title="تعديل اسم الجهة (يسري على العمليات المستقبلية دون تغيير الأرشيف السابق)" aria-label="تعديل اسم الجهة">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
 </button>
@@ -30857,17 +31389,19 @@ title="انقر لطي أو توسيع قائمة المستفيدين التا�
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<div class="v29-recip-grid">
 ${persons.map((p, pIdx) => `
-<span class="badge badge-subtle" style="font-size: 0.8rem; padding: 5px 10px; display: inline-flex; align-items: center; gap: 6px;">
-<span>${escapeHtml(p)}</span>
-<button type="button" onclick="editRecipientInDest('${destEsc}', ${pIdx})" title="تعديل اسم أو صفة المستفيد (للعمليات المستقبلية فقط دون تغيير الإشهادات السابقة)" style="background: transparent; border: none; color: var(--primary); cursor: pointer; padding: 0 2px; font-size: 0.82rem; display: inline-flex; align-items: center;">
-✎
+<div class="v29-recip-chip">
+<span class="v29-recip-chip-name" title="${escapeHtml(p)}">${escapeHtml(p)}</span>
+<div class="v29-recip-chip-actions">
+<button type="button" class="btn-icon" style="width:26px;height:26px;min-height:26px;" onclick="editRecipientInDest('${destEsc}', ${pIdx})" title="تعديل اسم أو صفة المستفيد (للعمليات المستقبلية فقط دون تغيير الإشهادات السابقة)" aria-label="تعديل المستفيد">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
 </button>
-<button type="button" onclick="removeRecipientFromDest('${destEsc}', ${pIdx})" title="حذف المستفيد من القائمة النشطة" style="background: transparent; border: none; color: var(--danger); cursor: pointer; padding: 0 2px; font-size: 0.95rem; font-weight: bold; line-height: 1; display: inline-flex; align-items: center;">
-&times;
+<button type="button" class="btn-icon danger" style="width:26px;height:26px;min-height:26px;" onclick="removeRecipientFromDest('${destEsc}', ${pIdx})" title="حذف المستفيد من القائمة النشطة" aria-label="حذف المستفيد">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
-</span>
+</div>
+</div>
 `).join('')}
 </div>
 </div>
@@ -35404,10 +35938,10 @@ tag.textContent = 'الرصيد: 0 | مسموح بالتوزيع والإشها�
 const rem = stock - reqQty;
 if (rem >= 0) {
 tag.className = 'badge badge-success';
-tag.textContent = `المتبقي في الاحتياطي بالمخزن: ${rem} وحدة`;
+tag.textContent = `المتبقي في الاحتياطي بالمخزن: ${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(rem, 'piece') : rem + ' قطعة'}`;
 } else {
 tag.className = 'badge badge-danger';
-tag.textContent = `تجاوز رصيد المخزن بـ ${Math.abs(rem)} وحدة (مسموح)`;
+tag.textContent = `تجاوز رصيد المخزن بـ ${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(Math.abs(rem), 'piece') : Math.abs(rem) + ' قطعة'} (مسموح)`;
 }
 }
 }
@@ -38520,12 +39054,24 @@ tfBtn.style.display = (viewId === 'dashboard-view') ? 'inline-flex' : 'none';
 setDonutChartBottomLabel = function(containerId, name, count, unit, pct, color) {
 const bar = document.getElementById(`donut-bottom-detail-${containerId}`);
 if (!bar) return;
+const container = document.getElementById(containerId);
+const meta = container && container._donutEntryMeta ? container._donutEntryMeta[name] : null;
+const isRem = Boolean(meta && meta.isRemainder);
+const shortLbl = (meta && meta.shortLabel)
+  ? meta.shortLabel
+  : (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(name, isRem) : name);
 const dotCol = color || '#38bdf8';
 bar.innerHTML = `
-<div style="display:flex;align-items:center;gap:8px;width:max-content;min-width:100%;white-space:nowrap;font-size:0.82rem;">
-<span style="width:9px;height:9px;border-radius:50%;background:${dotCol};flex-shrink:0;display:inline-block;"></span>
-<strong style="color:#f8fafc;">${escapeHtml(name)}</strong>
-<span class="tabular-nums" style="color:#94a3b8;font-weight:700;margin-right:auto;flex-shrink:0;">${count} ${escapeHtml(unit)} (${pct}%)</span>
+<div class="v29-donut-detail-inner">
+  <div class="v29-donut-detail-name-col" title="${escapeHtml(name)}">
+    <span style="width:9px;height:9px;border-radius:50%;background:${dotCol};flex-shrink:0;display:inline-block;"></span>
+    <span class="v29-donut-detail-name" dir="auto">${escapeHtml(shortLbl)}</span>
+  </div>
+  <span class="v29-donut-detail-vdiv" aria-hidden="true"></span>
+  <div class="v29-donut-detail-stat-col tabular-nums">
+    <span style="color:${dotCol};">${count} ${escapeHtml(unit)}</span>
+    <span class="v29-donut-detail-pct"><bdi dir="ltr">(${pct}%)</bdi></span>
+  </div>
 </div>
 `;
 };
@@ -38558,36 +39104,45 @@ container.id = containerId;
 const effectiveTotal = total > 0 ? total : 1;
 let acc = 0;
 const r = 15.915494309;
-const sortedEntries = [...(entries || [])].sort((a, b) => (b.count || 0) - (a.count || 0));
-const activeEntries = sortedEntries.filter(e => e.count > 0);
-const listToRender = activeEntries.length > 0 ? activeEntries : sortedEntries;
+const activeEntries = (entries || []).filter(e => e.count > 0);
+const baseEntries = activeEntries.length > 0 ? activeEntries : (entries || []);
+const listToRender = [
+  ...baseEntries.filter(e => !e.isRemainder).sort((a, b) => (b.count || 0) - (a.count || 0)),
+  ...baseEntries.filter(e => e.isRemainder)
+];
 let svgSlices = '';
 let legendHtml = '';
+container._donutEntryMeta = {};
 listToRender.forEach((e, idx) => {
 const pctVal = total > 0 ? ((e.count / effectiveTotal) * 100) : (100 / (listToRender.length || 1));
 const pctDisplay = total > 0 ? Math.round(pctVal) : 0;
 const offset = 100 - acc;
 acc += pctVal;
+const isRem = Boolean(e.isRemainder);
+const shortLbl = e.shortLabel || (typeof window.formatShortChartItemLabel === 'function' ? window.formatShortChartItemLabel(e.name, isRem) : e.name);
+container._donutEntryMeta[e.name] = { shortLabel: shortLbl, isRemainder: isRem, remainingList: e.remainingList || [] };
 const safeName = escapeHtml(e.name);
+const safeShort = escapeHtml(shortLbl);
 const safeUnit = escapeHtml(unit);
+const jsName = String(e.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 svgSlices += `
 <circle cx="21" cy="21" r="${r}" fill="none" stroke="${e.color}" stroke-width="6"
 stroke-dasharray="${pctVal} ${Math.max(0, 100 - pctVal)}" stroke-dashoffset="${offset}"
-class="donut-slice donut-segment" data-index="${idx}"
+class="donut-slice donut-segment${isRem ? ' is-remainder-slice' : ''}" data-index="${idx}"
 data-name="${safeName}" data-count="${e.count}" data-pct="${pctDisplay}" data-unit="${safeUnit}"
-onmouseenter="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${safeName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');"
+onmouseenter="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-ontouchstart="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${safeName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');">
+ontouchstart="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');">
 </circle>
 `;
 legendHtml += `
-<div class="legend-item" data-index="${idx}"
-onmouseenter="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${safeName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');"
+<div class="legend-item${isRem ? ' is-remainder-slice' : ''}" data-index="${idx}"
+onmouseenter="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');"
 onmouseleave="resetDonutChartToDefault('${containerId}');"
-onclick="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${safeName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');">
+onclick="highlightDonutIndex('${containerId}', ${idx}, true); setDonutChartBottomLabel('${containerId}', '${jsName}', '${e.count}', '${safeUnit}', '${pctDisplay}', '${e.color}');">
 <span class="legend-color-dot" style="background-color: ${e.color};"></span>
-<span class="legend-label" title="${safeName}">${safeName}</span>
-<span class="legend-val tabular-nums">${e.count} (${pctDisplay}%)</span>
+<span class="legend-label" dir="auto" title="${safeName}">${safeShort}</span>
+<span class="legend-val tabular-nums"><bdi dir="ltr">${e.count} (${pctDisplay}%)</bdi></span>
 </div>
 `;
 });
@@ -38627,10 +39182,15 @@ const detailContent = document.getElementById('item-chart-detail-content');
 if (!detailContent) return;
 let cleanLabel = String(label || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
 detailContent.innerHTML = `
-<div style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; white-space: nowrap; width: max-content; min-width: 100%;">
-<span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: ${dotColor}; flex-shrink: 0;"></span>
-<span style="font-weight: 800; color: #f8fafc;">${escapeHtml(cleanLabel)}</span>
-<span class="tabular-nums" style="color: #94a3b8; font-weight: 800; flex-shrink: 0;">(${sanitize(qty)} قطعة)</span>
+<div class="v29-donut-detail-inner">
+  <div class="v29-donut-detail-name-col" title="${escapeHtml(cleanLabel)}">
+    <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
+    <span class="v29-donut-detail-name">${escapeHtml(cleanLabel)}</span>
+  </div>
+  <span class="v29-donut-detail-vdiv" aria-hidden="true"></span>
+  <div class="v29-donut-detail-stat-col tabular-nums">
+    <span>${sanitize(qty)} قطعة</span>
+  </div>
 </div>
 `;
 };
@@ -43976,15 +44536,10 @@ sortTransactionsByDeliveryDateDesc(state.data.transactions);
 const yearFilterEl = document.getElementById("history-year-filter");
 if (yearFilterEl) {
 const prevY = yearFilterEl.value;
-const yearsSet = new Set(["2026", "2025", "2024", "2023"]);
-state.data.transactions.forEach(t => {
-if (!t || t.isDeleted) return;
-const sortKey = getTransactionDeliverySortKey(t);
-const yr = sortKey.slice(0, 4);
-if (/^\d{4}$/.test(yr) && yr !== "1970") yearsSet.add(yr);
-});
-const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
-yearFilterEl.innerHTML = `<option value="">3. اختيار السنة (كافة السنوات)</option>` +
+const sortedYears = typeof getAvailableFiscalYearsList === "function"
+  ? getAvailableFiscalYearsList()
+  : [String(new Date().getFullYear())];
+yearFilterEl.innerHTML = `<option value="">كافة السنوات</option>` +
 sortedYears.map(y => `<option value="${y}">${y}</option>`).join("");
 if (prevY && sortedYears.includes(prevY)) {
 yearFilterEl.value = prevY;
@@ -49037,10 +49592,10 @@ const level = getItemAvailabilityLevel(item);
 const stockPillState = level === 'critical' ? 'is-critical' : (level === 'good' ? 'is-abundant' : 'is-normal');
 const statusBadge = level === 'critical'
 ? `<span class="badge badge-danger">حرج (&le; ${cMin})</span>`
-: (level === 'good' ? `<span class="badge badge-success">متوفر (&gt; ${aMin})</span>` : `<span class="badge badge-warning">عادي</span>`);
+: (level === 'good' ? `<span class="badge badge-success">متوفر (أكثر من ${aMin})</span>` : `<span class="badge badge-warning">عادي</span>`);
 const openInfoDev = typeof getOpeningBalanceForItem === 'function' ? getOpeningBalanceForItem(item.id) : null;
 const openingChipDevHtml = openInfoDev
-? `<span class="inv-opening-balance-chip tabular-nums" title="الرصيد الافتتاحي ${openInfoDev.year}: ${openInfoDev.stock} وحدة — الرصيد الحالي: ${curStock}">افتتاحي ${openInfoDev.year}: ${openInfoDev.stock}</span>`
+? `<span class="inv-opening-balance-chip tabular-nums" title="الرصيد الافتتاحي ${openInfoDev.year}: ${openInfoDev.stock} قطعة — الرصيد الحالي: ${curStock}">افتتاحي ${openInfoDev.year}: ${openInfoDev.stock}</span>`
 : '';
 return `
 <tr>
@@ -49049,9 +49604,9 @@ return `
 <td class="col-compact" data-label="الصنف"><span class="badge badge-subtle">${escapeHtml(item.category)}</span></td>
 <td class="col-compact" data-label="الرصيد بالنظام" style="text-align:center;">
 <div class="inv-stock-cell-stack">
-<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${escapeHtml(item.id)}')" title="الرصيد الحالي (${curStock} وحدة) — انقر لتعديل الكمية بسرعة">
+<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${escapeHtml(item.id)}')" title="الرصيد الحالي (${curStock} قطعة) — انقر لتعديل الكمية بسرعة">
 <span>${curStock}</span>
-<span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">وحدة</span>
+<span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">قطعة</span>
 </button>
 ${openingChipDevHtml}
 </div>
@@ -71010,7 +71565,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.8-phase2",
+      version: "v2027.9-final",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -71250,6 +71805,9 @@ document.addEventListener("DOMContentLoaded", () => {
     backupReminderDays: 7,
     muteInactiveLowStock: false,
     groupSimilarNotifications: true,
+    defaultCountUnit: "قطعة",
+    mobileLongNamePolicy: "ellipsis_single",
+    modalBackNavigation: true,
     updatedAt: ""
   };
 
@@ -71940,7 +72498,10 @@ document.addEventListener("DOMContentLoaded", () => {
           ? Math.max(4, Math.min(100, pct))
           : Math.max(4, Math.round((r.val / maxVal) * 100));
         const col = isRem ? "#94a3b8" : palette[i % palette.length];
-        const safeLabel = (isTechLabel && !isRem) ? `<bdi dir="auto">${escapeHtml(r.label)}</bdi>` : escapeHtml(r.label);
+        const shortDisplay = (!isRem && _activeInsightsTab === "items" && typeof window.formatShortChartItemLabel === "function")
+          ? window.formatShortChartItemLabel(r.label, false)
+          : r.label;
+        const safeLabel = (isTechLabel && !isRem) ? `<bdi dir="auto">${escapeHtml(shortDisplay)}</bdi>` : escapeHtml(shortDisplay);
         const clickableAttr = (_activeInsightsTab === "items" && r.itemId && !isRem)
           ? ` class="insight-bar-row is-clickable-item" onclick="openQuickItemSheet('${escapeHtml(r.itemId)}')" title="انقر لعرض البطاقة السريعة للمادة"`
           : ` class="insight-bar-row${isRem ? " is-remainder-row" : ""}"`;
@@ -72163,10 +72724,73 @@ document.addEventListener("DOMContentLoaded", () => {
             <input type="checkbox" ${p.groupSimilarNotifications !== false ? "checked" : ""} onchange="updateUiPref('groupSimilarNotifications', this.checked)" />
           </label>
         </div>
+
+        <div class="personalization-card">
+          <h4 class="personalization-card-title">4. وحدة العدّ، النصوص الطويلة، والنوافذ</h4>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">وحدة العدّ الافتراضية المعتمدة بالمنظومة</label>
+            <input type="text" class="form-control" value="قطعة / قطع (موحدة عبر كامل الواجهة)" readonly style="opacity:0.85;font-weight:800;" />
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" style="font-size:0.78rem;margin-bottom:4px;">سياسة عرض الأسماء الطويلة على الهاتف والمبيانات</label>
+            <select class="form-control" onchange="updateUiPref('mobileLongNamePolicy', this.value)">
+              <option value="ellipsis_single" ${p.mobileLongNamePolicy !== "compact_ref" ? "selected" : ""}>سطر واحد مختصر مع (…) وإخفاء اسم الجهاز المرفق (افتراضي)</option>
+              <option value="compact_ref" ${p.mobileLongNamePolicy === "compact_ref" ? "selected" : ""}>المرجع المختصر فقط مع الحفاظ على الاسم الكامل في الطباعة</option>
+            </select>
+          </div>
+          <label class="pref-toggle-row">
+            <span>
+              تفعيل الرجوع الداخلي في النوافذ المنبثقة (→ رجوع و ×)
+              <span class="pref-toggle-desc">التنقل بسلاسة بين ملخص اليوم وتفاصيل الإشهاد دون إغلاق النافذة</span>
+            </span>
+            <input type="checkbox" ${p.modalBackNavigation !== false ? "checked" : ""} onchange="updateUiPref('modalBackNavigation', this.checked)" />
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow();">مزامنة سحابية</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="if(typeof window.runActiveDomainIntegrityCheck==='function') window.runActiveDomainIntegrityCheck();">فحص تطابق المجال</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchSettingsSubTab('backup')">النسخ الاحتياطي JSON/XLSX</button>
+          </div>
+        </div>
       </div>
     `;
   };
   window.renderPersonalizationSettingsPane = renderPersonalizationSettingsPane;
+
+  window.runActiveDomainIntegrityCheck = () => {
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const items = (state?.data?.items || []).filter(it => it && !it.isDeleted);
+    const cats = Array.isArray(state?.data?.categories) ? state.data.categories : [];
+    const txs = (state?.data?.transactions || []).filter(t => t && !t.isDeleted);
+    const uncategorized = items.filter(it => !String(it.category || "").trim() || !cats.includes(it.category));
+    const domainItems = items.filter(it => typeof doesItemMatchActiveDomain !== "function" || doesItemMatchActiveDomain(it));
+    const domainTxs = typeof getScopedTransactions === "function" ? getScopedTransactions(txs) : txs;
+    const msg = `نتيجة الفحص (${activeDom === "all" ? "الشامل" : activeDom}): ${domainItems.length} مادة مطابقة، ${domainTxs.length} إشهاد ضمن النطاق، ${uncategorized.length === 0 ? "0 خلل في ربط الأصناف ✓" : uncategorized.length + " مادة بصنف غير مرتبط بالدليل"}.`;
+    const box = document.getElementById("v29-domain-integrity-result");
+    if (box) {
+      box.style.display = "block";
+      box.textContent = msg;
+      box.style.color = uncategorized.length === 0 ? "#059669" : "#d97706";
+    }
+    if (typeof showToast === "function") showToast(msg, uncategorized.length === 0 ? "success" : "warning");
+  };
+
+  const syncUnifiedSettingsStatusBadge = () => {
+    const badge = document.getElementById("settings-unified-sync-badge");
+    const txt = document.getElementById("settings-unified-sync-text");
+    const cloudTxt = document.getElementById("cloud-sync-text");
+    if (!badge || !txt) return;
+    const raw = String(cloudTxt?.textContent || "").trim();
+    const isSyncing = /جاري|معلق|حفظ/.test(raw);
+    badge.classList.toggle("is-syncing", isSyncing);
+    txt.textContent = isSyncing ? "جاري الحفظ والمزامنة..." : "محفوظ تلقائياً • متزامن";
+  };
+  if (typeof MutationObserver === "function") {
+    const cloudTxtEl = document.getElementById("cloud-sync-text");
+    if (cloudTxtEl) {
+      new MutationObserver(syncUnifiedSettingsStatusBadge).observe(cloudTxtEl, { childList: true, characterData: true, subtree: true });
+    }
+  }
+  setTimeout(syncUnifiedSettingsStatusBadge, 400);
 
   /* === SETTINGS CATALOG LIVE COUNTS === */
   const updateSettingsCatalogBridgeCounts = () => {
@@ -75114,7 +75738,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div style="text-align:left;font-size:11px;font-weight:700;color:#334155;">
             <div>تاريخ الاستخراج: <bdi dir="ltr">${todayStr}</bdi></div>
-            <div>الإصدار: <bdi dir="ltr">v2027.8-phase2</bdi></div>
+            <div>الإصدار: <bdi dir="ltr">v2027.9-final</bdi></div>
           </div>
         </div>
 
@@ -75614,7 +76238,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <input type="checkbox" id="portal-auto-open-last-cb" onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
 <span>فتح آخر مجال تلقائياً (تخطي البوابة عند الدخول)</span>
 </label>
-<span class="app-version-pill">v2027.8-phase2</span>
+<span class="app-version-pill">v2027.9-final</span>
 </div>
 </div>
 </div>
