@@ -12893,6 +12893,34 @@ body.dark-mode .item-svg-icon.tone-sky { color: #38bdf8; }
   background: var(--bg-muted);
   border: 1px solid var(--border-subtle);
 }
+@media (max-width: 640px) {
+  .inv-stock-3way-bar {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 5px !important;
+  }
+  .inv-stock-3way-bar .inv-3way-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 4px 4px !important;
+    gap: 3px !important;
+    justify-content: center !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap !important;
+  }
+  .inv-stock-3way-bar .inv-3way-dot {
+    width: 6px !important;
+    height: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  .inv-stock-3way-bar .inv-3way-count {
+    font-size: 0.66rem !important;
+    padding: 1px 4px !important;
+  }
+}
 .inv-3way-btn {
   display: inline-flex;
   align-items: center;
@@ -16626,6 +16654,55 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.v27-voucher-items-chips {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 3px 1px 4px 1px;
+  scrollbar-width: none;
+}
+.v27-voucher-items-chips::-webkit-scrollbar {
+  display: none;
+}
+.v27-voucher-item-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 245px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.v27-voucher-item-chip:hover {
+  border-color: var(--primary);
+}
+.v27-voucher-item-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+.v27-voucher-item-chip-qty {
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
 .v27-voucher-card-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -16733,16 +16810,84 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
    Guided Statistics Studio, Compact 2x2 Forecasts, Collapsed Radar & Zero-Overflow
    ============================================================================ */
 
-/* --- 1. Calendar View & 1:1 Geometric Grid --- */
-#calendar-view .calendar-widget {
+/* --- 1. Calendar View, 1:1 Mobile Grid & Constrained Desktop Layout + Preview --- */
+#calendar-view .v28-cal-desktop-shell {
+  width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+#calendar-view .calendar-widget {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 18px;
   border-radius: 18px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
   position: relative;
+}
+#calendar-view .v28-cal-desktop-preview {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+}
+@media (min-width: 1024px) {
+  #calendar-view .v28-cal-desktop-shell {
+    max-width: 880px;
+    grid-template-columns: minmax(0, 500px) minmax(280px, 356px);
+    justify-content: center;
+  }
+  #calendar-view .calendar-widget {
+    max-width: 500px;
+    padding: 14px 16px;
+  }
+  #calendar-view .cal-day {
+    aspect-ratio: 1 / 0.86;
+    max-height: 58px;
+  }
+  #calendar-view .v28-cal-desktop-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 540px;
+  }
+}
+#calendar-view .v28-cal-preview-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+#calendar-view .v28-cal-preview-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+#calendar-view .v28-cal-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  max-height: 360px;
+  padding-inline-end: 2px;
+}
+#calendar-view .v28-cal-preview-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 #calendar-view .v28-cal-header {
   display: flex;
@@ -16921,26 +17066,34 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
   box-shadow: inset 0 0 0 2px #0ea5e9, 0 0 0 2px rgba(14, 165, 233, 0.2) !important;
   border-color: #0ea5e9 !important;
 }
+#calendar-view .cal-day.is-selected:not(.inactive) {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25) !important;
+}
 #calendar-view .cal-day .cal-day-num {
   line-height: 1;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
+  font-weight: 900;
 }
 #calendar-view .cal-day .event-badge {
-  position: static !important;
-  margin-top: 4px;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 5px;
+  position: absolute !important;
+  top: 4px !important;
+  right: 4px !important;
+  margin-top: 0 !important;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--event-color, #2563eb);
   color: #ffffff;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
+  z-index: 2;
 }
 #calendar-view .cal-holiday-dot {
   position: absolute;
@@ -16951,6 +17104,22 @@ body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insig
   border-radius: 50%;
   background: #f59e0b;
   box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+  z-index: 2;
+}
+:root[data-theme="light"] #calendar-view .cal-day:not(.is-weekend):not(.inactive) {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+:root[data-theme="light"] #calendar-view .weekday:not(.is-weekend) {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+:root[data-theme="light"] #calendar-view .v28-cal-today-btn {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.45);
 }
 #calendar-view .v28-cal-footer {
   display: flex;
@@ -18480,7 +18649,7 @@ html, body, #app-main, .app-container, .view-panel {
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار النهائي الموحّد">v2027.9-settings-fix</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار النهائي الموحّد">v2027.10-master</span>
 </button>
 </div>
 </aside>
@@ -18563,7 +18732,7 @@ html, body, #app-main, .app-container, .view-panel {
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.9-settings-fix</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.10-master</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -18647,7 +18816,7 @@ html, body, #app-main, .app-container, .view-panel {
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.9-settings-fix</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.10-master</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -19897,6 +20066,7 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 VIEW 3: التقويم الإداري (calendar-view) - ميزة جديدة
 ==================================================================== -->
 <section id="calendar-view" class="view-panel" style="display: none;">
+<div class="v28-cal-desktop-shell">
 <div class="calendar-widget">
 <div class="v28-cal-header">
 <h2 class="v28-cal-title">التقويم</h2>
@@ -19937,6 +20107,18 @@ VIEW 3: التقويم الإداري (calendar-view) - ميزة جديدة
 </div>
 <button type="button" class="v28-cal-today-btn" onclick="jumpCalendarToToday()">اليوم</button>
 </div>
+</div>
+<aside class="v28-cal-desktop-preview" id="calendar-desktop-preview-card" aria-label="معاينة عمليات اليوم المحدد">
+<div class="v28-cal-preview-head">
+<h3 class="v28-cal-preview-title" id="calendar-desktop-preview-title">معاينة اليوم</h3>
+<div id="calendar-desktop-preview-badges" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+</div>
+<div class="v28-cal-preview-list" id="calendar-desktop-preview-list"></div>
+<div class="v28-cal-preview-foot">
+<button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="window.startNewIssuanceForCalendarDay()">+ تسليم جديد لهذا اليوم</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="if(window._activeCalendarModalDate) onCalendarDayClicked(window._activeCalendarModalDate, true);">النافذة الكاملة</button>
+</div>
+</aside>
 </div>
 </section>
 <!-- ====================================================================
@@ -20257,17 +20439,7 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <span class="inv-3way-count tabular-nums" id="inv-3way-cnt-zero">0</span>
 </button>
 </div>
-<div class="inv-cat-controls-bar" id="inv-cat-controls-bar">
-<div class="inv-cat-controls-actions">
-<button type="button" class="btn btn-outline btn-sm" onclick="collapseAllInventoryCategories()" title="طي كافة الأصناف">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-<span>طي الكل</span>
-</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="expandAllInventoryCategories()" title="توسيع كافة الأصناف">
-<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-<span>توسيع الكل</span>
-</button>
-</div>
+<div class="inv-cat-controls-bar" id="inv-cat-controls-bar" style="justify-content:flex-start;">
 <span id="inv-cat-controls-summary" class="inv-cat-controls-summary tabular-nums"></span>
 </div>
 <div id="inv-opening-snapshot-banner" class="no-print"></div>
@@ -26349,8 +26521,8 @@ function printFiscalRolloverReportA4(targetOpeningYear = '2027', domainOverride 
       </div>
       <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:8.8pt;border:1px solid #cbd5e1;padding:7px 10px;background:#ffffff;">
         <span>عدد المواد المشمولة: <strong class="tabular-nums">${allItems.length}</strong></span>
-        <span>مجموع الرصيد الافتتاحي ${oYear}: <strong class="tabular-nums">${totalOpeningUnits}</strong> وحدة</span>
-        <span>مجموع الرصيد الحالي بالنظام: <strong class="tabular-nums">${totalCurrentUnits}</strong> وحدة</span>
+        <span>مجموع الرصيد الافتتاحي ${oYear}: <strong class="tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalOpeningUnits, 'piece') : `${totalOpeningUnits} قطعة`}</strong></span>
+        <span>مجموع الرصيد الحالي بالنظام: <strong class="tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalCurrentUnits, 'piece') : `${totalCurrentUnits} قطعة`}</strong></span>
       </div>
       ${fyClosing?.notes ? `<div style="margin-bottom:10px;font-size:8.5pt;padding:6px 10px;border:1px dashed #94a3b8;"><strong>ملاحظات المحضر:</strong> ${escapeHtml(fyClosing.notes)}</div>` : ''}
       <table class="print-table">
@@ -26717,7 +26889,7 @@ function onTenderRowQtyChanged(itemId, val) {
   const sumEl = document.getElementById('tender-pack-live-summary');
   if (sumEl) {
     const computed = computeTenderPackRowsForDomain(_tenderPackState.domainId);
-    sumEl.innerHTML = `المواد المعتمدة للتصدير: <strong class="tabular-nums">${computed.exportRows.length}</strong> مادة • إجمالي الكمية التقديرية: <strong class="tabular-nums" style="color:var(--primary);">${computed.totalExportUnits}</strong> وحدة`;
+    sumEl.innerHTML = `المواد المعتمدة للتصدير: <strong class="tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(computed.exportRows.length, 'item') : `${computed.exportRows.length} مادة`}</strong> • إجمالي الكمية التقديرية: <strong class="tabular-nums" style="color:var(--primary);">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(computed.totalExportUnits, 'piece') : `${computed.totalExportUnits} قطعة`}</strong>`;
   }
 }
 
@@ -26797,7 +26969,7 @@ function renderTreasuryTenderPackBody() {
             <span class="badge badge-subtle tabular-nums" style="font-size:0.68rem;">${ds.totalAll} مادة</span>
           </div>
           <div class="tender-domain-card-meta tabular-nums">
-            معتمد للتصدير: <strong>${ds.exportCount}</strong> مادة • <strong>${ds.totalUnits}</strong> وحدة
+            معتمد للتصدير: <strong>${ds.exportCount}</strong> مادة • <strong>${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(ds.totalUnits, 'piece') : `${ds.totalUnits} قطعة`}</strong>
           </div>
         </button>
       `).join('')}
@@ -26869,7 +27041,7 @@ function renderTreasuryTenderPackBody() {
 
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.79rem;">
       <div id="tender-pack-live-summary">
-        المواد المعتمدة للتصدير: <strong class="tabular-nums">${computed.exportRows.length}</strong> مادة • إجمالي الكمية التقديرية: <strong class="tabular-nums" style="color:var(--primary);">${computed.totalExportUnits}</strong> وحدة
+        المواد المعتمدة للتصدير: <strong class="tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(computed.exportRows.length, 'item') : `${computed.exportRows.length} مادة`}</strong> • إجمالي الكمية التقديرية: <strong class="tabular-nums" style="color:var(--primary);">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(computed.totalExportUnits, 'piece') : `${computed.totalExportUnits} قطعة`}</strong>
         ${savedTs ? `<span style="color:var(--text-muted);margin-right:6px;">(مسودة محفوظة: ${savedTs.slice(0, 10)})</span>` : ''}
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -29302,6 +29474,14 @@ html += `<div class="cal-day inactive${wkCls}"><span class="cal-day-num">${i}</s
 cellIndex++;
 }
 gridEl.innerHTML = html;
+const monthDatesWithOps = Object.keys(opsByDate).filter(k => k.startsWith(monthPrefix)).sort();
+const todayIsoStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+const fallbackPreviewDate = (window._activeCalendarModalDate && window._activeCalendarModalDate.startsWith(monthPrefix))
+  ? window._activeCalendarModalDate
+  : (todayIsoStr.startsWith(monthPrefix) ? todayIsoStr : (monthDatesWithOps[monthDatesWithOps.length - 1] || `${monthPrefix}01`));
+if (typeof window.renderCalendarDesktopPreview === 'function') {
+  window.renderCalendarDesktopPreview(fallbackPreviewDate);
+}
 }
 window.getCalendarScopedTxsForDate = function(dateStr) {
   const activeDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
@@ -29326,8 +29506,76 @@ window.getCategorySvgIcon = function(catName) {
   }
   return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
 };
-function onCalendarDayClicked(dateStr) {
+window.renderCalendarDesktopPreview = function(dateStr) {
+  if (!dateStr) return;
+  window._activeCalendarModalDate = dateStr;
+  const gridEl = document.getElementById('calendar-days-grid');
+  if (gridEl) {
+    gridEl.querySelectorAll('.cal-day.is-selected').forEach(el => el.classList.remove('is-selected'));
+    const targetDayNum = parseInt(String(dateStr).slice(8, 10), 10);
+    if (!Number.isNaN(targetDayNum)) {
+      gridEl.querySelectorAll('.cal-day:not(.inactive)').forEach(el => {
+        const numEl = el.querySelector('.cal-day-num');
+        if (numEl && parseInt(numEl.textContent, 10) === targetDayNum) el.classList.add('is-selected');
+      });
+    }
+  }
+  const titleEl = document.getElementById('calendar-desktop-preview-title');
+  const badgesEl = document.getElementById('calendar-desktop-preview-badges');
+  const listEl = document.getElementById('calendar-desktop-preview-list');
+  if (!titleEl || !listEl) return;
+  const { activeDom, ops } = window.getCalendarScopedTxsForDate(dateStr);
+  titleEl.textContent = typeof window.formatArabicFullDateLabel === 'function' ? window.formatArabicFullDateLabel(dateStr) : dateStr;
+  let dayTotalPieces = 0;
+  ops.forEach(t => {
+    const matched = activeDom === 'all' ? (t.items || []) : (t.items || []).filter(li => typeof resolveItemDomain === 'function' ? resolveItemDomain(li) === activeDom : true);
+    dayTotalPieces += (matched.length > 0 ? matched : (t.items || [])).reduce((s, li) => s + Math.max(0, Number(li?.qty) || 1), 0);
+  });
+  const opsTxt = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(ops.length, 'عملية', 'عمليتان', 'عمليات', 'عملية') : `${ops.length} عملية`;
+  const pcsTxt = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(dayTotalPieces, 'piece') : `${dayTotalPieces} قطعة`;
+  const holidayName = typeof window.getMoroccanHolidayName === 'function' ? window.getMoroccanHolidayName(dateStr) : '';
+  if (badgesEl) {
+    badgesEl.innerHTML = `<span class="v28-day-summary-pill tabular-nums">${opsTxt} • ${pcsTxt}</span>` +
+      (holidayName ? `<span class="v28-day-holiday-pill">${escapeHtml(holidayName)}</span>` : '');
+  }
+  if (ops.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center;padding:22px 12px;border:1px dashed var(--border-subtle);border-radius:12px;background:var(--bg-muted);color:var(--text-muted);font-size:0.78rem;">لا توجد عمليات تسليم مسجلة في هذا اليوم.<br/><span style="opacity:0.85;">تاريخ اليوم: <bdi dir="ltr">${escapeHtml(dateStr)}</bdi></span></div>`;
+  } else {
+    listEl.innerHTML = ops.map(t => {
+      const matchedLines = activeDom === 'all' ? (t.items || []) : (t.items || []).filter(li => typeof resolveItemDomain === 'function' ? resolveItemDomain(li) === activeDom : true);
+      const lines = matchedLines.length > 0 ? matchedLines : (t.items || []);
+      const totalPieces = lines.reduce((s, i) => s + (Number(i.qty) || 1), 0);
+      const pcsStr = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalPieces, 'piece') : `${totalPieces} قطعة`;
+      const itemsStr = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(lines.length, 'item') : `${lines.length} مواد`;
+      const safeId = escapeHtml(t.id);
+      return `
+        <div class="v28-cal-op-card" onclick="onCalendarDayClicked('${escapeHtml(dateStr)}', true); openCalendarVoucherDetails('${safeId}');">
+          <div class="v28-cal-op-info">
+            <div class="v28-cal-op-recip" title="${escapeHtml(t.recipient || '')}">${escapeHtml(t.recipient || '—')}</div>
+            <div class="v28-cal-op-dest" title="${escapeHtml(t.destination || '')}">${escapeHtml(t.destination || '—')}</div>
+          </div>
+          <div class="v28-cal-op-metrics">
+            <div class="v28-cal-op-counts tabular-nums">${pcsStr} • ${itemsStr}</div>
+            <div class="v28-cal-op-actions">
+              <button type="button" class="v28-cal-detail-btn" onclick="event.stopPropagation(); onCalendarDayClicked('${escapeHtml(dateStr)}', true); openCalendarVoucherDetails('${safeId}');">التفاصيل ←</button>
+              <button type="button" class="btn-icon" onclick="event.stopPropagation(); printSingleVoucherA4('${safeId}')" title="طباعة الإشهاد A4" aria-label="طباعة">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+};
+function onCalendarDayClicked(dateStr, forceModal = false) {
 window._activeCalendarModalDate = dateStr;
+if (typeof window.renderCalendarDesktopPreview === 'function') {
+  window.renderCalendarDesktopPreview(dateStr);
+}
+if (!forceModal && window.innerWidth >= 1024 && document.getElementById('calendar-desktop-preview-card')) {
+  return;
+}
 const { activeDom, ops } = window.getCalendarScopedTxsForDate(dateStr);
 const titleEl = document.getElementById('calendar-day-modal-title');
 const badgesEl = document.getElementById('calendar-day-modal-badges');
@@ -29757,15 +30005,19 @@ const reuseBtnHtml = isCollective
 
 const shortId = String(t.id || '').replace(/^CERT-/i, '');
 const dateTimeDisp = t.time ? `${t.isoDate || t.date} • ${t.time}` : (t.isoDate || t.date || '—');
-const itemsSummaryTxt = items.map(li => {
-  const disp = typeof formatItemDisplayText === 'function' ? formatItemDisplayText(li) : (li.name || 'مادة');
-  return `${disp} (${Number(li.qty) || 1})`;
-}).join(' ، ');
+const itemsChipsHtml = items.length > 0
+  ? `<div class="v27-voucher-items-chips" role="list" aria-label="مواد الإشهاد">${items.map(li => {
+      const fullOfficialName = String(li?.name || 'مادة').trim();
+      const shortDisp = typeof window.formatShortChartItemLabel === 'function'
+        ? window.formatShortChartItemLabel(fullOfficialName)
+        : (typeof formatItemDisplayText === 'function' ? formatItemDisplayText(li) : fullOfficialName);
+      const chipQty = Math.max(1, Number(li?.qty) || 1);
+      const safeFull = escapeHtml(fullOfficialName).replace(/'/g, '&#39;');
+      return `<button type="button" class="v27-voucher-item-chip" role="listitem" title="${safeFull} (${chipQty})" onclick="if(typeof showToast==='function') showToast('${safeFull} (${chipQty})', 'info');"><span class="v27-voucher-item-chip-name"><bdi dir="auto">${escapeHtml(shortDisp)}</bdi></span><span class="v27-voucher-item-chip-qty tabular-nums"><bdi dir="ltr">(${chipQty})</bdi></span></button>`;
+    }).join('')}</div>`
+  : '';
 const recipTitleText = isCollective ? (t.collectiveList.title || t.recipient) : (t.recipient || '—');
-const statusBadgesMobile = [
-  isCollective ? `<span class="collective-voucher-badge">لائحة جماعية (${colRecipientsCount})</span>` : '',
-  mixedBadgeHtml
-].filter(Boolean).join(' ');
+const collectiveBadgeMobile = isCollective ? `<span class="collective-voucher-badge">لائحة جماعية (${colRecipientsCount})</span>` : '';
 
 mobileCardHtmlList.push(`
   <article class="v27-voucher-card">
@@ -29773,22 +30025,23 @@ mobileCardHtmlList.push(`
       <div class="v27-voucher-card-head-start">
         <input type="checkbox" onchange="toggleSelectVoucher('${escapeHtml(t.id)}', this.checked)" ${isChecked} style="width:17px;height:17px;cursor:pointer;" aria-label="تحديد الإشهاد ${escapeHtml(t.id)}" />
         <span class="v27-voucher-id-pill tabular-nums"><bdi dir="ltr">#${escapeHtml(shortId || t.id)}</bdi></span>
+        ${mixedBadgeHtml}
       </div>
       <div class="v27-voucher-card-head-end tabular-nums">
         <bdi dir="ltr">${escapeHtml(dateTimeDisp)}</bdi>
         <span>•</span>
-        <span>${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalQty, 'unit') : `${totalQty} وحدة`}</span>
+        <span>${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalQty, 'piece') : `${totalQty} قطعة`}</span>
       </div>
     </div>
     <div class="v27-voucher-card-body">
       <div class="v27-voucher-recip-row">
         <span class="v27-voucher-recip-name">${escapeHtml(recipTitleText)}</span>
-        ${statusBadgesMobile}
+        ${collectiveBadgeMobile}
       </div>
       <div class="v27-voucher-dest">${escapeHtml(t.destination || '—')}</div>
       ${memberHitHtml}
       ${hwTagsHtml}
-      ${itemsSummaryTxt ? `<div class="v27-voucher-items-summary" dir="auto">${escapeHtml(itemsSummaryTxt)}</div>` : ''}
+      ${itemsChipsHtml}
     </div>
     <div class="v27-voucher-card-actions">
       <button type="button" class="v27-card-act-btn" onclick="printCertificate('${escapeHtml(t.id)}', false)">معاينة</button>
@@ -30441,7 +30694,8 @@ if (summaryBarEl) {
 const grandStock = filtered.reduce((acc, it) => acc + Math.max(0, sanitize(it.stock)), 0);
 const catWord = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(catNamesList.length, 'category') : `${catNamesList.length} أصناف`;
 const itemWord = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(filtered.length, 'item') : `${filtered.length} مادة`;
-summaryBarEl.textContent = `${catWord} • ${itemWord} • ${grandStock} وحدة`;
+const grandStockWord = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(grandStock, 'piece') : `${grandStock} قطعة`;
+summaryBarEl.textContent = `${catWord} • ${itemWord} • ${grandStockWord}`;
 }
 for (const catName of catNamesList) {
 const itemsInGroup = grouped[catName];
@@ -30458,7 +30712,7 @@ title="انقر لفتح أو طي مواد صنف: ${catAttrEsc}">
 <span class="inv-cat-chevron" aria-hidden="true">▼</span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
 <strong style="font-size: 0.92rem;">الصنف: ${catAttrEsc}</strong>
-<span class="badge badge-subtle tabular-nums" style="font-size: 0.72rem;">(${itemsInGroup.length} مادة • ${totalCatStock} وحدة)</span>
+<span class="badge badge-subtle tabular-nums" style="font-size: 0.72rem;">(${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(itemsInGroup.length, 'item') : `${itemsInGroup.length} مادة`} • ${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalCatStock, 'piece') : `${totalCatStock} قطعة`})</span>
 <span style="margin-right: auto; font-size: 0.74rem; font-weight: 600; color: var(--text-muted);" class="inv-cat-toggle-hint">${isExpanded ? 'إخفاء المواد ▲' : 'عرض المواد ▼'}</span>
 </div>
 </td>
@@ -30493,7 +30747,7 @@ const fullNameEsc = escapeHtml(item.name);
 const smartDisplayHtml = formatItemDisplayHtml(item.name);
 const openInfo = typeof getOpeningBalanceForItem === 'function' ? getOpeningBalanceForItem(item.id) : null;
 const openingChipHtml = openInfo
-? `<span class="inv-opening-balance-chip tabular-nums" title="الرصيد الافتتاحي ${openInfo.year}: ${openInfo.stock} وحدة">افتتاحي ${openInfo.year}: ${openInfo.stock}</span>`
+? `<span class="inv-opening-balance-chip tabular-nums" title="الرصيد الافتتاحي ${openInfo.year}: ${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(openInfo.stock, 'piece') : `${openInfo.stock} قطعة`}">افتتاحي ${openInfo.year}: ${openInfo.stock}</span>`
 : '';
 const pmCode = typeof normalizeProcurementMode === 'function' ? normalizeProcurementMode(item.procurementMode, '') : '';
 const procChip = pmCode === 'tender'
@@ -56862,13 +57116,44 @@ const txById = new Map();
   const id = String(tx.id || tx.operationId || "").trim();
   if (id && !trashedIds.has(id) && !purgedIds.has(id)) txById.set(id, tx);
 });
+const hwPreserveKeys = ['supplierOrContract', 'inventoryNumber', 'serialNumber', 'procurementRef'];
+const rescueTxHardwareFields = (primaryTx, secondaryTx) => {
+  if (!primaryTx || !secondaryTx) return;
+  const pItems = Array.isArray(primaryTx.items) ? primaryTx.items : [];
+  const sItems = Array.isArray(secondaryTx.items) ? secondaryTx.items : [];
+  pItems.forEach((pLi, idx) => {
+    if (!pLi) return;
+    const sLi = sItems.find(x => x && ((pLi.id && x.id === pLi.id) || (pLi.name && x.name === pLi.name))) || sItems[idx];
+    if (!sLi) return;
+    hwPreserveKeys.forEach(k => {
+      if ((!pLi[k] || String(pLi[k]).trim() === '') && sLi[k] && String(sLi[k]).trim() !== '') {
+        pLi[k] = sLi[k];
+      }
+    });
+  });
+  const pRecs = Array.isArray(primaryTx?.collectiveList?.recipients) ? primaryTx.collectiveList.recipients : [];
+  const sRecs = Array.isArray(secondaryTx?.collectiveList?.recipients) ? secondaryTx.collectiveList.recipients : [];
+  pRecs.forEach((pRec, rIdx) => {
+    if (!pRec) return;
+    const sRec = sRecs.find(x => x && pRec.name && x.name === pRec.name) || sRecs[rIdx];
+    if (!sRec) return;
+    hwPreserveKeys.forEach(k => {
+      if ((!pRec[k] || String(pRec[k]).trim() === '') && sRec[k] && String(sRec[k]).trim() !== '') {
+        pRec[k] = sRec[k];
+      }
+    });
+  });
+};
 let rescuedLocalTxsCount = 0;
 (baseSecondary.transactions || []).forEach(tx => {
   if (!tx || tx.isDeleted) return;
   const id = String(tx.id || tx.operationId || "").trim();
-  if (id && !trashedIds.has(id) && !purgedIds.has(id) && !txById.has(id)) {
+  if (!id || trashedIds.has(id) || purgedIds.has(id)) return;
+  if (!txById.has(id)) {
     txById.set(id, tx);
     rescuedLocalTxsCount++;
+  } else {
+    rescueTxHardwareFields(txById.get(id), tx);
   }
 });
 const mergedTxs = Array.from(txById.values());
@@ -72260,7 +72545,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.9-settings-fix",
+      version: "v2027.10-master",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -76446,7 +76731,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div style="text-align:left;font-size:11px;font-weight:700;color:#334155;">
             <div>تاريخ الاستخراج: <bdi dir="ltr">${todayStr}</bdi></div>
-            <div>الإصدار: <bdi dir="ltr">v2027.9-settings-fix</bdi></div>
+            <div>الإصدار: <bdi dir="ltr">v2027.10-master</bdi></div>
           </div>
         </div>
 
@@ -76946,7 +77231,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <input type="checkbox" id="portal-auto-open-last-cb" onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
 <span>فتح آخر مجال تلقائياً (تخطي البوابة عند الدخول)</span>
 </label>
-<span class="app-version-pill">v2027.9-settings-fix</span>
+<span class="app-version-pill">v2027.10-master</span>
 </div>
 </div>
 </div>
