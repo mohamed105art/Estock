@@ -17579,59 +17579,88 @@ html, body, #app-main, .app-container, .view-panel {
   flex-shrink: 0;
 }
 
-/* Responsive Settings Navigation Strip (Zero Clipped Letters + Active Bottom Indicator on Mobile/Tablet) */
+/* Responsive Settings Containment & Horizontal Tab Strip (v2027.9-settings-fix) */
+#settings-view,
+#settings-view > .card,
+#settings-view .settings-layout-vertical,
+#settings-view .settings-content-area,
+#settings-view .settings-pane {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#settings-view > .card {
+  overflow-x: clip !important;
+}
 #settings-view .settings-layout-vertical {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
 }
 #settings-view .settings-nav-vertical {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  gap: 6px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 2px 2px 8px 2px;
-  margin: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x !important;
+  scroll-padding-inline: 12px !important;
+  padding: 2px 2px 10px 2px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  scrollbar-width: thin !important;
+  box-sizing: border-box !important;
 }
 #settings-view .settings-nav-vertical::-webkit-scrollbar {
   height: 4px;
 }
+#settings-view .settings-nav-vertical::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 32%, transparent);
+  border-radius: 999px;
+}
 #settings-view .settings-nav-card {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex: 0 0 auto;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  flex: 0 0 auto !important;
   width: auto !important;
-  min-width: max-content;
-  padding: 8px 12px !important;
-  min-height: 40px;
+  min-width: max-content !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
   border: 1px solid var(--border-subtle) !important;
-  background: var(--bg-surface);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  text-align: right;
+  background: var(--bg-surface) !important;
+  color: var(--text-muted) !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  text-align: right !important;
+  box-sizing: border-box !important;
 }
 #settings-view .settings-nav-card .settings-nav-icon {
-  width: 26px !important;
-  height: 26px !important;
-  border-radius: 8px !important;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 7px !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 #settings-view .settings-nav-card .settings-nav-info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
 }
 #settings-view .settings-nav-card .settings-nav-title {
   font-size: 0.78rem !important;
@@ -17639,18 +17668,192 @@ html, body, #app-main, .app-container, .view-panel {
   white-space: nowrap !important;
   overflow: visible !important;
   text-overflow: clip !important;
-  color: inherit;
-  line-height: 1.25;
+  color: inherit !important;
+  line-height: 1.2 !important;
 }
 #settings-view .settings-nav-card .settings-nav-desc {
   display: none !important;
 }
 #settings-view .settings-nav-card.active {
-  background: color-mix(in srgb, var(--primary, #2563eb) 10%, var(--bg-surface)) !important;
-  border-color: color-mix(in srgb, var(--primary, #2563eb) 42%, var(--border-subtle)) !important;
+  background: color-mix(in srgb, var(--primary, #2563eb) 11%, var(--bg-surface)) !important;
+  border-color: color-mix(in srgb, var(--primary, #2563eb) 46%, var(--border-subtle)) !important;
   color: var(--primary, #2563eb) !important;
   box-shadow: inset 0 -2.5px 0 0 var(--primary, #2563eb) !important;
 }
+#settings-view .table-scroll-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+#settings-view .settings-pane input.form-control,
+#settings-view .settings-pane select.form-control,
+#settings-view .settings-pane textarea.form-control {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#settings-view .v29-settings-actions-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Mobile Responsive Stacked Cards for Settings Tables (<= 768px) — Zero Clipping, Zero Horizontal Expansion */
+@media (max-width: 768px) {
+  #settings-view > .card {
+    padding: 12px !important;
+  }
+  #settings-view .settings-pane .v29-settings-filter-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #settings-view .settings-pane .v29-settings-filter-bar > .form-control,
+  #settings-view .settings-pane .v29-settings-filter-bar > select,
+  #settings-view .settings-pane .v29-settings-filter-bar > input {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #settings-view .settings-pane .v29-settings-filter-bar > .btn {
+    width: 100% !important;
+    min-height: 38px !important;
+  }
+  #settings-view #settings-pane-cats .table-scroll-wrapper,
+  #settings-view #settings-pane-items .table-scroll-wrapper,
+  #settings-view #settings-pane-devices .table-scroll-wrapper {
+    overflow-x: visible !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #settings-view #settings-pane-cats table.data-table,
+  #settings-view #settings-pane-items table.data-table,
+  #settings-view #settings-pane-devices table.data-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-collapse: separate !important;
+  }
+  #settings-view #settings-pane-cats table.data-table thead,
+  #settings-view #settings-pane-items table.data-table thead,
+  #settings-view #settings-pane-devices table.data-table thead {
+    display: none !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody,
+  #settings-view #settings-pane-items table.data-table tbody,
+  #settings-view #settings-pane-devices table.data-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody tr,
+  #settings-view #settings-pane-items table.data-table tbody tr,
+  #settings-view #settings-pane-devices table.data-table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody td,
+  #settings-view #settings-pane-items table.data-table tbody td,
+  #settings-view #settings-pane-devices table.data-table tbody td {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody td[data-col-idx="true"],
+  #settings-view #settings-pane-items table.data-table tbody td[data-col-idx="true"],
+  #settings-view #settings-pane-devices table.data-table tbody td:first-child:not([data-label]) {
+    display: none !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody td[data-label]::before,
+  #settings-view #settings-pane-items table.data-table tbody td[data-label]::before,
+  #settings-view #settings-pane-devices table.data-table tbody td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    color: var(--text-muted) !important;
+    display: block !important;
+    line-height: 1.2 !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody td select.form-control,
+  #settings-view #settings-pane-items table.data-table tbody td select.form-control {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 38px !important;
+    font-size: 0.8rem !important;
+  }
+  #settings-view #settings-pane-items table.data-table tbody td .inventory-item-name {
+    white-space: normal !important;
+    word-break: break-word !important;
+    line-height: 1.4 !important;
+    font-size: 0.86rem !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody td.v29-settings-td-actions,
+  #settings-view #settings-pane-items table.data-table tbody td.v29-settings-td-actions,
+  #settings-view #settings-pane-devices table.data-table tbody td.m-col-actions {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding-top: 8px !important;
+    margin-top: 2px !important;
+    border-top: 1px dashed var(--border-subtle) !important;
+  }
+  #settings-view #settings-pane-cats table.data-table tbody td.v29-settings-td-actions::before,
+  #settings-view #settings-pane-items table.data-table tbody td.v29-settings-td-actions::before {
+    display: none !important;
+  }
+  #settings-view #settings-pane-items table.data-table tbody td[data-col-inline="true"],
+  #settings-view #settings-pane-cats table.data-table tbody td[data-col-inline="true"] {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  #settings-view #settings-pane-devices table.data-table tbody td.sticky-id-col {
+    position: static !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #settings-view #settings-devices-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
 @media (min-width: 1024px) {
   #settings-view .settings-layout-vertical {
     display: grid !important;
@@ -17660,16 +17863,18 @@ html, body, #app-main, .app-container, .view-panel {
   }
   #settings-view .settings-nav-vertical {
     flex-direction: column !important;
+    align-items: stretch !important;
     overflow: visible !important;
     max-width: 248px !important;
     border-bottom: none !important;
     padding: 0 !important;
-    gap: 5px !important;
+    gap: 6px !important;
   }
   #settings-view .settings-nav-card {
     width: 100% !important;
     min-width: 0 !important;
-    padding: 9px 11px !important;
+    height: 40px !important;
+    padding: 0 11px !important;
   }
   #settings-view .settings-nav-card .settings-nav-title {
     white-space: nowrap !important;
@@ -18051,7 +18256,7 @@ html, body, #app-main, .app-container, .view-panel {
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار النهائي الموحّد">v2027.9-final</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار النهائي الموحّد">v2027.9-settings-fix</span>
 </button>
 </div>
 </aside>
@@ -18134,7 +18339,7 @@ html, body, #app-main, .app-container, .view-panel {
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.9-final</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.9-settings-fix</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -18218,7 +18423,7 @@ html, body, #app-main, .app-container, .view-panel {
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.9-final</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.9-settings-fix</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -19879,11 +20084,11 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <span>عرض مواد كافة المجالات</span>
 </label>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; width: 100%;">
-<select id="settings-items-cat-filter" class="form-control" style="flex: 1 1 220px; min-width: 160px;" onchange="renderSettingsItemsTable()" aria-label="تصفية المواد حسب الصنف">
+<div class="v29-settings-filter-bar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; width: 100%;">
+<select id="settings-items-cat-filter" class="form-control" style="flex: 1 1 200px; min-width: 0;" onchange="renderSettingsItemsTable()" aria-label="تصفية المواد حسب الصنف">
 <option value="">-- كافة الأصناف المسجلة --</option>
 </select>
-<input type="text" id="settings-items-search" class="form-control" style="flex: 2 1 240px; min-width: 0; width: 100% !important; box-sizing: border-box !important;" placeholder="بحث في المواد..." oninput="window.__debouncedUiCall('settingsItemsSearch', renderSettingsItemsTable, 150)" />
+<input type="text" id="settings-items-search" class="form-control" style="flex: 2 1 220px; min-width: 0; box-sizing: border-box;" placeholder="بحث في المواد..." oninput="window.__debouncedUiCall('settingsItemsSearch', renderSettingsItemsTable, 150)" />
 <button type="button" class="btn btn-primary btn-sm btn-icon" onclick="openNewItemModalForCurrentCat()" title="إضافة مادة جديدة ضمن الصنف المختار" aria-label="إضافة مادة جديدة">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
@@ -19923,7 +20128,7 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <span>عرض أصناف كافة المجالات</span>
 </label>
 </div>
-<div style="display: flex; gap: 10px; margin-bottom: 14px; max-width: 560px; align-items: center;">
+<div class="v29-settings-filter-bar" style="display: flex; gap: 10px; margin-bottom: 14px; max-width: 100%; align-items: center;">
 <input type="text" id="new-category-name-input" class="form-control" style="flex: 1 1 0%; min-width: 0;" placeholder="اكتب اسم الصنف الجديد..." />
 <button type="button" class="btn btn-primary btn-sm btn-icon" onclick="addNewCategory()" title="إضافة صنف" aria-label="إضافة صنف">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -20651,7 +20856,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 <div class="settings-layout-vertical">
 <div class="settings-nav-vertical" role="tablist" aria-label="أقسام الإعدادات">
-<button type="button" class="settings-nav-card" id="settings-sub-tab-items" onclick="switchSettingsSubTab('items')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="items" class="settings-nav-card" id="settings-sub-tab-items">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
 </span>
@@ -20660,7 +20865,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc" id="settings-sub-tab-items-desc">إضافة وتعديل المواد، الأرصدة، والعتبات</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-cats" onclick="switchSettingsSubTab('cats')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="cats" class="settings-nav-card" id="settings-sub-tab-cats">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
 </span>
@@ -20669,7 +20874,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc" id="settings-sub-tab-cats-desc">ربط الأصناف بالمجالات الأربعة وهيكلة المواد</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-devices" onclick="switchSettingsSubTab('devices')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="devices" class="settings-nav-card" id="settings-sub-tab-devices">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
 </span>
@@ -20678,7 +20883,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc" id="settings-sub-tab-devices-desc">دليل الأجهزة والموديلات وآلات النسخ (المرجع الموحّد)</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card active" id="settings-sub-tab-dests" onclick="switchSettingsSubTab('dests')">
+<button type="button" role="tab" aria-selected="true" data-settings-tab="dests" class="settings-nav-card active" id="settings-sub-tab-dests">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
 </span>
@@ -20687,7 +20892,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">المحاكم والمصالح والمستلمون المعتمدون</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-shortcuts" onclick="switchSettingsSubTab('shortcuts')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="shortcuts" class="settings-nav-card" id="settings-sub-tab-shortcuts">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
 </span>
@@ -20696,7 +20901,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">مختصرات المواد والجهات بالواجهة</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-branding" onclick="switchSettingsSubTab('branding')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="branding" class="settings-nav-card" id="settings-sub-tab-branding">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
 </span>
@@ -20705,7 +20910,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">لوغو التطبيق، الشعار، الترويسة والتذييل</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-backup" onclick="switchSettingsSubTab('backup'); if(typeof refreshStorageSustainabilityStudio==='function') refreshStorageSustainabilityStudio();">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="backup" class="settings-nav-card" id="settings-sub-tab-backup">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </span>
@@ -20714,7 +20919,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">حفظ المعطيات وتصدير واستيراد JSON / Excel</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-profile" onclick="switchSettingsSubTab('profile')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="profile" class="settings-nav-card" id="settings-sub-tab-profile">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 </span>
@@ -20723,7 +20928,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">بيانات المسؤول، الصفة، ومقر العمل</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-about" onclick="switchSettingsSubTab('about')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="about" class="settings-nav-card" id="settings-sub-tab-about">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 </span>
@@ -20732,7 +20937,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">المعلومات الإدارية وعتبات الرصيد الحرج</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-notes" onclick="switchSettingsSubTab('notes')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="notes" class="settings-nav-card" id="settings-sub-tab-notes">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 </span>
@@ -20741,7 +20946,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="settings-nav-desc">إدارة الكبسولات السريعة المعتمدة</div>
 </div>
 </button>
-<button type="button" class="settings-nav-card" id="settings-sub-tab-personalization" onclick="switchSettingsSubTab('personalization')">
+<button type="button" role="tab" aria-selected="false" data-settings-tab="personalization" class="settings-nav-card" id="settings-sub-tab-personalization">
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
 </span>
@@ -20759,10 +20964,10 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <strong>المرجع الموحّد للعتاد والأجهزة المعتمدة (Single Source of Truth):</strong> يجمع هذا الدليل جميع أجهزة العتاد المعلوماتي (حواسيب، طابعات، ماسحات ضوئية، شاشات ومعدات الشبكة) بالإضافة إلى <strong>آلات النسخ الكبرى (Photocopieurs) وأجهزة الفاكس</strong> كاستثناء تنظيمي مرتبط بمواد الطبع. أي إضافة أو تعديل أو حذف هنا يتزامن فوراً مع <strong>حظيرة الأجهزة</strong> وقوائم الأجهزة المرتبطة بالطونرات في مجالي الأدوات المعلوماتية ومواد الطبع.
 </div>
 <div id="settings-devices-kpi-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px;"></div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 320px;">
-<input type="text" id="settings-devices-search" class="form-control" style="flex: 1 1 200px; min-width: 180px; font-size: 0.82rem;" placeholder="ابحث عن موديل طابعة، ناسخة، حاسوب أو حبر..." oninput="if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane()" />
-<select id="settings-devices-group-filter" class="form-control" style="min-width: 175px; max-width: 240px; font-size: 0.82rem;" onchange="if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane()">
+<div class="v29-settings-filter-bar" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 280px; min-width: 0; width: 100%;">
+<input type="text" id="settings-devices-search" class="form-control" style="flex: 1 1 180px; min-width: 0; font-size: 0.82rem;" placeholder="ابحث عن موديل طابعة، ناسخة، حاسوب أو حبر..." oninput="if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane()" />
+<select id="settings-devices-group-filter" class="form-control" style="flex: 1 1 160px; min-width: 0; max-width: 100%; font-size: 0.82rem;" onchange="if(typeof renderSettingsDevicesPane==='function') renderSettingsDevicesPane()">
 <option value="all">كل أصناف العتاد والأجهزة</option>
 <option value="printers">الطابعات</option>
 <option value="copiers_fax">آلات النسخ الكبرى والفاكس</option>
@@ -20776,7 +20981,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 </div>
 <div class="table-scroll-wrapper">
-<table class="data-table mobile-card-table sticky-first-col" id="settings-devices-table" style="min-width: 720px;">
+<table class="data-table mobile-card-table sticky-first-col" id="settings-devices-table">
 <thead>
 <tr>
 <th class="col-compact" style="text-align: center;">#</th>
@@ -48144,15 +48349,21 @@ navBtn = document.createElement("button");
 navBtn.type = "button";
 navBtn.className = "settings-nav-card";
 navBtn.id = "settings-sub-tab-cert";
-navBtn.setAttribute("onclick", "switchSettingsSubTab('cert')");
+navBtn.setAttribute("role", "tab");
+navBtn.setAttribute("aria-selected", "false");
+navBtn.setAttribute("data-settings-tab", "cert");
 navVert.appendChild(navBtn);
+} else {
+navBtn.setAttribute("role", "tab");
+navBtn.setAttribute("data-settings-tab", "cert");
+navBtn.removeAttribute("onclick");
 }
 navBtn.innerHTML = `
 <span class="settings-nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 </span>
 <div class="settings-nav-info">
-<div class="settings-nav-title">8. إعداد الإشهاد والتقارير</div>
+<div class="settings-nav-title">12. إعداد الإشهاد والتقارير</div>
 <div class="settings-nav-desc">ضبط الإشهاد، مطبوع الجرد، والتقارير الإحصائية (الأعمدة، النسب 100%، التوقيعات)</div>
 </div>
 `;
@@ -49670,28 +49881,28 @@ const curDom = typeof resolveCategoryDomain === 'function' ? resolveCategoryDoma
 const isImplicitFallback = unmappedSet.has(String(c || '').trim());
 return `
 <tr>
-<td style="text-align: center; white-space: nowrap;" class="tabular-nums">${idx + 1}</td>
-<td style="min-width: 210px; white-space: nowrap;"><strong style="font-size: 0.9rem;">${cEsc}</strong>${isImplicitFallback ? '<div style="font-size:0.7rem;color:#d97706;font-weight:700;margin-top:2px;">تعيين تلقائي — يُنصح بتأكيد المجال</div>' : ''}</td>
-<td style="min-width: 230px; text-align: center; white-space: nowrap;">
-<select class="form-control" style="min-width: 215px; width: 100%; height: 38px; font-size: 0.81rem; padding: 4px 10px; font-weight: 800;${isImplicitFallback ? 'border-color:#f59e0b;' : ''}" onchange="setCategoryDomainAssignment('${cEsc}', this.value)">
+<td data-col-idx="true" style="text-align: center; white-space: nowrap;" class="tabular-nums">${idx + 1}</td>
+<td data-label="اسم الصنف" style="min-width: 180px;"><strong style="font-size: 0.9rem; display: block; word-break: break-word;">${cEsc}</strong>${isImplicitFallback ? '<div style="font-size:0.7rem;color:#d97706;font-weight:700;margin-top:2px;">تعيين تلقائي — يُنصح بتأكيد المجال</div>' : ''}</td>
+<td data-label="المجال الميزانياتي" style="min-width: 190px; text-align: center;">
+<select class="form-control" style="width: 100%; height: 38px; font-size: 0.81rem; padding: 4px 10px; font-weight: 800;${isImplicitFallback ? 'border-color:#f59e0b;' : ''}" onchange="setCategoryDomainAssignment('${cEsc}', this.value)">
 <option value="it_supplies" ${curDom === 'it_supplies' ? 'selected' : ''}>الأدوات المعلوماتية</option>
 <option value="copier_printing" ${curDom === 'copier_printing' ? 'selected' : ''}>مواد الطبع</option>
 <option value="prints_media" ${curDom === 'prints_media' ? 'selected' : ''}>الطباعة والتشوير</option>
 <option value="it_hardware" ${curDom === 'it_hardware' ? 'selected' : ''}>العتاد المعلوماتي</option>
 </select>
 </td>
-<td style="min-width: 300px; text-align: center; white-space: nowrap;">
-<select class="form-control" style="min-width: 285px; width: 100%; height: 38px; font-size: 0.82rem; padding: 4px 12px; font-weight: 700;" onchange="updateCategorySchemaMode('${cEsc}', this.value)">
+<td data-label="نمط هيكلة المواد" style="min-width: 220px; text-align: center;">
+<select class="form-control" style="width: 100%; height: 38px; font-size: 0.82rem; padding: 4px 12px; font-weight: 700;" onchange="updateCategorySchemaMode('${cEsc}', this.value)">
 <option value="device" ${curMode === 'device' ? 'selected' : ''}>مرتبط بجهاز (مرجع / جهاز / لون)</option>
 <option value="spec" ${curMode === 'spec' ? 'selected' : ''}>مرتبط بمواصفة أو موضوع (اسم / مواصفة)</option>
 <option value="simple" ${curMode === 'simple' ? 'selected' : ''}>مادة بسيطة (اسم مباشر)</option>
 </select>
 </td>
-<td style="text-align: center; white-space: nowrap;">
+<td data-label="عدد المواد" data-col-inline="true" style="text-align: center; white-space: nowrap;">
 <span class="badge badge-subtle" style="cursor: pointer; font-size: 0.8rem; padding: 4px 10px;" onclick="jumpToCategoryItems('${cEsc}')" title="عرض مواد هذا الصنف">${count} مادة</span>
 </td>
-<td style="text-align: center; white-space: nowrap;">
-<div style="display: inline-flex; gap: 6px;">
+<td class="v29-settings-td-actions" style="text-align: center; white-space: nowrap;">
+<div style="display: inline-flex; gap: 6px; align-items: center;">
 <button type="button" class="btn-icon" onclick="editCategory('${cEsc}')" title="تعديل اسم الصنف" aria-label="تعديل اسم الصنف">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
 </button>
@@ -49851,16 +50062,17 @@ const domBadgeSmall = (showAllItemsFilter || (typeof getActiveWorkspaceDomain ==
   ? `<span style="display:inline-block;margin-right:6px;font-size:0.68rem;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid ${DOMAIN_SCHEMAS[itemDom].accent};color:${DOMAIN_SCHEMAS[itemDom].accent};">${escapeHtml(DOMAIN_SCHEMAS[itemDom].shortLabel)}</span>`
   : '';
 const stockVal = sanitize(it.stock);
+const stockLabel = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(stockVal, 'piece') : `${stockVal} قطعة`;
 const level = getItemAvailabilityLevel(it);
 const rowClass = level === 'critical' ? 'inv-row-critical' : (level === 'good' ? 'inv-row-abundant' : 'inv-row-normal');
 return `
 <tr class="${rowClass}">
-<td style="text-align: center; font-size: 0.78rem; white-space: nowrap;" class="tabular-nums">${idx + 1}</td>
-<td style="min-width: 420px; white-space: nowrap;"><strong class="inventory-item-name" onclick="openEditItemModal('${escapeHtml(it.id)}')" title="${nameEsc} (اضغط لتعديل المكونات المقسمة والرصيد)">${smartDisplayHtml}</strong></td>
-<td style="min-width: 160px; white-space: nowrap;"><span class="inventory-item-cat">${catEsc}</span>${domBadgeSmall}</td>
-<td style="text-align: center; white-space: nowrap;"><strong class="tabular-nums font-bold" style="font-size: 0.86rem;">${stockVal}</strong></td>
-<td style="text-align: center; white-space: nowrap;">
-<div style="display: inline-flex; gap: 6px;">
+<td data-col-idx="true" style="text-align: center; font-size: 0.78rem; white-space: nowrap;" class="tabular-nums">${idx + 1}</td>
+<td data-label="بيان المادة والمواصفات" style="min-width: 240px;"><strong class="inventory-item-name" onclick="openEditItemModal('${escapeHtml(it.id)}')" title="${nameEsc} (اضغط لتعديل المكونات المقسمة والرصيد)"><bdi dir="auto">${smartDisplayHtml}</bdi></strong></td>
+<td data-label="الصنف" data-col-inline="true" style="min-width: 140px;"><span class="inventory-item-cat">${catEsc}</span>${domBadgeSmall}</td>
+<td data-label="الرصيد بالمستودع" data-col-inline="true" style="text-align: center; white-space: nowrap;"><strong class="tabular-nums font-bold" style="font-size: 0.84rem;">${stockLabel}</strong></td>
+<td class="v29-settings-td-actions" style="text-align: center; white-space: nowrap;">
+<div style="display: inline-flex; gap: 6px; align-items: center;">
 <button type="button" class="btn-icon" style="width: 28px; height: 28px;" onclick="openEditItemModal('${escapeHtml(it.id)}')" title="تعديل المادة" aria-label="تعديل المادة">
 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
 </button>
@@ -50957,19 +51169,61 @@ container.innerHTML = htmlOut || `<div style="padding:20px;text-align:center;col
 window.renderAnalyticsScopeCategoriesAndItems = renderAnalyticsScopeCategoriesAndItems;
 const _v76SwitchSettingsSubTab = switchSettingsSubTab;
 switchSettingsSubTab = function(tab) {
+const targetTab = String(tab || "dests").trim() || "dests";
 injectAnalyticsScopeSettingsPane();
-_v76SwitchSettingsSubTab(tab);
+_v76SwitchSettingsSubTab(targetTab);
 const scopePane = document.getElementById("settings-pane-scope");
 const scopeBtn = document.getElementById("settings-sub-tab-scope");
-if (scopePane) scopePane.style.display = tab === "scope" ? "block" : "none";
-if (scopeBtn) scopeBtn.classList.toggle("active", tab === "scope");
-if (tab === "scope") {
+if (scopePane) scopePane.style.display = targetTab === "scope" ? "block" : "none";
+if (scopeBtn) scopeBtn.classList.toggle("active", targetTab === "scope");
+if (targetTab === "scope") {
 renderAnalyticsScopeCategoriesAndItems();
-} else if (tab === "personalization" && typeof renderPersonalizationSettingsPane === "function") {
+} else if (targetTab === "backup" && typeof refreshStorageSustainabilityStudio === "function") {
+refreshStorageSustainabilityStudio();
+} else if (targetTab === "personalization" && typeof renderPersonalizationSettingsPane === "function") {
 renderPersonalizationSettingsPane();
+}
+const navWrap = document.querySelector("#settings-view .settings-nav-vertical");
+if (navWrap) {
+let activeBtn = null;
+navWrap.querySelectorAll(".settings-nav-card").forEach(btn => {
+const btnTab = btn.getAttribute("data-settings-tab") || String(btn.id || "").replace(/^settings-sub-tab-/, "");
+const isAct = btnTab === targetTab;
+btn.classList.toggle("active", isAct);
+btn.setAttribute("aria-selected", isAct ? "true" : "false");
+if (isAct) activeBtn = btn;
+});
+if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+try {
+activeBtn.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+} catch (_) {
+try { activeBtn.scrollIntoView(false); } catch (__) {}
+}
+}
+}
+if (typeof window.updateSettingsUnifiedSyncBadge === "function") {
+try { window.updateSettingsUnifiedSyncBadge(); } catch (_) {}
 }
 };
 window.switchSettingsSubTab = switchSettingsSubTab;
+window.bindSettingsNavDelegation = function() {
+const navWrap = document.querySelector("#settings-view .settings-nav-vertical");
+if (!navWrap || navWrap.dataset.v29Delegated === "1") return;
+navWrap.dataset.v29Delegated = "1";
+navWrap.addEventListener("click", function(ev) {
+const btn = ev.target && ev.target.closest ? ev.target.closest(".settings-nav-card") : null;
+if (!btn || !navWrap.contains(btn)) return;
+const tabKey = btn.getAttribute("data-settings-tab") || String(btn.id || "").replace(/^settings-sub-tab-/, "");
+if (!tabKey) return;
+ev.preventDefault();
+if (typeof window.switchSettingsSubTab === "function") {
+window.switchSettingsSubTab(tabKey);
+}
+});
+};
+if (document.readyState !== "loading") {
+window.bindSettingsNavDelegation();
+}
 async function forceUpgradeAndSyncStructuredV2ToCloud(showNotification = true) {
 const migrated = migrateAndNormalizeData(state.data, state.profile, false);
 state.data = migrated.data;
@@ -50995,6 +51249,7 @@ window.addEventListener("DOMContentLoaded", () => {
 injectStructuredFiltersAndModalsUI();
 injectAnalyticsScopeSettingsPane();
 populateCertConfigSettingsUI();
+if (typeof window.bindSettingsNavDelegation === "function") window.bindSettingsNavDelegation();
 });
 (function() {
 function computeSmartDashboardTimeframeWindow(allTxsInput) {
@@ -66944,7 +67199,7 @@ function renderSettingsDevicesPane() {
         </td>
         <td class="col-compact" data-label="التصنيف" style="text-align:center;"><span class="badge badge-subtle">${escapeHtml(normType)}</span></td>
         <td class="m-col-full" data-label="المواد المرتبطة"><div style="display:flex;flex-wrap:wrap;gap:4px;">${chipsHtml}</div></td>
-        <td class="col-compact tabular-nums" data-label="الموزّع" style="text-align:center;font-weight:900;color:${deployed > 0 ? "#059669" : "var(--text-muted)"};">${deployed}</td>
+        <td class="col-compact tabular-nums" data-label="الموزّع" style="text-align:center;font-weight:900;color:${deployed > 0 ? "#059669" : "var(--text-muted)"};">${typeof window.formatArabicCount === "function" ? window.formatArabicCount(deployed, "piece") : deployed}</td>
         <td class="col-compact m-col-actions" style="text-align:center;">
           <div style="display:inline-flex;gap:6px;align-items:center;">
             <button type="button" class="btn btn-outline btn-sm" onclick="openDeviceCatalogModal('${safeId}')" title="تعديل الجهاز" aria-label="تعديل" style="min-height:32px;min-width:32px;padding:0 8px;">
@@ -71565,7 +71820,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.9-final",
+      version: "v2027.9-settings-fix",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -75738,7 +75993,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div style="text-align:left;font-size:11px;font-weight:700;color:#334155;">
             <div>تاريخ الاستخراج: <bdi dir="ltr">${todayStr}</bdi></div>
-            <div>الإصدار: <bdi dir="ltr">v2027.9-final</bdi></div>
+            <div>الإصدار: <bdi dir="ltr">v2027.9-settings-fix</bdi></div>
           </div>
         </div>
 
@@ -76238,7 +76493,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <input type="checkbox" id="portal-auto-open-last-cb" onchange="updateUiPref('autoOpenLastWorld', this.checked)" />
 <span>فتح آخر مجال تلقائياً (تخطي البوابة عند الدخول)</span>
 </label>
-<span class="app-version-pill">v2027.9-final</span>
+<span class="app-version-pill">v2027.9-settings-fix</span>
 </div>
 </div>
 </div>
