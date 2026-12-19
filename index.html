@@ -15744,6 +15744,887 @@ body.dark-mode .ss-hw-tag {
     font-size: 0.8rem;
   }
 }
+/* ============================================================================
+   v2027.7 COMPREHENSIVE UI/UX OVERHAUL:
+   3-Group Sidebar, Model 2 Distribution Insights, Open Tab Strip (Option 3),
+   Unified Single-Row Search Bars, Mobile Inventory & Archive Glass Cards
+   ============================================================================ */
+
+/* 1. Sidebar: Fix non-active gray fill bug (#tab-btn-calendar) & calm blue action button */
+#app-sidebar .nav-item:not(.active) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+#app-sidebar .nav-item:not(.active):hover {
+  background: var(--bg-sidebar-hover) !important;
+}
+#app-sidebar .nav-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  padding: 0.7rem 0.85rem 0.28rem 0.85rem;
+}
+#sidebar-action-new-issuance {
+  justify-content: center !important;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
+  font-weight: 800;
+  border-radius: 12px;
+  min-height: 40px;
+}
+#sidebar-action-new-issuance:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  transform: translateY(-1px);
+}
+#app-sidebar .nav-item .nav-badge {
+  min-width: 24px;
+  text-align: center;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Hide legacy external subnav bar on Inventory & Archive (replaced by native Open Tab Strip) */
+#unified-section-subnav[data-subnav-group="inventory"],
+#unified-section-subnav[data-subnav-group="archive"] {
+  display: none !important;
+}
+
+/* 2. Open Tab Strip (Option 3 — Icon above Label + Count, Glowing Bottom Underline) */
+.v27-open-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  border-bottom: 1.5px solid var(--border-subtle);
+  margin: 0 0 14px 0;
+  padding: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.v27-open-tabs::-webkit-scrollbar {
+  display: none;
+}
+.v27-open-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 10px 10px 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+  border-radius: 10px 10px 0 0;
+}
+.v27-open-tab:hover {
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.08);
+}
+.v27-open-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.v27-open-tab-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+.v27-open-tab-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.v27-open-tab.active {
+  color: var(--tab-accent, #2563eb);
+  font-weight: 800;
+}
+.v27-open-tab.active .v27-open-tab-icon {
+  color: var(--tab-icon-color, var(--tab-accent, #2563eb));
+  transform: translateY(-1px);
+}
+.v27-open-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -1.5px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--tab-accent, #2563eb);
+  box-shadow: 0 -1px 10px var(--tab-glow, rgba(37, 99, 235, 0.55));
+}
+.v27-open-tab.tone-blue { --tab-accent: #2563eb; --tab-glow: rgba(37, 99, 235, 0.55); }
+.v27-open-tab.tone-gold { --tab-accent: #2563eb; --tab-icon-color: #d97706; --tab-glow: rgba(37, 99, 235, 0.55); }
+.v27-open-tab.tone-amber { --tab-accent: #d97706; --tab-glow: rgba(217, 119, 6, 0.55); }
+.v27-open-tab.tone-red { --tab-accent: #ef4444; --tab-glow: rgba(239, 68, 68, 0.55); }
+.v27-open-tab.tone-emerald { --tab-accent: #059669; --tab-glow: rgba(5, 150, 105, 0.55); }
+.v27-open-tab.tone-red .v27-open-tab-icon { color: #ef4444; }
+.v27-open-tab.tone-gold .v27-open-tab-icon { color: #d97706; }
+
+/* 3. Compact Single-Row View Header */
+.v27-compact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: nowrap;
+}
+.v27-compact-header-title-wrap {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v27-compact-header-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.v27-compact-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.v27-compact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+.v27-compact-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.v27-compact-btn.is-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+.v27-compact-btn.is-primary:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+.v27-compact-btn.is-excel {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.35);
+  color: #059669;
+}
+.v27-compact-btn.is-excel:hover {
+  background: rgba(5, 150, 105, 0.18);
+  color: #047857;
+}
+.v27-compact-btn.is-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+}
+.v27-compact-btn.is-danger:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+}
+
+/* 4. Unified Single-Row Search Bar with Integrated Dropdown / Filter Toggle */
+.v27-unified-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 2px;
+  gap: 0;
+  margin-bottom: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+}
+.v27-unified-search:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.v27-unified-search-input-wrap {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 10px 6px;
+  position: relative;
+}
+.v27-unified-search-icon {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.v27-unified-search input.form-control {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  font-size: 0.84rem;
+}
+.v27-unified-search-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+.v27-unified-search-attached {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+.v27-unified-search select.v27-attached-select {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: 36px !important;
+  padding: 0 10px 0 8px !important;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  max-width: 145px;
+  cursor: pointer;
+}
+.v27-unified-search .v27-attached-btn {
+  border: none !important;
+  background: transparent !important;
+  height: 36px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+.v27-unified-search .v27-attached-btn:hover,
+.v27-unified-search .v27-attached-btn[aria-expanded="true"] {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08) !important;
+}
+
+/* 5. Dashboard Model 2: Unified Distribution Insights & Lower Chart Switchers */
+#dashboard-unified-insights-card .v27-insights-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.v27-sort-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.32);
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+.v27-sort-toggle-btn:hover {
+  background: rgba(37, 99, 235, 0.16);
+}
+[data-theme="dark"] .v27-sort-toggle-btn,
+body.dark-mode .v27-sort-toggle-btn {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.35);
+  background: rgba(37, 99, 235, 0.16);
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1.5px solid var(--border-subtle);
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs::-webkit-scrollbar {
+  display: none;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 8px 9px 8px;
+  border: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn:hover {
+  color: var(--text-main) !important;
+  background: rgba(148, 163, 184, 0.08) !important;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn.active {
+  color: #2563eb !important;
+  font-weight: 800;
+}
+[data-theme="dark"] #dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn.active,
+body.dark-mode #dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn.active {
+  color: #60a5fa !important;
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -1.5px;
+  height: 2.5px;
+  border-radius: 3px 3px 0 0;
+  background: #2563eb;
+  box-shadow: 0 -1px 8px rgba(37, 99, 235, 0.5);
+}
+#dashboard-unified-insights-card .v27-insights-linear-tabs .insights-tab-btn[data-insight-tab="items"].active svg {
+  color: #d97706;
+}
+/* Mobile & Desktop BiDi discipline on Insight Rows */
+#dashboard-unified-insights-card .insight-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+#dashboard-unified-insights-card .insight-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+}
+#dashboard-unified-insights-card .insight-bar-label-text {
+  display: block;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#dashboard-unified-insights-card .insight-bar-metric {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  border-inline-start: 1.5px solid var(--border-subtle);
+  padding-inline-start: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+#dashboard-unified-insights-card .insight-bar-pct {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+/* Unified Labeled Switcher (`أعمدة | دائري`) on lower chart cards */
+#dashboard-analytics-charts-grid .box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+#dashboard-analytics-charts-grid .control-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+#dashboard-analytics-charts-grid .control-btns .ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto !important;
+  height: 28px !important;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#dashboard-analytics-charts-grid .control-btns .ctrl-btn.active {
+  background: var(--bg-surface) !important;
+  color: #2563eb !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+#dashboard-analytics-charts-grid .prog-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+#dashboard-analytics-charts-grid .prog-label-wrapper {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+}
+#dashboard-analytics-charts-grid .prog-label-wrapper > span:last-child {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#dashboard-analytics-charts-grid .prog-val {
+  flex: 0 0 auto;
+  border-inline-start: 1.5px solid var(--border-subtle);
+  padding-inline-start: 8px;
+  white-space: nowrap;
+}
+
+/* 6. Orders Empty State */
+.v27-orders-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 18px;
+  text-align: center;
+}
+.v27-orders-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+}
+.v27-orders-empty-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.v27-orders-empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.v27-orders-empty-link:hover {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+/* 7. Inventory & Archive Mobile Cards (Zero Horizontal Overflow) */
+.v27-inv-mobile-list,
+.v27-archive-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.v27-inv-cat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.v27-inv-cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  text-align: start;
+}
+.v27-inv-cat-header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.v27-inv-cat-header-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v27-inv-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.v27-inv-card.is-critical {
+  border-inline-start: 3.5px solid #ef4444;
+}
+.v27-inv-card.is-low {
+  border-inline-start: 3.5px solid #f59e0b;
+}
+.v27-inv-card.is-good {
+  border-inline-start: 3.5px solid #10b981;
+}
+.v27-inv-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.v27-inv-card-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.4;
+  word-break: break-word;
+  cursor: pointer;
+}
+.v27-inv-card-meta-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.v27-inv-card-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-muted);
+}
+.v27-inv-card-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.v27-inv-card-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+.v27-card-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 33px;
+  padding: 0 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-muted);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v27-card-act-btn.is-primary {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #2563eb;
+}
+.v27-card-act-btn.is-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.28);
+  color: #ef4444;
+}
+
+/* Archive Glass Voucher Card (Mobile) */
+.v27-voucher-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+.v27-voucher-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+.v27-voucher-card-head-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.v27-voucher-id-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  font-size: 0.73rem;
+  font-weight: 900;
+}
+.v27-voucher-card-head-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.v27-voucher-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.v27-voucher-recip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.v27-voucher-recip-name {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.v27-voucher-dest {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.v27-voucher-items-summary {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--bg-muted);
+  padding: 6px 9px;
+  border-radius: 9px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.v27-voucher-card-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding-top: 4px;
+}
+
+/* Inventory Inline Periodic Audits Pane */
+.v27-audits-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+.v27-audits-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.v27-audit-item-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Centered Pagination Footer */
+.v27-pagination-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+#history-pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Mobile Responsive Overrides (<= 768px) */
+@media (max-width: 768px) {
+  #inventory-pane-stock .table-scroll-wrapper,
+  #history-view .table-scroll-wrapper {
+    display: none !important;
+  }
+  .v27-inv-mobile-list,
+  .v27-archive-mobile-list {
+    display: flex !important;
+  }
+  .v27-compact-btn.is-icon-mobile .btn-text {
+    display: none !important;
+  }
+  .v27-compact-btn.is-icon-mobile {
+    padding: 0 9px;
+    min-width: 34px;
+  }
+  .v27-open-tab {
+    font-size: 0.73rem;
+    padding: 8px 5px 9px 5px;
+    min-width: 72px;
+  }
+  .v27-unified-search select.v27-attached-select {
+    max-width: 112px;
+    font-size: 0.75rem;
+    padding: 0 6px !important;
+  }
+  #dashboard-unified-insights-card .insight-bar-sub-metric {
+    display: none;
+  }
+  #history-view .history-quick-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  #history-view .history-quick-pills::-webkit-scrollbar {
+    display: none;
+  }
+  #history-view .history-quick-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
 </style>
 </head>
 <body class="hide-domain-bottom-dock">
@@ -15767,7 +16648,7 @@ body.dark-mode .ss-hw-tag {
 <img id="sidebar-app-logo-img" src="" alt="" style="display:none !important;" />
 </div>
 <div class="brand-titles">
-<h1>تدبير المخزون والمواد</h1>
+<h1>تدبير المخزون</h1>
 <span>المديرية الإقليمية للعدل بسطات</span>
 <span id="sidebar-header-domain-indicator" class="sidebar-header-domain-indicator" title="المجال الميزانياتي النشط">
 <span class="sidebar-domain-swatch" aria-hidden="true"></span>
@@ -15785,20 +16666,20 @@ body.dark-mode .ss-hw-tag {
 <div class="sidebar-action-wrap" style="display: flex; flex-direction: column; gap: 8px;">
 <button type="button" class="sidebar-action-btn" id="sidebar-action-new-issuance" onclick="switchTab('issuance-view'); toggleSidebar(false);" title="إصدار تسليم جديد (فردي أو توزيع جماعي)">
 <div style="display: flex; align-items: center; gap: 8px;">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 <span>تسليم جديد</span>
 </div>
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
 </button>
 </div>
 <div class="sidebar-mid-scrollable">
 <nav class="sidebar-nav" aria-label="الأقسام الرئيسية">
-<div class="nav-section-title">العمليات اليومية</div>
+<div class="nav-section-title">العمليات</div>
 <div class="nav-item active" id="tab-btn-dashboard" data-nav-group="command" onclick="switchTab('dashboard-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
 </span>
 <span class="nav-label">لوحة القيادة</span>
+<span class="nav-badge tabular-nums" id="badge-dashboard-stock-count" title="إجمالي المواد النشطة بالمجال">0</span>
 </div>
 <div class="nav-item" id="tab-btn-orders" data-nav-group="orders" onclick="switchTab('orders-view'); toggleSidebar(false);">
 <span class="nav-icon">
@@ -15811,48 +16692,48 @@ body.dark-mode .ss-hw-tag {
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
 </span>
-<span class="nav-label">المخزون والمواد</span>
-<span class="nav-badge" id="badge-total-items">0</span>
+<span class="nav-label">المخزون</span>
+<span class="nav-badge tabular-nums" id="badge-total-items">0</span>
 </div>
-<div class="nav-section-title">الأرشيف والزمن</div>
+<div class="nav-item" id="tab-btn-devices" data-nav-group="devices" onclick="switchTab('devices-view'); toggleSidebar(false);">
+<span class="nav-icon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+</span>
+<span class="nav-label">الأجهزة</span>
+<span class="nav-badge tabular-nums" id="badge-total-devices">0</span>
+</div>
+<div class="nav-section-title">السجلات</div>
 <div class="nav-item" id="tab-btn-history" data-nav-group="archive" onclick="switchTab('history-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
 </span>
-<span class="nav-label">الإشهادات والأرشيف</span>
-<span class="nav-badge" id="badge-total-vouchers">0</span>
+<span class="nav-label">الأرشيف</span>
+<span class="nav-badge tabular-nums" id="badge-total-vouchers">0</span>
 </div>
 <div class="nav-item" id="tab-btn-calendar" data-nav-group="calendar" onclick="switchTab('calendar-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
 </span>
-<span class="nav-label">التقويم الإداري</span>
+<span class="nav-label">التقويم</span>
 </div>
-<div class="nav-item" id="tab-btn-devices" data-nav-group="devices" onclick="switchTab('devices-view'); toggleSidebar(false);">
-<span class="nav-icon">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-</span>
-<span class="nav-label">حظيرة الأجهزة</span>
-<span class="nav-badge" id="badge-total-devices">0</span>
-</div>
-<div class="nav-section-title">الإحصائيات والإدارة</div>
+<div class="nav-section-title">التحليل والإدارة</div>
 <div class="nav-item" id="tab-btn-stats-studio" data-nav-group="analytics" onclick="switchTab('stats-studio-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/><circle cx="19" cy="7" r="1.3"/></svg>
 </span>
-<span class="nav-label">الإحصائيات والاستعلام</span>
+<span class="nav-label">الإحصائيات</span>
 </div>
 <div class="nav-item" id="tab-btn-ai-insights" data-nav-group="analytics" onclick="switchTab('ai-insights-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
 </span>
-<span class="nav-label">التحليل والتخطيط</span>
+<span class="nav-label">التوقعات</span>
 </div>
 <div class="nav-item" id="tab-btn-settings" data-nav-group="settings" onclick="switchTab('settings-view'); toggleSidebar(false);">
 <span class="nav-icon">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
 </span>
-<span class="nav-label">الإعدادات والإدارة</span>
+<span class="nav-label">الإعدادات</span>
 </div>
 </nav>
 </div>
@@ -16228,30 +17109,34 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div id="dashboard-quick-alerts-strip" class="dashboard-quick-alerts-strip" style="display:none;"></div>
 <div class="dashboard-main-split-grid">
 <section id="dashboard-unified-insights-card" class="unified-insights-card" aria-label="التحليل التوزيعي الموحّد">
-<div class="unified-insights-head">
-<div>
+<div class="v27-insights-header-top">
+<div style="min-width:0;">
 <h3 class="unified-insights-title" id="unified-insights-heading">التحليل التوزيعي الموحّد</h3>
 <div class="unified-insights-sub" id="unified-insights-subheading">أعلى 6 نتائج حسب المجال والفترة الزمنية المختارة</div>
 </div>
-<div class="insights-tabs" role="tablist" aria-label="أبعاد التحليل">
-<button type="button" class="insights-tab-btn active" data-insight-tab="destinations" onclick="setUnifiedInsightsTab('destinations')">أعلى الجهات</button>
-<button type="button" class="insights-tab-btn" data-insight-tab="items" onclick="setUnifiedInsightsTab('items')">أعلى المواد</button>
+<button type="button" id="unified-insights-items-sort-toggle" class="v27-sort-toggle-btn" style="display:none;" onclick="toggleUnifiedInsightsItemsSort()" title="تبديل معيار ترتيب المواد بين الإشهادات والوحدات">
+<span aria-hidden="true">⇅</span>
+<span id="unified-insights-sort-toggle-label">بالإشهادات</span>
+</button>
+</div>
+<div class="v27-insights-linear-tabs" role="tablist" aria-label="أبعاد التحليل">
+<button type="button" class="insights-tab-btn active" data-insight-tab="destinations" onclick="setUnifiedInsightsTab('destinations')">الجهات</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="items" onclick="setUnifiedInsightsTab('items')">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+<span>المواد</span>
+</button>
 <button type="button" class="insights-tab-btn" data-insight-tab="recipients" onclick="setUnifiedInsightsTab('recipients')">المستفيدون</button>
-<button type="button" class="insights-tab-btn" data-insight-tab="categories_procurement" onclick="setUnifiedInsightsTab('categories_procurement')">الأصناف والتموين</button>
+<button type="button" class="insights-tab-btn" data-insight-tab="categories_procurement" onclick="setUnifiedInsightsTab('categories_procurement')">الأصناف</button>
 </div>
-</div>
-<div id="unified-insights-items-sort-bar" class="insights-sort-bar" style="display:none;">
-<span class="insights-sort-label">معيار ترتيب المواد:</span>
-<div class="insights-sort-toggle" role="group" aria-label="ترتيب أعلى المواد">
-<button type="button" class="insights-sort-btn active" data-items-sort="vouchers" onclick="setUnifiedInsightsItemsSort('vouchers')">حسب عدد الإشهادات</button>
-<button type="button" class="insights-sort-btn" data-items-sort="units" onclick="setUnifiedInsightsItemsSort('units')">حسب الوحدات</button>
-</div>
+<div id="unified-insights-items-sort-bar" class="insights-sort-bar" style="display:none !important;" aria-hidden="true">
+<button type="button" class="insights-sort-btn active" data-items-sort="vouchers" onclick="setUnifiedInsightsItemsSort('vouchers')">بالإشهادات</button>
+<button type="button" class="insights-sort-btn" data-items-sort="units" onclick="setUnifiedInsightsItemsSort('units')">بالوحدات</button>
 </div>
 <div id="unified-insights-body" class="insights-bars-list"></div>
 <div class="unified-insights-footer">
 <span id="unified-insights-summary" class="tabular-nums">—</span>
-<button type="button" class="unified-insights-link-btn" onclick="switchTab('ai-insights-view')">
-<span>التحليل المفصّل</span>
+<button type="button" class="unified-insights-link-btn" onclick="switchTab('stats-studio-view')">
+<span>الإحصائيات المفصّلة</span>
 <span aria-hidden="true">←</span>
 </button>
 </div>
@@ -16259,11 +17144,15 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 <div class="stats-grid" id="dashboard-analytics-charts-grid">
 <div class="glass-box" id="box-chart-dest">
 <div class="box-header">
-<div class="control-btns">
-<button type="button" class="ctrl-btn active" id="btn-chart-dest-bars" onclick="switchDashboardChart('dest', 'bars')" title="عرض بالأشرطة الأفقية">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<div class="control-btns" role="group" aria-label="نمط عرض المبيان">
+<button type="button" class="ctrl-btn active" id="btn-chart-dest-bars" onclick="switchDashboardChart('dest', 'bars')" title="عرض بالأعمدة الأفقية">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<span>أعمدة</span>
 </button>
-<button type="button" class="ctrl-btn" id="btn-chart-dest-circle" onclick="switchDashboardChart('dest', 'circle')" title="عرض دائري بياني"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button type="button" class="ctrl-btn" id="btn-chart-dest-circle" onclick="switchDashboardChart('dest', 'circle')" title="عرض دائري بياني">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+<span>دائري</span>
+</button>
 </div>
 <div class="box-title-wrapper">
 <h2 class="box-title">التوزيع حسب الجهات</h2>
@@ -16274,11 +17163,15 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 <div class="glass-box" id="box-chart-items">
 <div class="box-header">
-<div class="control-btns">
-<button type="button" class="ctrl-btn active" id="btn-chart-items-bars" onclick="switchDashboardChart('items', 'bars')" title="عرض بالأشرطة الأفقية">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<div class="control-btns" role="group" aria-label="نمط عرض المبيان">
+<button type="button" class="ctrl-btn active" id="btn-chart-items-bars" onclick="switchDashboardChart('items', 'bars')" title="عرض بالأعمدة الأفقية">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<span>أعمدة</span>
 </button>
-<button type="button" class="ctrl-btn" id="btn-chart-items-circle" onclick="switchDashboardChart('items', 'circle')" title="عرض دائري بياني"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button type="button" class="ctrl-btn" id="btn-chart-items-circle" onclick="switchDashboardChart('items', 'circle')" title="عرض دائري بياني">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+<span>دائري</span>
+</button>
 </div>
 <div class="box-title-wrapper">
 <h2 class="box-title">المواد الأكثر توزيعاً</h2>
@@ -16289,11 +17182,15 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 <div class="glass-box" id="box-chart-recipients">
 <div class="box-header">
-<div class="control-btns">
-<button type="button" class="ctrl-btn active" id="btn-chart-recipients-bars" onclick="switchDashboardChart('recipients', 'bars')" title="عرض بالأشرطة الأفقية">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<div class="control-btns" role="group" aria-label="نمط عرض المبيان">
+<button type="button" class="ctrl-btn active" id="btn-chart-recipients-bars" onclick="switchDashboardChart('recipients', 'bars')" title="عرض بالأعمدة الأفقية">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<span>أعمدة</span>
 </button>
-<button type="button" class="ctrl-btn" id="btn-chart-recipients-circle" onclick="switchDashboardChart('recipients', 'circle')" title="عرض دائري بياني"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button type="button" class="ctrl-btn" id="btn-chart-recipients-circle" onclick="switchDashboardChart('recipients', 'circle')" title="عرض دائري بياني">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+<span>دائري</span>
+</button>
 </div>
 <div class="box-title-wrapper">
 <h2 class="box-title">الأكثر تسلماً للمواد</h2>
@@ -16304,11 +17201,15 @@ VIEW 1: لوحة القيادة (dashboard-view) - الصفحة الافتراض
 </div>
 <div class="glass-box" id="box-chart-categories">
 <div class="box-header">
-<div class="control-btns">
-<button type="button" class="ctrl-btn active" id="btn-chart-categories-bars" onclick="switchDashboardChart('categories', 'bars')" title="عرض بالأشرطة الأفقية">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<div class="control-btns" role="group" aria-label="نمط عرض المبيان">
+<button type="button" class="ctrl-btn active" id="btn-chart-categories-bars" onclick="switchDashboardChart('categories', 'bars')" title="عرض بالأعمدة الأفقية">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<span>أعمدة</span>
 </button>
-<button type="button" class="ctrl-btn" id="btn-chart-categories-circle" onclick="switchDashboardChart('categories', 'circle')" title="عرض دائري بياني"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button type="button" class="ctrl-btn" id="btn-chart-categories-circle" onclick="switchDashboardChart('categories', 'circle')" title="عرض دائري بياني">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+<span>دائري</span>
+</button>
 </div>
 <div class="box-title-wrapper">
 <h2 class="box-title">توزيع المواد حسب الأصناف</h2>
@@ -17072,23 +17973,22 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 ==================================================================== -->
 <section id="orders-view" class="view-panel" style="display: none;">
 <div class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title">إدارة الطلبيات الواردة والطلبات المفتوحة</h2>
-<div class="card-subtitle">تسجيل وتتبع طلبيات المحاكم والمصالح مع إمكانية التحويل المباشر إلى إشهاد تسليم رسمي وخصم المخزون بعد المصادقة</div>
+<div class="v27-compact-header">
+<div class="v27-compact-header-title-wrap">
+<h2 class="v27-compact-header-title">الطلبات</h2>
 </div>
-<div class="header-actions orders-header-actions">
-<button type="button" class="btn btn-primary btn-sm orders-action-btn" onclick="toggleNewOrderPanel()" id="btn-toggle-new-order">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-<span>تسجيل طلبية جديدة</span>
+<div class="v27-compact-header-actions">
+<button type="button" class="v27-compact-btn is-primary" onclick="toggleNewOrderPanel()" id="btn-toggle-new-order">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+<span>جديدة</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm orders-action-btn" onclick="exportOrdersTableExcel()" title="تصدير جدول الطلبيات إلى ملف Excel منسق" aria-label="تصدير جدول الطلبيات إلى Excel" style="color:#059669;border-color:rgba(5,150,105,0.42);">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-<span>تصدير Excel</span>
+<button type="button" class="v27-compact-btn is-excel" onclick="exportOrdersTableExcel()" title="تصدير جدول الطلبيات إلى Excel" aria-label="تصدير Excel">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+<span>Excel</span>
 </button>
 </div>
 </div>
-<div id="orders-world-scope-bar" class="world-scope-inline-bar" role="status" aria-live="polite">
+<div id="orders-world-scope-bar" class="world-scope-inline-bar" role="status" aria-live="polite" style="display:none;">
 <div class="world-scope-inline-start">
 <span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
 <span>نطاق الطلبيات المعروضة: <strong data-ws-scope-name>—</strong></span>
@@ -17191,38 +18091,44 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 </button>
 </div>
 </div>
-<div style="background: var(--bg-muted); padding: 12px; border-radius: var(--radius-md); border: 1.5px solid var(--border-subtle); margin-bottom: 14px;">
-<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-<div class="orders-tab-toggle" style="display: inline-flex; background: var(--bg-surface); padding: 3px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-<button type="button" id="tab-orders-active" class="btn btn-sm btn-primary" onclick="setOrdersViewMode('active')" style="font-weight: 800; font-size: 0.82rem; padding: 6px 14px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 6px;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
-<span>الطلبات المعلقة</span>
-<span id="badge-orders-active-count" class="badge" style="background: rgba(255,255,255,0.25); color: #fff; font-size: 0.72rem; padding: 2px 7px;">0</span>
+<div class="v27-open-tabs" role="tablist" aria-label="تبويبات الطلبات">
+<button type="button" id="tab-orders-active" class="v27-open-tab tone-blue active" onclick="setOrdersViewMode('active')" role="tab" aria-selected="true">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>المعلقة</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="badge-orders-active-count">0</span>)</span>
+</span>
 </button>
-<button type="button" id="tab-orders-archive" class="btn btn-sm btn-outline" onclick="setOrdersViewMode('archive')" style="font-weight: 800; font-size: 0.82rem; padding: 6px 14px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 6px;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
-<span>أرشيف الطلبات</span>
-<span id="badge-orders-archive-count" class="badge badge-subtle" style="font-size: 0.72rem; padding: 2px 7px;">0</span>
+<button type="button" id="tab-orders-archive" class="v27-open-tab tone-blue" onclick="setOrdersViewMode('archive')" role="tab" aria-selected="false">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>الأرشيف</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="badge-orders-archive-count">0</span>)</span>
+</span>
 </button>
 </div>
+<div class="v27-unified-search">
+<div class="v27-unified-search-input-wrap">
+<span class="v27-unified-search-icon" aria-hidden="true">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</span>
+<input type="text" id="orders-search-input" class="form-control" placeholder="ابحث برقم الطلبية أو الجهة..." oninput="window.__debouncedUiCall('ordersSearch', renderOrdersList, 150)" />
 </div>
-<div class="history-filters-grid">
-<div class="form-group" style="margin-bottom: 0;">
-<input type="text" id="orders-search-input" class="form-control" placeholder="ابحث برقم الطلبية، الجهة، أو صاحب الطلب..." oninput="window.__debouncedUiCall('ordersSearch', renderOrdersList, 150)" />
-</div>
-<div class="form-group" style="margin-bottom: 0;">
-<select id="orders-dest-filter" class="form-control" onchange="renderOrdersList()">
-<option value="">كافة الجهات</option>
+<span class="v27-unified-search-divider" aria-hidden="true"></span>
+<div class="v27-unified-search-attached">
+<select id="orders-dest-filter" class="v27-attached-select" onchange="renderOrdersList()" aria-label="تصفية حسب الجهة">
+<option value="">الجهات</option>
 </select>
 </div>
-<div class="form-group" style="margin-bottom: 0; display: none;">
-<select id="orders-status-filter" class="form-control" onchange="renderOrdersList()">
+<select id="orders-status-filter" style="display:none;" onchange="renderOrdersList()" aria-hidden="true">
 <option value="">كافة الحالات</option>
-<option value="pending" selected>قيد الانتظار (مفتوحة)</option>
-<option value="converted">تم التحويل لإشهاد تسليم</option>
+<option value="pending" selected>قيد الانتظار</option>
+<option value="converted">محول</option>
 </select>
-</div>
-</div>
 </div>
 <div id="orders-smart-merge-banner" style="display: none; margin-bottom: 12px; padding: 12px 16px; border-radius: 10px; background: rgba(16, 185, 129, 0.10); border: 1.5px solid rgba(16, 185, 129, 0.4);"></div>
 <div class="table-scroll-wrapper">
@@ -17286,78 +18192,80 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 ==================================================================== -->
 <section id="history-view" class="view-panel" style="display: none;">
 <div class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title">سجل العمليات والأرشيف الشامل</h2>
-<div class="card-subtitle">تتبع العمليات والمواد المسلمة مع إمكانية التعديل الكامل والطباعة</div>
+<div class="v27-compact-header">
+<div class="v27-compact-header-title-wrap">
+<h2 class="v27-compact-header-title">الأرشيف</h2>
 </div>
-<div class="header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-<button type="button" class="btn-excel-table" onclick="exportDataExcel()" title="تصدير جدول سجل العمليات والأرشيف إلى ملف Excel منسق (.xls)" aria-label="تصدير إلى Excel">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+<div class="v27-compact-header-actions">
+<button type="button" class="v27-compact-btn is-excel is-icon-mobile" onclick="exportDataExcel()" title="تصدير الأرشيف إلى Excel" aria-label="تصدير Excel">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
 <span class="btn-text">Excel</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm" onclick="exportDataCSV()" title="تصدير سجل العمليات بصيغة CSV مدعوم بالعربية">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-<polyline points="14 2 14 8 20 8"></polyline>
-<line x1="8" y1="13" x2="16" y2="13"></line>
-<line x1="8" y1="17" x2="16" y2="17"></line>
-</svg>
-<span class="btn-text">تصدير CSV</span>
+<button type="button" class="v27-compact-btn is-icon-mobile" onclick="printSelectedVouchersBatch()" title="طباعة الإشهادات المحددة" aria-label="طباعة محددة">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+<span class="btn-text">طباعة</span>
 </button>
-<button type="button" class="btn btn-secondary btn-sm" onclick="printSelectedVouchersBatch()" title="طباعة الإشهادات المحددة">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<polyline points="6 9 6 2 18 2 18 9"></polyline>
-<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-<rect x="6" y="14" width="12" height="8"></rect>
-</svg>
-<span class="btn-text">طباعة محددة</span>
-</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="deleteSelectedVouchersBatch()" title="حذف الإشهادات المحددة واسترجاع رصيدها" style="border-color: #ef4444; color: #ef4444;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<polyline points="3 6 5 6 21 6"></polyline>
-<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-<line x1="10" y1="11" x2="10" y2="17"></line>
-<line x1="14" y1="11" x2="14" y2="17"></line>
-</svg>
+<button type="button" class="v27-compact-btn is-danger is-icon-mobile" onclick="deleteSelectedVouchersBatch()" title="حذف الإشهادات المحددة واسترجاع رصيدها" aria-label="حذف المحدد">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
 <span class="btn-text">حذف المحدد</span>
 </button>
 </div>
 </div>
-<div id="history-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق المجال النشط في الأرشيف">
+<div class="v27-open-tabs" role="tablist" aria-label="تبويبات الأرشيف">
+<button type="button" class="v27-open-tab tone-blue active" id="archive-open-tab-history" onclick="switchTab('history-view')" role="tab" aria-selected="true">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>سجل الإشهادات</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="archive-open-cnt-history">0</span>)</span>
+</span>
+</button>
+<button type="button" class="v27-open-tab tone-red" id="archive-open-tab-trash" onclick="switchTab('trash-view')" role="tab" aria-selected="false">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>سلة المحذوفات</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="archive-open-cnt-trash">0</span>)</span>
+</span>
+</button>
+</div>
+<div id="history-world-scope-bar" class="world-scope-inline-bar no-print" role="region" aria-label="نطاق المجال النشط في الأرشيف" style="display:none;">
 <div class="world-scope-inline-start">
 <span class="world-scope-inline-icon" data-ws-scope-icon aria-hidden="true"></span>
 <span>المجال النشط: <strong data-ws-scope-name>—</strong></span>
 </div>
 </div>
 <div class="history-search-shell">
-<div class="history-search-primary-row">
-<div class="sta-combobox-wrap" id="history-search-combobox">
-<div class="sta-input-with-icon">
-<span class="sta-input-icon" aria-hidden="true">
+<div class="v27-unified-search" id="history-search-combobox">
+<div class="v27-unified-search-input-wrap">
+<span class="v27-unified-search-icon" aria-hidden="true">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 </span>
-<input type="text" id="history-search-input" class="form-control" autocomplete="off" placeholder="ابحث عن مستفيد، مادة، صنف، جهة أو رقم إشهاد (مثل: المدير، 057، USB)..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 140)" />
+<input type="text" id="history-search-input" class="form-control" autocomplete="off" placeholder="ابحث عن مستفيد، مادة، صنف، جهة أو رقم إشهاد..." oninput="window.__debouncedUiCall('historySearch', onHistoryFilterChanged, 140)" />
 <button type="button" id="btn-clear-history-search-text" class="sta-input-clear-btn" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.clearSearchText();" title="مسح نص البحث" aria-label="مسح نص البحث">&times;</button>
 </div>
-<div id="history-search-typeahead" class="sta-dropdown" role="listbox" aria-label="اقتراحات البحث الفورية"></div>
-</div>
-<button type="button" class="btn btn-outline btn-sm history-adv-toggle-btn" id="btn-toggle-history-adv-filters" onclick="toggleHistoryAdvancedFilters()" aria-expanded="false">
+<span class="v27-unified-search-divider" aria-hidden="true"></span>
+<div class="v27-unified-search-attached">
+<button type="button" class="v27-attached-btn" id="btn-toggle-history-adv-filters" onclick="toggleHistoryAdvancedFilters()" aria-expanded="false">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-<span>فلاتر متعددة</span>
+<span>فلاتر ▾</span>
 <span id="history-adv-filter-badge" class="badge badge-primary tabular-nums" style="display: none; font-size: 0.68rem; padding: 1px 6px;">0</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm" id="btn-clear-history-filters" onclick="clearFilters()" title="مسح جميع الفلاتر والبحث وعرض كافة السجلات" style="border-color: var(--primary); color: var(--primary); font-weight: 800;">
-مسح الفلاتر
-</button>
+</div>
+<div id="history-search-typeahead" class="sta-dropdown" role="listbox" aria-label="اقتراحات البحث الفورية"></div>
 </div>
 
 <div class="history-toolbar-subrow">
 <div class="history-quick-pills" role="group" aria-label="اختصارات سريعة للأرشيف">
+<button type="button" class="history-quick-pill is-active" data-quick-filter="all" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('all')">الكل (<span id="history-quick-cnt-all" class="tabular-nums">0</span>)</button>
 <button type="button" class="history-quick-pill" data-quick-filter="7d" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('7d')">آخر 7 أيام</button>
 <button type="button" class="history-quick-pill" data-quick-filter="this_month" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('this_month')">هذا الشهر</button>
-<button type="button" class="history-quick-pill" data-quick-filter="collective" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('collective')">اللوائح الجماعية</button>
+<button type="button" class="history-quick-pill" data-quick-filter="collective" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('collective')">لوائح جماعية</button>
+<button type="button" class="history-quick-pill" data-quick-filter="mixed" onclick="if(window.HistoryArchiveUI) window.HistoryArchiveUI.toggleQuickPill('mixed')">إشهادات مشتركة</button>
 </div>
+<button type="button" class="btn btn-outline btn-sm" id="btn-clear-history-filters" onclick="clearFilters()" title="مسح جميع الفلاتر" style="display:none;border-color:var(--primary);color:var(--primary);font-weight:800;font-size:0.74rem;padding:3px 9px;">مسح الفلاتر</button>
 </div>
 
 <div id="history-active-chips-bar" class="history-active-chips-bar" role="region" aria-label="الفلاتر النشطة"></div>
@@ -17433,6 +18341,7 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </label>
 <span id="mobile-selected-vouchers-count" class="badge badge-subtle tabular-nums">0 محدد</span>
 </div>
+<div id="history-mobile-cards-list" class="v27-archive-mobile-list" aria-label="بطاقات إشهادات الأرشيف"></div>
 <div class="table-scroll-wrapper">
 <table class="data-table mobile-card-table sticky-first-col" id="history-main-table">
 <thead>
@@ -17452,10 +18361,9 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 </tbody>
 </table>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap; gap: 10px;">
+<div class="v27-pagination-footer">
 <div id="history-records-count">عرض 0 إشهاد</div>
-<div id="history-pagination-controls" style="display: flex; align-items: center; gap: 6px;">
-</div>
+<div id="history-pagination-controls"></div>
 </div>
 </div>
 </section>
@@ -17463,64 +18371,99 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 VIEW 5: الجرد الدوري للمخزون (inventory-view)
 ==================================================================== -->
 <section id="inventory-view" class="view-panel" style="display: none;">
-<div class="card" id="inventory-pane-stock">
-<div class="card-header">
-<div>
-<h2 class="card-title">الجرد الدوري للمخزون ومقارنة الأرصدة</h2>
-<div class="card-subtitle">سجل أرصدة المخزون المحسوبة وإدارة الدورات الجردية الميدانية المستقلة</div>
+<div class="card" id="inventory-shell-card">
+<div class="v27-compact-header">
+<div class="v27-compact-header-title-wrap">
+<h2 class="v27-compact-header-title">المخزون</h2>
 </div>
-<div class="header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-<button type="button" class="btn-excel-table icon-only" onclick="exportInventoryTableExcel()" title="تصدير جدول الجرد الدوري للمخزون إلى ملف Excel منسق (.xls)" aria-label="تصدير الجرد إلى Excel">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+<div class="v27-compact-header-actions">
+<button type="button" class="v27-compact-btn is-primary" onclick="openNewAuditModal()" title="إجراء دورة جرد جديدة للمخزون">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+<span>جرد جديد</span>
 </button>
-<button type="button" class="btn btn-primary btn-sm" onclick="openNewAuditModal()" title="إجراء دورة جرد جديدة للمخزون">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-<span class="btn-text">جرد جديد</span>
+<button type="button" class="v27-compact-btn is-excel is-icon-mobile" onclick="exportInventoryTableExcel()" title="تصدير جدول المخزون إلى Excel" aria-label="تصدير Excel">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+<span class="btn-text">Excel</span>
 </button>
-<button type="button" class="btn btn-secondary btn-sm" onclick="openAuditHistoryModal()" title="استعراض الدورات والسجلات الجردية السابقة">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-<span class="btn-text">أرشيف الجرودات</span>
-</button>
-<button type="button" class="btn btn-secondary btn-sm" onclick="printInventorySheet()" title="طباعة محضر الجرد الرسمي A4">
+<button type="button" class="v27-compact-btn is-icon-mobile" onclick="printInventorySheet()" title="طباعة محضر الجرد الرسمي A4" aria-label="طباعة الجرد">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-<span class="btn-text">طباعة الجرد</span>
+<span class="btn-text">طباعة</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm" id="btn-open-rollover-from-inv" onclick="openAnnualRolloverWizard()" title="فتح معالج إغلاق 2026 والرصيد الافتتاحي لـ 2027">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-<span class="btn-text">ترحيل 2027</span>
-</button>
-<button type="button" class="btn btn-primary btn-sm btn-icon" onclick="openNewItemModal()" title="إضافة مادة جديدة" aria-label="إضافة مادة جديدة">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+<button type="button" class="v27-compact-btn is-icon-mobile" onclick="openNewItemModal()" title="إضافة مادة جديدة للمخزون" aria-label="إضافة مادة جديدة">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+<span class="btn-text">مادة</span>
 </button>
 </div>
 </div>
-<div class="inventory-filters-container">
-<div class="inv-search-primary-row">
-<div class="form-group inv-search-box-wrap" style="margin-bottom: 0;">
-<label class="form-label" for="inventory-search-input" style="font-size: 0.78rem; margin-bottom: 4px;">البحث في المخزون</label>
+<div class="v27-open-tabs" id="inventory-open-tabs" role="tablist" aria-label="تبويبات المخزون">
+<button type="button" class="v27-open-tab tone-gold active" data-inv-opentab="stock" onclick="switchInventorySubTab('stock')" role="tab" aria-selected="true">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>المواد</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="inv-opentab-cnt-stock">0</span>)</span>
+</span>
+</button>
+<button type="button" class="v27-open-tab tone-blue" data-inv-opentab="cats" onclick="switchInventorySubTab('cats')" role="tab" aria-selected="false">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>الأصناف</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="inv-opentab-cnt-cats">0</span>)</span>
+</span>
+</button>
+<button type="button" class="v27-open-tab tone-emerald" data-inv-opentab="audits" onclick="switchInventorySubTab('audits')" role="tab" aria-selected="false">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>الجرد الدوري</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="inv-opentab-cnt-audits">0</span>)</span>
+</span>
+</button>
+<button type="button" class="v27-open-tab tone-red" data-inv-opentab="alerts" onclick="switchInventorySubTab('alerts')" role="tab" aria-selected="false">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>التنبيهات</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="inv-opentab-cnt-alerts">0</span>)</span>
+</span>
+</button>
+</div>
+<div id="inventory-pane-stock">
+<div class="v27-unified-search">
+<div class="v27-unified-search-input-wrap">
+<span class="v27-unified-search-icon" aria-hidden="true">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</span>
 <input type="text" id="inventory-search-input" class="form-control" placeholder="ابحث باسم المادة أو الصنف..." oninput="window.__debouncedUiCall('inventorySearch', renderInventoryTable, 150)" />
 </div>
-<button type="button" id="btn-toggle-inv-adv-filters" class="btn btn-outline btn-sm inv-adv-toggle-btn" onclick="toggleInventoryAdvFiltersMobile()" aria-expanded="false">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-<span>فلاتر متقدمة</span>
-<span id="inv-adv-filter-count" class="badge badge-primary tabular-nums" style="display: none; font-size: 0.68rem; padding: 1px 6px;">0</span>
-</button>
-</div>
-<div id="inv-adv-filters-drawer" class="inventory-filter-grid inv-adv-filters-drawer is-collapsed-mobile">
-<div class="form-group" style="margin-bottom: 0;">
-<label class="form-label" for="inventory-cat-filter" style="font-size: 0.78rem; margin-bottom: 4px;">تصفية بالصنف</label>
-<select id="inventory-cat-filter" class="form-control" onchange="renderInventoryTable()">
-<option value="">كافة الأصناف</option>
+<span class="v27-unified-search-divider" aria-hidden="true"></span>
+<div class="v27-unified-search-attached">
+<select id="inventory-cat-filter" class="v27-attached-select" onchange="renderInventoryTable()" aria-label="تصفية بالصنف">
+<option value="">الكل</option>
 </select>
 </div>
+<span class="v27-unified-search-divider" aria-hidden="true"></span>
+<div class="v27-unified-search-attached">
+<button type="button" id="btn-toggle-inv-adv-filters" class="v27-attached-btn" onclick="toggleInventoryAdvFiltersMobile()" aria-expanded="false" title="خيارات التصفية الإضافية">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+<span id="inv-adv-filter-count" class="badge badge-primary tabular-nums" style="display: none; font-size: 0.68rem; padding: 1px 5px;">0</span>
+</button>
+</div>
+</div>
+<div id="inv-adv-filters-drawer" class="inventory-filter-grid inv-adv-filters-drawer is-collapsed-mobile" style="margin-bottom:10px;">
 <div class="form-group" style="margin-bottom: 0;">
-<label class="form-label" for="inventory-status-filter" style="font-size: 0.78rem; margin-bottom: 4px;">مستوى التوفر (حسب كل مادة)</label>
+<label class="form-label" for="inventory-status-filter" style="font-size: 0.78rem; margin-bottom: 4px;">مستوى التوفر</label>
 <select id="inventory-status-filter" class="form-control" onchange="renderInventoryTable()">
 <option value="">كافة مستويات التوفر</option>
-<option value="zero">نافدة (الرصيد = 0)</option>
-<option value="low">منخفضة (1 إلى حد الندرة)</option>
-<option value="critical">حرجة (نافدة + منخفضة)</option>
-<option value="good">متوفرة (فوق حد الندرة)</option>
+<option value="good">متوفرة</option>
+<option value="low">منخفضة</option>
+<option value="zero">حرجة (نافدة = 0)</option>
+<option value="critical">تنبيهات (منخفضة + حرجة)</option>
 </select>
 </div>
 <div class="form-group" style="margin-bottom: 0;">
@@ -17541,42 +18484,42 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </select>
 </div>
 </div>
-</div>
 <div id="inventory-stock-3way-bar" class="inv-stock-3way-bar no-print" role="group" aria-label="تصفية سريعة لحالة المخزون">
 <button type="button" class="inv-3way-btn active" data-stock-filter="" onclick="setInventoryStockQuickFilter('')">
 <span>الكل</span>
 <span class="inv-3way-count tabular-nums" id="inv-3way-cnt-all">0</span>
-</button>
-<button type="button" class="inv-3way-btn is-zero" data-stock-filter="zero" onclick="setInventoryStockQuickFilter('zero')">
-<span class="inv-3way-dot" style="background:#ef4444;"></span>
-<span>نافدة (0)</span>
-<span class="inv-3way-count tabular-nums" id="inv-3way-cnt-zero">0</span>
-</button>
-<button type="button" class="inv-3way-btn is-low" data-stock-filter="low" onclick="setInventoryStockQuickFilter('low')">
-<span class="inv-3way-dot" style="background:#f59e0b;"></span>
-<span>منخفضة</span>
-<span class="inv-3way-count tabular-nums" id="inv-3way-cnt-low">0</span>
 </button>
 <button type="button" class="inv-3way-btn is-good" data-stock-filter="good" onclick="setInventoryStockQuickFilter('good')">
 <span class="inv-3way-dot" style="background:#10b981;"></span>
 <span>متوفرة</span>
 <span class="inv-3way-count tabular-nums" id="inv-3way-cnt-good">0</span>
 </button>
+<button type="button" class="inv-3way-btn is-low" data-stock-filter="low" onclick="setInventoryStockQuickFilter('low')">
+<span class="inv-3way-dot" style="background:#f59e0b;"></span>
+<span>منخفضة</span>
+<span class="inv-3way-count tabular-nums" id="inv-3way-cnt-low">0</span>
+</button>
+<button type="button" class="inv-3way-btn is-zero" data-stock-filter="zero" onclick="setInventoryStockQuickFilter('zero')">
+<span class="inv-3way-dot" style="background:#ef4444;"></span>
+<span>حرجة</span>
+<span class="inv-3way-count tabular-nums" id="inv-3way-cnt-zero">0</span>
+</button>
 </div>
 <div class="inv-cat-controls-bar" id="inv-cat-controls-bar">
 <div class="inv-cat-controls-actions">
-<button type="button" class="btn btn-outline btn-sm" onclick="collapseAllInventoryCategories()" title="طي كافة الأصناف لعرض العناوين فقط">
+<button type="button" class="btn btn-outline btn-sm" onclick="collapseAllInventoryCategories()" title="طي كافة الأصناف">
 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-<span>طي كافة الأصناف</span>
+<span>طي الكل</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm" onclick="expandAllInventoryCategories()" title="توسيع كافة الأصناف لعرض جميع المواد">
+<button type="button" class="btn btn-outline btn-sm" onclick="expandAllInventoryCategories()" title="توسيع كافة الأصناف">
 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-<span>توسيع كافة الأصناف</span>
+<span>توسيع الكل</span>
 </button>
 </div>
 <span id="inv-cat-controls-summary" class="inv-cat-controls-summary tabular-nums"></span>
 </div>
 <div id="inv-opening-snapshot-banner" class="no-print"></div>
+<div id="inventory-mobile-cards-list" class="v27-inv-mobile-list" aria-label="بطاقات مواد المخزون"></div>
 <div class="table-scroll-wrapper">
 <table class="data-table mobile-card-table sticky-first-col" id="inventory-main-table">
 <thead>
@@ -17596,7 +18539,22 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 <div id="inventory-active-filter-banner" style="display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; margin-bottom: 8px; border-radius: var(--radius-md); font-size: 0.84rem; font-weight: 700;"></div>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
 <span id="inventory-items-count">إجمالي المواد: 0</span>
-<span>المعايير القياسية لكل مادة (قابلة للتخصيص لكل مادة): حرج &le; 10 | عادي (11 إلى 60) | متوفر بوفرة &gt; 60</span>
+<button type="button" class="btn btn-outline btn-sm" onclick="switchInventorySubTab('items')" style="font-size:0.74rem;padding:3px 9px;">إدارة دليل المواد</button>
+</div>
+</div>
+<div id="inventory-pane-audits" style="display: none;">
+<div class="v27-audits-toolbar">
+<div>
+<div style="font-size:0.95rem;font-weight:900;color:var(--text-main);">الجرد الدوري والرصيد الافتتاحي</div>
+<div style="font-size:0.78rem;color:var(--text-muted);">مقارنة الأرصدة الميدانية، أرشيف الدورات الجردية، ومعالج إغلاق السنة المالية</div>
+</div>
+<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+<button type="button" class="v27-compact-btn is-primary" onclick="openNewAuditModal()">+ دورة جرد جديدة</button>
+<button type="button" class="v27-compact-btn" onclick="openAuditHistoryModal()">أرشيف الجرودات</button>
+<button type="button" class="v27-compact-btn" id="btn-open-rollover-from-inv" onclick="openAnnualRolloverWizard()">ترحيل السنة</button>
+</div>
+</div>
+<div id="inventory-audits-inline-list" class="v27-audits-cards"></div>
 </div>
 </div>
 <div class="card" id="inventory-pane-items" style="display: none;">
@@ -19224,16 +20182,35 @@ VIEW 8: مركز الحذف المؤقت (trash-view / Soft Delete) - المحو
 ==================================================================== -->
 <section id="trash-view" class="view-panel" style="display: none;">
 <div class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px; vertical-align: middle;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>مركز الحذف المؤقت واسترجاع المحذوفات</h2>
-<div class="card-subtitle">العناصر المحذوفة مؤقتاً لا تُفقد نهائياً؛ يمكنك استرجاعها للمخزن أو الأرشيف بضغطة زر أو حذفها نهائياً</div>
+<div class="v27-compact-header">
+<div class="v27-compact-header-title-wrap">
+<h2 class="v27-compact-header-title">الأرشيف</h2>
 </div>
-<div class="header-actions">
-<button type="button" class="btn btn-danger btn-sm" onclick="emptyAllTrashPermanently()">
+<div class="v27-compact-header-actions">
+<button type="button" class="v27-compact-btn is-danger" onclick="emptyAllTrashPermanently()">
 تفريغ المحذوفات
 </button>
 </div>
+</div>
+<div class="v27-open-tabs" role="tablist" aria-label="تبويبات الأرشيف">
+<button type="button" class="v27-open-tab tone-blue" onclick="switchTab('history-view')" role="tab" aria-selected="false">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>سجل الإشهادات</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="trash-open-cnt-history">0</span>)</span>
+</span>
+</button>
+<button type="button" class="v27-open-tab tone-red active" onclick="switchTab('trash-view')" role="tab" aria-selected="true">
+<span class="v27-open-tab-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+</span>
+<span class="v27-open-tab-label-row">
+<span>سلة المحذوفات</span>
+<span class="v27-open-tab-count tabular-nums">(<span id="trash-open-cnt-trash">0</span>)</span>
+</span>
+</button>
 </div>
 <div class="table-scroll-wrapper">
 <table class="data-table">
@@ -21720,31 +22697,90 @@ function toggleSettingsCatalogAllWorlds(kind, isChecked) {
   if (kind === 'cats' && typeof renderSettingsCatsTable === 'function') renderSettingsCatsTable();
 }
 window.toggleSettingsCatalogAllWorlds = toggleSettingsCatalogAllWorlds;
+function renderInventoryAuditsInlinePane() {
+  const listEl = document.getElementById('inventory-audits-inline-list');
+  if (!listEl) return;
+  const audits = Array.isArray(state?.data?.auditHistory) ? [...state.data.auditHistory].reverse() : [];
+  if (audits.length === 0) {
+    listEl.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:28px 16px;color:var(--text-muted);background:var(--bg-muted);border-radius:12px;border:1px dashed var(--border-subtle);">
+        <div style="font-weight:800;color:var(--text-main);margin-bottom:6px;">لا توجد دورات جرد مسجّلة بعد</div>
+        <div style="font-size:0.8rem;margin-bottom:12px;">ابدأ دورة جرد ميدانية جديدة لمطابقة الرصيد الفعلي بالمستودع مع النظام.</div>
+        <button type="button" class="v27-compact-btn is-primary" onclick="openNewAuditModal()">+ بدء جرد جديد</button>
+      </div>
+    `;
+    return;
+  }
+  listEl.innerHTML = audits.slice(0, 12).map(a => {
+    const cnt = Array.isArray(a.items) ? a.items.length : (Number(a.totalItems) || 0);
+    const diffs = Array.isArray(a.items) ? a.items.filter(x => Number(x.diff) !== 0).length : (Number(a.discrepanciesCount) || 0);
+    const dt = escapeHtml(a.date || a.isoDate || '—');
+    const aid = escapeHtml(a.id || '');
+    return `
+      <div class="v27-audit-item-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <strong class="tabular-nums" style="font-size:0.86rem;color:var(--text-main);"><bdi dir="ltr">${aid}</bdi></strong>
+          <span class="badge badge-subtle tabular-nums"><bdi dir="ltr">${dt}</bdi></span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);">
+          ${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(cnt, 'item') : `${cnt} مادة`} • ${diffs > 0 ? `<span style="color:#ef4444;font-weight:800;">${diffs} فوارق</span>` : `<span style="color:#10b981;font-weight:800;">مطابق 100%</span>`}
+        </div>
+        <div style="display:flex;gap:6px;margin-top:2px;">
+          <button type="button" class="v27-card-act-btn is-primary" style="flex:1;" onclick="printPastAuditA4('${aid}')">طباعة محضر A4</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 function switchInventorySubTab(subTab) {
-  const allowed = ['stock', 'items', 'cats'];
+  const allowed = ['stock', 'items', 'cats', 'audits', 'alerts'];
   const next = allowed.includes(subTab) ? subTab : 'stock';
+  const prev = window._activeInventorySubTab || 'stock';
   window._activeInventorySubTab = next;
   const paneStock = document.getElementById('inventory-pane-stock');
+  const paneAudits = document.getElementById('inventory-pane-audits');
   const paneItems = document.getElementById('inventory-pane-items');
   const paneCats = document.getElementById('inventory-pane-cats');
   if (next === 'items') mountCatalogPane('items', 'inventory');
   else if (next === 'cats') mountCatalogPane('cats', 'inventory');
-  if (paneStock) paneStock.style.display = next === 'stock' ? 'block' : 'none';
+  const showStockPane = next === 'stock' || next === 'alerts';
+  if (paneStock) paneStock.style.display = showStockPane ? 'block' : 'none';
+  if (paneAudits) paneAudits.style.display = next === 'audits' ? 'block' : 'none';
   if (paneItems) paneItems.style.display = next === 'items' ? 'block' : 'none';
   if (paneCats) paneCats.style.display = next === 'cats' ? 'block' : 'none';
-  if (next === 'stock' && typeof renderInventoryTable === 'function') renderInventoryTable();
+
+  const statusSel = document.getElementById('inventory-status-filter');
+  if (next === 'alerts' && statusSel) {
+    statusSel.value = 'critical';
+  } else if (next === 'stock' && prev === 'alerts' && statusSel && statusSel.value === 'critical') {
+    statusSel.value = '';
+  }
+
+  const activeOpenKey = next === 'items' ? 'stock' : next;
+  document.querySelectorAll('#inventory-open-tabs .v27-open-tab').forEach(btn => {
+    const isAct = btn.getAttribute('data-inv-opentab') === activeOpenKey;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+  });
+
+  if (showStockPane && typeof renderInventoryTable === 'function') renderInventoryTable();
+  else if (next === 'audits') renderInventoryAuditsInlinePane();
   else if (next === 'items' && typeof renderSettingsItemsTable === 'function') renderSettingsItemsTable();
   else if (next === 'cats' && typeof renderSettingsCatsTable === 'function') renderSettingsCatsTable();
+
   if (state && state.currentTab === 'inventory-view') {
     renderUnifiedSectionSubNav('inventory-view');
     const bc = document.getElementById('page-breadcrumb-current');
     if (bc) {
-      bc.textContent = next === 'items' ? 'دليل المواد' : (next === 'cats' ? 'الأصناف والمجالات الميزانياتية' : 'المخزون والجرد الدوري');
+      bc.textContent = next === 'items' ? 'دليل المواد'
+        : (next === 'cats' ? 'الأصناف'
+          : (next === 'audits' ? 'الجرد الدوري'
+            : (next === 'alerts' ? 'تنبيهات المخزون' : 'المخزون')));
     }
   }
 }
 function openInventoryUnifiedTab(subTab) {
-  window._activeInventorySubTab = ['stock', 'items', 'cats'].includes(subTab) ? subTab : 'stock';
+  window._activeInventorySubTab = ['stock', 'items', 'cats', 'audits', 'alerts'].includes(subTab) ? subTab : 'stock';
   switchTab('inventory-view');
   switchInventorySubTab(window._activeInventorySubTab);
 }
@@ -21765,17 +22801,17 @@ clearFilters(true);
 const tabMap = {
 'dashboard-view': { btn: 'tab-btn-dashboard', title: 'لوحة القيادة' },
 'notifications-view': { btn: 'tab-btn-dashboard', title: 'مركز التنبيهات' },
-'issuance-view': { btn: null, title: 'تسليم عادي (فردي)' },
-'bulk-distribution-view': { btn: null, title: 'توزيع جماعي / عبر لائحة' },
+'issuance-view': { btn: null, title: 'تسليم جديد' },
+'bulk-distribution-view': { btn: null, title: 'توزيع جماعي' },
 'orders-view': { btn: 'tab-btn-orders', title: 'الطلبات' },
-'inventory-view': { btn: 'tab-btn-inventory', title: 'المخزون والمواد' },
-'history-view': { btn: 'tab-btn-history', title: 'سجل الإشهادات والأرشيف' },
-'calendar-view': { btn: 'tab-btn-calendar', title: 'التقويم الإداري' },
+'inventory-view': { btn: 'tab-btn-inventory', title: 'المخزون' },
+'history-view': { btn: 'tab-btn-history', title: 'الأرشيف' },
+'calendar-view': { btn: 'tab-btn-calendar', title: 'التقويم' },
 'trash-view': { btn: 'tab-btn-history', title: 'سلة المحذوفات' },
-'devices-view': { btn: 'tab-btn-devices', title: 'حظيرة الأجهزة' },
-'stats-studio-view': { btn: 'tab-btn-stats-studio', title: 'الإحصائيات والاستعلام' },
-'ai-insights-view': { btn: 'tab-btn-ai-insights', title: 'التحليل والتخطيط' },
-'settings-view': { btn: 'tab-btn-settings', title: 'الإعدادات والإدارة' }
+'devices-view': { btn: 'tab-btn-devices', title: 'الأجهزة' },
+'stats-studio-view': { btn: 'tab-btn-stats-studio', title: 'الإحصائيات' },
+'ai-insights-view': { btn: 'tab-btn-ai-insights', title: 'التوقعات' },
+'settings-view': { btn: 'tab-btn-settings', title: 'الإعدادات' }
 };
 if (tabMap[viewId]) {
 if (tabMap[viewId].btn) {
@@ -22646,16 +23682,21 @@ window.doesOrderMatchActiveFiscalYear = doesOrderMatchActiveFiscalYear;
 window.getScopedTransactions = getScopedTransactions;
 
 function getAvailableFiscalYearsList() {
-  const yearsSet = new Set(['2027', '2026', '2025', '2024']);
+  const currentYr = String(new Date().getFullYear());
+  const yearsSet = new Set([currentYr]);
   (state?.data?.transactions || []).forEach(tx => {
+    if (!tx || tx.isDeleted) return;
     const y = _extractFiscalYearFromTx(tx);
     if (/^\d{4}$/.test(y)) yearsSet.add(y);
   });
-  Object.keys(state?.data?.fiscalYears || {}).forEach(y => {
-    if (/^\d{4}$/.test(y)) yearsSet.add(y);
+  (state?.data?.orders || []).forEach(ord => {
+    if (!ord || ord.isDeleted) return;
+    const rawD = String(ord.isoDate || ord.date || ord.createdAt || ord.fiscalYear || '').trim();
+    const m = rawD.match(/^(\d{4})/);
+    if (m && /^\d{4}$/.test(m[1])) yearsSet.add(m[1]);
   });
-  Object.keys(state?.data?.archivedYearsMeta || {}).forEach(y => {
-    if (/^\d{4}$/.test(y)) yearsSet.add(y);
+  Object.entries(state?.data?.archivedYearsMeta || {}).forEach(([y, meta]) => {
+    if (/^\d{4}$/.test(y) && Number(meta?.voucherCount) > 0) yearsSet.add(y);
   });
   return Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
 }
@@ -22755,14 +23796,9 @@ function updateFiscalYearSwitcherUI() {
   }
   const histYearSel = document.getElementById('history-year-filter');
   if (histYearSel) {
-    years.forEach(yr => {
-      if (!Array.from(histYearSel.options).some(o => o.value === yr)) {
-        const opt = document.createElement('option');
-        opt.value = yr;
-        opt.textContent = yr;
-        histYearSel.insertBefore(opt, histYearSel.options[1] || null);
-      }
-    });
+    const prevYrVal = histYearSel.value || '';
+    histYearSel.innerHTML = `<option value="">كافة السنوات</option>` + years.map(yr => `<option value="${yr}">${yr}</option>`).join('');
+    if (prevYrVal && years.includes(prevYrVal)) histYearSel.value = prevYrVal;
   }
 }
 
@@ -24514,8 +25550,8 @@ barsBtn.classList.remove('active');
 }
 }
 const rawTxs = (state.data.transactions || []).filter(t => t && !t.isDeleted);
-const scopedTxs = typeof filterTransactionsByAnalyticsScope === 'function' ? filterTransactionsByAnalyticsScope(rawTxs) : rawTxs;
-const filteredTxs = filterTransactionsByTimeframe(scopedTxs);
+const domainScoped = typeof getScopedTransactions === 'function' ? getScopedTransactions(rawTxs) : rawTxs;
+const filteredTxs = filterTransactionsByTimeframe(domainScoped);
 if (key === 'dest') renderDestChart(filteredTxs);
 else if (key === 'items') renderTopItemsChart(filteredTxs);
 else if (key === 'recipients') renderRecipientsChart(filteredTxs);
@@ -24523,8 +25559,9 @@ else if (key === 'categories') renderCategoriesChart(filteredTxs);
 }
 function renderDashboard() {
 if (typeof updateWorkspaceDomainSwitcherUI === 'function') updateWorkspaceDomainSwitcherUI();
-const txsSource = Array.isArray(state.data.transactions) ? state.data.transactions : [];
-const filteredTxs = filterTransactionsByTimeframe(txsSource);
+const rawActiveTxs = (Array.isArray(state.data.transactions) ? state.data.transactions : []).filter(t => t && !t.isDeleted);
+const domainScopedTxs = typeof getScopedTransactions === 'function' ? getScopedTransactions(rawActiveTxs) : rawActiveTxs;
+const filteredTxs = filterTransactionsByTimeframe(domainScopedTxs);
 const totalVouchers = sanitize(filteredTxs.length);
 let totalDistributed = 0;
 filteredTxs.forEach(t => {
@@ -24547,8 +25584,10 @@ const domainCats = (state.data.categories || []).filter(c => typeof doesCategory
 const totalCats = sanitize(domainCats.length);
 const activeDom = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
 const pendingOrdersCount = (state.data.orders || []).filter(o => {
-if (o.status && o.status !== 'pending') return false;
+if (!o || o.isDeleted || (o.status && o.status !== 'pending')) return false;
+if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o)) return false;
 if (activeDom === 'all') return true;
+if (typeof window.doesOrderMatchDomain === 'function') return window.doesOrderMatchDomain(o, activeDom);
 if (!Array.isArray(o.items) || o.items.length === 0) return true;
 return o.items.some(li => typeof doesItemMatchActiveDomain !== 'function' || doesItemMatchActiveDomain(li));
 }).length;
@@ -24614,14 +25653,45 @@ bar.innerHTML = `
 ${remPreview}
 `;
 }
-window.formatArabicCount = function(n, singular, dual, plural3to10, singularAcc) {
-const num = Math.max(0, Number(n) || 0);
-const acc = singularAcc || singular;
-if (num === 0) return `0 ${singular}`;
-if (num === 1) return singular === 'مادة' ? 'مادة واحدة' : `1 ${singular}`;
-if (num === 2) return dual || `2 ${plural3to10}`;
-if (num >= 3 && num <= 10) return `${num} ${plural3to10}`;
-return `${num} ${acc}`;
+window.formatArabicCount = function(rawN, kindOrSingular, dual, plural3to10, singularAcc) {
+const num = Math.max(0, Math.floor(Number(rawN) || 0));
+const mod100 = num % 100;
+const semanticForms = {
+  day:         { zero: '0 أيام', one: 'يوم واحد', two: 'يومان', few: 'أيام', many: 'يوماً' },
+  order:       { zero: '0 طلبيات', one: 'طلبية واحدة', two: 'طلبيتان', few: 'طلبيات', many: 'طلبية' },
+  destination: { zero: '0 جهات', one: 'جهة واحدة', two: 'جهتان', few: 'جهات', many: 'جهة' },
+  item:        { zero: '0 مواد', one: 'مادة واحدة', two: 'مادتان', few: 'مواد', many: 'مادة' },
+  row:         { zero: '0 أسطر', one: 'سطر واحد', two: 'سطران', few: 'أسطر', many: 'سطراً' },
+  result:      { zero: '0 نتائج', one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' },
+  operation:   { zero: '0 عمليات تسليم', one: 'عملية تسليم واحدة', two: 'عمليتا تسليم', few: 'عمليات تسليم', many: 'عملية تسليم' },
+  voucher:     { zero: '0 إشهادات', one: 'إشهاد واحد', two: 'إشهادان', few: 'إشهادات', many: 'إشهاداً' },
+  unit:        { zero: '0 وحدات', one: 'وحدة واحدة', two: 'وحدتان', few: 'وحدات', many: 'وحدة' },
+  category:    { zero: '0 أصناف', one: 'صنف واحد', two: 'صنفان', few: 'أصناف', many: 'صنفاً' }
+};
+if (dual === undefined && plural3to10 === undefined && semanticForms[kindOrSingular]) {
+  const f = semanticForms[kindOrSingular];
+  if (num === 0) return f.zero;
+  if (num === 1) return f.one;
+  if (num === 2) return f.two;
+  if (mod100 >= 3 && mod100 <= 10) return `${num} ${f.few}`;
+  return `${num} ${f.many}`;
+}
+const singular = String(kindOrSingular || 'نتيجة');
+const fewForm = plural3to10 || singular;
+const accForm = singularAcc || singular;
+if (num === 0) return `0 ${fewForm}`;
+if (num === 1) {
+  if (singular === 'مادة') return 'مادة واحدة';
+  if (singular === 'جهة') return 'جهة واحدة';
+  if (singular === 'طلبية') return 'طلبية واحدة';
+  if (singular === 'سطر') return 'سطر واحد';
+  if (singular === 'صنف') return 'صنف واحد';
+  if (singular === 'إشهاد') return 'إشهاد واحد';
+  return `1 ${singular}`;
+}
+if (num === 2) return dual || `2 ${fewForm}`;
+if (mod100 >= 3 && mod100 <= 10) return `${num} ${fewForm}`;
+return `${num} ${accForm}`;
 };
 window.doesOrderMatchDomain = function(order, domainId) {
 if (!order || order.isDeleted) return false;
@@ -24807,21 +25877,26 @@ setDonutChartBottomLabel(containerId, top.name, top.count, unit, topPct, top.col
 }
 function renderUnifiedBarChart(container, entries, total, unit, maxVal) {
 const effectiveTotal = total || 1;
-const effectiveMax = maxVal || (entries[0]?.count || 1);
+const orderedEntries = [
+  ...entries.filter(e => !e.isRemainder),
+  ...entries.filter(e => e.isRemainder)
+];
+const nonRemMax = orderedEntries.find(e => !e.isRemainder)?.count || orderedEntries[0]?.count || 1;
+const effectiveMax = maxVal || nonRemMax;
 container.innerHTML = `
 <div class="progress-list">
-${entries.map(e => {
+${orderedEntries.map(e => {
 const pct = total > 0 ? Math.round((e.count / effectiveTotal) * 100) : 0;
 const barWidth = Math.min(100, Math.max(6, Math.round((e.count / effectiveMax) * 100)));
 const nameHtml = e.displayHtml || escapeHtml(e.name);
 return `
-<div class="progress-item">
+<div class="progress-item${e.isRemainder ? ' is-remainder-row' : ''}">
 <div class="prog-info">
 <span class="prog-label-wrapper" title="${escapeHtml(e.name)}">
 <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${e.color};flex-shrink:0;"></span>
 <span dir="auto">${nameHtml}</span>
 </span>
-<span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">(${pct}%)</span></span>
+<span class="prog-val tabular-nums bidi-nowrap" dir="rtl"><strong dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${e.count}</strong> <span>${escapeHtml(unit)}</span> <bdi dir="ltr">(${pct}%)</bdi></span>
 </div>
 <div class="prog-track">
 <div class="prog-fill" style="--target-width: ${barWidth}%; background-color: ${e.color}; box-shadow: 0 0 8px ${e.color}66;"></div>
@@ -26312,6 +27387,20 @@ if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.renderActiveChips 
 window.HistoryArchiveUI.renderActiveChips();
 }
 
+const mobileCardsHost = document.getElementById('history-mobile-cards-list');
+const allScopedArchiveCount = typeof getScopedTransactions === 'function'
+  ? getScopedTransactions().length
+  : (state.data.transactions || []).filter(t => t && !t.isDeleted).length;
+const trashItemsCount = (state.data.trash || []).length;
+['archive-open-cnt-history', 'trash-open-cnt-history', 'history-quick-cnt-all'].forEach(cid => {
+  const el = document.getElementById(cid);
+  if (el) el.textContent = String(allScopedArchiveCount);
+});
+['archive-open-cnt-trash', 'trash-open-cnt-trash'].forEach(cid => {
+  const el = document.getElementById(cid);
+  if (el) el.textContent = String(trashItemsCount);
+});
+
 if (pageEntries.length === 0) {
 tbody.innerHTML = `
 <tr>
@@ -26323,11 +27412,20 @@ tbody.innerHTML = `
 </td>
 </tr>
 `;
+if (mobileCardsHost) {
+  mobileCardsHost.innerHTML = `
+    <div style="text-align:center;padding:28px 16px;background:var(--bg-muted);border-radius:12px;border:1px dashed var(--border-subtle);color:var(--text-muted);">
+      <div style="margin-bottom:10px;font-weight:700;">لا توجد إشهادات مطابقة لمعايير التصفية الحالية.</div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="clearFilters()" style="font-weight:800;">مسح الفلاتر وعرض كافة الإشهادات</button>
+    </div>
+  `;
+}
 updateHistorySelectionCountersUI();
 updateHistoryFilterBadgeUI();
 return;
 }
 
+const mobileCardHtmlList = [];
 tbody.innerHTML = pageEntries.map(entry => {
 const t = entry.tx;
 const isChecked = state.selectedVouchersForPrint.has(t.id) ? 'checked' : '';
@@ -26422,6 +27520,50 @@ const reuseBtnHtml = isCollective
 </button>`
 : '';
 
+const shortId = String(t.id || '').replace(/^CERT-/i, '');
+const dateTimeDisp = t.time ? `${t.isoDate || t.date} • ${t.time}` : (t.isoDate || t.date || '—');
+const itemsSummaryTxt = items.map(li => {
+  const disp = typeof formatItemDisplayText === 'function' ? formatItemDisplayText(li) : (li.name || 'مادة');
+  return `${disp} (${Number(li.qty) || 1})`;
+}).join(' ، ');
+const recipTitleText = isCollective ? (t.collectiveList.title || t.recipient) : (t.recipient || '—');
+const statusBadgesMobile = [
+  isCollective ? `<span class="collective-voucher-badge">لائحة جماعية (${colRecipientsCount})</span>` : '',
+  mixedBadgeHtml
+].filter(Boolean).join(' ');
+
+mobileCardHtmlList.push(`
+  <article class="v27-voucher-card">
+    <div class="v27-voucher-card-head">
+      <div class="v27-voucher-card-head-start">
+        <input type="checkbox" onchange="toggleSelectVoucher('${escapeHtml(t.id)}', this.checked)" ${isChecked} style="width:17px;height:17px;cursor:pointer;" aria-label="تحديد الإشهاد ${escapeHtml(t.id)}" />
+        <span class="v27-voucher-id-pill tabular-nums"><bdi dir="ltr">#${escapeHtml(shortId || t.id)}</bdi></span>
+      </div>
+      <div class="v27-voucher-card-head-end tabular-nums">
+        <bdi dir="ltr">${escapeHtml(dateTimeDisp)}</bdi>
+        <span>•</span>
+        <span>${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(totalQty, 'unit') : `${totalQty} وحدة`}</span>
+      </div>
+    </div>
+    <div class="v27-voucher-card-body">
+      <div class="v27-voucher-recip-row">
+        <span class="v27-voucher-recip-name">${escapeHtml(recipTitleText)}</span>
+        ${statusBadgesMobile}
+      </div>
+      <div class="v27-voucher-dest">${escapeHtml(t.destination || '—')}</div>
+      ${memberHitHtml}
+      ${hwTagsHtml}
+      ${itemsSummaryTxt ? `<div class="v27-voucher-items-summary" dir="auto">${escapeHtml(itemsSummaryTxt)}</div>` : ''}
+    </div>
+    <div class="v27-voucher-card-actions">
+      <button type="button" class="v27-card-act-btn" onclick="printCertificate('${escapeHtml(t.id)}', false)">معاينة</button>
+      <button type="button" class="v27-card-act-btn is-primary" onclick="printSingleVoucherA4('${escapeHtml(t.id)}')">طباعة A4</button>
+      <button type="button" class="v27-card-act-btn" onclick="openEditVoucherModal('${escapeHtml(t.id)}')">تعديل</button>
+      <button type="button" class="v27-card-act-btn is-danger" onclick="deleteVoucher('${escapeHtml(t.id)}')">حذف</button>
+    </div>
+  </article>
+`);
+
 return `
 <tr title="رقم الإشهاد: ${escapeHtml(t.id)} | الرقم السري: ${secretCodeStr}${isMixedVoucher ? ' | ' + escapeHtml(txBreak.summaryAr) : ''}">
 <td class="col-compact m-col-check" style="text-align: center;">
@@ -26433,7 +27575,7 @@ return `
 <td class="col-compact tabular-nums" data-label="تاريخ التسليم" style="font-weight: 600;"><span class="bidi-nowrap"><bdi dir="ltr">${escapeHtml(t.isoDate || t.date)}</bdi></span></td>
 <td class="sticky-id-col m-col-full" data-label="${isCollective ? 'اللائحة الجماعية' : 'المستفيد'}">${recipientCellHtml}</td>
 <td class="m-col-full" data-label="الجهة">${escapeHtml(t.destination)}</td>
-<td class="col-compact" data-label="عدد الأصناف" style="text-align: center;"><span class="badge badge-subtle">${catCount} صنف</span></td>
+<td class="col-compact" data-label="عدد الأصناف" style="text-align: center;"><span class="badge badge-subtle">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(catCount, 'category') : `${catCount} صنف`}</span></td>
 <td class="col-compact" data-label="مجموع المواد" style="text-align: center;">${qtyCellHtml}</td>
 <td class="col-compact m-col-actions" style="text-align: center;">
 <div style="display: inline-flex; gap: 6px; align-items: center;">
@@ -26462,6 +27604,9 @@ ${reuseBtnHtml}
 </tr>
 `;
 }).join('');
+if (mobileCardsHost) {
+  mobileCardsHost.innerHTML = mobileCardHtmlList.join('');
+}
 updateHistorySelectionCountersUI();
 updateHistoryFilterBadgeUI();
 }
@@ -26856,11 +28001,28 @@ if (limSelect) limSelect.value = 'all';
 if (stSelect) stSelect.value = targetStatus || '';
 renderInventoryTable();
 }
+window.openItemDistributionInArchive = function(itemIdOrName) {
+  const itemObj = (state?.data?.items || []).find(i => i && (i.id === itemIdOrName || i.name === itemIdOrName));
+  const queryLabel = itemObj ? itemObj.name : String(itemIdOrName || '');
+  if (!queryLabel) return;
+  switchTab('history-view');
+  const sInp = document.getElementById('history-search-input');
+  if (sInp) {
+    sInp.value = queryLabel;
+    if (window.HistoryArchiveUI && typeof window.HistoryArchiveUI.syncControlsState === 'function') {
+      window.HistoryArchiveUI.syncControlsState();
+    }
+    state.historyPage = 1;
+    renderHistoryTable();
+  }
+};
 function renderInventoryTable() {
 const tbody = document.getElementById('inventory-table-body');
-const search = (document.getElementById('inventory-search-input').value || '').trim().toLowerCase();
-const catFilter = document.getElementById('inventory-cat-filter').value;
-const statusFilter = document.getElementById('inventory-status-filter').value;
+const mobileInvHost = document.getElementById('inventory-mobile-cards-list');
+const search = (document.getElementById('inventory-search-input')?.value || '').trim().toLowerCase();
+const catFilter = document.getElementById('inventory-cat-filter')?.value || '';
+const statusFilter = document.getElementById('inventory-status-filter')?.value || '';
+const procFilter = document.getElementById('inventory-procurement-filter')?.value || '';
 const countEl = document.getElementById('inventory-items-count');
 const bannerEl = document.getElementById('inventory-active-filter-banner');
 if (!tbody) return;
@@ -26868,7 +28030,7 @@ const catSelect = document.getElementById('inventory-cat-filter');
 const domainCats = (state.data.categories || []).filter(c => typeof doesCategoryMatchActiveDomain !== 'function' || doesCategoryMatchActiveDomain(c));
 if (catSelect) {
 const prevInvCat = catSelect.value;
-catSelect.innerHTML = `<option value="">-- كافة الأصناف (${domainCats.length}) --</option>` +
+catSelect.innerHTML = `<option value="">الكل (${domainCats.length})</option>` +
 domainCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 if (prevInvCat && domainCats.includes(prevInvCat)) {
 catSelect.value = prevInvCat;
@@ -26883,31 +28045,31 @@ bannerEl.style.display = 'flex';
 bannerEl.style.background = 'rgba(220, 38, 38, 0.12)';
 bannerEl.style.border = '1px solid rgba(220, 38, 38, 0.65)';
 bannerEl.style.color = '#ef4444';
-bannerEl.innerHTML = `<span>تصفية سريعة: المواد النافدة كلياً (الرصيد = 0)</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض كافة المواد ✕</button>`;
+bannerEl.innerHTML = `<span>تصفية سريعة: المواد الحرجة / النافدة (الرصيد = 0)</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض الكل ✕</button>`;
 } else if (statusFilter === 'low') {
 bannerEl.style.display = 'flex';
 bannerEl.style.background = 'rgba(245, 158, 11, 0.12)';
 bannerEl.style.border = '1px solid rgba(245, 158, 11, 0.65)';
 bannerEl.style.color = '#d97706';
-bannerEl.innerHTML = `<span>تصفية سريعة: المواد المنخفضة (من 1 إلى حد الندرة)</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض كافة المواد ✕</button>`;
+bannerEl.innerHTML = `<span>تصفية سريعة: المواد المنخفضة (من 1 إلى حد الندرة)</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض الكل ✕</button>`;
 } else if (statusFilter === 'critical') {
 bannerEl.style.display = 'flex';
 bannerEl.style.background = 'rgba(239, 68, 68, 0.12)';
 bannerEl.style.border = '1px solid rgba(239, 68, 68, 0.65)';
 bannerEl.style.color = '#ef4444';
-bannerEl.innerHTML = `<span>تصفية حسب مستوى التوفر: حرج (نافدة + منخفضة) — يمكنك الفصل بينهما عبر أزرار التصفية أعلاه</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض كافة المواد ✕</button>`;
+bannerEl.innerHTML = `<span>تنبيهات المخزون: المواد الحرجة والمنخفضة معاً</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض الكل ✕</button>`;
 } else if (statusFilter === 'good') {
 bannerEl.style.display = 'flex';
 bannerEl.style.background = 'rgba(16, 185, 129, 0.12)';
 bannerEl.style.border = '1px solid rgba(16, 185, 129, 0.65)';
 bannerEl.style.color = '#10b981';
-bannerEl.innerHTML = `<span>تصفية حسب مستوى التوفر: متوفرة</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض كافة المواد ✕</button>`;
+bannerEl.innerHTML = `<span>تصفية حسب مستوى التوفر: متوفرة</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض الكل ✕</button>`;
 } else if (statusFilter === 'limited') {
 bannerEl.style.display = 'flex';
 bannerEl.style.background = 'rgba(245, 158, 11, 0.12)';
 bannerEl.style.border = '1px solid rgba(245, 158, 11, 0.65)';
 bannerEl.style.color = '#f59e0b';
-bannerEl.innerHTML = `<span>عرض المواد ذات الرصيد العادي</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض كافة المواد ✕</button>`;
+bannerEl.innerHTML = `<span>عرض المواد ذات الرصيد العادي</span><button type="button" class="btn btn-outline btn-sm" onclick="openInventoryFilteredByStatus('')" style="padding:2px 10px;font-size:0.76rem;">عرض الكل ✕</button>`;
 } else {
 bannerEl.style.display = 'none';
 bannerEl.innerHTML = '';
@@ -26918,10 +28080,56 @@ if (!item || item.isDeleted) return false;
 if (typeof doesItemMatchActiveDomain === 'function' && !doesItemMatchActiveDomain(item)) return false;
 return true;
 });
+
+// Sync Inventory Open Tab Strip counters (المواد | الأصناف | الجرد الدوري | التنبيهات)
+let domainAlertsCount = 0;
+domainScopedAllItems.forEach(item => {
+  const st = Math.max(0, sanitize(item.stock));
+  const lvl = getItemAvailabilityLevel(item);
+  if (st === 0 || lvl === 'critical') domainAlertsCount++;
+});
+const auditsCountVal = Array.isArray(state?.data?.auditHistory) && state.data.auditHistory.length > 0
+  ? state.data.auditHistory.length
+  : (() => {
+      const fyMap = state?.data?.fiscalYears || {};
+      const openYrs = Object.keys(fyMap).filter(y => /^\d{4}$/.test(y) && fyMap[y]?.openingStockByItemId);
+      if (openYrs.length > 0) return Object.keys(fyMap[openYrs.sort().reverse()[0]].openingStockByItemId || {}).length;
+      return 0;
+    })();
+const tabCntStock = document.getElementById('inv-opentab-cnt-stock');
+const tabCntCats = document.getElementById('inv-opentab-cnt-cats');
+const tabCntAudits = document.getElementById('inv-opentab-cnt-audits');
+const tabCntAlerts = document.getElementById('inv-opentab-cnt-alerts');
+if (tabCntStock) tabCntStock.textContent = String(domainScopedAllItems.length);
+if (tabCntCats) tabCntCats.textContent = String(domainCats.length);
+if (tabCntAudits) tabCntAudits.textContent = String(auditsCountVal);
+if (tabCntAlerts) tabCntAlerts.textContent = String(domainAlertsCount);
+
+// Precompute distribution count & last distribution date per item in one fast pass
+const itemDistStats = new Map();
+(state.data.transactions || []).forEach(tx => {
+  if (!tx || tx.isDeleted || !Array.isArray(tx.items)) return;
+  const iso = String(tx.isoDate || (typeof getTxISODate === 'function' ? getTxISODate(tx) : '') || tx.date || '').slice(0, 10);
+  const seenInTx = new Set();
+  tx.items.forEach(li => {
+    if (!li) return;
+    const key = li.id || li.name;
+    if (!key) return;
+    let rec = itemDistStats.get(key);
+    if (!rec) { rec = { count: 0, lastDate: '' }; itemDistStats.set(key, rec); }
+    if (!seenInTx.has(key)) { seenInTx.add(key); rec.count++; }
+    if (iso && (!rec.lastDate || iso > rec.lastDate)) rec.lastDate = iso;
+  });
+});
+
 // Update 3-way stock filter capsule counts dynamically
 const preStatusItems = domainScopedAllItems.filter(item => {
 if (search && !fuzzyMatch(`${item.name || ''} ${item.category || ''} ${item.id || ''}`, search)) return false;
 if (effectiveCatFilter && item.category !== effectiveCatFilter) return false;
+if (procFilter) {
+  const pm = typeof normalizeProcurementMode === 'function' ? normalizeProcurementMode(item.procurementMode, '') : String(item.procurementMode || '');
+  if (pm !== procFilter) return false;
+}
 return true;
 });
 let cntZero3 = 0, cntLow3 = 0, cntGood3 = 0;
@@ -26950,9 +28158,9 @@ const st = Math.max(0, sanitize(item.stock));
 const level = getItemAvailabilityLevel(item);
 if (statusFilter === 'zero' && st !== 0) return false;
 if (statusFilter === 'low' && !(st > 0 && level === 'critical')) return false;
-if (statusFilter === 'critical' && level !== 'critical') return false;
+if (statusFilter === 'critical' && level !== 'critical' && st !== 0) return false;
 if (statusFilter === 'limited' && level !== 'limited') return false;
-if (statusFilter === 'good' && level === 'critical') return false;
+if (statusFilter === 'good' && (level === 'critical' || st === 0)) return false;
 return true;
 });
 const limitFilter = document.getElementById('inventory-limit-filter')?.value || 'all';
@@ -26965,22 +28173,18 @@ filtered = filtered.slice(0, numLimit);
 if (countEl) countEl.textContent = `إجمالي المواد المعروضة: ${filtered.length} من أصل ${domainScopedAllItems.length}`;
 if (filtered.length === 0) {
 const actDomInv = typeof getActiveWorkspaceDomain === 'function' ? getActiveWorkspaceDomain() : 'all';
-if (actDomInv === 'it_hardware' && domainScopedAllItems.length === 0) {
-tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 34px 18px;">
-<div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:420px;margin:0 auto;">
-<div style="width:48px;height:48px;border-radius:14px;background:rgba(5,150,105,0.12);color:#059669;display:flex;align-items:center;justify-content:center;border:1px solid rgba(5,150,105,0.28);">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
-</div>
-<div style="font-size:0.95rem;font-weight:900;color:var(--text-main);">مجال العتاد المعلوماتي جاهز للإدراج</div>
-<div style="font-size:0.8rem;color:var(--text-muted);line-height:1.55;">لا توجد مراجع عتاد مسجّلة بعد (الحواسيب المكتبية، المحمولة، الطابعات، الماسحات الضوئية). يمكنك البدء بإضافة أول مرجع مباشرة.</div>
-<button type="button" class="btn btn-primary btn-sm" onclick="openNewItemModal('الحواسيب المكتبية')" style="margin-top:4px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
-<span>+ إضافة عتاد معلوماتي</span>
-</button>
-</div>
-</td></tr>`;
-} else {
-tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--text-muted);">لا توجد مواد مطابقة للفلاتر</td></tr>`;
-}
+const emptyInner = (actDomInv === 'it_hardware' && domainScopedAllItems.length === 0)
+  ? `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:420px;margin:0 auto;">
+      <div style="width:48px;height:48px;border-radius:14px;background:rgba(5,150,105,0.12);color:#059669;display:flex;align-items:center;justify-content:center;border:1px solid rgba(5,150,105,0.28);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><line x1="8" y1="20.5" x2="16" y2="20.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/></svg>
+      </div>
+      <div style="font-size:0.95rem;font-weight:900;color:var(--text-main);">مجال العتاد المعلوماتي جاهز للإدراج</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.55;">لا توجد مراجع عتاد مسجّلة بعد. يمكنك البدء بإضافة أول مرجع مباشرة.</div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openNewItemModal('الحواسيب المكتبية')" style="margin-top:4px;font-weight:800;">+ إضافة عتاد معلوماتي</button>
+    </div>`
+  : `<span>لا توجد مواد مطابقة لمعايير التصفية الحالية</span>`;
+tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--text-muted);">${emptyInner}</td></tr>`;
+if (mobileInvHost) mobileInvHost.innerHTML = `<div style="text-align:center;padding:28px 16px;background:var(--bg-muted);border-radius:12px;border:1px dashed var(--border-subtle);color:var(--text-muted);">${emptyInner}</div>`;
 return;
 }
 const grouped = {};
@@ -26989,17 +28193,20 @@ if (!grouped[it.category]) grouped[it.category] = [];
 grouped[it.category].push(it);
 });
 let html = '';
+let mobileGroupsHtml = '';
 let rowIdx = 1;
 if (!state.expandedInventoryCategories) {
 state.expandedInventoryCategories = {};
 }
 const devFilterVal = document.getElementById('inventory-device-filter')?.value || '';
-const hasActiveSearchOrFilter = Boolean(search || catFilter || devFilterVal || (statusFilter && statusFilter !== 'all'));
+const hasActiveSearchOrFilter = Boolean(search || effectiveCatFilter || devFilterVal || procFilter || (statusFilter && statusFilter !== 'all'));
 const catNamesList = Object.keys(grouped);
 const summaryBarEl = document.getElementById('inv-cat-controls-summary');
 if (summaryBarEl) {
 const grandStock = filtered.reduce((acc, it) => acc + Math.max(0, sanitize(it.stock)), 0);
-summaryBarEl.textContent = `${catNamesList.length} أصناف • ${filtered.length} مادة • ${grandStock} وحدة`;
+const catWord = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(catNamesList.length, 'category') : `${catNamesList.length} أصناف`;
+const itemWord = typeof window.formatArabicCount === 'function' ? window.formatArabicCount(filtered.length, 'item') : `${filtered.length} مادة`;
+summaryBarEl.textContent = `${catWord} • ${itemWord} • ${grandStock} وحدة`;
 }
 for (const catName of catNamesList) {
 const itemsInGroup = grouped[catName];
@@ -27022,41 +28229,83 @@ title="انقر لفتح أو طي مواد صنف: ${catAttrEsc}">
 </td>
 </tr>
 `;
+
+let mobileCatCardsHtml = '';
 itemsInGroup.forEach(item => {
 const itemStock = Math.max(0, sanitize(item.stock));
-const cMin = getItemCriticalThreshold(item);
-const aMin = getItemAbundantThreshold(item);
 const level = getItemAvailabilityLevel(item);
 let rowStatusClass = 'inv-row-abundant';
 let stockPillState = 'is-abundant';
-let statusBadge = `<span class="badge badge-success">متوفر</span>`;
+let cardToneClass = 'is-good';
+let statusBadge = `<span class="badge badge-success">متوفرة</span>`;
 if (itemStock === 0) {
 rowStatusClass = 'inv-row-critical';
 stockPillState = 'is-critical';
-statusBadge = `<span class="badge badge-danger">نافد (0)</span>`;
+cardToneClass = 'is-critical';
+statusBadge = `<span class="badge badge-danger">حرجة (0)</span>`;
 } else if (level === 'critical') {
 rowStatusClass = 'inv-row-critical';
 stockPillState = 'is-critical';
-statusBadge = `<span class="badge badge-warning">منخفض</span>`;
+cardToneClass = 'is-low';
+statusBadge = `<span class="badge badge-warning">منخفضة</span>`;
 } else if (level === 'limited') {
 rowStatusClass = 'inv-row-limited';
 stockPillState = 'is-normal';
-statusBadge = `<span class="badge badge-subtle">عادي</span>`;
+cardToneClass = 'is-good';
+statusBadge = `<span class="badge badge-success">متوفرة</span>`;
 }
 const fullNameEsc = escapeHtml(item.name);
 const smartDisplayHtml = formatItemDisplayHtml(item.name);
 const openInfo = typeof getOpeningBalanceForItem === 'function' ? getOpeningBalanceForItem(item.id) : null;
 const openingChipHtml = openInfo
-? `<span class="inv-opening-balance-chip tabular-nums" title="الرصيد الافتتاحي ${openInfo.year}: ${openInfo.stock} وحدة — الرصيد الحالي: ${itemStock} | المعادلة: افتتاحي + توريد/تسوية - توزيع = حالي">افتتاحي ${openInfo.year}: ${openInfo.stock}</span>`
+? `<span class="inv-opening-balance-chip tabular-nums" title="الرصيد الافتتاحي ${openInfo.year}: ${openInfo.stock} وحدة">افتتاحي ${openInfo.year}: ${openInfo.stock}</span>`
 : '';
+const pmCode = typeof normalizeProcurementMode === 'function' ? normalizeProcurementMode(item.procurementMode, '') : '';
+const procChip = pmCode === 'tender'
+  ? `<span class="badge badge-subtle" style="font-size:0.68rem;">صفقة</span>`
+  : (pmCode === 'purchase_order' ? `<span class="badge badge-subtle" style="font-size:0.68rem;">سند طلب</span>` : '');
+const dStat = itemDistStats.get(item.id) || itemDistStats.get(item.name) || { count: 0, lastDate: '' };
+const lastDateDisp = dStat.lastDate ? `آخر توزيع: <bdi dir="ltr">${escapeHtml(dStat.lastDate)}</bdi>` : 'لم يُوزّع بعد';
+
+if (isExpanded) {
+  mobileCatCardsHtml += `
+    <article class="v27-inv-card ${cardToneClass}">
+      <div class="v27-inv-card-top">
+        <div class="v27-inv-card-name" dir="auto" onclick="openQuickItemSheet('${escapeHtml(item.id)}')">${smartDisplayHtml}</div>
+        <div class="v27-inv-card-meta-chips">
+          <span class="badge badge-subtle" style="font-size:0.7rem;">${escapeHtml(item.category || '')}</span>
+          ${procChip}
+          ${openingChipHtml}
+        </div>
+      </div>
+      <div class="v27-inv-card-stock-row">
+        <button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${escapeHtml(item.id)}')">
+          <span class="tabular-nums">${itemStock}</span>
+          <span style="font-size:0.68rem;font-weight:700;opacity:0.85;">وحدة</span>
+        </button>
+        <div>${statusBadge}</div>
+      </div>
+      <div class="v27-inv-card-date-row">
+        <span>${lastDateDisp}</span>
+        <span class="tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(dStat.count, 'voucher') : `${dStat.count} إشهاد`}</span>
+      </div>
+      <div class="v27-inv-card-actions">
+        <button type="button" class="v27-card-act-btn is-primary" onclick="openEditItemModal('${escapeHtml(item.id)}')">تعديل الكمية</button>
+        <button type="button" class="v27-card-act-btn" onclick="openItemDistributionInArchive('${escapeHtml(item.id)}')">سجل التوزيع (${dStat.count})</button>
+        <button type="button" class="v27-card-act-btn" onclick="openQuickItemSheet('${escapeHtml(item.id)}')">تفاصيل</button>
+      </div>
+    </article>
+  `;
+}
+
 html += `
 <tr class="inventory-cat-item-row ${rowStatusClass}${isExpanded ? '' : ' cat-collapsed'}" data-parent-cat="${catAttrEsc}" ${isExpanded ? '' : 'hidden'} style="${isExpanded ? '' : 'display: none;'}">
 <td class="col-compact m-col-hide tabular-nums" style="text-align: center; font-size: 0.75rem;">${rowIdx++}</td>
-<td class="sticky-id-col m-col-full" data-label="بيان المادة والمواصفات"><strong class="inventory-item-name bidi-tech-name" onclick="openQuickItemSheet('${item.id}')" title="${fullNameEsc} (انقر لعرض البطاقة السريعة للمادة وآخر 3 إشهادات)">${smartDisplayHtml}</strong></td>
+<td class="sticky-id-col m-col-full" data-label="بيان المادة والمواصفات"><strong class="inventory-item-name bidi-tech-name" onclick="openQuickItemSheet('${item.id}')" title="${fullNameEsc}">${smartDisplayHtml}</strong></td>
 <td class="col-compact" data-label="الصنف"><span class="badge badge-subtle inventory-item-cat">${escapeHtml(item.category)}</span></td>
 <td class="col-compact" data-label="الرصيد بالنظام" style="text-align: center;">
 <div class="inv-stock-cell-stack">
-<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${item.id}')" title="الرصيد الحالي (${itemStock} وحدة) — انقر لتعديل الكمية بسرعة">
+<button type="button" class="inv-stock-pill ${stockPillState}" onclick="openEditItemModal('${item.id}')" title="الرصيد الحالي (${itemStock} وحدة) — انقر لتعديل الكمية">
 <span>${itemStock}</span>
 <span style="font-size: 0.68rem; font-weight: 700; opacity: 0.85;">وحدة</span>
 </button>
@@ -27073,8 +28322,22 @@ ${openingChipHtml}
 </tr>
 `;
 });
+
+mobileGroupsHtml += `
+  <div class="v27-inv-cat-group">
+    <button type="button" class="v27-inv-cat-header" data-cat-name="${catAttrEsc}" onclick="toggleInventoryCategoryGroup(this.getAttribute('data-cat-name')); renderInventoryTable();">
+      <span class="v27-inv-cat-header-title">
+        <span>${isExpanded ? '▼' : '◀'}</span>
+        <span>${catAttrEsc}</span>
+      </span>
+      <span class="badge badge-subtle tabular-nums" style="flex-shrink:0;font-size:0.71rem;">${itemsInGroup.length} • ${totalCatStock} وحدة</span>
+    </button>
+    ${isExpanded ? mobileCatCardsHtml : ''}
+  </div>
+`;
 }
 tbody.innerHTML = html;
+if (mobileInvHost) mobileInvHost.innerHTML = mobileGroupsHtml;
 const openBanner = document.getElementById('inv-opening-snapshot-banner');
 if (openBanner) {
 const fyMap = state?.data?.fiscalYears || {};
@@ -27085,8 +28348,8 @@ if (showYr) {
 const cnt = Object.keys(fyMap[showYr].openingStockByItemId).length;
 openBanner.style.display = 'flex';
 openBanner.innerHTML = `
-<span><strong>الرصيد الافتتاحي المعتمد لسنة ${showYr}:</strong> مفعّل لـ <strong class="tabular-nums">${cnt}</strong> مادة (المعادلة: افتتاحي + توريد/تسوية - توزيع = رصيد حالي).</span>
-<button type="button" class="btn btn-outline btn-sm" onclick="printFiscalRolloverReportA4('${showYr}')">طباعة محضر الافتتاح ${showYr} (A4)</button>
+<span><strong>الرصيد الافتتاحي المعتمد لسنة ${showYr}:</strong> مفعّل لـ <strong class="tabular-nums">${cnt}</strong> مادة.</span>
+<button type="button" class="btn btn-outline btn-sm" onclick="printFiscalRolloverReportA4('${showYr}')">طباعة محضر ${showYr} (A4)</button>
 `;
 } else {
 openBanner.style.display = 'none';
@@ -27571,8 +28834,19 @@ const pendingCount = (state.data.orders || []).filter(o => {
   }
   return true;
 }).length;
+const bDashStock = document.getElementById('badge-dashboard-stock-count');
 if (bVouchers) bVouchers.textContent = scopedTxs.length;
 if (bItems) bItems.textContent = activeItems.length;
+if (bDashStock) bDashStock.textContent = activeItems.length;
+['archive-open-cnt-history', 'trash-open-cnt-history', 'history-quick-cnt-all'].forEach(cid => {
+  const el = document.getElementById(cid);
+  if (el) el.textContent = String(scopedTxs.length);
+});
+const trashCntVal = (state.data.trash || []).length;
+['archive-open-cnt-trash', 'trash-open-cnt-trash'].forEach(cid => {
+  const el = document.getElementById(cid);
+  if (el) el.textContent = String(trashCntVal);
+});
 if (bOrders) {
 bOrders.textContent = pendingCount;
 bOrders.style.display = pendingCount > 0 ? 'inline-flex' : 'none';
@@ -27585,10 +28859,9 @@ bNotifs.style.display = unreadCount > 0 ? 'inline-flex' : 'none';
 bNotifs.classList.toggle('has-orders', unreadCount > 0);
 }
 if (bTrash) {
-const trashCount = (state.data.trash || []).length;
-bTrash.textContent = trashCount;
-bTrash.style.display = trashCount > 0 ? 'inline-flex' : 'none';
-bTrash.classList.toggle('has-orders', trashCount > 0);
+bTrash.textContent = trashCntVal;
+bTrash.style.display = trashCntVal > 0 ? 'inline-flex' : 'none';
+bTrash.classList.toggle('has-orders', trashCntVal > 0);
 }
 if (typeof updateDevicesSidebarBadge === 'function') {
 updateDevicesSidebarBadge();
@@ -27621,7 +28894,7 @@ destSelect.value = prevDest;
 }
 if (destFilter) {
 const prevFilter = destFilter.value;
-destFilter.innerHTML = '<option value="">كافة الجهات</option>' +
+destFilter.innerHTML = '<option value="">الجهات</option>' +
 Object.keys(state.data.destinations || {}).map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
 destFilter.value = prevFilter;
 }
@@ -41478,13 +42751,11 @@ const btnArchive = document.getElementById("tab-orders-archive");
 const statusSel = document.getElementById("orders-status-filter");
 if (statusSel) statusSel.value = "";
 if (btnActive && btnArchive) {
-if (state.ordersViewMode === "active") {
-btnActive.className = "btn btn-sm btn-primary";
-btnArchive.className = "btn btn-sm btn-outline";
-} else {
-btnActive.className = "btn btn-sm btn-outline";
-btnArchive.className = "btn btn-sm btn-primary";
-}
+  const isAct = state.ordersViewMode === "active";
+  btnActive.classList.toggle("active", isAct);
+  btnArchive.classList.toggle("active", !isAct);
+  btnActive.setAttribute("aria-selected", isAct ? "true" : "false");
+  btnArchive.setAttribute("aria-selected", !isAct ? "true" : "false");
 }
 renderOrdersList();
 };
@@ -41537,13 +42808,18 @@ const convertedCountText = typeof window.formatArabicCount === "function"
   ? window.formatArabicCount(convertedOrders.length, "order")
   : (convertedOrders.length === 1 ? "طلبية واحدة" : (convertedOrders.length === 2 ? "طلبيتان" : (convertedOrders.length <= 10 ? `${convertedOrders.length} طلبيات` : `${convertedOrders.length} طلبية`)));
 const switchHintHtml = (!isArchiveMode && convertedOrders.length > 0 && !search && !dest)
-? `<div style="margin-top:8px;"><button type="button" class="btn btn-outline btn-sm" onclick="setOrdersViewMode('archive')" style="font-weight:800;color:#38bdf8;border-color:rgba(56,189,248,0.45);display:inline-flex;align-items:center;gap:6px;"><span>عرض أرشيف الطلبات المحولة (${convertedCountText})</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button></div>`
+? `<button type="button" class="v27-orders-empty-link" onclick="setOrdersViewMode('archive')"><span>عرض الأرشيف (${convertedCountText})</span><span aria-hidden="true">←</span></button>`
 : "";
 tbody.innerHTML = `
 <tr>
-<td colspan="8" style="text-align: center; padding: 28px; color: var(--text-muted);">
-<div>${isArchiveMode ? "أرشيف الطلبيات المنجزة فارغ حالياً" : "لا توجد طلبيات نشطة معلقة حالياً"}</div>
-${switchHintHtml}
+<td colspan="8" style="padding: 0; border: none;">
+  <div class="v27-orders-empty-card">
+    <div class="v27-orders-empty-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+    </div>
+    <div class="v27-orders-empty-title">${isArchiveMode ? "لا توجد طلبات مؤرشفة حالياً" : "لا توجد طلبات معلقة حالياً"}</div>
+    ${switchHintHtml}
+  </div>
 </td>
 </tr>
 `;
@@ -68968,7 +70244,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let totalLines = 0;
     const itemById = new Map(summary.allItems.map(it => [it.id, it]));
 
-    summary.scopedTxs.forEach(tx => {
+    const timeframeScopedTxs = typeof filterTransactionsByTimeframe === "function"
+      ? filterTransactionsByTimeframe(summary.scopedTxs)
+      : summary.scopedTxs;
+
+    timeframeScopedTxs.forEach(tx => {
       const matchedLines = Array.isArray(tx.items) ? tx.items : [];
       let txUnits = 0;
       matchedLines.forEach(li => {
@@ -68998,7 +70278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       itemById,
       allTxsCount: summary.yearFilteredTxs.length,
       domainTxs,
-      totalVouchers: summary.vouchersCount,
+      totalVouchers: timeframeScopedTxs.length,
       totalUnits,
       totalLines,
       openOrders,
@@ -69343,11 +70623,20 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   window.setUnifiedInsightsItemsSort = setUnifiedInsightsItemsSort;
 
+  const toggleUnifiedInsightsItemsSort = () => {
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const cur = getEffectiveItemsSortMode(activeDom);
+    setUnifiedInsightsItemsSort(cur === "vouchers" ? "units" : "vouchers");
+  };
+  window.toggleUnifiedInsightsItemsSort = toggleUnifiedInsightsItemsSort;
+
   const renderUnifiedSegmentedInsights = () => {
     const bodyEl = document.getElementById("unified-insights-body");
     const subEl = document.getElementById("unified-insights-subheading");
     const sumEl = document.getElementById("unified-insights-summary");
     const sortBarEl = document.getElementById("unified-insights-items-sort-bar");
+    const sortToggleBtn = document.getElementById("unified-insights-items-sort-toggle");
+    const sortToggleLbl = document.getElementById("unified-insights-sort-toggle-label");
     if (!bodyEl) return;
 
     const sc = getScopedDashboardData();
@@ -69358,8 +70647,13 @@ document.addEventListener("DOMContentLoaded", () => {
     let isTechLabel = false;
     const itemsSortMode = getEffectiveItemsSortMode(sc.activeDom);
 
+    if (sortToggleBtn) {
+      sortToggleBtn.style.display = _activeInsightsTab === "items" ? "inline-flex" : "none";
+      if (sortToggleLbl) {
+        sortToggleLbl.textContent = itemsSortMode === "vouchers" ? "بالإشهادات" : "بالوحدات";
+      }
+    }
     if (sortBarEl) {
-      sortBarEl.style.display = _activeInsightsTab === "items" ? "flex" : "none";
       sortBarEl.querySelectorAll(".insights-sort-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-items-sort") === itemsSortMode);
       });
@@ -69457,20 +70751,33 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    rows = rows.filter(r => r.val > 0).sort((a, b) => b.val - a.val).slice(0, 6);
-    const maxVal = rows.length > 0 ? rows[0].val : 1;
+    const allSortedRows = rows.filter(r => r.val > 0).sort((a, b) => b.val - a.val);
+    const topRows = allSortedRows.slice(0, 6);
+    const maxVal = topRows.length > 0 ? topRows[0].val : 1;
+    const displayRows = [...topRows];
+    if (_activeInsightsTab === "items" && itemsSortMode === "units" && allSortedRows.length > 6) {
+      const remList = allSortedRows.slice(6);
+      const remVal = remList.reduce((s, r) => s + r.val, 0);
+      if (remVal > 0) {
+        displayRows.push({
+          label: `باقي المواد (${remList.length})`,
+          val: remVal,
+          isRemainder: true
+        });
+      }
+    }
 
     if (subEl) {
       const tabTitleMap = {
         destinations: "أعلى 6 جهات مستفيدة",
-        items: itemsSortMode === "vouchers" ? "أعلى 6 مواد نشاطاً (حسب عدد الإشهادات)" : "أعلى 6 مواد توزيعاً (حسب الوحدات)",
+        items: itemsSortMode === "vouchers" ? "أعلى 6 مواد نشاطاً (حسب الإشهادات)" : "أعلى 6 مواد توزيعاً (حسب الوحدات)",
         recipients: "أعلى 6 مستفيدين تسلّماً",
         categories_procurement: sc.activeDom === "it_hardware" ? "توزيع العتاد حسب مسطرة التموين" : "أعلى 6 أصناف حسب الكمية المسلّمة"
       };
       subEl.innerHTML = formatBidiSafeHtml(`${tabTitleMap[_activeInsightsTab] || ""} • ${sc.timeframeLabel}`);
     }
 
-    if (rows.length === 0) {
+    if (displayRows.length === 0) {
       if (sc.activeDom === "it_hardware" && sc.domainItems.length === 0) {
         bodyEl.innerHTML = `
           <div style="padding:22px 16px;text-align:center;background:var(--bg-muted);border-radius:12px;border:1px dashed var(--border-subtle);display:flex;flex-direction:column;align-items:center;gap:10px;">
@@ -69490,25 +70797,29 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
       }
     } else {
-      bodyEl.innerHTML = rows.map((r, i) => {
+      bodyEl.innerHTML = displayRows.map((r, i) => {
+        const isRem = Boolean(r.isRemainder);
         const pct = totalDenom > 0 ? Math.round((r.val / totalDenom) * 100) : 0;
-        const barW = Math.max(4, Math.round((r.val / maxVal) * 100));
-        const col = palette[i % palette.length];
-        const safeLabel = isTechLabel ? `<bdi dir="auto">${escapeHtml(r.label)}</bdi>` : escapeHtml(r.label);
-        const clickableAttr = (_activeInsightsTab === "items" && r.itemId)
+        const barW = isRem
+          ? Math.max(4, Math.min(100, pct))
+          : Math.max(4, Math.round((r.val / maxVal) * 100));
+        const col = isRem ? "#94a3b8" : palette[i % palette.length];
+        const safeLabel = (isTechLabel && !isRem) ? `<bdi dir="auto">${escapeHtml(r.label)}</bdi>` : escapeHtml(r.label);
+        const clickableAttr = (_activeInsightsTab === "items" && r.itemId && !isRem)
           ? ` class="insight-bar-row is-clickable-item" onclick="openQuickItemSheet('${escapeHtml(r.itemId)}')" title="انقر لعرض البطاقة السريعة للمادة"`
-          : ` class="insight-bar-row"`;
+          : ` class="insight-bar-row${isRem ? " is-remainder-row" : ""}"`;
         const secSpan = r.secondaryText ? `<span class="insight-bar-sub-metric">• ${escapeHtml(r.secondaryText)}</span>` : "";
+        const rankTxt = isRem ? "…" : String(i + 1);
         return `
           <div${clickableAttr}>
             <div class="insight-bar-top">
               <div class="insight-bar-label" title="${escapeHtml(r.label)}">
-                <span class="insight-bar-rank tabular-nums">${i + 1}</span>
+                <span class="insight-bar-rank tabular-nums">${rankTxt}</span>
                 <span class="insight-bar-label-text">${safeLabel}</span>
               </div>
               <div class="insight-bar-metric tabular-nums">
                 <span>${r.val.toLocaleString("en-US")} ${unitWord}</span>
-                <span class="insight-bar-pct">(<bdi dir="ltr">${pct}%</bdi>)</span>
+                <span class="insight-bar-pct"><bdi dir="ltr">(${pct}%)</bdi></span>
                 ${secSpan}
               </div>
             </div>
@@ -69526,10 +70837,10 @@ document.addEventListener("DOMContentLoaded", () => {
           ? `الترتيب حسب تكرار الظهور ضمن ${totalDenom.toLocaleString("en-US")} إشهاد (انقر أي مادة لعرض بطاقتها السريعة)`
           : formatBidiSafeHtml(`0 عمليات في ${sc.timeframeLabel}`);
       } else {
-        const shownSum = rows.reduce((s, r) => s + r.val, 0);
+        const shownSum = topRows.reduce((s, r) => s + r.val, 0);
         const shownPct = totalDenom > 0 ? Math.round((shownSum / totalDenom) * 100) : 0;
         sumEl.innerHTML = totalDenom > 0
-          ? `تمثّل هذه النتائج ${shownSum.toLocaleString("en-US")} من أصل ${totalDenom.toLocaleString("en-US")} ${unitWord} (<bdi dir="ltr">${shownPct}%</bdi>)`
+          ? `تمثّل أعلى ${topRows.length} نتائج ${shownSum.toLocaleString("en-US")} من أصل ${totalDenom.toLocaleString("en-US")} ${unitWord} <bdi dir="ltr">(${shownPct}%)</bdi>`
           : formatBidiSafeHtml(`0 عمليات في ${sc.timeframeLabel}`);
       }
     }
@@ -70768,7 +72079,9 @@ document.addEventListener("DOMContentLoaded", () => {
       categories: Array.from(catMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar")),
       items: Array.from(itemMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ar")),
       vouchers: voucherList,
-      years: Array.from(availableYears).sort((a, b) => b.localeCompare(a))
+      years: typeof getAvailableFiscalYearsList === "function"
+        ? getAvailableFiscalYearsList()
+        : Array.from(availableYears).sort((a, b) => b.localeCompare(a))
     };
     _indexCacheKey = cacheKey;
     _indexCacheVal = result;
@@ -71317,10 +72630,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const syncQuickPillsUI = () => {
     const mixSel = document.getElementById("history-mix-filter");
-    const isColActive = mixSel && mixSel.value === "collective";
+    const mixVal = mixSel ? mixSel.value : "all";
+    const isAllActive = !archiveState.quickRange && (!mixVal || mixVal === "all");
     document.querySelectorAll("#history-view .history-quick-pill").forEach(btn => {
       const key = btn.dataset.quickFilter;
-      if (key === "collective") btn.classList.toggle("is-active", Boolean(isColActive));
+      if (key === "all") btn.classList.toggle("is-active", isAllActive);
+      else if (key === "collective") btn.classList.toggle("is-active", mixVal === "collective");
+      else if (key === "mixed") btn.classList.toggle("is-active", mixVal === "mixed");
       else btn.classList.toggle("is-active", archiveState.quickRange === key);
     });
   };
@@ -71411,6 +72727,12 @@ document.addEventListener("DOMContentLoaded", () => {
       chips.push({ kind: "النوع", val: tMap[c.voucherType] || c.voucherType, accent: "#6d28d9", onRm: `window.HistoryArchiveUI.removeFilterChip('voucherType','')` });
     }
 
+    const clearAllBtn = document.getElementById("btn-clear-history-filters");
+    const hasAnyActiveFilter = chips.length > 0 || Boolean(c.searchText) || (c.sortBy && c.sortBy !== "date_desc");
+    if (clearAllBtn) {
+      clearAllBtn.style.display = hasAnyActiveFilter ? "inline-flex" : "none";
+    }
+
     if (chips.length === 0) {
       bar.classList.remove("has-chips");
       bar.innerHTML = "";
@@ -71493,9 +72815,14 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const toggleQuickPill = (key) => {
-    if (key === "collective") {
-      const mSel = document.getElementById("history-mix-filter");
+    const mSel = document.getElementById("history-mix-filter");
+    if (key === "all") {
+      archiveState.quickRange = "";
+      if (mSel) mSel.value = "all";
+    } else if (key === "collective") {
       if (mSel) mSel.value = mSel.value === "collective" ? "all" : "collective";
+    } else if (key === "mixed") {
+      if (mSel) mSel.value = mSel.value === "mixed" ? "all" : "mixed";
     } else {
       archiveState.quickRange = archiveState.quickRange === key ? "" : key;
     }
@@ -71650,24 +72977,40 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof setActiveFiscalYear === "function") setActiveFiscalYear = window.setActiveFiscalYear;
   }
 
-  /* === v2027.7: UNIFIED ARABIC PLURALIZATION & DOMAIN-WIDE STATISTICS STUDIO === */
-  const formatArabicCount = (rawN, kind) => {
+  /* === v2027.7: POLYMORPHIC UNIFIED ARABIC PLURALIZATION (2-ARG SEMANTIC + 5-ARG LEGACY) === */
+  const formatArabicCount = (rawN, kindOrSingular, dualForm, plural3to10, singularAccusative) => {
     const n = Math.max(0, Math.floor(Number(rawN) || 0));
     const mod100 = n % 100;
+    const fmtNum = n.toLocaleString("en-US");
     const forms = {
-      order:     { zero: "0 طلبيات", one: "طلبية واحدة", two: "طلبيتان", few: "طلبيات", many: "طلبية" },
-      day:       { zero: "0 أيام", one: "يوم واحد", two: "يومان", few: "أيام", many: "يوماً" },
-      result:    { zero: "0 نتائج", one: "نتيجة واحدة", two: "نتيجتان", few: "نتائج", many: "نتيجة" },
-      operation: { zero: "0 عمليات تسليم", one: "عملية تسليم واحدة", two: "عمليتا تسليم", few: "عمليات تسليم", many: "عملية تسليم" },
-      voucher:   { zero: "0 إشهادات", one: "إشهاد واحد", two: "إشهادان", few: "إشهادات", many: "إشهاداً" },
-      unit:      { zero: "0 وحدات", one: "وحدة واحدة", two: "وحدتان", few: "وحدات", many: "وحدة" }
+      order:       { zero: "0 طلبات", one: "طلب واحد", two: "طلبان", few: "طلبات", many: "طلباً" },
+      day:         { zero: "0 أيام", one: "يوم واحد", two: "يومان", few: "أيام", many: "يوماً" },
+      destination: { zero: "0 جهات", one: "جهة واحدة", two: "جهتان", few: "جهات", many: "جهة" },
+      item:        { zero: "0 مواد", one: "مادة واحدة", two: "مادتان", few: "مواد", many: "مادة" },
+      row:         { zero: "0 صفوف", one: "صف واحد", two: "صفان", few: "صفوف", many: "صفاً" },
+      result:      { zero: "0 نتائج", one: "نتيجة واحدة", two: "نتيجتان", few: "نتائج", many: "نتيجة" },
+      operation:   { zero: "0 عمليات تسليم", one: "عملية تسليم واحدة", two: "عمليتا تسليم", few: "عمليات تسليم", many: "عملية تسليم" },
+      voucher:     { zero: "0 إشهادات", one: "إشهاد واحد", two: "إشهادان", few: "إشهادات", many: "إشهاداً" },
+      unit:        { zero: "0 وحدات", one: "وحدة واحدة", two: "وحدتان", few: "وحدات", many: "وحدة" },
+      category:    { zero: "0 أصناف", one: "صنف واحد", two: "صنفان", few: "أصناف", many: "صنفاً" }
     };
-    const f = forms[kind] || forms.result;
-    if (n === 0) return f.zero;
-    if (n === 1) return f.one;
-    if (n === 2) return f.two;
-    if (mod100 >= 3 && mod100 <= 10) return `${n} ${f.few}`;
-    return `${n} ${f.many}`;
+    if (typeof dualForm === "undefined" && typeof kindOrSingular === "string" && forms[kindOrSingular]) {
+      const f = forms[kindOrSingular];
+      if (n === 0) return f.zero;
+      if (n === 1) return f.one;
+      if (n === 2) return f.two;
+      if (mod100 >= 3 && mod100 <= 10) return `${fmtNum} ${f.few}`;
+      return `${fmtNum} ${f.many}`;
+    }
+    const sg = String(kindOrSingular || "");
+    const dl = String(dualForm || sg);
+    const pl = String(plural3to10 || sg);
+    const acc = String(singularAccusative || sg);
+    if (n === 0) return `0 ${pl}`;
+    if (n === 1) return `1 ${sg}`;
+    if (n === 2) return dl;
+    if (mod100 >= 3 && mod100 <= 10) return `${fmtNum} ${pl}`;
+    return `${fmtNum} ${acc}`;
   };
   const formatArabicCadence = (avgGapDays) => {
     const d = Math.max(1, Math.round(Number(avgGapDays) || 1));
@@ -72053,7 +73396,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const catSelSet = new Set(ssState.categories.map(normalizeText));
       const itemSelSet = new Set(ssState.items.map(normalizeText));
       const cats = (idx?.categories || []).slice(0, 8);
-      const items = (idx?.items || []).slice(0, 8);
+      const items = (idx?.items || []).slice(0, 6);
       let headLabel = "اختيار سريع:";
       let btns = [];
 
