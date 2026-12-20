@@ -19991,6 +19991,456 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
   padding: 12px 18px !important;
   border-top: 1px solid var(--border-subtle) !important;
 }
+/* ============================================================================
+   v2027.16 FORECASTING OVERHAUL: 2-LINE KPI ABBREVIATION, 4 SINGLE-WORD TABS,
+   TRUE RTL SAFETY SLIDER (0% RIGHT -> 20% LEFT), COMPACT 3-COL SUMMARY CARD
+   WITH COVERAGE BAR & HORIZONTAL MINI TIMELINE
+   ============================================================================ */
+
+/* 1. KPI Top Beneficiary 2-Line Disciplined Wrap (Zero Mid-Word Clipping) */
+#ai-insights-view #ai-kpi-top-dest-name {
+  font-size: clamp(0.84rem, 2.2vw, 1.02rem) !important;
+  line-height: 1.32 !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+#ai-insights-view #ai-kpi-top-item-name {
+  font-size: clamp(0.88rem, 2.2vw, 1.04rem) !important;
+  line-height: 1.28 !important;
+}
+
+/* 2. Single-Row Balanced 4 Forecasting Tabs (Small Linear Icon + Single Word) */
+#ai-insights-view .v28-ai-open-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 14px !important;
+  margin-bottom: 14px !important;
+}
+#ai-insights-view .v28-ai-open-tabs .ai-subtab-btn {
+  flex: none !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: clamp(0.74rem, 2.1vw, 0.84rem) !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  position: relative !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+#ai-insights-view .v28-ai-open-tabs .ai-subtab-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+}
+#ai-insights-view .v28-ai-open-tabs .ai-subtab-btn.active {
+  color: #38BDF8 !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+  border-color: rgba(56, 189, 248, 0.34) !important;
+}
+:root[data-theme="light"] #ai-insights-view .v28-ai-open-tabs .ai-subtab-btn.active {
+  color: #0284C7 !important;
+  background: rgba(2, 132, 199, 0.1) !important;
+  border-color: rgba(2, 132, 199, 0.32) !important;
+}
+#ai-insights-view .v28-ai-open-tabs .ai-subtab-btn.active::after {
+  display: none !important;
+}
+@media (max-width: 420px) {
+  #ai-insights-view .v28-ai-open-tabs .ai-subtab-btn {
+    gap: 4px !important;
+    padding: 0 3px !important;
+    font-size: 0.72rem !important;
+  }
+  #ai-insights-view .v28-ai-open-tabs .ai-subtab-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+
+/* 3. True RTL Safety Margin Slider (0% Far Right -> 20% Far Left) */
+.v211-margin-slider-box {
+  direction: rtl !important;
+  padding: 8px 13px 7px !important;
+  gap: 6px !important;
+}
+.v211-margin-slider-input {
+  direction: rtl !important;
+  width: 100% !important;
+  height: 6px !important;
+  margin: 6px 0 !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  outline: none !important;
+  background: linear-gradient(
+    to left,
+    #0284c7 0%,
+    #38bdf8 var(--fill-pct, 0%),
+    rgba(148, 163, 184, 0.28) var(--fill-pct, 0%),
+    rgba(148, 163, 184, 0.28) 100%
+  ) !important;
+  cursor: pointer;
+}
+.v211-margin-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: #38bdf8 !important;
+  border: 2.5px solid #0f172a !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28) !important;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.v211-margin-slider-input::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.32) !important;
+}
+.v211-margin-slider-input::-moz-range-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: #38bdf8 !important;
+  border: 2.5px solid #0f172a !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28) !important;
+  cursor: pointer;
+}
+.v211-margin-slider-input::-moz-range-track {
+  background: transparent !important;
+  border: none !important;
+}
+:root[data-theme="light"] .v211-margin-slider-input::-webkit-slider-thumb,
+:root[data-theme="light"] .v211-margin-slider-input::-moz-range-thumb {
+  background: #0284c7 !important;
+  border-color: #ffffff !important;
+}
+.v211-margin-ticks {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  direction: rtl !important;
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  color: var(--text-muted) !important;
+  line-height: 1.1 !important;
+  user-select: none;
+}
+.v211-margin-ticks button {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: color 0.13s ease, background 0.13s ease;
+}
+.v211-margin-ticks button:hover,
+.v211-margin-ticks button.is-active {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+:root[data-theme="light"] .v211-margin-ticks button:hover,
+:root[data-theme="light"] .v211-margin-ticks button.is-active {
+  color: #0284c7;
+}
+
+/* 4. Single-Row Sub-Tabs Segmented Control (الملخص | المستفيدون | الجهات) */
+.v216-forecast-sub-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+.v216-forecast-sub-seg .v216-sub-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v216-forecast-sub-seg .v216-sub-seg-btn:hover {
+  color: var(--text-main);
+}
+.v216-forecast-sub-seg .v216-sub-seg-btn.is-active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+/* 5. Compact 3-Column Annual Need & Deficit Summary Card + Coverage Bar */
+.v216-compact-summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v216-cs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v216-cs-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.v216-cs-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.v216-cs-margin-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  white-space: nowrap;
+}
+:root[data-theme="light"] .v216-cs-margin-tag {
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+}
+.v216-cs-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.v216-cs-col {
+  padding: 11px 10px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  min-width: 0;
+}
+.v216-cs-col.is-need {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.06);
+}
+.v216-cs-col.is-deficit {
+  border-color: rgba(239, 68, 68, 0.38);
+  background: rgba(239, 68, 68, 0.06);
+}
+.v216-cs-lbl {
+  font-size: clamp(0.68rem, 1.9vw, 0.76rem);
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.v216-cs-col.is-need .v216-cs-lbl {
+  color: #38bdf8;
+}
+:root[data-theme="light"] .v216-cs-col.is-need .v216-cs-lbl {
+  color: #0284c7;
+}
+.v216-cs-col.is-deficit .v216-cs-lbl {
+  color: #f87171;
+}
+:root[data-theme="light"] .v216-cs-col.is-deficit .v216-cs-lbl {
+  color: #dc2626;
+}
+.v216-cs-val {
+  font-size: clamp(1.18rem, 3.6vw, 1.62rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+.v216-cs-col.is-need .v216-cs-val {
+  color: #38bdf8;
+}
+:root[data-theme="light"] .v216-cs-col.is-need .v216-cs-val {
+  color: #0284c7;
+}
+.v216-cs-col.is-deficit .v216-cs-val {
+  color: #f87171;
+}
+:root[data-theme="light"] .v216-cs-col.is-deficit .v216-cs-val {
+  color: #dc2626;
+}
+.v216-cs-unit {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.v216-cov-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+.v216-cov-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-secondary, var(--text-muted));
+}
+.v216-cov-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+.v216-cov-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.28s ease, background-color 0.2s ease;
+}
+
+/* 6. BiDi Isolation & Horizontal Mini Timeline */
+.v216-bidi-item-name {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 900;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+:root[data-theme="light"] .v216-bidi-item-name {
+  color: #0284c7;
+}
+.v216-timeline-card {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(2, 132, 199, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v216-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v216-timeline-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #38bdf8;
+}
+:root[data-theme="light"] .v216-timeline-title {
+  color: #0284c7;
+}
+.v216-mini-timeline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 4px 0;
+  scrollbar-width: thin;
+}
+.v216-tl-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.v216-tl-bubble-qty {
+  color: #38bdf8;
+  font-weight: 900;
+}
+:root[data-theme="light"] .v216-tl-bubble-qty {
+  color: #0284c7;
+}
+.v216-tl-arrow {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.v216-tl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.v216-tl-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary, var(--text-muted));
+  line-height: 1.5;
+}
 </style>
 </head>
 <body class="hide-domain-bottom-dock">
@@ -20126,7 +20576,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار الموحّد v2027.15-master">v2027.15-master</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار الموحّد v2027.16">v2027.16</span>
 </button>
 </div>
 </aside>
@@ -20209,7 +20659,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.15-master</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.16</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -20293,7 +20743,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.15-master</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.16</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -22409,21 +22859,21 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 </div>
 </div>
 <div class="tab-pills-nav v28-ai-open-tabs">
-<button type="button" class="btn btn-primary btn-sm ai-subtab-btn active" id="ai-subtab-btn-planning" onclick="switchAiSubTab('planning')">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-<span>تخطيط المادة</span>
+<button type="button" class="ai-subtab-btn active" id="ai-subtab-btn-planning" onclick="switchAiSubTab('planning')">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+<span>التخطيط</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm ai-subtab-btn" id="ai-subtab-btn-forecast" onclick="switchAiSubTab('forecast')">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-<span>الصفقة والنفاذ</span>
+<button type="button" class="ai-subtab-btn" id="ai-subtab-btn-forecast" onclick="switchAiSubTab('forecast')">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+<span>الصفقة</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm ai-subtab-btn" id="ai-subtab-btn-entities" onclick="switchAiSubTab('entities')">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+<button type="button" class="ai-subtab-btn" id="ai-subtab-btn-entities" onclick="switchAiSubTab('entities')">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
 <span>المستفيد</span>
 </button>
-<button type="button" class="btn btn-outline btn-sm ai-subtab-btn" id="ai-subtab-btn-global_situation" onclick="switchAiSubTab('global_situation')">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-<span>الوضعية العامة</span>
+<button type="button" class="ai-subtab-btn" id="ai-subtab-btn-global_situation" onclick="switchAiSubTab('global_situation')">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span>الوضعية</span>
 </button>
 </div>
 <div id="ai-section-planning" class="ai-sub-section">
@@ -22475,54 +22925,66 @@ VIEW: الرؤى والتحليل الذكي للمخزون (ai-insights-view)
 <label for="forecast-safety-margin" style="margin:0;cursor:pointer;">هامش الأمان الإضافي:</label>
 <span id="forecast-safety-margin-val" class="v211-margin-readout tabular-nums">0%</span>
 </div>
-<div class="v211-margin-slider-box">
-<input type="range" id="forecast-safety-margin" class="v211-margin-slider-input" min="0" max="20" step="5" value="0" oninput="onForecastMarginSliderChange(this.value)" onchange="onForecastMarginSliderChange(this.value)" aria-label="هامش الأمان الإضافي" />
-<div class="v211-margin-ticks tabular-nums" aria-hidden="true">
-<span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span>
+<div class="v211-margin-slider-box" dir="rtl">
+<input type="range" id="forecast-safety-margin" class="v211-margin-slider-input" dir="rtl" min="0" max="20" step="5" value="0" style="--fill-pct: 0%;" oninput="onForecastMarginSliderChange(this.value)" onchange="onForecastMarginSliderChange(this.value)" aria-label="هامش الأمان الإضافي" />
+<div class="v211-margin-ticks tabular-nums" id="forecast-margin-ticks" dir="rtl">
+<button type="button" data-margin-tick="0" class="is-active" onclick="onForecastMarginSliderChange(0)"><bdi dir="ltr">0%</bdi></button>
+<button type="button" data-margin-tick="5" onclick="onForecastMarginSliderChange(5)"><bdi dir="ltr">5%</bdi></button>
+<button type="button" data-margin-tick="10" onclick="onForecastMarginSliderChange(10)"><bdi dir="ltr">10%</bdi></button>
+<button type="button" data-margin-tick="15" onclick="onForecastMarginSliderChange(15)"><bdi dir="ltr">15%</bdi></button>
+<button type="button" data-margin-tick="20" onclick="onForecastMarginSliderChange(20)"><bdi dir="ltr">20%</bdi></button>
 </div>
 </div>
 </div>
 </div>
-<div style="display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; flex-wrap: wrap;">
-<button type="button" class="btn btn-primary btn-sm" id="btn-forecast-tab-total" onclick="switchForecastDrillTab('total')">
-ملخص الحاجيات
-</button>
-<button type="button" class="btn btn-outline btn-sm" id="btn-forecast-tab-entities" onclick="switchForecastDrillTab('entities')">
-حصص الجهات
-</button>
-<button type="button" class="btn btn-outline btn-sm" id="btn-forecast-tab-beneficiaries" onclick="switchForecastDrillTab('beneficiaries')">
-حصص المستفيدين
-</button>
+<div class="v216-forecast-sub-seg" role="tablist" aria-label="تبويبات عرض تخطيط المادة">
+<button type="button" class="v216-sub-seg-btn is-active" id="btn-forecast-tab-total" onclick="switchForecastDrillTab('total')" role="tab" aria-selected="true">الملخص</button>
+<button type="button" class="v216-sub-seg-btn" id="btn-forecast-tab-beneficiaries" onclick="switchForecastDrillTab('beneficiaries')" role="tab" aria-selected="false">المستفيدون</button>
+<button type="button" class="v216-sub-seg-btn" id="btn-forecast-tab-entities" onclick="switchForecastDrillTab('entities')" role="tab" aria-selected="false">الجهات</button>
 </div>
 <div id="forecast-drill-content-total">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px;">
-<div style="background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px;">
-<div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">الاستهلاك السنوي المرجعي</div>
-<div style="font-size: 1.5rem; font-weight: 900; color: var(--text-main); margin-top: 4px;" id="fc-metric-annual-burn">0</div>
-<div style="font-size: 0.72rem; color: var(--text-muted);" id="fc-metric-margin-pct">+15% احتياطي أمان</div>
+<div class="v216-compact-summary-card">
+<div class="v216-cs-header">
+<div class="v216-cs-title">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+<span>ملخص الحاجيات والعجز السنوي</span>
 </div>
-<div style="background: var(--bg-card); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px; padding: 12px 14px; background: rgba(56, 189, 248, 0.05);">
-<div style="font-size: 0.76rem; color: #0284c7; font-weight: 700;">إجمالي الحاجيات التقديرية</div>
-<div style="font-size: 1.6rem; font-weight: 900; color: #0284c7; margin-top: 4px;" id="fc-metric-total-needed">0</div>
-<div style="font-size: 0.72rem; color: var(--text-muted);">قطعة مطلوبة للسنة القادمة</div>
-</div>
-<div style="background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px;">
-<div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">الرصيد الفعلي المتوفر بالمستودع</div>
-<div style="font-size: 1.5rem; font-weight: 900; color: var(--text-main); margin-top: 4px;" id="fc-metric-current-stock">0</div>
-<div style="font-size: 0.72rem; color: var(--text-muted);">قطعة حالياً بالمخزن</div>
-</div>
-<div style="background: var(--bg-card); border: 1.5px solid rgba(239, 68, 68, 0.5); border-radius: 12px; padding: 12px 14px; background: rgba(239, 68, 68, 0.05); position: relative;">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
-<div style="font-size: 0.76rem; color: #ef4444; font-weight: 700;">العجز المتوقع / كمية الشراء</div>
-<button type="button" class="btn-icon square-action-btn" onclick="openWhyForecastModal()" title="لماذا تم احتساب هذه النتيجة؟ عرض تفاصيل المعادلة الاستباقية" style="width: 30px; height: 30px; border: 1px solid rgba(2,132,199,0.3); color: #0284c7; border-radius: 8px; background: rgba(2,132,199,0.08); cursor: pointer;">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+<div class="v216-cs-actions">
+<span id="fc-metric-margin-pct" class="v216-cs-margin-tag tabular-nums">أمان: 0%</span>
+<button type="button" class="btn-icon square-action-btn" onclick="openWhyForecastModal()" title="شرح تفاصيل معادلة الاحتساب" aria-label="شرح المعادلة" style="width: 28px; height: 28px; border: 1px solid rgba(56,189,248,0.34); color: #38bdf8; border-radius: 8px; background: rgba(56,189,248,0.1); cursor: pointer;">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
 </button>
 </div>
-<div style="font-size: 1.6rem; font-weight: 900; color: #ef4444; margin-top: 4px;" id="fc-metric-purchase-order">0</div>
-<div style="font-size: 0.72rem; color: #ef4444;" id="fc-metric-po-status">أمر شراء واجب الإدراج بالصفقة</div>
+</div>
+<div class="v216-cs-grid-3">
+<div class="v216-cs-col is-need">
+<div class="v216-cs-lbl">الحاجة الصافية</div>
+<div class="v216-cs-val tabular-nums" id="fc-metric-total-needed">0</div>
+<div class="v216-cs-unit">قطعة</div>
+</div>
+<div class="v216-cs-col">
+<div class="v216-cs-lbl">الرصيد المتوفر</div>
+<div class="v216-cs-val tabular-nums" id="fc-metric-current-stock">0</div>
+<div class="v216-cs-unit">قطعة</div>
+</div>
+<div class="v216-cs-col is-deficit">
+<div class="v216-cs-lbl">العجز للشراء</div>
+<div class="v216-cs-val tabular-nums" id="fc-metric-purchase-order">0</div>
+<div class="v216-cs-unit">قطعة</div>
 </div>
 </div>
-<div id="fc-strategic-summary" style="padding: 12px 16px; border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.85rem; line-height: 1.5;">
+<div class="v216-cov-wrap">
+<div class="v216-cov-head tabular-nums">
+<span id="fc-coverage-bar-label">تغطية المخزون الحالي: 0% (0 من 0 قطعة)</span>
+<span id="fc-metric-po-status" style="font-size:0.72rem;">—</span>
+</div>
+<div class="v216-cov-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="fc-coverage-bar-track">
+<div class="v216-cov-fill" id="fc-coverage-bar-fill"></div>
+</div>
+</div>
+<span id="fc-metric-annual-burn" style="display:none;">0</span>
+</div>
+<div id="fc-strategic-summary" style="padding: 13px 16px; border-radius: 14px; background: var(--bg-muted); border: 1px solid var(--border-subtle); font-size: 0.84rem; line-height: 1.55;">
 </div>
 <div id="forecast-why-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 10000; align-items: center; justify-content: center; padding: 16px;">
 <div style="background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 16px; width: 100%; max-width: 520px; box-shadow: 0 20px 45px rgba(0,0,0,0.4); display: flex; flex-direction: column; overflow: hidden;">
@@ -40147,7 +40609,11 @@ _forecastDrillTab = tab;
 const btn = document.getElementById(`btn-forecast-tab-${t}`);
 const cont = document.getElementById(`forecast-drill-content-${t}`);
 if (btn) {
-btn.className = (t === tab) ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+const isAct = (t === tab);
+btn.classList.add('v216-sub-seg-btn');
+btn.classList.remove('btn', 'btn-primary', 'btn-outline', 'btn-sm');
+btn.classList.toggle('is-active', isAct);
+btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
 }
 if (cont) {
 cont.style.display = (t === tab) ? 'block' : 'none';
@@ -48784,16 +49250,18 @@ const btnTotal = document.getElementById("btn-forecast-tab-total");
 const btnEntities = document.getElementById("btn-forecast-tab-entities");
 const btnBenefs = document.getElementById("btn-forecast-tab-beneficiaries");
 if (btnTotal && btnEntities && btnBenefs && btnBenefs.parentNode) {
-btnBenefs.textContent = "حصص المستفيدين (الأساسي)";
-btnEntities.textContent = "حصص الجهات (تجميعي)";
+btnTotal.textContent = "الملخص";
+btnBenefs.textContent = "المستفيدون";
+btnEntities.textContent = "الجهات";
 btnBenefs.parentNode.insertBefore(btnBenefs, btnEntities);
 }
+const fmtPcs = (n) => (typeof window.formatArabicCount === "function" ? window.formatArabicCount(sanitize(n), "piece") : `${sanitize(n)} قطعة`);
 const elBurn = document.getElementById("fc-metric-annual-burn");
 if (elBurn) elBurn.textContent = sanitize(annualBurnUnits);
 const elMarginQty = document.getElementById("fc-metric-margin-qty");
 if (elMarginQty) elMarginQty.textContent = `+${sanitize(marginQty)}`;
 const elMarginPct = document.getElementById("fc-metric-margin-pct");
-if (elMarginPct) elMarginPct.textContent = `+${marginPct}% احتياطي أمان`;
+if (elMarginPct) elMarginPct.textContent = `أمان: ${marginPct}%`;
 const elNeeded = document.getElementById("fc-metric-total-needed");
 if (elNeeded) elNeeded.textContent = sanitize(totalNeeded);
 const elStock = document.getElementById("fc-metric-current-stock");
@@ -48803,13 +49271,13 @@ if (elPo) elPo.textContent = sanitize(purchaseOrder);
 const elPoStatus = document.getElementById("fc-metric-po-status");
 if (elPoStatus) {
 if (totalNeeded === 0) {
-elPoStatus.textContent = "مادة متوقفة الاستعمال (الحصة المقترحة: 0 — لا يُقترح شراؤها)";
+elPoStatus.textContent = "مادة متوقفة الاستعمال";
 elPoStatus.style.color = "#64748b";
 } else if (purchaseOrder <= 0) {
-elPoStatus.textContent = "المخزون الحالي كافٍ لتغطية الحصة السنوية المقترحة بالكامل";
+elPoStatus.textContent = "المخزون كافٍ بالكامل ✓";
 elPoStatus.style.color = "#10b981";
 } else {
-elPoStatus.textContent = `صافي الحاجة للشراء في الصفقة السنوية: ${purchaseOrder} قطعة`;
+elPoStatus.textContent = `عجز للشراء: ${fmtPcs(purchaseOrder)}`;
 elPoStatus.style.color = "#ef4444";
 }
 }
@@ -48821,17 +49289,18 @@ const elStrategic = document.getElementById("fc-strategic-summary");
 if (elStrategic) {
 let strategicNote = "";
 if (tot26 === 0 && tot25 > 0) {
-strategicNote = `<span style="color:#f59e0b;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> تنبيه استراتيجي مهم:</span> سُحب من هذه المادة (<strong>${tot24}</strong> في 2024 و<strong>${tot25}</strong> في 2025)، غير أنه <strong>لم يُسجل أي سحب (0 وحدة) طيلة سنة 2026 (حتى شهر 11)</strong>. لذلك قلّص النظام الحصة التقديرية من المعدل السنوي (${annualBurnUnits}) إلى حصة احتياطية ضئيلة جداً (<strong>${totalNeeded} وحدة</strong>) مع وجوب الاستفسار من المستفيدين ما إذا تم الاستغناء عن الطابعات/الأجهزة المرتبطة بها.`;
+strategicNote = `<span style="color:#f59e0b;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> تنبيه استراتيجي مهم:</span> سُحب من هذه المادة (<strong>${tot24}</strong> في 2024 و<strong>${tot25}</strong> في 2025)، غير أنه <strong>لم يُسجل أي سحب (0 قطعة) طيلة سنة 2026</strong>. لذلك قلّص النظام الحصة التقديرية من المعدل السنوي (${fmtPcs(annualBurnUnits)}) إلى حصة احتياطية ضئيلة جداً (<strong>${fmtPcs(totalNeeded)}</strong>) مع وجوب الاستفسار من المستفيدين ما إذا تم الاستغناء عن الطابعات أو الأجهزة المرتبطة بها.`;
 } else if (tot26 === 0 && tot25 === 0 && tot24 > 0) {
-strategicNote = `<span style="color:#ef4444;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> توقف تام لسنتين متتاليتين:</span> هذه المادة استُهلكت في 2024 فقط (${tot24} وحدة) وانقطع طلبها تماماً في سنتي 2025 و2026 (-100% لمرتين متتاليتين)؛ لذلك الحصة المقترحة هي <strong>0 وحدة</strong>.`;
+strategicNote = `<span style="color:#ef4444;font-weight:700;display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> توقف تام لسنتين متتاليتين:</span> هذه المادة استُهلكت في 2024 فقط (${fmtPcs(tot24)}) وانقطع طلبها تماماً في سنتي 2025 و2026 (<bdi dir="ltr">-100%</bdi> لمرتين متتاليتين)؛ لذلك الحصة المقترحة هي <strong>0 قطعة</strong>.`;
 } else {
-strategicNote = `بناءً على المسار السنوي الفعلي (2024: <strong>${tot24}</strong> | 2025: <strong>${tot25}</strong> | 2026: <strong>${tot26}</strong>)، يبلغ مجموع المعدل السنوي للمستفيدين <strong>${annualBurnUnits} وحدة/سنة</strong>، وتبلغ الحصة السنوية المقترحة (مع مراعاة هامش +${marginPct}% وحالة كل مستفيد) <strong>${totalNeeded} وحدة</strong>.${stoppedCount > 0 ? ` (ملاحظة: تم تقليص حصة ${stoppedCount} مستفيدين توقف سحبهم في 2026).` : ""}`;
+strategicNote = `بناءً على المسار السنوي الفعلي (2024: <strong>${tot24}</strong> | 2025: <strong>${tot25}</strong> | 2026: <strong>${tot26}</strong>)، يبلغ مجموع المعدل السنوي للمستفيدين <strong>${fmtPcs(annualBurnUnits)}/سنة</strong>، وتبلغ الحصة السنوية المقترحة (مع مراعاة هامش <bdi dir="ltr">+${marginPct}%</bdi> وحالة كل مستفيد) <strong>${fmtPcs(totalNeeded)}</strong>.${stoppedCount > 0 ? ` (ملاحظة: تم تقليص حصة ${stoppedCount} مستفيدين توقف سحبهم في 2026).` : ""}`;
 }
 elStrategic.innerHTML = `
 <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-<div style="display: flex; align-items: center; gap: 6px;">
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-<span>التحليل المنطقي والتوجيه السنوي لمادة: "<span dir="auto">${escapeHtml(selectedItem.shortRef || selectedItem.name)}</span>"</span>
+<span>التحليل المنطقي والتوجيه السنوي —</span>
+<span dir="ltr" class="inline-block v216-bidi-item-name">${escapeHtml(selectedItem.shortRef || selectedItem.name)}</span>
 </div>
 <button type="button" class="smart-copy-mini-btn" onclick="copyStrategicItemAnalysisSummary()" title="نسخ ملخص التحليل المنطقي للحافظة">
 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -49710,6 +50179,67 @@ switchAiSubTab("forecast");
 setAiForecastFilterMode("unused");
 }
 window.jumpToUnusedItemsView = jumpToUnusedItemsView;
+window.abbreviateBeneficiaryLabelForKpi = function(rawLabel) {
+const s = String(rawLabel || "").replace(/\s+/g, " ").trim();
+if (!s) return "—";
+const cityMatch = s.match(/ب(سطات|برشيد|بن\s*أحمد|ابن\s*أحمد|البروج|أولاد\s*امراح|الكارة|سيدي\s*العيدي|الدروة|حد\s*السوالم|الگارة)/);
+const city = cityMatch ? cityMatch[1].replace(/\s+/g, " ") : "";
+const isAppeal = /الاستئناف|استئناف/.test(s);
+const isPrimary = /الابتدائية|ابتدائية/.test(s);
+const isFamily = /الأسرة|الاسرة/.test(s);
+const isResident = /القاضي\s*المقيم/.test(s);
+const isDir = /المديرية\s*الإقليمية|المديرية\s*الاقليمية/.test(s);
+const isGreffe = /كتابة\s*الضبط/.test(s);
+const isParquet = /النيابة\s*العامة|كتابة\s*النيابة/.test(s);
+const isPres = /الرئاسة/.test(s);
+if (isDir) return city ? `المديرية الإقليمية • ${city}` : "المديرية الإقليمية • سطات";
+let courtShort = "";
+if (isAppeal) courtShort = city ? `استئناف ${city}` : "الاستئناف";
+else if (isFamily) courtShort = city ? `قضاء الأسرة ${city}` : "قضاء الأسرة";
+else if (isPrimary) courtShort = city ? `ابتدائية ${city}` : "الابتدائية";
+else if (isResident) courtShort = city ? `القاضي المقيم • ${city}` : "مركز القاضي المقيم";
+let wing = "";
+if (isGreffe) wing = "كتابة الضبط";
+else if (isParquet) wing = "النيابة العامة";
+else if (isPres) wing = "الرئاسة";
+if (wing && courtShort) return `${wing} • ${courtShort}`;
+if (courtShort) return courtShort;
+return s.replace(/محكمة\s+الاستئناف/g, "استئناف").replace(/المحكمة\s+الابتدائية/g, "ابتدائية").replace(/المديرية\s+الإقليمية\s+للعدل/g, "المديرية الإقليمية");
+};
+window.syncTopItemKpiWithPlanning = function(marginOverride) {
+try {
+const elItemName = document.getElementById("ai-kpi-top-item-name");
+const elItemSub = document.getElementById("ai-kpi-top-item-sub");
+if (!elItemName && !elItemSub) return;
+const topRaw = typeof getTopDistributedItem === "function" ? getTopDistributedItem() : null;
+if (!topRaw) {
+if (elItemName) elItemName.textContent = "لا توجد بيانات";
+if (elItemSub) elItemSub.textContent = "0 قطع موزعة";
+return;
+}
+const parsedTop = typeof parseAndEnrichStructuredItem === "function" ? parseAndEnrichStructuredItem(topRaw) : topRaw;
+const sliderEl = document.getElementById("forecast-safety-margin");
+const activeMarginPct = Number.isFinite(Number(marginOverride))
+  ? Math.max(0, Math.min(20, parseInt(marginOverride, 10) || 0))
+  : (sliderEl ? (parseInt(sliderEl.value, 10) || 0) : 0);
+const sim = typeof computeUnifiedItemBeneficiarySimulation === "function"
+  ? computeUnifiedItemBeneficiarySimulation(parsedTop, activeMarginPct)
+  : null;
+const netNeed = sim
+  ? (activeMarginPct > 0 ? sim.totalSimulatedQuota : sim.totalBaseLogicalQuota)
+  : 0;
+const fmtPcs = (n) => (typeof window.formatArabicCount === "function" ? window.formatArabicCount(sanitize(n), "piece") : `${sanitize(n)} قطعة`);
+if (elItemName) {
+elItemName.innerHTML = `<bdi dir="ltr" class="bidi-tech-name">${escapeHtml(parsedTop.shortRef || parsedTop.name)}</bdi>`;
+elItemName.title = typeof formatItemDisplayText === "function" ? formatItemDisplayText(parsedTop) : (parsedTop.name || "");
+}
+if (elItemSub) {
+elItemSub.textContent = netNeed > 0
+  ? `الحاجة الصافية: ${fmtPcs(netNeed)}`
+  : "0 قطع موزعة";
+}
+} catch (_) {}
+};
 renderAiInsightsView = function() {
 try {
 const tfSelect = document.getElementById("ai-filter-timeframe");
@@ -49746,8 +50276,10 @@ if (prevVal && (prevVal === "all" || benOptionsMap.has(prevVal))) {
 benSelect.value = prevVal;
 }
 }
+const sliderEl = document.getElementById("forecast-safety-margin");
+const activeMarginPct = sliderEl ? (parseInt(sliderEl.value, 10) || 0) : 0;
 const filteredTxs = getFilteredAiTransactions();
-const analytics = buildComprehensiveProcurementAnalytics(15, filteredTxs);
+const analytics = buildComprehensiveProcurementAnalytics(activeMarginPct, filteredTxs);
 const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
 const unifiedSummary = typeof computeDomainSummaryMetrics === "function" ? computeDomainSummaryMetrics(activeDom) : null;
 const unifiedActiveItemsCount = (unifiedSummary && Number.isFinite(unifiedSummary.itemsCount) && unifiedSummary.itemsCount > 0)
@@ -49758,7 +50290,7 @@ const monthlyVel = Math.round(totalAvgAnnual / 12);
 const elVelVal = document.getElementById("ai-kpi-velocity-val");
 const elVelSub = document.getElementById("ai-kpi-velocity-sub");
 if (elVelVal) elVelVal.textContent = sanitize(monthlyVel);
-if (elVelSub) elVelSub.textContent = `قطعة/شهر • السنوي: ${totalAvgAnnual} قطعة`;
+if (elVelSub) elVelSub.textContent = `قطعة/شهر • السنوي: ${typeof window.formatArabicCount === "function" ? window.formatArabicCount(totalAvgAnnual, "piece") : `${totalAvgAnnual} قطعة`}`;
 const elRiskVal = document.getElementById("ai-kpi-risk-val");
 const elRiskSub = document.getElementById("ai-kpi-risk-sub");
 const elRiskBadge = document.getElementById("ai-kpi-risk-badge");
@@ -49772,7 +50304,12 @@ riskCard.onclick = jumpToUnusedItemsView;
 }
 if (elRiskVal) elRiskVal.textContent = sanitize(analytics.unusedItemsCount);
 if (elRiskBadge) elRiskBadge.textContent = `${analytics.activeItemsCount} مطلوبة`;
-if (elRiskSub) elRiskSub.textContent = `من أصل ${unifiedActiveItemsCount} مواد نشطة`;
+if (elRiskSub) {
+const itemsTxt = typeof window.formatArabicCount === "function"
+  ? window.formatArabicCount(unifiedActiveItemsCount, "item")
+  : `${unifiedActiveItemsCount} مادة`;
+elRiskSub.textContent = `من أصل ${itemsTxt} نشطة`;
+}
 const elDestName = document.getElementById("ai-kpi-top-dest-name");
 const elDestSub = document.getElementById("ai-kpi-top-dest-sub");
 const elTopDestPct = document.getElementById("ai-kpi-top-dest-pct");
@@ -49784,7 +50321,7 @@ if (titleSpan) titleSpan.textContent = "المستفيد الأعلى استهل
 const topBen = analytics.beneficiariesSummary[0];
 if (topBen && topBen.avgAnnual > 0) {
 if (elDestName) {
-elDestName.textContent = topBen.label;
+elDestName.textContent = window.abbreviateBeneficiaryLabelForKpi(topBen.label);
 elDestName.title = topBen.label;
 }
 if (elDestSub) elDestSub.innerHTML = `المعدل: ${topBen.avgAnnual} قطعة/سنة`;
@@ -49794,19 +50331,7 @@ if (elDestName) elDestName.textContent = "لا توجد عمليات";
 if (elDestSub) elDestSub.textContent = "0 قطع مسحوبة";
 if (elTopDestPct) elTopDestPct.innerHTML = `<bdi dir="ltr">(0%)</bdi>`;
 }
-const topItem = analytics.rows[0];
-const elItemName = document.getElementById("ai-kpi-top-item-name");
-const elItemSub = document.getElementById("ai-kpi-top-item-sub");
-if (topItem && topItem.proposedQuota > 0) {
-if (elItemName) {
-elItemName.innerHTML = `<bdi dir="auto" class="bidi-tech-name">${escapeHtml(topItem.shortRef || topItem.name)}</bdi>`;
-elItemName.title = formatItemDisplayText(topItem);
-}
-if (elItemSub) elItemSub.textContent = `الحصة: ${topItem.proposedQuota} قطعة • السنوي: ${topItem.avgAnnual}`;
-} else {
-if (elItemName) elItemName.textContent = "لا توجد بيانات";
-if (elItemSub) elItemSub.textContent = "0 قطع موزعة";
-}
+window.syncTopItemKpiWithPlanning(activeMarginPct);
 switchAiSubTab(_aiActiveSubTab);
 } catch (err) {
 console.error("renderAiInsightsView error:", err);
@@ -55522,7 +56047,9 @@ if (rawList.length === 0) {
 return {
 opsCount: 0,
 totalQty2026: 0,
+elapsedMonths: 11,
 recentDeliveries: [],
+recentWindowChrono: [],
 intervalsDays: [],
 avgGapDays: null,
 avgGapMonths: null,
@@ -55532,6 +56059,8 @@ lastDeliveryDate: "",
 lastDeliveryQty: 0,
 daysSinceLast: null,
 lastBatchCoversMonths: 0,
+lastBatchCoversDays: 0,
+lastBatchCoverageLabel: "—",
 remCurrentYearNeed: 0,
 isAccelerating: false,
 isSlowingDown: false,
@@ -55569,6 +56098,31 @@ cur.qty += q;
 });
 detailedChrono.sort((a, b) => a.isoDate.localeCompare(b.isoDate));
 const mergedPoints = Array.from(byDateMap.values()).sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+if (mergedPoints.length === 0) {
+return {
+opsCount: 0,
+totalQty2026: 0,
+elapsedMonths: 11,
+recentDeliveries: [],
+recentWindowChrono: [],
+intervalsDays: [],
+avgGapDays: null,
+avgGapMonths: null,
+monthlyVelocity: 0,
+annualizedFromCadence: 0,
+lastDeliveryDate: "",
+lastDeliveryQty: 0,
+daysSinceLast: null,
+lastBatchCoversMonths: 0,
+lastBatchCoversDays: 0,
+lastBatchCoverageLabel: "—",
+remCurrentYearNeed: 0,
+isAccelerating: false,
+isSlowingDown: false,
+cadenceBadgeText: "لا توجد توزيعات في 2026",
+cadenceSummaryAr: "لم تُسجل عمليات توزيع مؤرخة في سنة 2026 لهذه المادة."
+};
+}
 const opsCount = mergedPoints.length;
 const totalQty2026 = mergedPoints.reduce((s, p) => s + p.qty, 0);
 const parseUtc = (isoStr) => {
@@ -55589,40 +56143,51 @@ mergedPoints[i].gapMonthsAfter = null;
 const recentWindow = mergedPoints.slice(-4);
 const lastPt = mergedPoints[mergedPoints.length - 1];
 const daysSinceLast = Math.max(0, Math.round((refUtc - parseUtc(lastPt.isoDate)) / 86400000));
+const refMonth = Math.max(1, Math.min(12, parseInt(String(refDateStr || "2026-11-03").slice(5, 7), 10) || 11));
+const latestDeliveryMonth = Math.max(1, Math.min(12, parseInt(String(lastPt.isoDate || "2026-01-01").slice(5, 7), 10) || 1));
+const elapsedMonths = Math.max(1, Math.min(12, Math.max(refMonth, latestDeliveryMonth)));
 let avgGapDays = null;
 let avgGapMonths = null;
-let monthlyVelocity = 0;
-let annualizedFromCadence = totalQty2026;
+const monthlyVelocity = +(totalQty2026 / elapsedMonths).toFixed(1);
+const annualizedFromCadence = Math.round(monthlyVelocity * 12);
 let isAccelerating = false;
 let isSlowingDown = false;
 if (recentWindow.length >= 2) {
 const gaps = [];
-let depletedQtySum = 0;
 for (let i = 0; i < recentWindow.length - 1; i++) {
 gaps.push(recentWindow[i].gapDaysAfter);
-depletedQtySum += recentWindow[i].qty;
 }
-const totalGapDays = Math.max(20, gaps.reduce((a, b) => a + b, 0));
 avgGapDays = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
 avgGapMonths = +(avgGapDays / 30.44).toFixed(1);
-const rawInterDeliveryVelocity = (depletedQtySum / totalGapDays) * 30.44;
-const overall2026Monthly = totalQty2026 / 10.1;
-monthlyVelocity = +((rawInterDeliveryVelocity * 0.55) + (overall2026Monthly * 0.45)).toFixed(2);
-annualizedFromCadence = Math.round(monthlyVelocity * 12);
 if (gaps.length >= 2) {
 const firstGap = gaps[0];
 const lastGap = gaps[gaps.length - 1];
 if (lastGap < firstGap * 0.7) isAccelerating = true;
 if (lastGap > firstGap * 1.4) isSlowingDown = true;
 }
-} else {
-monthlyVelocity = +(totalQty2026 / 10.1).toFixed(2);
-annualizedFromCadence = totalQty2026;
 }
-const lastBatchCoversMonths = monthlyVelocity > 0 ? +(lastPt.qty / monthlyVelocity).toFixed(1) : 3.0;
-const lastBatchCoversDays = Math.round(lastBatchCoversMonths * 30.44);
+const rawCoversMonths = monthlyVelocity > 0 ? (lastPt.qty / monthlyVelocity) : 0;
+const lastBatchCoversMonths = monthlyVelocity > 0 ? +rawCoversMonths.toFixed(1) : 3.0;
+const lastBatchCoversDays = monthlyVelocity > 0 ? Math.max(0, Math.round(rawCoversMonths * 30.44)) : 90;
+const fmtPcs = (n) => (typeof window.formatArabicCount === "function" ? window.formatArabicCount(n, "piece") : `${n} قطعة`);
+const fmtDays = (n) => (typeof window.formatArabicCount === "function" ? window.formatArabicCount(n, "day") : `${n} يوماً`);
+let lastBatchCoverageLabel = "";
+if (monthlyVelocity <= 0) {
+lastBatchCoverageLabel = "—";
+} else if (rawCoversMonths < 1) {
+if (lastBatchCoversDays <= 2) {
+lastBatchCoverageLabel = "دفعة تكميلية";
+} else {
+lastBatchCoverageLabel = `تكفي لحوالي ${fmtDays(lastBatchCoversDays)}`;
+}
+} else {
+const moLabel = lastBatchCoversMonths === 1
+  ? "شهر واحد"
+  : (lastBatchCoversMonths === 2 ? "شهرين" : `${lastBatchCoversMonths} شهر`);
+lastBatchCoverageLabel = `تكفي لحوالي ${moLabel}`;
+}
 const remCoverageDaysFromToday = Math.max(0, lastBatchCoversDays - daysSinceLast);
-const daysLeftIn2026 = 58; // من 3 نونبر إلى 31 دجنبر
+const daysLeftIn2026 = Math.max(0, Math.round((Date.UTC(2026, 11, 31) - Math.max(refUtc, parseUtc(lastPt.isoDate))) / 86400000));
 const uncoveredDaysIn2026 = Math.max(0, daysLeftIn2026 - remCoverageDaysFromToday);
 const remCurrentYearNeed = (uncoveredDaysIn2026 > 12 && monthlyVelocity > 0)
 ? Math.max(0, Math.round((uncoveredDaysIn2026 / 30.44) * monthlyVelocity))
@@ -55630,17 +56195,19 @@ const remCurrentYearNeed = (uncoveredDaysIn2026 > 12 && monthlyVelocity > 0)
 let cadenceBadgeText = "";
 let cadenceSummaryAr = "";
 if (opsCount >= 2) {
-const seqDesc = recentWindow.map(p => `${p.isoDate} (${p.qty})`).join(" ← ");
-cadenceBadgeText = `${opsCount} توزيعات بـ 2026 (كل ~${avgGapMonths} شهر)`;
-cadenceSummaryAr = `سلسلة آخر التوزيعات المؤرخة في 2026: [${seqDesc}] — متوسط الفاصل بين الطلبات: ${avgGapDays} يوماً (~${avgGapMonths} شهر) | سرعة الاستهلاك الفعلية: ${monthlyVelocity} وحدة/شهر | آخر دفعة (${lastPt.qty} وحدة في ${lastPt.isoDate}) تكفي لحوالي ${lastBatchCoversMonths} شهر.`;
+const seqDesc = recentWindow.map(p => `${p.isoDate.slice(8, 10)}/${p.isoDate.slice(5, 7)} (${p.qty})`).join(" ← ");
+cadenceBadgeText = `${opsCount} توزيعات بـ 2026 (كل ~${fmtDays(avgGapDays)})`;
+cadenceSummaryAr = `آخر توزيعات 2026: [${seqDesc}] • متوسط الفاصل: ${fmtDays(avgGapDays)} • وتيرة 2026: ${monthlyVelocity} قطعة/شهر • آخر دفعة (${fmtPcs(lastPt.qty)}): ${lastBatchCoverageLabel}.`;
 } else {
-cadenceBadgeText = `دفعة واحدة بـ 2026 (${lastPt.qty} وحدة)`;
-cadenceSummaryAr = `تم تسليم دفعة واحدة في 2026 بتاريخ ${lastPt.isoDate} بكمية (${lastPt.qty} وحدة — منذ ${daysSinceLast} يوماً).`;
+cadenceBadgeText = `دفعة واحدة بـ 2026 (${fmtPcs(lastPt.qty)})`;
+cadenceSummaryAr = `تم تسليم دفعة واحدة في 2026 بتاريخ ${lastPt.isoDate} بكمية (${fmtPcs(lastPt.qty)}) • وتيرة 2026: ${monthlyVelocity} قطعة/شهر • ${lastBatchCoverageLabel}.`;
 }
 return {
 opsCount,
 totalQty2026,
+elapsedMonths,
 recentDeliveries: mergedPoints.slice(-6).reverse(),
+recentWindowChrono: recentWindow.slice(),
 allDeliveriesChrono: detailedChrono.slice().reverse(),
 avgGapDays,
 avgGapMonths,
@@ -55650,6 +56217,8 @@ lastDeliveryDate: lastPt.isoDate,
 lastDeliveryQty: lastPt.qty,
 daysSinceLast,
 lastBatchCoversMonths,
+lastBatchCoversDays,
+lastBatchCoverageLabel,
 remCurrentYearNeed,
 isAccelerating,
 isSlowingDown,
@@ -57298,59 +57867,116 @@ ensureSafetyMarginSelectOptions0To30(document.getElementById("forecast-safety-ma
 _v81CalculateAndRenderForecast();
 const hiddenInput = document.getElementById("forecast-item-selected-id");
 const topItem = getTopDistributedItem();
-const rawIt = (state.data.items || []).find(i => i && i.id === hiddenInput?.value) || topItem;
+const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+const candidate = (state.data.items || []).find(i => i && i.id === hiddenInput?.value && (activeDom === "all" || typeof doesItemMatchActiveDomain !== "function" || doesItemMatchActiveDomain(i)));
+const rawIt = candidate || topItem;
 if (!rawIt) return;
+if (hiddenInput) hiddenInput.value = rawIt.id;
 const selectedItem = parseAndEnrichStructuredItem(rawIt);
 const marginSelect = document.getElementById("forecast-safety-margin");
 const marginPct = marginSelect ? (parseInt(marginSelect.value, 10) || 0) : 0;
-const marginReadout = document.getElementById("forecast-safety-margin-val");
-if (marginReadout) marginReadout.textContent = `${marginPct}%`;
+if (typeof window.syncForecastMarginSliderUI === "function") {
+  window.syncForecastMarginSliderUI(marginPct);
+} else {
+  const marginReadout = document.getElementById("forecast-safety-margin-val");
+  if (marginReadout) marginReadout.textContent = `${marginPct}%`;
+}
 const simData = computeUnifiedItemBeneficiarySimulation(selectedItem, marginPct);
 const cov = simData.itemCoverage;
 const cad = simData.itemCadence2026;
 if (typeof window.syncForecastItemPickerTrigger === "function") {
   window.syncForecastItemPickerTrigger(selectedItem, cov.liveStock);
 }
+const activeNeeded = marginPct > 0 ? simData.totalSimulatedQuota : simData.totalBaseLogicalQuota;
+const activePurchaseOrder = marginPct > 0 ? cov.netPurchaseWithMargin : cov.netPurchaseBase;
+const fmtPcs = (n) => (typeof window.formatArabicCount === "function" ? window.formatArabicCount(sanitize(n), "piece") : `${sanitize(n)} قطعة`);
+const fmtDays = (n) => (typeof window.formatArabicCount === "function" ? window.formatArabicCount(sanitize(n), "day") : `${sanitize(n)} يوماً`);
 const elBurn = document.getElementById("fc-metric-annual-burn");
 if (elBurn) elBurn.textContent = sanitize(simData.totalBaseLogicalQuota);
-const elBurnTitle = elBurn?.previousElementSibling;
-if (elBurnTitle) elBurnTitle.textContent = "الرقم المنطقي الثابت (الحاجة الصافية)";
 const elMarginQty = document.getElementById("fc-metric-margin-qty");
 if (elMarginQty) elMarginQty.textContent = `+${sanitize(simData.totalSafetyExtraUnits)}`;
 const elMarginPct = document.getElementById("fc-metric-margin-pct");
-if (elMarginPct) elMarginPct.textContent = marginPct > 0 ? `مع إضافة +${marginPct}% نسبة أمان = ${simData.totalSimulatedQuota}` : "0% أمان (الرقم الثابت فقط)";
+if (elMarginPct) elMarginPct.textContent = marginPct > 0 ? `أمان: +${marginPct}% (+${sanitize(simData.totalSafetyExtraUnits)})` : "أمان: 0%";
 const elNeeded = document.getElementById("fc-metric-total-needed");
-if (elNeeded) elNeeded.textContent = `${simData.totalBaseLogicalQuota}${marginPct > 0 ? " ← " + simData.totalSimulatedQuota : ""}`;
+if (elNeeded) elNeeded.textContent = sanitize(activeNeeded);
 const elStock = document.getElementById("fc-metric-current-stock");
 if (elStock) elStock.textContent = sanitize(cov.liveStock);
 const elPo = document.getElementById("fc-metric-purchase-order");
-if (elPo) {
-elPo.textContent = marginPct > 0 && cov.netPurchaseBase !== cov.netPurchaseWithMargin
-? `${cov.netPurchaseBase} (ومع +${marginPct}%: ${cov.netPurchaseWithMargin})`
-: String(cov.netPurchaseBase);
-}
+if (elPo) elPo.textContent = sanitize(activePurchaseOrder);
 const elPoStatus = document.getElementById("fc-metric-po-status");
 if (elPoStatus) {
-elPoStatus.textContent = cov.coverageDecisionAr;
+  if (activeNeeded === 0) {
+    elPoStatus.textContent = "مادة متوقفة الاستعمال";
+    elPoStatus.style.color = "#64748b";
+  } else if (activePurchaseOrder <= 0) {
+    elPoStatus.textContent = "المخزون كافٍ بالكامل ✓";
+    elPoStatus.style.color = "#10b981";
+  } else {
+    elPoStatus.textContent = `العجز الواجب شراؤه: ${fmtPcs(activePurchaseOrder)}`;
+    elPoStatus.style.color = "#ef4444";
+  }
+}
+const covPctRaw = activeNeeded > 0 ? Math.min(100, (cov.liveStock / activeNeeded) * 100) : (cov.liveStock > 0 ? 100 : 0);
+const covPctStr = (covPctRaw === 0 || covPctRaw === 100) ? String(Math.round(covPctRaw)) : covPctRaw.toFixed(1);
+const elCovLabel = document.getElementById("fc-coverage-bar-label");
+const elCovFill = document.getElementById("fc-coverage-bar-fill");
+const elCovTrack = document.getElementById("fc-coverage-bar-track");
+if (elCovLabel) {
+  elCovLabel.textContent = `تغطية المخزون الحالي: ${covPctStr}% (${sanitize(cov.liveStock)} من ${sanitize(activeNeeded)} قطعة)`;
+}
+if (elCovFill) {
+  const fillColor = covPctRaw >= 80 ? "#10b981" : (covPctRaw >= 30 ? "#f59e0b" : "#ef4444");
+  elCovFill.style.width = `${covPctRaw.toFixed(1)}%`;
+  elCovFill.style.minWidth = (cov.liveStock > 0 && covPctRaw < 3) ? "4px" : "0";
+  elCovFill.style.backgroundColor = fillColor;
+}
+if (elCovTrack) {
+  elCovTrack.setAttribute("aria-valuenow", String(Math.round(covPctRaw)));
 }
 const elStrategic = document.getElementById("fc-strategic-summary");
 if (elStrategic) {
-elStrategic.insertAdjacentHTML("afterbegin", buildAuditStatusBannerHtml(simData.auditStatus));
-const cadDiv = document.createElement("div");
-cadDiv.style.cssText = "margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.3);font-size:0.78rem;color:var(--text-main);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;line-height:1.6;";
-const cadSafeHtml = escapeHtml(cad.cadenceSummaryAr)
-.replace(/\d{4}-\d{2}-\d{2}(?:\s*\(\d+\))?/g, m => m.includes("(") ? `<span class="bidi-nowrap" style="background:rgba(2,132,199,0.12);padding:1px 6px;border-radius:4px;font-weight:700;">${m}</span>` : `<span class="bidi-nowrap">${m}</span>`);
-cadDiv.innerHTML = `
-<div style="flex:1 1 260px;min-width:0;">
-<strong style="color:#0284c7;display:inline-flex;align-items:center;gap:5px;margin-left:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>مؤشر التوزيعات المتتالية في 2026:</span></strong>
-<span>${cadSafeHtml}</span>
-</div>
-<button type="button" class="btn btn-sm btn-outline" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}')" style="font-size:0.74rem;min-height:36px;">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-<span>فتح سجل وتواريخ توزيع المادة</span>
-</button>
-`;
-elStrategic.appendChild(cadDiv);
+  const recentPts = Array.isArray(cad.recentWindowChrono) && cad.recentWindowChrono.length > 0
+    ? cad.recentWindowChrono
+    : (Array.isArray(cad.recentDeliveries) ? cad.recentDeliveries.slice(0, 4).reverse() : []);
+  const bubblesHtml = recentPts.length > 0
+    ? recentPts.map((pt, i) => {
+        const ddmm = pt.isoDate && pt.isoDate.length >= 10
+          ? `${pt.isoDate.slice(8, 10)}/${pt.isoDate.slice(5, 7)}`
+          : escapeHtml(pt.isoDate || "—");
+        const bubble = `<span class="v216-tl-bubble tabular-nums" title="${escapeHtml(pt.isoDate || "")}: ${fmtPcs(pt.qty)}"><bdi dir="ltr">${ddmm}</bdi><span class="v216-tl-bubble-qty">(<bdi dir="ltr">${sanitize(pt.qty)}</bdi>)</span></span>`;
+        return i < recentPts.length - 1 ? `${bubble}<span class="v216-tl-arrow" aria-hidden="true">←</span>` : bubble;
+      }).join("")
+    : `<span style="font-size:0.76rem;color:var(--text-muted);">لم تُسجل توزيعات مؤرخة في سنة 2026 لهذه المادة.</span>`;
+  let metaLine = "";
+  if (cad.opsCount >= 2) {
+    metaLine = `متوسط الفاصل: <strong>${fmtDays(cad.avgGapDays)}</strong> • وتيرة 2026: <strong class="tabular-nums">${cad.monthlyVelocity}</strong> قطعة/شهر • آخر دفعة (${fmtPcs(cad.lastDeliveryQty)}): <strong>${escapeHtml(cad.lastBatchCoverageLabel || "—")}</strong>`;
+  } else if (cad.opsCount === 1) {
+    metaLine = `دفعة واحدة في 2026 (${fmtPcs(cad.lastDeliveryQty)}) • وتيرة 2026: <strong class="tabular-nums">${cad.monthlyVelocity}</strong> قطعة/شهر • <strong>${escapeHtml(cad.lastBatchCoverageLabel || "—")}</strong>`;
+  } else {
+    metaLine = `وتيرة 2026: <strong class="tabular-nums">0</strong> قطعة/شهر`;
+  }
+  const cadDiv = document.createElement("div");
+  cadDiv.className = "v216-timeline-card";
+  cadDiv.innerHTML = `
+    <div class="v216-timeline-head">
+      <div class="v216-timeline-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>سلسلة آخر التوزيعات في 2026</span>
+      </div>
+      ${cad.opsCount > 0 ? `<span class="v216-cs-margin-tag tabular-nums">${escapeHtml(cad.lastBatchCoverageLabel || "")}</span>` : ""}
+    </div>
+    <div class="v216-mini-timeline" aria-label="الجدول الزمني المصغر لتوزيعات 2026">
+      ${bubblesHtml}
+    </div>
+    <div class="v216-tl-foot">
+      <div class="v216-tl-meta">${metaLine}</div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="openItemDistributionAnalysisModal('${escapeHtml(selectedItem.id)}')" style="font-size:0.74rem;min-height:34px;white-space:nowrap;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>فتح سجل وتواريخ توزيع المادة</span>
+      </button>
+    </div>
+  `;
+  elStrategic.appendChild(cadDiv);
 }
 const recipTbody = document.getElementById("fc-beneficiaries-tbody");
 if (recipTbody && simData.quotaRows.length > 0) {
@@ -65880,10 +66506,10 @@ if (!navBar) return;
 ensureGlobalSituationSectionDOM();
 
 const tabDefs = [
-{ id: "planning", name: "تخطيط المادة", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>` },
-{ id: "forecast", name: "الصفقة والنفاذ", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>` },
+{ id: "planning", name: "التخطيط", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>` },
+{ id: "forecast", name: "الصفقة", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>` },
 { id: "entities", name: "المستفيد", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>` },
-{ id: "global_situation", name: "الوضعية العامة", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>` }
+{ id: "global_situation", name: "الوضعية", icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>` }
 ];
 
 navBar.classList.add("tab-pills-nav", "v28-ai-open-tabs");
@@ -74126,7 +74752,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.15-master",
+      version: "v2027.16",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -78526,7 +79152,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div style="text-align:left;font-size:11px;font-weight:700;color:#334155;">
             <div>تاريخ الاستخراج: <bdi dir="ltr">${todayStr}</bdi></div>
-            <div>الإصدار: <bdi dir="ltr">v2027.15-master</bdi></div>
+            <div>الإصدار: <bdi dir="ltr">v2027.16</bdi></div>
           </div>
         </div>
 
@@ -79118,18 +79744,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  window.onForecastMarginSliderChange = function(rawVal) {
+  window.syncForecastMarginSliderUI = function(rawVal) {
     const val = Math.max(0, Math.min(20, Math.round((Number(rawVal) || 0) / 5) * 5));
-    if (typeof state !== "undefined") state._userExplicitlyPickedSafetyMargin = true;
+    const fillPct = `${(val / 20) * 100}%`;
     const slider = document.getElementById("forecast-safety-margin");
-    if (slider) slider.value = String(val);
+    if (slider) {
+      slider.value = String(val);
+      slider.style.setProperty("--fill-pct", fillPct);
+    }
     const readout = document.getElementById("forecast-safety-margin-val");
     if (readout) readout.textContent = `${val}%`;
+    const ticksWrap = document.getElementById("forecast-margin-ticks");
+    if (ticksWrap) {
+      ticksWrap.querySelectorAll("[data-margin-tick]").forEach(btn => {
+        const tv = parseInt(btn.getAttribute("data-margin-tick"), 10);
+        btn.classList.toggle("is-active", tv === val);
+      });
+    }
+    return val;
+  };
+
+  window.onForecastMarginSliderChange = function(rawVal) {
+    const val = window.syncForecastMarginSliderUI(rawVal);
+    if (typeof state !== "undefined") state._userExplicitlyPickedSafetyMargin = true;
     ["sim-quota-safety-margin", "ai-deal-safety-margin"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = String(val);
     });
     if (typeof calculateAndRenderForecast === "function") calculateAndRenderForecast();
+    if (typeof window.syncTopItemKpiWithPlanning === "function") window.syncTopItemKpiWithPlanning(val);
   };
 
   window.openForecastItemPickerModal = function() {
@@ -79167,11 +79810,33 @@ document.addEventListener("DOMContentLoaded", () => {
   window.renderForecastItemPickerList = function() {
     const catsBar = document.getElementById("forecast-picker-cats-bar");
     const listEl = document.getElementById("forecast-picker-items-list");
+    const scopeSubEl = document.getElementById("forecast-picker-scope-sub");
     if (!listEl) return;
-    const items = (state?.data?.items || []).filter(i => i && !i.isDeleted);
+    const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+    const items = (state?.data?.items || []).filter(i => {
+      if (!i || i.isDeleted) return false;
+      if (activeDom !== "all" && typeof doesItemMatchActiveDomain === "function") {
+        return doesItemMatchActiveDomain(i);
+      }
+      return true;
+    });
+    if (scopeSubEl) {
+      const itemsCountTxt = typeof window.formatArabicCount === "function"
+        ? window.formatArabicCount(items.length, "item")
+        : `${items.length} مادة`;
+      if (activeDom !== "all") {
+        const domLbl = typeof getDomainLabelAr === "function" ? getDomainLabelAr(activeDom) : activeDom;
+        scopeSubEl.textContent = `مجال ${domLbl} فقط • ${itemsCountTxt}`;
+      } else {
+        scopeSubEl.textContent = `كافة المجالات (العرض الشامل) • ${itemsCountTxt}`;
+      }
+    }
     const selectedId = document.getElementById("forecast-item-selected-id")?.value || "";
     const q = String(document.getElementById("forecast-picker-search-input")?.value || "").trim().toLowerCase();
     const cats = Array.from(new Set(items.map(i => String(i.category || "عام").trim()))).filter(Boolean);
+    if (_forecastPickerActiveCat !== "all" && !cats.includes(_forecastPickerActiveCat)) {
+      _forecastPickerActiveCat = "all";
+    }
     if (catsBar) {
       catsBar.innerHTML = [
         `<button type="button" class="v211-picker-cat-btn ${_forecastPickerActiveCat === "all" ? "active" : ""}" onclick="setForecastPickerCategory('all')">الكل (${items.length})</button>`,
@@ -79185,7 +79850,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return hay.includes(q);
     });
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.84rem;">لا توجد مادة مطابقة للبحث</div>`;
+      listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.84rem;">لا توجد مادة مطابقة للبحث في هذا المجال</div>`;
       return;
     }
     listEl.innerHTML = filtered.slice(0, 80).map(it => {
@@ -79641,12 +80306,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("DOMContentLoaded", () => {
     window.ensureSmartBundlesInitialized();
-    const slider = document.getElementById("forecast-safety-margin");
-    if (slider) {
-      slider.value = "0";
-      const readout = document.getElementById("forecast-safety-margin-val");
-      if (readout) readout.textContent = "0%";
-    }
+    window.syncForecastMarginSliderUI(0);
   });
 })();
 </script>
@@ -79712,17 +80372,17 @@ document.addEventListener("DOMContentLoaded", () => {
 <button type="button" class="v215-seg-btn" data-startup-mode="portal" onclick="window.setPortalStartupMode('portal')">البوابة</button>
 </div>
 </div>
-<span class="app-version-pill">v2027.15-master</span>
+<span class="app-version-pill">v2027.16</span>
 </div>
 </div>
 </div>
-<!-- v2027.11: Forecast Item Picker Modal -->
+<!-- v2027.16: Forecast Item Picker Modal (Domain-Scoped) -->
 <div id="forecast-item-picker-modal" class="modal-overlay no-print" style="display:none;" onclick="if(event.target===this) closeForecastItemPickerModal()">
 <div class="modal-content" style="max-width:680px;width:95vw;max-height:86vh;display:flex;flex-direction:column;padding:18px 20px;gap:12px;">
 <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;">
 <div>
 <h3 style="margin:0;font-size:1rem;font-weight:900;color:var(--text-main);">اختيار المادة لتخطيط الحاجيات</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">ابحث بالاسم أو المرجع أو صفّ حسب الصنف لاختيار المادة فوراً</div>
+<div id="forecast-picker-scope-sub" style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">ابحث بالاسم أو المرجع أو صفّ حسب الصنف لاختيار المادة فوراً</div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closeForecastItemPickerModal()" aria-label="إغلاق">&times;</button>
 </div>
