@@ -20933,6 +20933,509 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
     bottom: 66px;
   }
 }
+/* ==========================================================================
+   v2027.18-UNIFIED: GLOBAL POLISH, DARK SCROLLBARS, TOGGLES & DESKTOP GRIDS
+   Mobile-First Guardrail: Desktop expansions strictly scoped to >= 1024px
+   ========================================================================== */
+
+/* 1. Global Thin Dark Scrollbars (Obsidian Dark + Light Theme parity) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+:root[data-theme="light"] * {
+  scrollbar-color: rgba(100, 116, 139, 0.32) transparent;
+}
+:root[data-theme="light"] ::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.12);
+}
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+}
+
+/* 2. Top Header Fiscal Year Button — zero text overlap */
+#topbar-fiscal-year-btn.topbar-fy-btn {
+  white-space: nowrap !important;
+  padding-inline: 12px !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
+}
+#topbar-fiscal-year-btn.topbar-fy-btn span {
+  white-space: nowrap !important;
+}
+
+/* 3. Sleek Dark-Mode Toggle Switches (replaces glaring white native checkboxes) */
+#ss-expand-all-domains-cb,
+#settings-items-all-worlds-cb,
+#settings-cats-all-worlds-cb,
+#toggle-item-shortcuts-chk,
+#devices-census-attest-cb,
+.pref-toggle-row input[type="checkbox"],
+#settings-pane-cert input[type="checkbox"],
+#settings-view input[type="checkbox"]:not(.v218-native-cb),
+input[type="checkbox"].v218-toggle {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 34px !important;
+  height: 19px !important;
+  min-width: 34px !important;
+  border-radius: 999px !important;
+  background: rgba(148, 163, 184, 0.28) !important;
+  border: 1px solid rgba(148, 163, 184, 0.38) !important;
+  position: relative !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  vertical-align: middle !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#ss-expand-all-domains-cb::after,
+#settings-items-all-worlds-cb::after,
+#settings-cats-all-worlds-cb::after,
+#toggle-item-shortcuts-chk::after,
+#devices-census-attest-cb::after,
+.pref-toggle-row input[type="checkbox"]::after,
+#settings-pane-cert input[type="checkbox"]::after,
+#settings-view input[type="checkbox"]:not(.v218-native-cb)::after,
+input[type="checkbox"].v218-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease;
+}
+#ss-expand-all-domains-cb:checked,
+#settings-items-all-worlds-cb:checked,
+#settings-cats-all-worlds-cb:checked,
+#toggle-item-shortcuts-chk:checked,
+#devices-census-attest-cb:checked,
+.pref-toggle-row input[type="checkbox"]:checked,
+#settings-pane-cert input[type="checkbox"]:checked,
+#settings-view input[type="checkbox"]:not(.v218-native-cb):checked,
+input[type="checkbox"].v218-toggle:checked {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+}
+#ss-expand-all-domains-cb:checked::after,
+#settings-items-all-worlds-cb:checked::after,
+#settings-cats-all-worlds-cb:checked::after,
+#toggle-item-shortcuts-chk:checked::after,
+#devices-census-attest-cb:checked::after,
+.pref-toggle-row input[type="checkbox"]:checked::after,
+#settings-pane-cert input[type="checkbox"]:checked::after,
+#settings-view input[type="checkbox"]:not(.v218-native-cb):checked::after,
+input[type="checkbox"].v218-toggle:checked::after {
+  transform: translateX(15px);
+}
+:root[data-theme="light"] #ss-expand-all-domains-cb,
+:root[data-theme="light"] #settings-items-all-worlds-cb,
+:root[data-theme="light"] #settings-cats-all-worlds-cb,
+:root[data-theme="light"] #toggle-item-shortcuts-chk,
+:root[data-theme="light"] #devices-census-attest-cb,
+:root[data-theme="light"] .pref-toggle-row input[type="checkbox"],
+:root[data-theme="light"] #settings-pane-cert input[type="checkbox"],
+:root[data-theme="light"] #settings-view input[type="checkbox"]:not(.v218-native-cb) {
+  background: rgba(148, 163, 184, 0.35) !important;
+  border-color: rgba(100, 116, 139, 0.35) !important;
+}
+
+/* 4. Archive Table Dark Checkboxes */
+#history-view input[type="checkbox"],
+#history-select-all-chk,
+.history-row-checkbox {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  border-radius: 5px !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.45) !important;
+  display: inline-grid !important;
+  place-content: center !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+:root[data-theme="light"] #history-view input[type="checkbox"],
+:root[data-theme="light"] #history-select-all-chk,
+:root[data-theme="light"] .history-row-checkbox {
+  background: #ffffff !important;
+  border-color: rgba(100, 116, 139, 0.45) !important;
+}
+#history-view input[type="checkbox"]:checked,
+#history-select-all-chk:checked,
+.history-row-checkbox:checked {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+}
+#history-view input[type="checkbox"]:checked::before,
+#history-select-all-chk:checked::before,
+.history-row-checkbox:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+  display: block;
+}
+
+/* 5. Dashboard Chart Cards — zero horizontal scrollbars */
+#dashboard-analytics-charts-grid .glass-box,
+#dashboard-analytics-charts-grid .chart-content,
+#dashboard-unified-insights-card {
+  overflow-x: hidden !important;
+}
+
+/* 6. Inventory Stock Pill Color Parity (Green=abundant, Amber=low, Red=critical) */
+.inv-stock-pill.is-low {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #f59e0b !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.42) !important;
+}
+:root[data-theme="light"] .inv-stock-pill.is-low {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #b45309 !important;
+  border-color: rgba(217, 119, 6, 0.4) !important;
+}
+.v218-inv-actions-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.v218-inv-actions-row .v218-inv-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.v218-inv-actions-row .v218-inv-act-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* 7. Orders Compact Chips & Expandable List */
+.v218-order-items-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  white-space: normal;
+  line-height: 1.35;
+}
+.v218-order-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.11);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-size: 0.74rem;
+  color: var(--text-main);
+  max-width: 100%;
+}
+.v218-order-item-chip .v218-chip-qty {
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.v218-order-more-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+:root[data-theme="light"] .v218-order-more-btn {
+  color: #1d4ed8;
+}
+
+/* 8. Archive Collapsed Advanced Filters & Disabled Bulk Delete */
+#history-adv-filters-drawer.is-collapsed-desktop {
+  display: none !important;
+}
+#btn-history-delete-selected:disabled {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  filter: grayscale(0.4);
+}
+
+/* 9. Statistics Studio Latin Item Chip Fix (Truncate from End, never Start) */
+#stats-studio-view .v217-ltr-chip-val,
+#stats-studio-view .ss-bubble-btn bdi[dir="ltr"],
+#stats-studio-view .ss-bubble-item-ltr {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 230px;
+  display: inline-block;
+  vertical-align: middle;
+}
+#stats-studio-view .ss-step-card.is-hidden-by-situation {
+  display: none !important;
+}
+
+/* 10. Forecasting Category Badge & Margin Label Separation */
+#ai-insights-view .v211-fc-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#forecast-active-item-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 9px !important;
+  border-radius: 6px !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  color: #38bdf8 !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+:root[data-theme="light"] #forecast-active-item-badge {
+  color: #0369a1 !important;
+  background: rgba(2, 132, 199, 0.09) !important;
+}
+
+/* 11. Portal Quiet Version Text & Close Button Alignment */
+#workspace-portal-overlay .ws-portal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+#workspace-portal-overlay .ws-portal-close {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  flex-shrink: 0 !important;
+}
+#workspace-portal-overlay .ws-portal-footer .app-version-pill {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  opacity: 0.72 !important;
+  padding: 0 !important;
+}
+
+/* 12. Settings Tab 8 Collapsible Technical Diagnostics & Tab 12 Disabled Rows */
+.v218-tech-diag-details {
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.v218-tech-diag-details > summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.v218-tech-diag-details > summary::-webkit-details-marker {
+  display: none;
+}
+.v218-tech-diag-details[open] > summary {
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+.v218-tech-diag-details > #admin-auth-diagnostic-box {
+  margin-bottom: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+.v218-cert-col-row.is-disabled {
+  opacity: 0.45 !important;
+  filter: saturate(0.35);
+}
+.v218-cert-col-row.is-disabled:hover {
+  opacity: 0.75 !important;
+}
+
+/* 13. DESKTOP-ONLY OVERRIDES (>= 1024px) — Preserves Mobile Layout 100% */
+@media (min-width: 1024px) {
+  /* Hide duplicate inner view titles when already shown in desktop top header */
+  #orders-view .v27-compact-header-title,
+  #history-view .v27-compact-header-title,
+  #inventory-view .v27-compact-header-title,
+  #devices-view .v27-compact-header-title,
+  #ai-insights-view .v27-compact-header-title,
+  #stats-studio-view .v217-ss-header-title {
+    display: none !important;
+  }
+
+  /* Cap standard modals & Workspace Portal width on large screens */
+  .modal-overlay .modal-content:not(.modal-wide):not(.modal-xl):not(.print-preview-modal-content):not(#tender-pack-modal-content):not(.v218-wide-modal),
+  .modal-backdrop .modal-card:not(.modal-wide):not(.modal-xl) {
+    max-width: 720px;
+  }
+  #workspace-portal-overlay .ws-portal-shell {
+    max-width: 768px !important;
+    width: min(94vw, 768px) !important;
+  }
+
+  /* Dashboard Desktop: hide redundant top tabbed insights card (2x2 charts show all 4 dimensions clearly) */
+  #dashboard-view #dashboard-unified-insights-card {
+    display: none !important;
+  }
+  #dashboard-view .dashboard-main-split-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Statistics & Forecasting: Unified 4-column horizontal KPI row on Desktop */
+  #stats-studio-view #ss-kpi-grid.ss-kpi-grid,
+  #ai-insights-view .ai-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  /* Equipment: 3x2 Entities grid instead of 6 narrow columns */
+  #devices-view .v28-dev-entities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  /* Settings Tab 4: 3-column Recipients/Entities grid */
+  #settings-view .v29-recip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  /* Settings Tab 11: Balanced 2x2 Personalization grid */
+  #settings-view .personalization-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  /* Inventory Desktop Table: crisp # width, hide redundant Category col inside grouped view */
+  #inventory-main-table th:first-child,
+  #inventory-main-table td:first-child {
+    min-width: 44px !important;
+    width: 44px !important;
+    white-space: nowrap !important;
+  }
+  #inventory-main-table th:nth-child(3),
+  #inventory-main-table td[data-label="الصنف"] {
+    display: none !important;
+  }
+  #inventory-main-table .inventory-cat-group-row td {
+    /* colspan spans cleanly */
+  }
+
+  /* Archive Desktop Table: balanced Beneficiary column width */
+  #history-view table.data-table th:nth-child(4),
+  #history-view table.data-table td:nth-child(4) {
+    min-width: 175px;
+    max-width: 245px;
+  }
+
+  /* Orders Desktop Table: zero forced horizontal scroll */
+  #orders-view .table-scroll-wrapper {
+    overflow-x: visible;
+  }
+  #orders-main-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+  }
+  #orders-main-table th,
+  #orders-main-table td {
+    padding-inline: 10px !important;
+  }
+  #orders-main-table td[data-label="المواد المطلوبة"] {
+    min-width: 210px;
+    max-width: 340px;
+    white-space: normal !important;
+  }
+  #orders-dest-filter {
+    min-width: 145px !important;
+    max-width: 210px !important;
+  }
+
+  /* Forecasting Global Situation: compact multi-column grid for 1-item beneficiaries */
+  .gs-single-item-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gs-single-item-grid .gs-entity-block {
+    margin-bottom: 0 !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .gs-single-item-grid .gs-entity-items-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (min-width: 1320px) {
+  .gs-single-item-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 </style>
 </head>
 <body class="hide-domain-bottom-dock">
@@ -21068,7 +21571,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 <span>حول البرنامج</span>
 </span>
-<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار الموحّد v2027.17-master">v2027.17-master</span>
+<span id="sidebar-app-version-badge" class="app-version-pill" title="الإصدار الموحّد v2027.18-unified">v2027.18-unified</span>
 </button>
 </div>
 </aside>
@@ -21151,7 +21654,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
 <div class="header-dropdown-sync-meta" id="header-dropdown-sync-meta">
 <div class="header-dropdown-sync-meta-row"><span>آخر مزامنة:</span><strong id="header-dropdown-last-sync" class="tabular-nums">—</strong></div>
 <div class="header-dropdown-sync-meta-row"><span>تعديلات معلقة:</span><strong id="header-dropdown-pending-count" class="tabular-nums sync-trust-pending-ok">0 معلق</strong></div>
-<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.17-master</span></div>
+<div class="header-dropdown-sync-meta-row"><span>إصدار المنظومة:</span><span class="app-version-pill">v2027.18-unified</span></div>
 </div>
 <button type="button" class="header-dropdown-sync-now-btn" id="header-instant-cloud-sync-btn" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow(); closeHeaderUserDropdown();" title="مزامنة ودمج فوري مع السحابة">
 <span id="header-sync-spin-icon" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
@@ -21235,7 +21738,7 @@ body.dark-mode #dashboard-unified-insights-card .v27-sort-toggle-btn {
 <div class="modal-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
 <div>
 <h3 style="margin:0;font-size:1.02rem;font-weight:900;color:var(--text-main);">الفحص الشامل لسلامة البيانات وجاهزية 2027 (قراءة فقط)</h3>
-<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.17-master</span></div>
+<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">فحص تشخيصي فوري غير مُعدِّل للبيانات — الإصدار <span class="app-version-pill" style="padding:1px 6px;">v2027.18-unified</span></div>
 </div>
 <button type="button" class="sidebar-close-btn" onclick="closePreReleaseAuditModal()" aria-label="إغلاق">&times;</button>
 </div>
@@ -22314,7 +22817,7 @@ VIEW: الطلبات والطلبيات المفتوحة (orders-view)
 <div class="v27-compact-header-actions">
 <button type="button" class="v27-compact-btn is-primary" onclick="toggleNewOrderPanel()" id="btn-toggle-new-order">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-<span>جديدة</span>
+<span>طلبية جديدة</span>
 </button>
 <button type="button" class="v27-compact-btn is-excel" onclick="exportOrdersTableExcel()" title="تصدير جدول الطلبيات إلى Excel" aria-label="تصدير Excel">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
@@ -22561,9 +23064,9 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
 <span class="btn-text">طباعة</span>
 </button>
-<button type="button" class="v27-compact-btn is-danger is-icon-mobile" onclick="deleteSelectedVouchersBatch()" title="حذف الإشهادات المحددة واسترجاع رصيدها" aria-label="حذف المحدد">
+<button type="button" id="btn-history-delete-selected" class="v27-compact-btn is-danger is-icon-mobile" onclick="deleteSelectedVouchersBatch()" title="حذف الإشهادات المحددة واسترجاع رصيدها" aria-label="حذف المحدد" disabled>
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-<span class="btn-text">حذف المحدد</span>
+<span class="btn-text" id="btn-history-delete-selected-label">حذف المحدد</span>
 </button>
 </div>
 </div>
@@ -22626,7 +23129,7 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 
 <div id="history-active-chips-bar" class="history-active-chips-bar" role="region" aria-label="الفلاتر النشطة"></div>
 
-<div id="history-adv-filters-drawer" class="history-adv-filters-grid is-collapsed-mobile">
+<div id="history-adv-filters-drawer" class="history-adv-filters-grid is-collapsed-mobile is-collapsed-desktop">
 <div class="history-filter-field">
 <label class="history-filter-lbl" for="history-dest-filter">الجهة المستفيدة</label>
 <select id="history-dest-filter" class="form-control" onchange="if(window.HistoryArchiveUI) window.HistoryArchiveUI.onDestDropdownChanged(); else onHistoryFilterChanged();">
@@ -22659,7 +23162,7 @@ VIEW 4: سجل العمليات والأرشيف (history-view)
 <div id="history-item-typeahead" class="sta-dropdown" role="listbox" aria-label="قائمة الأصناف والمواد"></div>
 </div>
 </div>
-<div class="history-filter-field">
+<div class="history-filter-field" style="display:none;" aria-hidden="true">
 <label class="history-filter-lbl" for="history-year-filter">السنة المالية</label>
 <select id="history-year-filter" class="form-control" onchange="onHistoryFilterChanged()">
 <option value="">كافة السنوات</option>
@@ -22812,7 +23315,7 @@ VIEW 5: الجرد الدوري للمخزون (inventory-view)
 </div>
 </div>
 <div id="inv-adv-filters-drawer" class="inventory-filter-grid inv-adv-filters-drawer is-collapsed-mobile" style="margin-bottom:10px;">
-<div class="form-group" style="margin-bottom: 0;">
+<div class="form-group" style="margin-bottom: 0; display: none;" aria-hidden="true">
 <label class="form-label" for="inventory-status-filter" style="font-size: 0.78rem; margin-bottom: 4px;">مستوى التوفر</label>
 <select id="inventory-status-filter" class="form-control" onchange="renderInventoryTable()">
 <option value="">كافة مستويات التوفر</option>
@@ -23903,15 +24406,16 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="saveAboutAppSettings()">حفظ البيانات</button>
 </div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
 <div class="card" style="margin-bottom: 0;">
 <h3 class="card-title">معايير وتنبيهات المخزون</h3>
 <div class="card-subtitle" style="margin-bottom: 14px;">تحديد مستويات التوفر وحساب الرصيد الحرج</div>
 <div class="form-group">
-<label class="form-label">الحد الأقصى للرصيد الحرج (&le;)</label>
+<label class="form-label">الحد الأقصى للرصيد الحرج <bdi dir="ltr">(≤)</bdi></label>
 <input type="number" id="setting-threshold-critical" class="form-control tabular-nums" />
 </div>
 <div class="form-group">
-<label class="form-label">الحد الأقصى للرصيد المحدود (&le;)</label>
+<label class="form-label">الحد الأقصى للرصيد المحدود <bdi dir="ltr">(≤)</bdi></label>
 <input type="number" id="setting-threshold-limited" class="form-control tabular-nums" />
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="saveThresholdSettings()">حفظ المعايير</button>
@@ -23926,6 +24430,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </select>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="saveDefaultDashboardItemSetting()">حفظ الافتراضي</button>
+</div>
 </div>
 <div class="card" style="margin-bottom: 0; grid-column: 1 / -1;">
 <h3 class="card-title">قاموس ودليل الاختصارات الإدارية (مثل: ر.ك.ض)</h3>
@@ -24002,7 +24507,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <span>تصدير Excel الشامل</span>
 </button>
 <button type="button" class="btn btn-secondary" onclick="exportDataExcel()" title="تصدير جدول سجل العمليات والأرشيف إلى ملف Excel">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
 <span>تصدير السجل Excel</span>
 </button>
 </div>
@@ -24027,7 +24532,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </button>
 <div style="margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
 <button type="button" class="btn btn-outline btn-sm" onclick="restorePreMigrationBackup()" title="استرجاع النسخة الاحتياطية التلقائية المحفوظة قبل آخر ترحيل أو استيراد">
-استعادة الوقائية
+استعادة النسخة الوقائية
 </button>
 <button type="button" class="btn btn-danger btn-sm" id="btn-open-factory-reset" onclick="resetToFactoryData()">
 ضبط المصنع
@@ -24142,11 +24647,11 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div class="grid-2">
 <div class="form-group">
 <label class="form-label">رقم الهاتف المهني</label>
-<input type="text" id="profile-phone" class="form-control" placeholder="05 23 40 XX XX" />
+<input type="text" id="profile-phone" class="form-control tabular-nums" dir="ltr" style="text-align: left;" placeholder="05 23 40 XX XX" />
 </div>
 <div class="form-group">
 <label class="form-label">البريد الإلكتروني المهني</label>
-<input type="email" id="profile-email" class="form-control" placeholder="mohamed105@gmail.com" />
+<input type="email" id="profile-email" class="form-control" dir="ltr" style="text-align: left;" placeholder="mohamed105@gmail.com" />
 </div>
 </div>
 <div class="form-group">
@@ -24182,7 +24687,9 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 </div>
 <div id="admin-security-and-whitelist-box" style="margin-top: 14px; margin-bottom: 14px; padding: 14px; border-radius: 12px; background: var(--bg-muted); border: 1.5px solid rgba(56, 189, 248, 0.35);">
-<div id="admin-auth-diagnostic-box" style="margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1.5px solid rgba(16, 185, 129, 0.35); display: flex; flex-direction: column; gap: 10px;">
+<details class="v218-tech-diag-details">
+<summary><span>تشخيص تقني متقدم (Firebase Auth &amp; Firestore)</span><span aria-hidden="true">▾</span></summary>
+<div id="admin-auth-diagnostic-box" style="margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1.5px solid rgba(16, 185, 129, 0.35); display: flex; flex-direction: column; gap: 10px;">
 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
 <div>
 <div style="font-weight: 800; font-size: 0.86rem; color: var(--text-main);">تشخيص المصادقة الفعلية (Firebase Auth — مباشر من currentUser)</div>
@@ -24218,6 +24725,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 </div>
 </div>
 </div>
+</details>
 <div style="font-weight: 900; font-size: 0.92rem; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
 <span>إدارة حسابات الجيميل (Gmail) المسموح لها بالدخول</span>
@@ -24267,7 +24775,7 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
 </div>
-<div id="settings-quick-notes-cards" class="quick-notes-cards-grid"></div>
+<div id="settings-quick-notes-cards" class="quick-notes-cards-grid" style="display: none;"></div>
 <div class="table-scroll-wrapper">
 <table class="data-table">
 <thead>
@@ -24357,8 +24865,8 @@ VIEW 6: مركز الإعدادات والتهيئة (settings-view)
 <div style="font-size: 0.8rem; color: var(--text-muted);">
 يتم حفظ الصور المرفوعة بتشفير Base64 في الذاكرة المحلية وتُستخدم فوراً في الواجهة وفي دالة الطباعة الرسمية <code>printCertificate</code>.
 </div>
-<button type="button" class="btn btn-danger btn-sm" onclick="openFactoryResetModal()">
-ضبط المصنع
+<button type="button" class="btn btn-danger btn-sm" onclick="resetAllBrandingIdentity()">
+استعادة الهوية الافتراضية
 </button>
 </div>
 </div>
@@ -26095,7 +26603,13 @@ function formatItemDisplayHtml(rawName) {
 if (rawName && typeof rawName === 'object') {
 rawName = rawName.cleanName || rawName.name || rawName.designation || '';
 }
-const cleanRaw = safeText(rawName, 'مادة غير مسماة');
+let cleanRaw = safeText(rawName, 'مادة غير مسماة');
+if (cleanRaw.includes('/')) {
+  const parts = cleanRaw.split(/\s*\/\s*/).filter(Boolean);
+  if (parts.length === 2 && parts[0].trim().toLowerCase() === parts[1].trim().toLowerCase()) {
+    cleanRaw = parts[0].trim();
+  }
+}
 const useShortcuts = state && state.profile ? (state.profile.useItemShortcuts !== false) : true;
 if (!useShortcuts) return escapeHtml(cleanRaw);
 const rules = (state && state.data && Array.isArray(state.data.itemShortcuts) && state.data.itemShortcuts.length > 0)
@@ -30063,10 +30577,11 @@ else if (/قاضي\s+(?:التوثيق|مقيم|الأسرة|التحقيق|ال
   if (mm) role = mm[1];
 }
 let court = '';
-const cityList = '(?:سطات|برشيد|ابن\\s*أحمد|بن\\s*أحمد|بنسليمان|البروج|الكارة|أولاد\\s*سعيد|أولاد\\s*عبو|أولاد\\s*مراح|الدروة|سيدي\\s*حجاج|رأس\\s*العين|ثلاثاء\\s*لولاد)';
+const cityList = '(?:سطات|برشيد|ابن\\s*[أا]حمد|بن\\s*[أا]حمد|بنسليمان|البروج|الكارة|الگارة|أولاد\\s*سعيد|أولاد\\s*عبو|أولاد\\s*[أا]?مراح|الدروة|سيدي\\s*حجاج|سيدي\\s*العيدي|حد\\s*السوالم|رأس\\s*العين|ثلاثاء\\s*لولاد)';
 const cityRegex = new RegExp(`(?:ب|في\\s+|ل)?(${cityList})`, 'u');
 const cityMatch = s.match(cityRegex);
-const city = cityMatch ? cityMatch[1].replace(/\s+/g, ' ').trim() : '';
+let city = cityMatch ? cityMatch[1].replace(/\s+/g, ' ').trim() : '';
+if (/^(?:ا?بن)\s*[أا]حمد$/u.test(city)) city = 'ابن أحمد';
 if (/الاستئناف/u.test(s)) court = city ? `استئناف ${city}` : 'محكمة الاستئناف';
 else if (/الابتدائية/u.test(s)) court = city ? `ابتدائية ${city}` : 'المحكمة الابتدائية';
 else if (/المركز\s+القضائي/u.test(s)) court = city ? `مركز ${city}` : 'المركز القضائي';
@@ -30140,7 +30655,11 @@ const semanticForms = {
   voucher:     { zero: '0 إشهادات', one: 'إشهاد واحد', two: 'إشهادان', few: 'إشهادات', many: 'إشهاداً' },
   unit:        { zero: '0 قطع', one: 'قطعة واحدة', two: 'قطعتان', few: 'قطع', many: 'قطعة' },
   piece:       { zero: '0 قطع', one: 'قطعة واحدة', two: 'قطعتان', few: 'قطع', many: 'قطعة' },
-  category:    { zero: '0 أصناف', one: 'صنف واحد', two: 'صنفان', few: 'أصناف', many: 'صنفاً' }
+  category:    { zero: '0 أصناف', one: 'صنف واحد', two: 'صنفان', few: 'أصناف', many: 'صنفاً' },
+  time:        { zero: '0 مرات', one: 'مرة واحدة', two: 'مرتان', few: 'مرات', many: 'مرة' },
+  element:     { zero: '0 عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصراً' },
+  op:          { zero: '0 عمليات', one: 'عملية واحدة', two: 'عمليتان', few: 'عمليات', many: 'عملية' },
+  device:      { zero: '0 أجهزة', one: 'جهاز واحد', two: 'جهازان', few: 'أجهزة', many: 'جهازاً' }
 };
 if (dual === undefined && plural3to10 === undefined && semanticForms[kindOrSingular]) {
   const f = semanticForms[kindOrSingular];
@@ -30156,11 +30675,15 @@ const accForm = singularAcc || singular;
 if (num === 0) return `0 ${fewForm}`;
 if (num === 1) {
   if (singular === 'مادة') return 'مادة واحدة';
+  if (singular === 'قطعة') return 'قطعة واحدة';
   if (singular === 'جهة') return 'جهة واحدة';
   if (singular === 'طلبية') return 'طلبية واحدة';
   if (singular === 'سطر') return 'سطر واحد';
   if (singular === 'صنف') return 'صنف واحد';
   if (singular === 'إشهاد') return 'إشهاد واحد';
+  if (singular === 'عملية') return 'عملية واحدة';
+  if (singular === 'مرة') return 'مرة واحدة';
+  if (singular === 'عنصر') return 'عنصر واحد';
   return `1 ${singular}`;
 }
 if (num === 2) return dual || `2 ${fewForm}`;
@@ -30757,7 +31280,19 @@ if (!o || o.isDeleted) return false;
 if (typeof doesOrderMatchActiveFiscalYear === 'function' && !doesOrderMatchActiveFiscalYear(o, activeFy)) return false;
 return typeof window.doesOrderMatchDomain === 'function' ? window.doesOrderMatchDomain(o, activeDom) : true;
 });
-const recent = [...orders].reverse().slice(0, 3);
+const getOrderSortKey = (ord) => {
+  const raw = String(ord?.date || ord?.orderDate || '').trim();
+  let iso = '0000-00-00';
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) iso = raw.slice(0, 10);
+  else if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(raw)) {
+    const p = raw.split(/[\/\-]/);
+    iso = `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
+  }
+  const ts = String(ord?.updatedAt || ord?.createdAt || ord?.time || '').trim();
+  const idNum = String(ord?.id || '').replace(/\D+/g, '').padStart(8, '0');
+  return `${iso}|${ts}|${idNum}`;
+};
+const recent = [...orders].sort((a, b) => getOrderSortKey(b).localeCompare(getOrderSortKey(a))).slice(0, 3);
 if (recent.length === 0) {
 if (box) box.dataset.empty = 'true';
 container.innerHTML = '';
@@ -31190,6 +31725,11 @@ function registerQuickNoteUsage(rawText) {
 if (!rawText) return;
 const clean = rawText.replace(/\s+/g, ' ').trim();
 if (!clean || clean.length < 2 || clean === '—') return;
+const looksLikeSerialOrInventory =
+/(?:^|\b)(?:s\/n|sn|n°|serial|inv)(?:\b|:|\s|-)/i.test(clean) ||
+/(?:رقم\s*تسلسلي|الرقم\s*التسلسلي|رقم\s*الجرد|جرد\s*:)/i.test(clean) ||
+(/^[A-Z0-9\-_\/#\.]{5,}$/i.test(clean) && (clean.match(/\d/g) || []).length >= 4);
+if (looksLikeSerialOrInventory) return;
 if (!state.data.quickNotes) state.data.quickNotes = [];
 const existing = state.data.quickNotes.find(q => q.text.toLowerCase() === clean.toLowerCase());
 if (existing) {
@@ -32559,6 +33099,10 @@ if (mobAll) {
   mobAll.checked = allChecked;
   mobAll.indeterminate = someChecked;
 }
+const delBtn = document.getElementById('btn-history-delete-selected');
+const delLbl = document.getElementById('btn-history-delete-selected-label');
+if (delBtn) delBtn.disabled = selectedInFiltered === 0;
+if (delLbl) delLbl.textContent = selectedInFiltered > 0 ? `حذف المحدد (${selectedInFiltered})` : 'حذف المحدد';
 }
 function updateHistoryFilterBadgeUI() {
 const badge = document.getElementById('history-adv-filter-badge');
@@ -32581,8 +33125,10 @@ function toggleHistoryAdvancedFilters() {
 const drawer = document.getElementById('history-adv-filters-drawer');
 const btn = document.getElementById('btn-toggle-history-adv-filters');
 if (!drawer) return;
-const isCollapsed = drawer.classList.toggle('is-collapsed-mobile');
-if (btn) btn.setAttribute('aria-expanded', String(!isCollapsed));
+const currentlyCollapsed = drawer.classList.contains('is-collapsed-mobile') || drawer.classList.contains('is-collapsed-desktop');
+drawer.classList.toggle('is-collapsed-mobile', !currentlyCollapsed);
+drawer.classList.toggle('is-collapsed-desktop', !currentlyCollapsed);
+if (btn) btn.setAttribute('aria-expanded', String(currentlyCollapsed));
 }
 window.toggleHistoryAdvancedFilters = toggleHistoryAdvancedFilters;
 window.updateHistorySelectionCountersUI = updateHistorySelectionCountersUI;
@@ -33167,15 +33713,15 @@ if (itemStock === 0) {
 rowStatusClass = 'inv-row-critical';
 stockPillState = 'is-critical';
 cardToneClass = 'is-critical';
-statusBadge = `<span class="badge badge-danger">حرجة (0)</span>`;
+statusBadge = `<span class="badge badge-danger">حرجة</span>`;
 } else if (level === 'critical') {
 rowStatusClass = 'inv-row-critical';
-stockPillState = 'is-critical';
+stockPillState = 'is-low';
 cardToneClass = 'is-low';
 statusBadge = `<span class="badge badge-warning">منخفضة</span>`;
 } else if (level === 'limited') {
 rowStatusClass = 'inv-row-limited';
-stockPillState = 'is-normal';
+stockPillState = 'is-abundant';
 cardToneClass = 'is-good';
 statusBadge = `<span class="badge badge-success">متوفرة</span>`;
 }
@@ -33239,10 +33785,15 @@ ${openingChipHtml}
 </td>
 <td class="col-compact" data-label="مستوى التوفر" style="text-align: center;">${statusBadge}</td>
 <td class="col-compact m-col-actions" style="text-align: center;">
-<button type="button" class="btn-icon square-action-btn" onclick="openEditItemModal('${item.id}')" title="تعديل المادة والكمية" aria-label="تعديل المادة والكمية">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-<span class="inv-edit-btn-label">تعديل الكمية</span>
+<div class="v218-inv-actions-row">
+<button type="button" class="v218-inv-act-btn" onclick="openItemDistributionInArchive('${escapeHtml(item.id)}')" title="عرض سجل توزيع هذه المادة في الأرشيف">
+<span>سجل التوزيع (${dStat.count})</span>
 </button>
+<button type="button" class="v218-inv-act-btn" onclick="openEditItemModal('${escapeHtml(item.id)}')" title="تعديل المادة والكمية" aria-label="تعديل المادة والكمية">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+<span>تعديل</span>
+</button>
+</div>
 </td>
 </tr>
 `;
@@ -34088,19 +34639,39 @@ if (!matchId && !matchDest && !matchReq && !matchItems && !matchVoucher) return 
 }
 return true;
 });
+const ordersThead = document.querySelector('#orders-main-table thead');
 if (filtered.length === 0) {
+if (ordersThead) ordersThead.style.display = 'none';
 tbody.innerHTML = `
 <tr>
-<td colspan="8" style="text-align: center; padding: 28px; color: var(--text-muted);">
+<td colspan="8" style="text-align: center; padding: 34px 20px; color: var(--text-muted); border: none;">
 ${isArchiveMode ? 'أرشيف الطلبيات المنجزة فارغ حالياً' : 'لا توجد طلبيات نشطة معلقة حالياً'}
 </td>
 </tr>
 `;
 return;
 }
+if (ordersThead) ordersThead.style.display = '';
+window._expandedOrderRows = window._expandedOrderRows || {};
+window.toggleOrderRowItemsExpand = function(ordId) {
+  window._expandedOrderRows[ordId] = !window._expandedOrderRows[ordId];
+  renderOrdersList();
+};
 tbody.innerHTML = filtered.map(o => {
-const totalItemsCount = (o.items || []).reduce((s, it) => s + (it.qty || 1), 0);
-const itemsSummary = (o.items || []).map(it => `${it.name} (${it.qty})`).join('، ');
+const itemsArr = Array.isArray(o.items) ? o.items : [];
+const totalItemsCount = itemsArr.reduce((s, it) => s + (it.qty || 1), 0);
+const itemsSummary = itemsArr.map(it => `${it.name} (${it.qty})`).join('، ');
+const isExpandedRow = Boolean(window._expandedOrderRows && window._expandedOrderRows[o.id]);
+const visibleItems = isExpandedRow ? itemsArr : itemsArr.slice(0, 2);
+const hiddenCount = Math.max(0, itemsArr.length - visibleItems.length);
+const itemsChipsHtml = visibleItems.map(it => {
+  const shortNm = typeof formatItemDisplayText === 'function' ? formatItemDisplayText(it.name) : (it.name || '');
+  return `<span class="v218-order-item-chip" title="${escapeHtml(it.name || '')}"><bdi dir="auto">${escapeHtml(shortNm)}</bdi><span class="v218-chip-qty">×${sanitize(it.qty || 1)}</span></span>`;
+}).join('') + (hiddenCount > 0
+  ? `<button type="button" class="v218-order-more-btn" onclick="window.toggleOrderRowItemsExpand('${escapeHtml(o.id)}')">+${hiddenCount} أخرى</button>`
+  : (isExpandedRow && itemsArr.length > 2
+      ? `<button type="button" class="v218-order-more-btn" onclick="window.toggleOrderRowItemsExpand('${escapeHtml(o.id)}')">إخفاء</button>`
+      : ''));
 const statusBadge = o.status === 'converted'
 ? `<span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid #10b981; font-weight: 700;">محول للإشهاد (#${o.convertedVoucherId || ''})</span>`
 : `<span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #d97706; border: 1px solid #f59e0b; font-weight: 700;">قيد الانتظار (مفتوحة)</span>`;
@@ -34140,10 +34711,10 @@ return `
 <td class="sticky-id-col m-col-full" data-label="الجهة الطالبة"><strong style="font-size: 0.84rem;">${escapeHtml(o.destination)}</strong></td>
 <td class="m-col-full" data-label="صاحب الطلب" style="font-size: 0.82rem; color: var(--text-main);">${escapeHtml(o.requester)}</td>
 <td class="m-col-full" data-label="المواد المطلوبة">
-<div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45;" title="${escapeHtml(itemsSummary)}">
-${escapeHtml(itemsSummary)}
+<div class="v218-order-items-wrap" title="${escapeHtml(itemsSummary)}">
+${itemsChipsHtml}
 </div>
-${o.notes ? `<div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">ملاحظة: ${escapeHtml(o.notes)}</div>` : ''}
+${o.notes ? `<div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 3px;">ملاحظة: ${escapeHtml(o.notes)}</div>` : ''}
 </td>
 <td class="col-compact" data-label="مجموع القطع" style="text-align: center;"><strong class="tabular-nums font-bold" style="font-size: 0.88rem;">${totalItemsCount}</strong></td>
 <td class="col-compact" data-label="الحالة" style="text-align: center;">${statusBadge}</td>
@@ -34291,8 +34862,8 @@ tbody.innerHTML = state.data.quickNotes.map((n, idx) => `
 <tr>
 <td style="text-align: center;">${idx + 1}</td>
 <td><strong>${escapeHtml(safeText(n.text, '—'))}</strong></td>
-<td style="text-align: center;"><span class="badge badge-subtle">${safeNum(n.count, 1)} مرة</span></td>
-<td style="text-align: center;" class="tabular-nums">${escapeHtml(safeText(n.lastUsed, '—'))}</td>
+<td style="text-align: center;"><span class="badge badge-subtle tabular-nums">${typeof window.formatArabicCount === 'function' ? window.formatArabicCount(safeNum(n.count, 1), 'time') : `${safeNum(n.count, 1)} مرة`}</span></td>
+<td style="text-align: center;" class="tabular-nums"><bdi dir="ltr">${escapeHtml(safeText(n.lastUsed, '—'))}</bdi></td>
 <td style="text-align: center;">
 <div style="display: inline-flex; gap: 4px;">
 <button type="button" class="btn-icon" onclick="editQuickNote(${idx})" title="تعديل الملاحظة" aria-label="تعديل الملاحظة">
@@ -34931,7 +35502,7 @@ previewHtml = `<code dir="ltr">${escapeHtml(cleanRepl || rule.replacement || ter
 }
 }
 const colorBadge = colorHex
-? `<span class="color-dot-badge"><span class="color-dot-circle" style="background:${escapeHtml(colorHex)};"></span><code style="font-size:0.7rem;">${escapeHtml(colorHex)}</code></span>`
+? `<span class="color-dot-badge" dir="ltr"><span class="color-dot-circle" style="background:${escapeHtml(colorHex)};"></span><code style="font-size:0.7rem;"><bdi dir="ltr">${escapeHtml(colorHex)}</bdi></code></span>`
 : '<span style="color: var(--text-muted); font-size: 0.75rem;">بدون لون</span>';
 return `
 <tr>
@@ -35518,6 +36089,32 @@ persistAll();
 renderBrandingSettings();
 showToast('تمت استعادة الصورة الافتراضية المعتمدة بنجاح', 'info');
 }
+function resetAllBrandingIdentity() {
+const applyReset = () => {
+state.profile.branding = { appLogo: '', logo: '', header: '', footer: '' };
+try {
+localStorage.removeItem(STORAGE_KEYS.BRAND_APP_LOGO);
+localStorage.removeItem(STORAGE_KEYS.BRAND_LOGO);
+localStorage.removeItem(STORAGE_KEYS.BRAND_HEADER);
+localStorage.removeItem(STORAGE_KEYS.BRAND_FOOTER);
+} catch (e) {}
+persistAll();
+renderBrandingSettings();
+showToast('تمت استعادة الهوية البصرية والشعارات الافتراضية بنجاح دون المساس بقاعدة البيانات', 'success');
+};
+if (typeof openAppConfirmModal === 'function') {
+openAppConfirmModal({
+title: 'استعادة الهوية البصرية الافتراضية',
+message: 'سيتم إرجاع لوغو التطبيق وشعار المؤسسة والترويسة والتذييل إلى الصور الرسمية الافتراضية فقط، ولن يتم المساس ببيانات المخزون أو الأرشيف.',
+confirmText: 'استعادة الهوية',
+confirmClass: 'btn-danger',
+onConfirm: applyReset
+});
+} else {
+applyReset();
+}
+}
+window.resetAllBrandingIdentity = resetAllBrandingIdentity;
 function exportDataJSON() {
 const backupPayload = {
 appIdentifier: 'E_STOCK_JUSTICE_SETTAT',
@@ -50670,8 +51267,9 @@ window.jumpToUnusedItemsView = jumpToUnusedItemsView;
 window.abbreviateBeneficiaryLabelForKpi = function(rawLabel) {
 const s = String(rawLabel || "").replace(/\s+/g, " ").trim();
 if (!s) return "—";
-const cityMatch = s.match(/ب(سطات|برشيد|بن\s*أحمد|ابن\s*أحمد|البروج|أولاد\s*امراح|الكارة|سيدي\s*العيدي|الدروة|حد\s*السوالم|الگارة)/);
-const city = cityMatch ? cityMatch[1].replace(/\s+/g, " ") : "";
+const cityMatch = s.match(/(?:ب|في\s+|ل)?(سطات|برشيد|ابن\s*[أا]حمد|بن\s*[أا]حمد|بنسليمان|البروج|أولاد\s*[أا]?مراح|الكارة|الگارة|سيدي\s*العيدي|الدروة|حد\s*السوالم)/);
+let city = cityMatch ? cityMatch[1].replace(/\s+/g, " ").trim() : "";
+if (/^(?:ا?بن)\s*[أا]حمد$/.test(city)) city = "ابن أحمد";
 const isAppeal = /الاستئناف|استئناف/.test(s);
 const isPrimary = /الابتدائية|ابتدائية/.test(s);
 const isFamily = /الأسرة|الاسرة/.test(s);
@@ -50684,7 +51282,7 @@ if (isDir) return city ? `المديرية الإقليمية • ${city}` : "ا
 let courtShort = "";
 if (isAppeal) courtShort = city ? `استئناف ${city}` : "الاستئناف";
 else if (isFamily) courtShort = city ? `قضاء الأسرة ${city}` : "قضاء الأسرة";
-else if (isPrimary) courtShort = city ? `ابتدائية ${city}` : "الابتدائية";
+else if (isPrimary) courtShort = city ? `ابتدائية ${city}` : "المحكمة الابتدائية";
 else if (isResident) courtShort = city ? `القاضي المقيم • ${city}` : "مركز القاضي المقيم";
 let wing = "";
 if (isGreffe) wing = "كتابة الضبط";
@@ -51800,8 +52398,9 @@ const container = document.getElementById(containerId);
 if (!container) return;
 container.innerHTML = colsArray.map((col, idx) => {
 const isExtra = col.key === "extra";
+const isRowDisabled = !col.enabled || Number(col.widthPct) === 0;
 const extraSelectHtml = isExtra ? `
-<select id="${prefix}-col-source-${idx}" class="form-control" style="width:140px;height:32px;font-size:0.75rem;" onchange="${onChangeCallbackName}()">
+<select id="${prefix}-col-source-${idx}" class="form-control" style="min-width:175px;width:auto;height:32px;font-size:0.75rem;" onchange="${onChangeCallbackName}()">
 <option value="category" ${col.sourceField === 'category' ? 'selected' : ''}>بيانات: الصنف</option>
 <option value="shortRef" ${col.sourceField === 'shortRef' ? 'selected' : ''}>بيانات: المرجع</option>
 <option value="device" ${col.sourceField === 'device' ? 'selected' : ''}>بيانات: الجهاز</option>
@@ -51809,7 +52408,7 @@ const extraSelectHtml = isExtra ? `
 </select>
 ` : '';
 return `
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;">
+<div id="${prefix}-col-row-${idx}" class="v218-cert-col-row${isRowDisabled ? ' is-disabled' : ''}" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;">
 <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-width:150px;font-size:0.8rem;font-weight:700;">
 <input type="checkbox" id="${prefix}-col-en-${idx}" data-col-key="${escapeHtml(col.key)}" ${col.enabled ? 'checked' : ''} onchange="onColumnEnableToggled('${prefix}', ${idx})" style="width:16px;height:16px;accent-color:#38bdf8;" />
 <span>${isExtra ? '➕ عمود إضافي مخصص' : 'العمود ' + (idx + 1)}</span>
@@ -51852,10 +52451,12 @@ container.innerHTML = signersArray.map((sig, idx) => `
 function onColumnEnableToggled(prefix, colIdx) {
 const pctInput = document.getElementById(`${prefix}-col-pct-${colIdx}`);
 const enCheck = document.getElementById(`${prefix}-col-en-${colIdx}`);
+const rowEl = document.getElementById(`${prefix}-col-row-${colIdx}`);
 if (pctInput && enCheck) {
 pctInput.disabled = !enCheck.checked;
 if (!enCheck.checked) pctInput.value = 0;
 else if (Number(pctInput.value) <= 0) pctInput.value = 10;
+if (rowEl) rowEl.classList.toggle('is-disabled', !enCheck.checked || Number(pctInput.value) === 0);
 }
 if (prefix === "cert") {
 const en0 = document.getElementById("cert-col-en-0")?.checked;
@@ -57412,7 +58013,7 @@ safetyMarginPct: safeMargin,
 safetyExtraUnits: extra,
 quotaWithMargin: logicalQuota,
 shortStateTitle: `⏳ لم يتسلم حصة 2026 السنوية بعد — الرقم الثابت (${priorAvg})`,
-shortTechPhrase: `سجل استهلاكاً سنوياً منتظماً (${q24 > 0 ? "2024: " + q24 + " | " : ""}2025: ${q25}) ولم يتسلم دفعة 2026 بعد؛ اعتُمد الرقم المنطقي الثابت (${priorAvg} وحدة)${safeMargin > 0 ? ` ومع أمان +${safeMargin}% يصبح (${logicalQuota})` : ""}.`,
+shortTechPhrase: `سجل استهلاكاً سنوياً منتظماً (${q24 > 0 ? "2024: " + q24 + " | " : ""}2025: ${q25}) ولم يتسلم دفعة 2026 بعد؛ اعتُمد الرقم المنطقي الثابت (${priorAvg} قطعة)${safeMargin > 0 ? ` ومع أمان +${safeMargin}% يصبح (${logicalQuota})` : ""}.`,
 aiInquiryQuestion: "💡 هذا المستفيد يتسلم حصة سنوية منتظمة ولم يتسلم دفعة 2026 بعد:",
 techBgColor: "rgba(59, 130, 246, 0.08)",
 techBorderColor: "rgba(59, 130, 246, 0.3)",
@@ -57423,7 +58024,7 @@ badgeLabel: "⏳ بانتظار دفعة 2026"
 }
 if (!useFamilyMode && familyInfo && rec.familyTotal > rec.exactTotal) {
 const diffUnits = rec.familyTotal - rec.exactTotal;
-evalRes.shortTechPhrase += ` | 🔗 تسلم أيضاً (${diffUnits} وحدة) من سعات أخرى لنفس العائلة.`;
+evalRes.shortTechPhrase += ` | 🔗 تسلم أيضاً (${diffUnits} قطعة) من سعات أخرى لنفس العائلة.`;
 }
 totalAvgAnnualAll += metrics.avgAnnual;
 totalBaseLogicalQuota += evalRes.baseLogicalQuota;
@@ -57630,30 +58231,78 @@ let sufficientInStockCount = 0;
 let classACount = 0;
 const preRows = Object.values(itemMap).map(rec => {
 const metrics = computeActiveYearlyMetrics(rec.yearMap, rec.yearOps, availableYears, rec.lastIsoDate, rec.events2026);
-const evalRes = evaluateLogicalQuotaAndDiagnosis(metrics, effectiveMargin, "");
-const coverage = computeItemAuditStockCoverage(
+let evalRes = evaluateLogicalQuotaAndDiagnosis(metrics, effectiveMargin, "");
+let coverage = computeItemAuditStockCoverage(
 rec,
 evalRes.baseLogicalQuota,
 effectiveMargin,
 metrics.cadence2026?.remCurrentYearNeed || 0
 );
+let unifiedAvgAnnual = metrics.avgAnnual;
+let unifiedCadence2026 = metrics.cadence2026;
+let unifiedStateCode = metrics.stateCode;
+let unifiedTotalUnits = rec.totalUnits;
+let unifiedQ2024 = metrics.q2024;
+let unifiedQ2025 = metrics.q2025;
+let unifiedQ2026 = metrics.q2026;
+let unifiedFamilyKey = "";
+if (typeof computeUnifiedItemBeneficiarySimulation === "function") {
+const sim = computeUnifiedItemBeneficiarySimulation(rec, effectiveMargin);
+if (sim) {
+evalRes = Object.assign({}, evalRes, {
+baseLogicalQuota: sim.totalBaseLogicalQuota,
+baseForQuota: sim.totalBaseLogicalQuota,
+safetyMarginPct: effectiveMargin,
+safetyExtraUnits: sim.totalSafetyExtraUnits,
+quotaWithMargin: sim.totalSimulatedQuota,
+quotaAnnual: sim.totalSimulatedQuota
+});
+coverage = sim.itemCoverage || computeItemAuditStockCoverage(
+rec,
+sim.totalBaseLogicalQuota,
+effectiveMargin,
+sim.itemCadence2026?.remCurrentYearNeed || 0
+);
+if (sim.itemCadence2026) unifiedCadence2026 = sim.itemCadence2026;
+if (sim.totalAvgAnnualAll > 0) unifiedAvgAnnual = sim.totalAvgAnnualAll;
+if (sim.useFamilyMode && sim.familyInfo) {
+unifiedFamilyKey = sim.familyInfo.familyKey || "";
+const famQ24 = (sim.quotaRows || []).reduce((s, r) => s + (r.q2024 || 0), 0);
+const famQ25 = (sim.quotaRows || []).reduce((s, r) => s + (r.q2025 || 0), 0);
+const famQ26 = (sim.quotaRows || []).reduce((s, r) => s + (r.q2026 || 0), 0);
+const famTot = (sim.quotaRows || []).reduce((s, r) => s + (r.total || 0), 0);
+if (famTot > unifiedTotalUnits) {
+unifiedTotalUnits = famTot;
+unifiedQ2024 = famQ24;
+unifiedQ2025 = famQ25;
+unifiedQ2026 = famQ26;
+}
+}
+if (sim.totalBaseLogicalQuota > 0 && (unifiedStateCode === "never_used" || unifiedStateCode === "stopped_in_2026" || unifiedStateCode === "discontinued_2years")) {
+unifiedStateCode = "stable_continuing";
+}
+}
+}
 let statePriority = 0;
-if (metrics.q2026 > 0) statePriority = 3;
-else if (metrics.stateCode === "stopped_in_2026") statePriority = 2;
-else if (metrics.stateCode === "discontinued_2years") statePriority = 1;
+if (unifiedQ2026 > 0) statePriority = 3;
+else if (evalRes.baseLogicalQuota > 0) statePriority = 2;
+else if (unifiedStateCode === "stopped_in_2026") statePriority = 2;
+else if (unifiedStateCode === "discontinued_2years") statePriority = 1;
 return {
 ...rec,
+totalUnits: unifiedTotalUnits,
+unifiedFamilyKey,
 metrics,
 evalRes,
 coverage,
-cadence2026: metrics.cadence2026,
-stateCode: metrics.stateCode,
+cadence2026: unifiedCadence2026,
+stateCode: unifiedStateCode,
 statePriority,
-avgAnnual: metrics.avgAnnual,
+avgAnnual: unifiedAvgAnnual,
 changePct: metrics.changePct,
-q2024: metrics.q2024,
-q2025: metrics.q2025,
-q2026: metrics.q2026,
+q2024: unifiedQ2024,
+q2025: unifiedQ2025,
+q2026: unifiedQ2026,
 lastDeliveryShort: metrics.lastDeliveryShort,
 baseLogicalQuota: evalRes.baseLogicalQuota,
 safetyMarginPct: effectiveMargin,
@@ -57671,6 +58320,7 @@ if (b.avgAnnual !== a.avgAnnual) return b.avgAnnual - a.avgAnnual;
 if (b.totalUnits !== a.totalUnits) return b.totalUnits - a.totalUnits;
 return (a.shortRef || a.name || "").localeCompare(b.shortRef || b.name || "", "ar");
 });
+buildComprehensiveProcurementAnalytics._seenFamilies = new Set();
 const enrichedRows = preRows.map((rec, idx) => {
 const avgAnnualRounded = rec.avgAnnual;
 const changePct = rec.changePct;
@@ -57715,10 +58365,13 @@ decisionColor = "#d97706";
 decisionBg = "#fef3c7";
 } else {
 activeItemsCount++;
+if (!rec.unifiedFamilyKey || !buildComprehensiveProcurementAnalytics._seenFamilies.has(rec.unifiedFamilyKey)) {
+if (rec.unifiedFamilyKey) buildComprehensiveProcurementAnalytics._seenFamilies.add(rec.unifiedFamilyKey);
 totalBaseDealUnits += baseQ;
 totalProposedDealUnits += withMarginQ;
 totalNetPurchaseBase += netBuyBase;
 totalNetPurchaseWithMargin += netBuyMargin;
+}
 if (cov.coverageCode === "sufficient_full" || cov.coverageCode === "sufficient_near_tiny_diff") {
 sufficientInStockCount++;
 demandClass = "B";
@@ -58798,7 +59451,7 @@ bodyEl.innerHTML = `
 <div>
 <div style="font-size: 0.95rem; font-weight: 900; color: var(--text-main);">${formatItemDisplayHtml(item)}</div>
 <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 3px;">
-الصنف: <strong>${escapeHtml(item.category)}</strong> | إجمالي عمليات التوزيع: <strong>${displayList.length} عملية</strong> | الرصيد الحالي بالجرد: <strong>${sanitize(item.stock)} وحدة</strong>
+الصنف: <strong>${escapeHtml(item.category)}</strong> | إجمالي عمليات التوزيع: <strong>${displayList.length} عملية</strong> | الرصيد الحالي بالجرد: <strong>${sanitize(item.stock)} قطعة</strong>
 </div>
 </div>
 <div>
@@ -58808,7 +59461,7 @@ ${benefSelectHtml}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px;">
 <div style="padding: 10px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
 <div style="font-size: 0.72rem; color: #059669; font-weight: 800;">1. الرقم المنطقي الثابت (الحاجة الصافية)</div>
-<div class="tabular-nums" style="font-size: 1.25rem; font-weight: 900; color: #10b981; margin-top: 2px;">${baseQ} وحدة / سنة</div>
+<div class="tabular-nums" style="font-size: 1.25rem; font-weight: 900; color: #10b981; margin-top: 2px;">${baseQ} قطعة / سنة</div>
 <div style="font-size: 0.68rem; color: var(--text-muted);">مستخرج من المسار الفعلي بدون زيادة</div>
 </div>
 <div style="padding: 10px 12px; border-radius: 8px; background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.35);">
@@ -59310,7 +59963,7 @@ const html = `
 <div style="text-align: center; border: 2px solid #0f172a; padding: 8px 14px; border-radius: 8px; margin: 10px 0 14px 0; background: #f8fafc;">
 <h2 style="margin: 0; font-size: 13pt;">${escapeHtml(statsCfg.titleText)}</h2>
 <div style="font-size: 8.8pt; color: #475569; margin-top: 3px;">
-حالة الجرد: ${escapeHtml(analytics.auditStatus.shortBadgeText)} | مجموع الرقم المنطقي الثابت: (${analytics.totalNetPurchaseBase} وحدة)
+حالة الجرد: ${escapeHtml(analytics.auditStatus.shortBadgeText)} | مجموع الرقم المنطقي الثابت: (${analytics.totalNetPurchaseBase} قطعة)
 </div>
 </div>
 <table style="width: 100%; font-size: 7.9pt; border-collapse: collapse; margin-bottom: 16px;">
@@ -59364,7 +60017,7 @@ const html = `
 <div style="text-align: center; border: 2px solid #0f172a; padding: 8px 14px; border-radius: 8px; margin: 10px 0 14px 0; background: #f8fafc;">
 <h2 style="margin: 0; font-size: 13pt;">${escapeHtml(statsCfg.quotaTitleText)}</h2>
 <div style="font-size: 9pt; color: #0284c7; font-weight: 700; margin-top: 3px;">
-المادة: ${escapeHtml(selectedItem.shortRef || selectedItem.name)} | إجمالي الرقم المنطقي الثابت: (${simData.totalBaseLogicalQuota} وحدة)
+المادة: ${escapeHtml(selectedItem.shortRef || selectedItem.name)} | إجمالي الرقم المنطقي الثابت: (${simData.totalBaseLogicalQuota} قطعة)
 </div>
 </div>
 <table style="width: 100%; font-size: 8.2pt; border-collapse: collapse; margin-bottom: 16px;">
@@ -62183,7 +62836,7 @@ activityTier = 3;
 isRedDormant = true;
 baseAnnualQuota = 0;
 statusBadgeHtml = `<span class="badge" style="background:rgba(239,68,68,0.18);color:#ef4444;border:1px solid rgba(239,68,68,0.5);font-size:0.72rem;font-weight:800;">🔴 منقطع منذ سنتين (${Math.round(monthsSinceLast)} شهراً)</span>`;
-statusNoteAr = `لم يُطلب منذ ${st.lastIsoDate} (سنة 2024 فقط: ${st.q2024} وحدة، وصفر في 2025 و2026) — غالباً لم يعد مستعملاً (الحصة المقترحة = 0).`;
+statusNoteAr = `لم يُطلب منذ ${st.lastIsoDate} (سنة 2024 فقط: ${st.q2024} قطعة، وصفر في 2025 و2026) — غالباً لم يعد مستعملاً (الحصة المقترحة = 0).`;
 rowHighlightStyle = "background: rgba(239, 68, 68, 0.07); border-right: 4px solid #ef4444;";
 } else if (st.q2026 === 0 && monthsSinceLast > 12) {
 activityTier = 3;
@@ -62198,7 +62851,7 @@ activityTier = 2;
 isAmberWarning = true;
 baseAnnualQuota = st.last12MonthsQty > 0 ? st.last12MonthsQty : st.q2025;
 statusBadgeHtml = `<span class="badge" style="background:rgba(245,158,11,0.16);color:#f59e0b;border:1px solid rgba(245,158,11,0.45);font-size:0.72rem;font-weight:800;">🟠 منذ ${monthsSinceLast} شهر (حصة سنوية)</span>`;
-statusNoteAr = `آخر تسليم في ${st.lastIsoDate} (${st.q2025} وحدة في 2025)؛ مادة سنوية لم يتسلم حصتها في 2026 بعد.`;
+statusNoteAr = `آخر تسليم في ${st.lastIsoDate} (${st.q2025} قطعة في 2025)؛ مادة سنوية لم يتسلم حصتها في 2026 بعد.`;
 rowHighlightStyle = "background: rgba(245, 158, 11, 0.05); border-right: 4px solid #f59e0b;";
 } else {
 activityTier = 3;
@@ -62226,12 +62879,12 @@ baseAnnualQuota = Math.max(1, Math.round(st.q2026 * 0.72 + priorYearsActive * 0.
 if (monthsSinceLast > 6) {
 isAmberWarning = true;
 statusBadgeHtml = `<span class="badge" style="background:rgba(245,158,11,0.14);color:#f59e0b;border:1px solid rgba(245,158,11,0.4);font-size:0.72rem;font-weight:800;">🟡 نشط (آخر سحب منذ ${monthsSinceLast} شهر)</span>`;
-statusNoteAr = `استهلاك 2026 الفعلي (${st.q2026} وحدة) | آخر سحب بتاريخ ${st.lastIsoDate} (منذ ${monthsSinceLast} شهراً — أكثر من 6 أشهر).`;
+statusNoteAr = `استهلاك 2026 الفعلي (${st.q2026} قطعة) | آخر سحب بتاريخ ${st.lastIsoDate} (منذ ${monthsSinceLast} شهراً — أكثر من 6 أشهر).`;
 rowHighlightStyle = "border-right: 3px solid #f59e0b;";
 } else {
 statusBadgeHtml = `<span class="badge badge-success" style="font-size:0.72rem;font-weight:800;">🟢 نشط ومستمر (${st.q2026} في 2026)</span>`;
 const cadText = cadence2026.opsCount >= 2 ? ` (${cadence2026.opsCount} دفعات بـ 2026 كل ~${cadence2026.avgGapMonths} شهر)` : "";
-statusNoteAr = `استهلاك حديث عالي المصداقية: ${st.q2026} وحدة في 2026${cadText} | آخر تسليم: ${st.lastIsoDate} (${st.lastQty} وحدة).`;
+statusNoteAr = `استهلاك حديث عالي المصداقية: ${st.q2026} قطعة في 2026${cadText} | آخر تسليم: ${st.lastIsoDate} (${st.lastQty} قطعة).`;
 rowHighlightStyle = "border-right: 3px solid #10b981;";
 }
 }
@@ -66702,12 +67355,12 @@ const filteredBens = plan.selectedBeneficiaries.filter(b => {
 if (!qFilter) return true;
 return `${b.recipient} ${b.destination} ${b.selectedRows.map(r => r.shortRef).join(" ")}`.toLowerCase().includes(qFilter);
 });
-const bensBlocksHtml = filteredBens.map((b, idx) => {
+const renderBenCardHtml = (b, displayIdx) => {
 const devSummary = typeof getBeneficiaryDeviceStats === "function"
 ? getBeneficiaryDeviceStats(b.destination, b.recipient, null)
 : null;
 const devBadgeHtml = devSummary && devSummary.totalDevicesCount > 0
-? `<span class="device-park-helper-badge" title="عدد الأجهزة المسجلة بحظيرة الأجهزة ومتوسط الوحدات لكل جهاز"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> ${devSummary.totalDevicesCount} جهاز • ${(b.totalUnits / devSummary.totalDevicesCount).toFixed(1)} ق/جهاز</span>`
+? `<span class="device-park-helper-badge" title="عدد الأجهزة المسجلة بحظيرة الأجهزة ومتوسط القطع لكل جهاز"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> ${devSummary.totalDevicesCount} جهاز • ${(b.totalUnits / devSummary.totalDevicesCount).toFixed(1)} ق/جهاز</span>`
 : "";
 const itemsGridCells = b.selectedRows.map(r => `
 <div class="gs-item-cell">
@@ -66723,7 +67376,7 @@ return `
 <div class="gs-entity-block">
 <div class="gs-entity-header">
 <div class="gs-entity-title-wrap">
-<span class="gs-entity-index tabular-nums">${idx + 1}</span>
+<span class="gs-entity-index tabular-nums">${displayIdx}</span>
 <div style="min-width:0;flex:1;">
 <div class="gs-entity-name">${escapeHtml(b.recipient)}</div>
 <div class="gs-entity-sub">
@@ -66748,7 +67401,19 @@ ${itemsGridCells}
 </div>
 </div>
 `;
-}).join("");
+};
+const multiItemBens = [];
+const singleItemBens = [];
+filteredBens.forEach((b, idx) => {
+const entry = { b, displayIdx: idx + 1 };
+if ((b.selectedRows || []).length === 1) singleItemBens.push(entry);
+else multiItemBens.push(entry);
+});
+const multiHtml = multiItemBens.map(e => renderBenCardHtml(e.b, e.displayIdx)).join("");
+const singleHtml = singleItemBens.length > 0
+? `<div class="gs-single-item-grid">${singleItemBens.map(e => renderBenCardHtml(e.b, e.displayIdx)).join("")}</div>`
+: "";
+const bensBlocksHtml = multiHtml + singleHtml;
 activeTableHtml = `
 <div class="gs-entity-list">
 ${bensBlocksHtml || `<div style="text-align:center;padding:28px;color:var(--text-muted);border:1px dashed var(--border-subtle);border-radius:10px;">لا يوجد مستفيدون مطابقون</div>`}
@@ -67178,39 +67843,63 @@ isItemIncludedInAnalytics = function(itemOrLineItem) {
 if (!itemOrLineItem) return false;
 if (isItemDisabledOrObsolete(itemOrLineItem)) return false;
 const scope = ensureDisabledItemsRegistryInitialized();
+const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+const isPrintsDom = activeDom === "prints_media";
 const exCats = new Set(scope.excludedCategories || []);
 const exIds = new Set(scope.excludedItemIds || []);
 const allItems = (state.data && Array.isArray(state.data.items)) ? state.data.items : [];
+let resolvedObj = null;
 if (typeof itemOrLineItem === "object") {
 const id = itemOrLineItem.id || "";
 const cat = itemOrLineItem.category || "";
-if (cat && exCats.has(cat)) return false;
+if (!isPrintsDom && cat && exCats.has(cat)) return false;
 if (id && exIds.has(id)) return false;
 const matched = allItems.find(x => x && (x.id === id || (itemOrLineItem.name && x.name === itemOrLineItem.name)));
-if (matched && (exCats.has(matched.category) || exIds.has(matched.id))) return false;
-return true;
+if (matched) {
+if (!isPrintsDom && exCats.has(matched.category)) return false;
+if (exIds.has(matched.id)) return false;
+resolvedObj = matched;
+} else {
+resolvedObj = itemOrLineItem;
+}
 } else {
 const key = String(itemOrLineItem).trim();
 if (exIds.has(key)) return false;
 const matched = allItems.find(x => x && (x.id === key || x.name === key || x.shortRef === key));
-if (matched && (exCats.has(matched.category) || exIds.has(matched.id))) return false;
-return true;
+if (matched) {
+if (!isPrintsDom && exCats.has(matched.category)) return false;
+if (exIds.has(matched.id)) return false;
+resolvedObj = matched;
+} else {
+resolvedObj = { name: key };
 }
+}
+if (activeDom !== "all" && typeof resolveItemDomain === "function" && resolvedObj) {
+const itemDom = resolveItemDomain(resolvedObj);
+if (itemDom !== activeDom) return false;
+}
+return true;
 };
 window.isItemIncludedInAnalytics = isItemIncludedInAnalytics;
 filterTransactionsByAnalyticsScope = function(txsList) {
 if (!Array.isArray(txsList)) return [];
 const scope = ensureDisabledItemsRegistryInitialized();
+const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+const isPrintsDom = activeDom === "prints_media";
 const exCats = new Set(scope.excludedCategories || []);
 const allItems = (state.data && Array.isArray(state.data.items)) ? state.data.items : [];
-const itemCatById = new Map(allItems.filter(Boolean).map(i => [i.id, i.category]));
+const itemById = new Map(allItems.filter(Boolean).map(i => [i.id, i]));
 const out = [];
 txsList.forEach(t => {
 if (!t || t.isDeleted) return;
 const activeItems = (Array.isArray(t.items) ? t.items : []).filter(li => {
 if (!li) return false;
-const cat = li.category || itemCatById.get(li.id) || "";
-if (cat && exCats.has(cat)) return false;
+const refItem = (li.id && itemById.get(li.id)) || li;
+const cat = refItem.category || li.category || "";
+if (!isPrintsDom && cat && exCats.has(cat)) return false;
+if (activeDom !== "all" && typeof resolveItemDomain === "function") {
+if (resolveItemDomain(refItem) !== activeDom) return false;
+}
 return true;
 });
 if (activeItems.length > 0) {
@@ -67224,14 +67913,17 @@ isCategoryIncludedInAnalytics = function(catName) {
 const c = String(catName || "").trim();
 if (!c) return false;
 const scope = ensureDisabledItemsRegistryInitialized();
-if ((scope.excludedCategories || []).includes(c)) return false;
+const activeDom = typeof getActiveWorkspaceDomain === "function" ? getActiveWorkspaceDomain() : "all";
+if (activeDom !== "prints_media" && (scope.excludedCategories || []).includes(c)) return false;
+if (activeDom !== "all" && typeof resolveCategoryDomain === "function") {
+if (resolveCategoryDomain(c) !== activeDom) return false;
+}
 return true;
 };
 window.isCategoryIncludedInAnalytics = isCategoryIncludedInAnalytics;
 getActiveCategoriesForAnalytics = function() {
 ensureDisabledItemsRegistryInitialized();
-const exCats = new Set(state.data?.analyticsScope?.excludedCategories || []);
-return (state.data?.categories || []).filter(c => c && !exCats.has(c));
+return (state.data?.categories || []).filter(c => c && isCategoryIncludedInAnalytics(c));
 };
 window.getActiveCategoriesForAnalytics = getActiveCategoriesForAnalytics;
 getActiveItemsForAnalytics = function(categoryFilter = "") {
@@ -67960,6 +68652,8 @@ const txtEl = document.getElementById('cloud-doc-size-monitor-text');
 const barEl = document.getElementById('cloud-doc-size-monitor-bar');
 const color = level === 'critical' ? '#ef4444' : (level === 'warning' ? '#f59e0b' : '#10b981');
 if (txtEl) {
+txtEl.setAttribute('dir', 'ltr');
+txtEl.style.unicodeBidi = 'isolate';
 txtEl.textContent = `${kb} KB / 1024 KB (${percent}%)`;
 txtEl.style.color = color;
 }
@@ -70162,7 +70856,7 @@ function renderDevicesParkView() {
   const devMap = new Map(devices.map(d => [d.id, d]));
 
   const catCounts = { all: 0, printers: 0, copiers_fax: 0, it_hardware: 0 };
-  if (window._devicesActiveSubTab === "catalog" || allocs.length === 0) {
+  if (window._devicesActiveSubTab === "catalog") {
     devices.forEach(d => {
       const grp = getDeviceCategoryGroup(d.type);
       catCounts.all++;
@@ -70290,8 +70984,14 @@ function renderDevicesAllocationsTable() {
   const park = state?.data?.devicePark || { devices: [], allocations: [] };
   const devMap = new Map((park.devices || []).map(d => [d.id, d]));
   const rows = getFilteredDeviceAllocations();
+  const tableEl = tbody.closest("table");
+  const theadEl = tableEl ? tableEl.querySelector("thead") : null;
+  const confirmBarEl = document.querySelector("#devices-view .v28-census-confirm-bar");
+  const isEmpty = rows.length === 0;
+  if (theadEl) theadEl.style.display = isEmpty ? "none" : "";
+  if (confirmBarEl) confirmBarEl.style.display = isEmpty ? "none" : "";
 
-  if (rows.length === 0) {
+  if (isEmpty) {
     tbody.innerHTML = `
       <tr>
         <td colspan="8" style="text-align: center; padding: 34px 16px; color: var(--text-muted);">
@@ -70967,6 +71667,8 @@ function refreshStorageSustainabilityStudio() {
   const monBar = document.getElementById("cloud-doc-size-monitor-bar");
   if (monText && monBar && (monText.textContent || "").includes("جاري القياس")) {
     const color = pct >= 85 ? "#ef4444" : pct >= 70 ? "#f59e0b" : "#10b981";
+    monText.setAttribute("dir", "ltr");
+    monText.style.unicodeBidi = "isolate";
     monText.textContent = `${_formatBytesKB(m.totalPayloadBytes)} / 1024 KB (${pct.toFixed(1)}%)`;
     monText.style.color = color;
     monBar.style.width = `${Math.max(2, pct).toFixed(1)}%`;
@@ -75240,7 +75942,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const schemaStatus = schemaReadyCount === 5 ? "ok" : "warn";
 
     const report = {
-      version: "v2027.17-master",
+      version: "v2027.18-unified",
       generatedAt: new Date().toISOString(),
       readOnly: true,
       storage: { payloadBytes, payloadKB, firestoreCapPct, status: sizeStatus },
@@ -76345,14 +77047,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.setPortalStartupMode = (mode) => {
     const norm = ["default", "last", "portal"].includes(mode) ? mode : "portal";
-    updateUiPref("startupMode", norm);
+    const prefs = getUiPrefs();
+    prefs.startupMode = norm;
+    prefs.autoOpenLastWorld = norm === "last";
+    prefs.updatedAt = new Date().toISOString();
+    try { localStorage.setItem("dpj_startup_mode_v2027", norm); } catch (e) {}
+    if (state && state.profile) {
+      state.profile.uiPrefs = prefs;
+      if (typeof persistAll === "function") persistAll(true);
+    }
+    syncStartupModeControlsUI(norm);
+    renderPersonalizationSettingsPane();
+    if (typeof renderWorkspacePortalCards === "function") renderWorkspacePortalCards();
+    const modeLabels = {
+      default: "الدخول التلقائي للمجال الافتراضي ⭐",
+      last: "استئناف آخر مجال نشط تلقائياً",
+      portal: "عرض بوابة المجالات عند كل تشغيل"
+    };
+    if (typeof showToast === "function") {
+      showToast(`تم ضبط بدء التشغيل: ${modeLabels[norm] || norm}`, "success");
+    }
   };
 
   window.setDefaultDomainFromPortal = (worldId, evt) => {
     if (evt && typeof evt.stopPropagation === "function") evt.stopPropagation();
     if (evt && typeof evt.preventDefault === "function") evt.preventDefault();
     const valid = ["all", "it_supplies", "copier_printing", "prints_media", "it_hardware"].includes(worldId) ? worldId : "it_supplies";
-    updateUiPref("defaultDomain", valid);
+    const prefs = getUiPrefs();
+    prefs.defaultDomain = valid;
+    prefs.startupMode = "default";
+    prefs.autoOpenLastWorld = false;
+    prefs.updatedAt = new Date().toISOString();
+    try {
+      localStorage.setItem("dpj_default_domain_v2027", valid);
+      localStorage.setItem("dpj_startup_mode_v2027", "default");
+    } catch (e) {}
+    if (state && state.profile) {
+      state.profile.uiPrefs = prefs;
+      if (typeof persistAll === "function") persistAll(true);
+    }
+    syncStartupModeControlsUI("default");
+    if (typeof renderWorkspacePortalCards === "function") renderWorkspacePortalCards();
+    renderPersonalizationSettingsPane();
     const labelMap = {
       all: "العرض الشامل",
       it_supplies: "الأدوات المعلوماتية",
@@ -76361,7 +77097,7 @@ document.addEventListener("DOMContentLoaded", () => {
       it_hardware: "العتاد المعلوماتي"
     };
     if (typeof showToast === "function") {
-      showToast(`⭐ تم تثبيت «${labelMap[valid] || valid}» كمجال افتراضي عند التشغيل`, "success");
+      showToast(`⭐ تم تثبيت «${labelMap[valid] || valid}» وتفعيل الدخول التلقائي إليه عند التشغيل`, "success");
     }
   };
 
@@ -76509,11 +77245,6 @@ document.addEventListener("DOMContentLoaded", () => {
             </span>
             <input type="checkbox" ${p.modalBackNavigation !== false ? "checked" : ""} onchange="updateUiPref('modalBackNavigation', this.checked)" />
           </label>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="if(typeof forceCloudSyncNow==='function') forceCloudSyncNow();">مزامنة سحابية</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="if(typeof window.runActiveDomainIntegrityCheck==='function') window.runActiveDomainIntegrityCheck();">فحص تطابق المجال</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="switchSettingsSubTab('backup')">النسخ الاحتياطي JSON/XLSX</button>
-          </div>
         </div>
       </div>
     `;
@@ -76671,7 +77402,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px 0;">
         <span style="font-size:0.82rem;font-weight:900;color:var(--text-main);">آخر 3 إشهادات تسليم لهذه المادة</span>
-        <span class="badge badge-subtle tabular-nums" style="font-size:0.71rem;">إجمالي ${relatedTxs.length} إشهاد (${totalDeliveredAllTime.toLocaleString("en-US")} وحدة)</span>
+        <span class="badge badge-subtle tabular-nums" style="font-size:0.71rem;">إجمالي ${relatedTxs.length} إشهاد (${totalDeliveredAllTime.toLocaleString("en-US")} قطعة)</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         ${last3.length === 0
@@ -76682,7 +77413,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div style="font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(entry.tx.destination || "غير محدد")}</div>
                 <div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(entry.tx.recipient || "—")} • <bdi dir="ltr">${escapeHtml(entry.sortIso || entry.tx.date || "—")}</bdi></div>
               </div>
-              <span class="badge badge-primary tabular-nums" style="flex-shrink:0;">${entry.qty} وحدة</span>
+              <span class="badge badge-primary tabular-nums" style="flex-shrink:0;">${entry.qty} قطعة</span>
             </div>
           `).join("")
         }
@@ -77013,11 +77744,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="v215-bento-desc">${escapeHtml(w.desc)}</div>
           </div>
           <div class="v215-bento-foot tabular-nums">
-            <div class="v215-bento-counts">
+            ${isEmptyDomain ? "" : `<div class="v215-bento-counts">
               <span><strong>${st.items}</strong> مادة</span>
               <span style="opacity:0.4;">•</span>
               <span><strong>${st.vouchers}</strong> إشهاد</span>
-            </div>
+            </div>`}
             ${statusBadgeHtml}
           </div>
         </div>
@@ -78044,15 +78775,33 @@ document.addEventListener("DOMContentLoaded", () => {
       txLineEvents.forEach(ev => lineEvents.push(ev));
     });
 
-    // 5. Sorting
+    // 5. Sorting (full composite timestamp key: ISO date + HH:MM:SS + createdAt + id)
+    const getTxTimeSortKey = (entry) => {
+      const iso = entry?.isoDate || "0000-00-00";
+      const tx = entry?.tx || entry || {};
+      const rawTime = String(tx.time || tx.createdTime || "").trim();
+      const tmMatch = rawTime.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      let hhmmss = "00:00:00";
+      if (tmMatch) {
+        hhmmss = `${tmMatch[1].padStart(2, "0")}:${tmMatch[2].padStart(2, "0")}:${(tmMatch[3] || "00").padStart(2, "0")}`;
+      } else if (tx.createdAt || tx.timestamp) {
+        const dt = new Date(tx.createdAt || tx.timestamp);
+        if (!isNaN(dt.getTime())) {
+          hhmmss = `${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}:${String(dt.getSeconds()).padStart(2, "0")}`;
+        }
+      }
+      const createdMs = tx.createdAt ? String(new Date(tx.createdAt).getTime() || 0).padStart(14, "0") : "00000000000000";
+      const idStr = String(tx.id || "").padStart(12, "0");
+      return `${iso}T${hhmmss}|${createdMs}|${idStr}`;
+    };
     if (sortBy === "date_asc") {
-      matchedVouchers.sort((a, b) => (a.isoDate || "").localeCompare(b.isoDate || "") || String(a.tx.id || "").localeCompare(String(b.tx.id || "")));
+      matchedVouchers.sort((a, b) => getTxTimeSortKey(a).localeCompare(getTxTimeSortKey(b)));
       lineEvents.sort((a, b) => (a.isoDate || "").localeCompare(b.isoDate || ""));
     } else if (sortBy === "qty_desc") {
-      matchedVouchers.sort((a, b) => b.matchedQty - a.matchedQty || (b.isoDate || "").localeCompare(a.isoDate || ""));
+      matchedVouchers.sort((a, b) => b.matchedQty - a.matchedQty || getTxTimeSortKey(b).localeCompare(getTxTimeSortKey(a)));
       lineEvents.sort((a, b) => b.qty - a.qty || (b.isoDate || "").localeCompare(a.isoDate || ""));
     } else {
-      matchedVouchers.sort((a, b) => (b.isoDate || "").localeCompare(a.isoDate || "") || String(b.tx.id || "").localeCompare(String(a.tx.id || "")));
+      matchedVouchers.sort((a, b) => getTxTimeSortKey(b).localeCompare(getTxTimeSortKey(a)));
       lineEvents.sort((a, b) => (b.isoDate || "").localeCompare(a.isoDate || ""));
     }
 
@@ -79266,12 +80015,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (awaitBox) awaitBox.style.display = ssState.hasGenerated ? "none" : "";
     const c1 = document.getElementById("ss-step-card-1");
     const c2 = document.getElementById("ss-step-card-2");
-    if (c1) c1.classList.toggle("is-emphasized", ssState.activeSituation === "item");
-    if (c2) c2.classList.toggle("is-emphasized", ssState.activeSituation === "beneficiary" || ssState.activeSituation === "destination");
+    const sit = ssState.activeSituation || "free";
+    const isEntityFocus = sit === "beneficiary" || sit === "destination";
+    const isItemFocus = sit === "item";
+    if (c1) {
+      c1.classList.toggle("is-emphasized", isItemFocus);
+      c1.classList.toggle("is-hidden-by-situation", isEntityFocus);
+    }
+    if (c2) {
+      c2.classList.toggle("is-emphasized", isEntityFocus);
+      c2.classList.toggle("is-hidden-by-situation", isItemFocus);
+    }
 
     const step2Exp = document.getElementById("ss-step2-expandable");
     if (step2Exp) {
-      const shouldOpenEntity = ssState.entityMode !== "all" || ssState.destinations.length > 0 || ssState.recipients.length > 0;
+      const shouldOpenEntity = isEntityFocus || ssState.entityMode !== "all" || ssState.destinations.length > 0 || ssState.recipients.length > 0;
       step2Exp.classList.toggle("is-collapsed", !shouldOpenEntity);
     }
 
@@ -79694,7 +80452,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div style="text-align:left;font-size:11px;font-weight:700;color:#334155;">
             <div>تاريخ الاستخراج: <bdi dir="ltr">${todayStr}</bdi></div>
-            <div>الإصدار: <bdi dir="ltr">v2027.17-master</bdi></div>
+            <div>الإصدار: <bdi dir="ltr">v2027.18-unified</bdi></div>
           </div>
         </div>
 
@@ -80914,7 +81672,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <button type="button" class="v215-seg-btn" data-startup-mode="portal" onclick="window.setPortalStartupMode('portal')">البوابة</button>
 </div>
 </div>
-<span class="app-version-pill">v2027.17-master</span>
+<span class="app-version-pill">v2027.18-unified</span>
 </div>
 </div>
 </div>
